@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tracker de Retrabajo</title>
+<title>Tracker de Retrabajo · VMC</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
   :root{
     --p1:#CAD2C5; --p2:#84A98C; --p3:#52796F; --p4:#354F52; --p5:#2F3E46;
@@ -24,6 +25,11 @@
   body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
   header{background:var(--head);color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
   .brand{display:flex;align-items:center;gap:12px}
+  .logo-img{height:64px;width:auto;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+  .fab{position:fixed;right:28px;bottom:28px;width:62px;height:62px;border-radius:50%;padding:0;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,#84A98C,#52796F 55%,#354F52);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 4px rgba(132,169,140,.18);z-index:40;transition:transform .15s ease, box-shadow .15s ease}
+  .fab:hover{transform:translateY(-2px) rotate(90deg);box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 0 6px rgba(132,169,140,.25)}
+  .fab.hide{display:none}
   .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--p2),var(--p4));display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px;letter-spacing:.5px}
   header h1{margin:0;font-size:18px;letter-spacing:.4px;font-weight:700}
   header .sub{font-size:12px;color:var(--muted);margin-top:2px}
@@ -306,8 +312,8 @@
 <body>
 <header>
   <div class="brand">
-    <div class="logo">RW</div>
-    <div><h1>Tracker de Retrabajo</h1><div class="sub">Órdenes por marca, modelo, carrier y cliente · avance de piezas y estatus</div></div>
+    <img class="logo-img" src="assets/logo-vmc.png" alt="VMC Project Management">
+    <div><h1>Tracker de Retrabajo</h1><div class="sub">VMC Project Management · órdenes, avance de piezas y estatus</div></div>
   </div>
   <div class="hdr-actions">
     <span id="modo" class="badge demo">Modo demostración</span>
@@ -320,7 +326,7 @@
 <main>
   <nav class="tabs">
     <button data-tab="dash" class="active">Dashboard</button>
-    <button data-tab="c4">Dashboard C4</button>
+    <button data-tab="c4">CONSULTA</button>
     <button data-tab="reg">Registrar orden</button>
     <button data-tab="ord">Órdenes · actualizar avance</button>
   </nav>
@@ -567,6 +573,7 @@
 
 <datalist id="dlModelo"></datalist><datalist id="dlColor"></datalist><datalist id="dlResp"></datalist><datalist id="dlCliente"></datalist>
 <div id="tip"></div>
+<button type="button" class="fab" id="fab" title="Registrar nueva orden" aria-label="Registrar nueva orden"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
 
 <dialog id="dlgConfig">
   <div class="dh">Conexión con el Google Sheet</div>
@@ -1408,6 +1415,7 @@ $$("nav.tabs button").forEach(b=>b.onclick=()=>{
   $$(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+b.dataset.tab));
   if(b.dataset.tab==="dash") renderDash();
   if(b.dataset.tab==="c4") renderC4();
+  $("#fab").classList.toggle("hide", b.dataset.tab==="reg");
 });
 $("#dFilters").addEventListener("change", e=>{
   const t=e.target;
@@ -1492,6 +1500,7 @@ $("#oMas").onclick=()=>{ oLimit+=300; renderOrdenes(); };
 
 let rzT, lastW=innerWidth; addEventListener("resize",()=>{ clearTimeout(rzT); rzT=setTimeout(()=>{ if(Math.abs(innerWidth-lastW)>20){ lastW=innerWidth; renderDash(); renderC4(); } },200); });
 $("#btnRefresh").onclick=load;
+$("#fab").onclick=()=>{ $$("nav.tabs button").find(b=>b.dataset.tab==="reg").click(); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>$("#formOrden").marca.focus(),300); };
 function setCal(open){ document.body.classList.toggle("cal-closed", !open); $("#btnCal").classList.toggle("on", open); store.set("trw_cal", open?"1":"0"); if(open && !$("#p-dash").classList.contains("active")) $$("nav.tabs button")[0].click(); renderDash(); }
 $("#btnCal").onclick=()=>setCal(document.body.classList.contains("cal-closed"));
 $("#calClose").onclick=()=>setCal(false);

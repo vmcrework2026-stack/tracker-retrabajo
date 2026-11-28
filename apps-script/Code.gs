@@ -96,7 +96,20 @@ function readAll_() {
       });
     });
   }
-  return { ordenes: ordenes, listas: readListas_(sh, hr) };
+  return { ordenes: ordenes, listas: readListas_(sh, hr), dashC4: readDashC4_() };
+}
+
+// Filtros que tiene puestos la hoja DASHBOARD C4 (fila 5: B fecha desde, D fecha hasta, F marca, H tipo, K modelo).
+function readDashC4_() {
+  try {
+    const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName('DASHBOARD C4');
+    if (!sh) return null;
+    const r = sh.getRange('B5:K5').getValues()[0];
+    const v = x => { const s = str_(x); return /^todo/i.test(s) ? '' : s; };
+    return { desde: iso_(r[0]), hasta: iso_(r[2]), marca: v(r[4]), tipo: v(r[6]), modelo: v(r[9]) };
+  } catch (err) {
+    return null;
+  }
 }
 
 // Listas editables a la derecha de la tabla (columnas con encabezado Marca, Carrier, ...).
@@ -165,7 +178,13 @@ function updateOrden_(d) {
     if (str_(cur[C.marca - 1]) !== String(d.marca || '').trim() || str_(cur[C.modelo - 1]) !== String(d.modelo || '').trim()) {
       throw new Error('La fila cambió en el Sheet. Pulsa Actualizar y vuelve a intentar.');
     }
-    const cantidad = num_(cur[C.cantidad - 1]);
+    let cantidad = num_(cur[C.cantidad - 1]);
+    if (d.cantidad !== undefined && d.cantidad !== '' && d.cantidad !== null) {
+      const c = Number(d.cantidad);
+      if (isNaN(c) || c <= 0) throw new Error('Cantidad total no válida');
+      sh.getRange(row, C.cantidad).setValue(c);
+      cantidad = c;
+    }
     if (d.retrabajadas !== undefined) {
       const r = Number(d.retrabajadas);
       if (isNaN(r) || r < 0 || (cantidad && r > cantidad)) throw new Error('Piezas retrabajadas no válidas');

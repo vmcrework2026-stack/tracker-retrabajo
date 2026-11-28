@@ -9,6 +9,7 @@
     --p1:#CAD2C5; --p2:#84A98C; --p3:#52796F; --p4:#354F52; --p5:#2F3E46;
     --bg:#eef1ec; --card:#ffffff; --line:#dbe2d8; --soft:#f5f7f3;
     --ink:#22302f; --muted:#5d6e6a;
+    --c-ret:#354F52; --c-pen:#9fbfa6;
     --st-term-bg:#d7e6dc; --st-term-fg:#2c5246;
     --st-proc-bg:#e3eedf; --st-proc-fg:#3d6b4b;
     --st-pend-bg:#f6e7b8; --st-pend-fg:#735700;
@@ -54,40 +55,56 @@
   .f label{font-size:10.5px;font-weight:700;color:var(--p3);text-transform:uppercase;letter-spacing:.4px}
   .f input,.f select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:13px;min-width:0}
   .f.grow{flex:1;min-width:180px}
+  .f.y input,.f.y select{background:#fbf6e4;border-color:#e8d89c}
   .quick{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
   .quick button{background:var(--soft);border:1px solid var(--line);color:var(--p4);padding:5px 11px;font-size:12px;border-radius:999px}
   .quick button.on{background:var(--p4);color:#fff;border-color:var(--p4)}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--soft)}
   .seg button{border-radius:0;background:transparent;color:var(--p4);padding:5px 12px;font-size:12px}
   .seg button.on{background:var(--p3);color:#fff}
-  .chips{display:flex;gap:6px;flex-wrap:wrap;min-height:4px;margin-bottom:12px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;min-height:4px;margin-bottom:4px}
   .chip{background:var(--p1);color:var(--p5);border-radius:999px;padding:3px 6px 3px 11px;font-size:12px;display:inline-flex;gap:6px;align-items:center}
   .chip button{background:transparent;padding:0 5px;color:var(--p4);font-weight:700}
   .summary{font-size:12px;color:var(--muted);margin-left:auto}
+  .showing{font-size:13px;color:var(--p4);background:var(--soft);border-radius:8px;padding:8px 12px;margin-top:4px}
 
   /* KPIs */
   .kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-bottom:14px}
+  .kpis.six{grid-template-columns:repeat(6,minmax(0,1fr))}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;border-top:4px solid var(--p2)}
   .kpi.main{border-top-color:var(--p4)}
   .kpi .lbl{font-size:10.5px;font-weight:700;color:var(--p3);letter-spacing:.5px;text-transform:uppercase}
   .kpi .val{font-size:24px;font-weight:700;margin-top:6px;color:var(--p5);font-variant-numeric:tabular-nums}
   .kpi .val.alert{color:var(--bad)}
   .kpi .ft{font-size:11px;color:var(--muted);margin-top:2px}
-  .meter{height:8px;background:#e7ece5;border-radius:999px;overflow:hidden;margin-top:8px}
-  .meter span{display:block;height:100%;background:var(--p3);border-radius:999px}
+
+  /* barra de progreso grande */
+  .progress-card{margin-bottom:14px}
+  .progress-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .progress-top .big{font-size:26px;font-weight:800;color:var(--p5);font-variant-numeric:tabular-nums}
+  .progress-top .det{font-size:13px;color:var(--muted)}
+  .bigbar{position:relative;height:28px;background:#e6ebe3;border-radius:999px;overflow:hidden}
+  .bigbar .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--p3),var(--p4));border-radius:999px;transition:width .5s ease}
+  .bigbar .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--p5);mix-blend-mode:normal}
+  .bigbar .lbl span{background:rgba(255,255,255,.85);padding:1px 10px;border-radius:999px}
+  .ticks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:4px;padding:0 2px}
+  .progress-legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
 
   /* gráficas */
   .charts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-bottom:16px}
-  .span12{grid-column:span 12}.span8{grid-column:span 8}.span6{grid-column:span 6}.span4{grid-column:span 4}
+  .span12{grid-column:span 12}.span8{grid-column:span 8}.span6{grid-column:span 6}.span4{grid-column:span 4}.span5{grid-column:span 5}.span7{grid-column:span 7}
   .chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;flex-wrap:wrap}
   .chart svg{display:block;width:100%;height:auto;overflow:visible}
   .chart .empty{padding:30px 0}
+  .legend{display:flex;gap:12px;font-size:12px;color:var(--ink);align-items:center;flex-wrap:wrap}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
   .hint-click{font-size:11px;color:var(--muted)}
   .bar-row{cursor:pointer}
+  .bar-row.nolink{cursor:default}
   .bar-row:hover .bar-hit{fill:rgba(202,210,197,.35)}
   .axis text{font-size:11px;fill:var(--muted)}
   .grid line{stroke:#e6ebe4}
-  #tip{position:fixed;pointer-events:none;background:var(--p5);color:#fff;font-size:12px;padding:7px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:50;display:none;max-width:260px;line-height:1.4}
+  #tip{position:fixed;pointer-events:none;background:var(--p5);color:#fff;font-size:12px;padding:7px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:50;display:none;max-width:280px;line-height:1.45}
   #tip b{color:var(--p1)}
   .status-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
   .status-row{display:grid;grid-template-columns:100px 1fr 70px;gap:10px;align-items:center;cursor:pointer;padding:2px 4px;border-radius:6px}
@@ -101,15 +118,21 @@
   .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:auto;max-height:640px}
   table{border-collapse:collapse;width:100%}
   table.big{min-width:1350px}
-  thead th{position:sticky;top:0;z-index:1;background:var(--p4);color:#fff;font-size:11px;font-weight:700;padding:9px 8px;text-transform:uppercase;letter-spacing:.3px;text-align:center;white-space:nowrap}
+  table.mid{min-width:1100px}
+  thead th{position:sticky;top:0;z-index:2;background:var(--p4);color:#fff;font-size:11px;font-weight:700;padding:9px 8px;text-transform:uppercase;letter-spacing:.3px;text-align:center;white-space:nowrap}
   thead th.sort{cursor:pointer}
   thead th.sort:hover{background:var(--p3)}
-  td{padding:7px 8px;border-bottom:1px solid #e9ede7;white-space:nowrap}
+  td{padding:7px 8px;border-bottom:1px solid #e9ede7;white-space:nowrap;background:#fff}
   tbody tr:nth-child(even) td{background:#fafbf9}
-  tbody tr:hover td{background:#eef3ec}
+  tbody tr.click{cursor:pointer}
+  tbody tr.click:hover td{background:#e8f0e6}
   td.wrap{white-space:normal;min-width:180px;max-width:280px}
   td.num{text-align:right;font-variant-numeric:tabular-nums}
   td.c{text-align:center}
+  /* la primera columna (botón de avance) queda fija al desplazar la tabla */
+  th.stick,td.stick{position:sticky;left:0;z-index:1}
+  th.stick{z-index:3}
+  td.stick{box-shadow:2px 0 0 #e9ede7}
   .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
   .s-Terminado{background:var(--st-term-bg);color:var(--st-term-fg)}
   .s-En-proceso{background:var(--st-proc-bg);color:var(--st-proc-fg)}
@@ -137,22 +160,24 @@
   .field input:focus,.field select:focus,.field textarea:focus,.f input:focus,.f select:focus{outline:2px solid var(--p2);outline-offset:0;border-color:var(--p2)}
   .field textarea{min-height:64px;resize:vertical}
   .preview{display:flex;gap:12px;align-items:center;background:var(--soft);border:1px dashed var(--p1);border-radius:10px;padding:10px 12px;margin-top:14px;font-size:13px;flex-wrap:wrap}
-  .preview .pbar{flex:1;min-width:140px}
+  .preview .pbar{flex:1;min-width:140px;height:20px}
+  .preview .pbar b{line-height:20px}
   .actions{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .msg{font-size:13px}
   .msg.ok{color:var(--st-term-fg);font-weight:600}.msg.err{color:var(--bad);font-weight:600}
   .recent table td{font-size:13px}
   .recent .table-wrap{max-height:560px}
   .warn-box{background:#fbf3dc;border:1px solid #efd99a;color:#6b5200;border-radius:10px;padding:8px 12px;font-size:12px;margin-bottom:12px;display:none}
+  .row-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 
-  dialog{border:0;border-radius:14px;padding:0;max-width:540px;width:92%;color:var(--ink)}
+  dialog{border:0;border-radius:14px;padding:0;max-width:580px;width:94%;color:var(--ink)}
   dialog::backdrop{background:rgba(47,62,70,.5)}
   dialog .dh{background:var(--p5);color:#fff;padding:14px 18px;font-weight:700;border-bottom:3px solid var(--p3)}
   dialog .db{padding:18px}
   dialog .meta{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.5}
   .empty{padding:30px;text-align:center;color:var(--muted)}
-  @media (max-width:1200px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.span4{grid-column:span 6}.span8{grid-column:span 12}}
-  @media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}.span6,.span4{grid-column:span 12}.forms{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}main{padding:14px}}
+  @media (max-width:1200px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis.six{grid-template-columns:repeat(3,minmax(0,1fr))}.span4,.span5,.span7{grid-column:span 6}.span8{grid-column:span 12}}
+  @media (max-width:820px){.kpis,.kpis.six{grid-template-columns:repeat(2,1fr)}.span6,.span4,.span5,.span7{grid-column:span 12}.forms{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}main{padding:14px}}
 </style>
 </head>
 <body>
@@ -171,14 +196,15 @@
 <main>
   <nav class="tabs">
     <button data-tab="dash" class="active">Dashboard</button>
+    <button data-tab="c4">Dashboard C4</button>
     <button data-tab="reg">Registrar orden</button>
-    <button data-tab="ord">Órdenes</button>
+    <button data-tab="ord">Órdenes · actualizar avance</button>
   </nav>
 
-  <!-- DASHBOARD -->
+  <!-- ================= DASHBOARD GENERAL ================= -->
   <section class="panel active" id="p-dash">
     <div class="card" style="margin-bottom:14px">
-      <div class="quick">
+      <div class="quick" id="dQuick">
         <button data-q="hoy">Hoy</button>
         <button data-q="7">Últimos 7 días</button>
         <button data-q="30">Últimos 30 días</button>
@@ -212,16 +238,18 @@
       <div class="kpi main"><div class="lbl">Piezas totales</div><div class="val" id="kTot">—</div></div>
       <div class="kpi"><div class="lbl">Retrabajadas</div><div class="val" id="kRet">—</div></div>
       <div class="kpi"><div class="lbl">Pendientes</div><div class="val" id="kPen">—</div></div>
-      <div class="kpi"><div class="lbl">% avance</div><div class="val" id="kAv">—</div><div class="meter"><span id="kAvBar" style="width:0"></span></div></div>
+      <div class="kpi"><div class="lbl">% avance</div><div class="val" id="kAv">—</div></div>
       <div class="kpi"><div class="lbl">Terminadas</div><div class="val" id="kTerm">—</div></div>
       <div class="kpi"><div class="lbl">Vencidas</div><div class="val" id="kVen">—</div><div class="ft">compromiso pasado y sin terminar</div></div>
     </section>
+
+    <div class="card progress-card" id="dProgress"></div>
 
     <section class="charts">
       <div class="card chart span8">
         <div class="chart-head">
           <div><h3 id="tTrend">Piezas por día</h3><div class="cap" id="cTrend">Según la fecha de orden</div></div>
-          <span class="seg" id="segGrain"><button data-g="dia" class="on">Día</button><button data-g="semana">Semana</button></span>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="legend lg-stack"></span><span class="seg" id="segGrain"><button data-g="dia" class="on">Día</button><button data-g="semana">Semana</button></span></div>
         </div>
         <div id="chTrend"></div>
       </div>
@@ -230,11 +258,11 @@
         <div id="chStatus"></div>
       </div>
       <div class="card chart span6">
-        <div class="chart-head"><div><h3 id="tMarca">Por marca</h3><div class="cap">Clic en una barra para filtrar</div></div></div>
+        <div class="chart-head"><div><h3 id="tMarca">Por marca</h3><div class="cap">Clic en una barra para filtrar</div></div><span class="legend lg-stack"></span></div>
         <div id="chMarca"></div>
       </div>
       <div class="card chart span6">
-        <div class="chart-head"><div><h3 id="tTipo">Por tipo de retrabajo</h3><div class="cap">Clic en una barra para filtrar</div></div></div>
+        <div class="chart-head"><div><h3 id="tTipo">Por tipo de retrabajo</h3><div class="cap">Clic en una barra para filtrar</div></div><span class="legend lg-stack"></span></div>
         <div id="chTipo"></div>
       </div>
       <div class="card chart span4">
@@ -250,14 +278,14 @@
         <div id="chResp"></div>
       </div>
       <div class="card chart span12">
-        <div class="chart-head"><div><h3 id="tModelo">Top modelos</h3><div class="cap">Los 12 principales con los filtros actuales</div></div></div>
+        <div class="chart-head"><div><h3 id="tModelo">Top modelos</h3><div class="cap">Los 12 principales con los filtros actuales</div></div><span class="legend lg-stack"></span></div>
         <div id="chModelo"></div>
       </div>
     </section>
 
     <div class="card" style="padding:14px 14px 4px">
       <div class="chart-head">
-        <div><h3>Detalle de órdenes</h3><div class="cap">Con los filtros actuales · clic en un encabezado para ordenar</div></div>
+        <div><h3>Detalle de órdenes</h3><div class="cap">Con los filtros actuales · clic en una fila para actualizar su avance · clic en un encabezado para ordenar</div></div>
         <button class="btn light sm" id="btnCsv">Descargar CSV</button>
       </div>
       <div class="table-wrap" style="max-height:520px">
@@ -267,7 +295,81 @@
     </div>
   </section>
 
-  <!-- REGISTRAR -->
+  <!-- ================= DASHBOARD C4 ================= -->
+  <section class="panel" id="p-c4">
+    <div class="card" style="margin-bottom:14px">
+      <div class="chart-head" style="margin-bottom:10px">
+        <div><h2 style="margin:0">Dashboard interactivo de retrabajo</h2><div class="cap">Cambia los filtros y los indicadores, la barra de progreso y las gráficas se actualizan solos. Fechas vacías = sin límite.</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn light sm" id="c4Sheet" title="Usar los filtros que tiene la hoja DASHBOARD C4 del Sheet">Usar filtros del Sheet</button>
+          <button class="btn light sm" id="c4Limpiar">Limpiar filtros</button>
+        </div>
+      </div>
+      <div class="quick" id="c4Quick">
+        <button data-q="hoy">Hoy</button>
+        <button data-q="7">Últimos 7 días</button>
+        <button data-q="15">Últimos 15 días</button>
+        <button data-q="mes">Este mes</button>
+        <button data-q="todo">Todo</button>
+      </div>
+      <div class="filters" style="margin-bottom:4px">
+        <div class="f y"><label>Fecha desde</label><input type="date" id="c4Desde"></div>
+        <div class="f y"><label>Fecha hasta</label><input type="date" id="c4Hasta"></div>
+        <div class="f y"><label>Marca</label><select id="c4Marca"></select></div>
+        <div class="f y"><label>Tipo de retrabajo</label><select id="c4Tipo"></select></div>
+        <div class="f y grow"><label>Modelo</label><select id="c4Modelo"></select></div>
+      </div>
+      <div class="showing" id="c4Showing"></div>
+    </div>
+
+    <section class="kpis six">
+      <div class="kpi main"><div class="lbl">Órdenes</div><div class="val" id="c4Ord">—</div></div>
+      <div class="kpi main"><div class="lbl">Piezas totales</div><div class="val" id="c4Tot">—</div></div>
+      <div class="kpi"><div class="lbl">Retrabajadas</div><div class="val" id="c4Ret">—</div></div>
+      <div class="kpi"><div class="lbl">Pendientes</div><div class="val" id="c4Pen">—</div></div>
+      <div class="kpi"><div class="lbl">% avance</div><div class="val" id="c4Av">—</div></div>
+      <div class="kpi"><div class="lbl">Órdenes vencidas</div><div class="val" id="c4Ven">—</div></div>
+    </section>
+
+    <div class="card progress-card" id="c4Progress"></div>
+
+    <section class="charts">
+      <div class="card chart span5">
+        <div class="chart-head"><div><h3>Avance global (piezas)</h3><div class="cap">Retrabajadas contra pendientes</div></div></div>
+        <div id="c4Global"></div>
+      </div>
+      <div class="card chart span7">
+        <div class="chart-head"><div><h3>Avance por marca</h3><div class="cap">Piezas retrabajadas vs pendientes · clic para filtrar</div></div><span class="legend lg-stack2"></span></div>
+        <div id="c4MarcaCh"></div>
+      </div>
+      <div class="card chart span6">
+        <div class="chart-head"><div><h3>% de avance por tipo de retrabajo</h3><div class="cap">Clic para filtrar</div></div></div>
+        <div id="c4TipoCh"></div>
+      </div>
+      <div class="card chart span6">
+        <div class="chart-head"><div><h3>Órdenes por estatus</h3><div class="cap">Número de órdenes</div></div></div>
+        <div id="c4Estatus"></div>
+      </div>
+      <div class="card chart span6">
+        <div class="chart-head"><div><h3>Avance por modelo (top 10 por piezas)</h3><div class="cap">Clic para filtrar</div></div><span class="legend lg-stack2"></span></div>
+        <div id="c4ModeloCh"></div>
+      </div>
+      <div class="card chart span6">
+        <div class="chart-head"><div><h3>Avance por día de orden (últimos 15 días)</h3><div class="cap" id="c4DiaCap">Hasta la fecha final del filtro</div></div><span class="legend lg-stack2"></span></div>
+        <div id="c4Dia"></div>
+      </div>
+    </section>
+
+    <div class="card" style="padding:14px 14px 4px">
+      <div class="chart-head"><div><h3>Detalle de órdenes según los filtros (más recientes primero)</h3><div class="cap">Clic en una fila para actualizar su avance</div></div></div>
+      <div class="table-wrap" style="max-height:520px">
+        <table class="mid"><thead><tr id="c4Head"></tr></thead><tbody id="c4Body"></tbody></table>
+      </div>
+      <div class="table-foot"><span id="c4Foot"></span><button class="btn light sm" id="c4Mas" style="display:none">Mostrar más</button></div>
+    </div>
+  </section>
+
+  <!-- ================= REGISTRAR ================= -->
   <section class="panel" id="p-reg">
     <div class="forms">
       <form class="card" id="formOrden" autocomplete="off">
@@ -309,12 +411,13 @@
       </form>
       <div class="card recent">
         <h2>Últimas órdenes</h2>
-        <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Marca</th><th>Modelo</th><th>Tipo</th><th>Cant.</th><th>Estatus</th></tr></thead><tbody id="recBody"></tbody></table></div>
+        <div class="cap" style="margin:-8px 0 10px">Clic en una orden para actualizar su avance</div>
+        <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Marca</th><th>Modelo</th><th>Cant.</th><th>Avance</th><th>Estatus</th></tr></thead><tbody id="recBody"></tbody></table></div>
       </div>
     </div>
   </section>
 
-  <!-- ÓRDENES -->
+  <!-- ================= ÓRDENES ================= -->
   <section class="panel" id="p-ord">
     <div class="card" style="margin-bottom:12px">
       <div class="filters" style="margin:0">
@@ -323,6 +426,7 @@
         <div class="f"><label>Estatus</label><select id="oEstatus"></select></div>
         <div class="f"><label>&nbsp;</label><label style="display:flex;gap:6px;align-items:center;text-transform:none;font-size:13px;color:var(--ink);font-weight:500;padding:7px 0"><input type="checkbox" id="oAbiertas"> Solo abiertas</label></div>
       </div>
+      <div class="cap" style="margin-top:8px">Pulsa <b>Actualizar</b> (o cualquier parte de la fila) para cambiar las piezas retrabajadas, la cantidad o el estatus de una orden.</div>
     </div>
     <div class="table-wrap">
       <table class="big"><thead><tr id="oHead"></tr></thead><tbody id="oBody"></tbody></table>
@@ -345,16 +449,24 @@
 </dialog>
 
 <dialog id="dlgAvance">
-  <div class="dh">Actualizar avance</div>
-  <form class="db" method="dialog" id="formAvance">
+  <div class="dh">Actualizar avance de la orden</div>
+  <form class="db" id="formAvance" novalidate>
     <div class="meta" id="avMeta"></div>
-    <div class="grid">
+    <div class="grid3">
+      <div class="field"><label>Cantidad total</label><input type="number" name="cantidad" min="1" step="1"></div>
       <div class="field"><label>Piezas retrabajadas</label><input type="number" name="retrabajadas" min="0" step="1"></div>
-      <div class="field"><label>Estatus manual</label><select name="estatusManual"></select></div>
+      <div class="field"><label>Sumar piezas hechas</label><input type="number" name="sumar" min="0" step="1" placeholder="+ piezas"></div>
+    </div>
+    <div class="row-btns">
+      <button type="button" class="btn light sm" id="avTodas">Marcar todas como retrabajadas</button>
+      <button type="button" class="btn light sm" id="avCero">Poner en 0</button>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div class="field full"><label>Estatus</label><select name="estatusManual"></select></div>
       <div class="field full"><label>Observaciones</label><textarea name="observaciones"></textarea></div>
     </div>
     <div class="preview" id="avPreview"></div>
-    <div class="actions"><button class="btn" value="save" id="btnAvGuardar">Guardar</button><button class="btn light" value="cancel" formnovalidate>Cancelar</button><span class="msg" id="avMsg"></span></div>
+    <div class="actions"><button type="submit" class="btn" id="btnAvGuardar">Guardar avance</button><button type="button" class="btn light" id="btnAvCancelar">Cancelar</button><span class="msg" id="avMsg"></span></div>
   </form>
 </dialog>
 
@@ -366,6 +478,7 @@ const DEFAULT_URL = "";   // Si quieres que la URL venga puesta para todos, pég
 const ORDEN_DEFAULT = "VMC-ASRE-F01-01";
 const ESTATUS = ["Pendiente","En proceso","En pausa","Terminado","Cancelado"];
 const ESTATUS_COLOR = {"Terminado":"#52796F","En proceso":"#84A98C","Pendiente":"#d4a72c","En pausa":"#8b98a1","Cancelado":"#c0574a"};
+const C_RET = "#354F52", C_PEN = "#9fbfa6", C_ONE = "#52796F", C_SEL = "#2F3E46", C_DIM = "#dfe5dc";
 const LISTAS_BASE = {
   marcas:["Oppo","Realme","Xiaomi","ZTE","DJI","Insta","Gaboor","RoboRock","Banbulab","VIVO","Phone Bridge"],
   carriers:["Telcel","AT&T","Movistar","Unefon","Liberado / Abierto","Otro"],
@@ -388,7 +501,6 @@ const pad = n => String(n).padStart(2,"0");
 const toISO = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const todayISO = () => toISO(new Date());
 const MES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-// Acepta yyyy-mm-dd, dd/mm/yyyy, dd/mm/yy y fechas de texto de JS. Devuelve yyyy-mm-dd o "".
 function normDate(v){
   if(!v) return "";
   if(v instanceof Date) return isNaN(v) ? "" : toISO(v);
@@ -400,6 +512,7 @@ function normDate(v){
   const d = new Date(s); return isNaN(d) ? "" : toISO(d);
 }
 const fmtD = iso => { if(!iso) return ""; const [y,m,d]=iso.split("-"); return `${d}/${m}/${y.slice(2)}`; };
+const fmtDL = iso => { if(!iso) return ""; const [y,m,d]=iso.split("-"); return `${d}/${m}/${y}`; };
 const fmtDShort = iso => { const [,m,d]=iso.split("-"); return `${+d} ${MES[+m-1]}`; };
 const addDays = (iso,n) => { const [y,m,d]=iso.split("-").map(Number); return toISO(new Date(y,m-1,d+n)); };
 const mondayOf = iso => { const [y,m,d]=iso.split("-").map(Number); const dt=new Date(y,m-1,d); const wd=(dt.getDay()+6)%7; return toISO(new Date(y,m-1,d-wd)); };
@@ -411,21 +524,26 @@ const store = {
 const stClass = s => "s-" + String(s).replace(/\s+/g,"-");
 const pill = (s, venc) => `<span class="pill ${stClass(s)}">${esc(s)}</span>${venc?'<span class="venc" title="Fecha compromiso vencida">VENCIDA</span>':""}`;
 const pbar = p => { const v=Math.max(0,Math.min(1,p||0)); return `<div class="pbar ${v>=1?"full":""}"><span style="width:${v*100}%"></span><b>${fmtP(v)}</b></div>`; };
+const sum = (arr, f) => arr.reduce((a,o)=>a+f(o),0);
+$$(".lg-stack,.lg-stack2").forEach(el=>el.innerHTML=`<span><i style="background:${C_RET}"></i>Retrabajadas</span><span><i style="background:${C_PEN}"></i>Pendientes</span>`);
 
 /* ================= conexión ================= */
 let cfg = { url: store.get("trw_url") || DEFAULT_URL, pin: store.get("trw_pin") || "" };
 const live = () => !!(cfg.url && cfg.pin);
 async function api(method, action, payload){
   let r;
-  if(method==="POST") r = await fetch(cfg.url,{method:"POST",body:JSON.stringify({pin:cfg.pin,action,...payload})});
-  else r = await fetch(`${cfg.url}?action=${action}&pin=${encodeURIComponent(cfg.pin)}`);
-  const j = await r.json();
+  try{
+    if(method==="POST") r = await fetch(cfg.url,{method:"POST",body:JSON.stringify({pin:cfg.pin,action,...payload})});
+    else r = await fetch(`${cfg.url}?action=${action}&pin=${encodeURIComponent(cfg.pin)}`);
+  }catch(e){ throw new Error("No hubo respuesta del Apps Script. Revisa tu conexión a internet y la URL."); }
+  let j;
+  try{ j = await r.json(); }catch(e){ throw new Error("El Apps Script no respondió con datos. Revisa que la implementación tenga acceso para \"Cualquier persona\"."); }
   if(!j.ok) throw new Error(j.error || "Error del servidor");
   return j;
 }
 
 /* ================= estado y normalización ================= */
-let state = { listas: LISTAS_BASE, ordenes: [] };
+let state = { listas: LISTAS_BASE, ordenes: [], dashC4: null };
 let canonMarca = {};
 const upperTrim = s => String(s ?? "").replace(/\s+/g," ").trim().toUpperCase();
 function canon(o){
@@ -456,37 +574,210 @@ function setData(d){
   const listas = {...LISTAS_BASE, ...(d.listas||{})};
   Object.keys(LISTAS_BASE).forEach(k=>{ if(!listas[k] || !listas[k].length) listas[k]=LISTAS_BASE[k]; });
   canonMarca = {}; listas.marcas.forEach(m=>canonMarca[m.toLowerCase()]=m);
-  state = { listas, ordenes: (d.ordenes||[]).map(canon) };
+  state = { listas, ordenes: (d.ordenes||[]).map(canon), dashC4: d.dashC4 || null };
 }
 
+let firstLoad = true;
 async function load(){
   const badge = $("#modo");
   if(!live()){
     setData(window.DATOS_DEMO || DEMO_MIN);
     badge.className="badge demo"; badge.textContent = window.DATOS_DEMO ? "Modo demostración · copia local" : "Modo demostración";
-    renderAll(); return;
+  }else{
+    badge.className="badge live"; badge.textContent="Cargando…";
+    try{
+      const j = await api("GET","data");
+      setData(j);
+      badge.textContent = "Conectado al Sheet · " + new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
+    }catch(e){
+      badge.className="badge demo"; badge.textContent="Sin conexión: " + e.message;
+      setData(window.DATOS_DEMO || DEMO_MIN);
+    }
   }
-  badge.className="badge live"; badge.textContent="Cargando…";
-  try{
-    const j = await api("GET","data");
-    setData(j);
-    badge.textContent = "Conectado al Sheet · " + new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
-  }catch(e){
-    badge.className="badge demo"; badge.textContent="Sin conexión: " + e.message;
-    setData(window.DATOS_DEMO || DEMO_MIN);
-  }
+  if(firstLoad){ firstLoad=false; applySheetC4(true); }
   renderAll();
 }
 
-/* ================= filtros del dashboard ================= */
+/* ================= gráficas (SVG propio) ================= */
+const tip = $("#tip");
+function showTip(e, html){ tip.innerHTML=html; tip.style.display="block"; const x=Math.min(e.clientX+14, innerWidth-tip.offsetWidth-8); const y=Math.min(e.clientY+14, innerHeight-tip.offsetHeight-8); tip.style.left=x+"px"; tip.style.top=y+"px"; }
+function hideTip(){ tip.style.display="none"; }
+function bindTips(root){
+  root.querySelectorAll("[data-tip]").forEach(el=>{
+    el.addEventListener("mousemove", e=>showTip(e, el.dataset.tip));
+    el.addEventListener("mouseleave", hideTip);
+  });
+}
+function niceMax(v){ if(v<=0) return 1; const p=Math.pow(10,Math.floor(Math.log10(v))); const n=v/p; const step=[1,1.2,1.6,2,2.4,3,4,5,6,8,10].find(x=>n<=x); return (v<4?4:step*p); }
+const short = n => n>=1e6 ? (Math.round(n/1e5)/10)+"M" : n>=1e3 ? (Math.round(n/100)/10)+"k" : String(Math.round(n));
+function roundedRight(x,y,w,h,r){ if(w<=0) return ""; r=Math.min(r,w,h/2); return `M${x},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${y+h-r} Q${x+w},${y+h} ${x+w-r},${y+h} H${x} Z`; }
+function roundedTop(x,y,w,h,r){ if(h<=0) return ""; r=Math.min(r,h,w/2); return `M${x},${y+h} V${y+r} Q${x},${y} ${x+r},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${y+h} Z`; }
+const tipOf = r => `<b>${esc(r.k)}</b><br>${fmtN(r.n)} órdenes · ${fmtN(r.pz)} piezas<br>Retrabajadas: ${fmtN(r.ret)} · Pendientes: ${fmtN(r.pen)}<br>Avance: ${fmtP(r.pz?r.ret/r.pz:0)}`;
+
+// Agrupa órdenes por una columna. v = medida elegida (piezas u órdenes).
+function group(arr, key, topN, measure){
+  const m = {};
+  arr.forEach(o=>{ const k=o[key]||"(vacío)"; const g=m[k]||(m[k]={k,v:0,n:0,pz:0,ret:0,pen:0});
+    g.v += measure==="ordenes" ? 1 : o.cantidad; g.n++; g.pz+=o.cantidad; g.ret+=o.retrabajadas; g.pen+=o.pendientes; });
+  let rows = Object.values(m).sort((a,b)=>b.v-a.v || a.k.localeCompare(b.k));
+  if(topN && rows.length>topN){
+    const rest = rows.slice(topN-1); rows = rows.slice(0,topN-1);
+    rows.push(rest.reduce((a,r)=>({k:`Otros (${rest.length})`,other:true,v:a.v+r.v,n:a.n+r.n,pz:a.pz+r.pz,ret:a.ret+r.ret,pen:a.pen+r.pen}),{v:0,n:0,pz:0,ret:0,pen:0}));
+  }
+  return rows;
+}
+
+/* Barras horizontales.
+   mode "single": una barra por fila (r.v) · "stack": retrabajadas + pendientes (r.ret / r.pen) · "pct": % de avance (0–100 %). */
+function hbar(el, rows, o){
+  if(!rows.length){ el.innerHTML='<div class="empty">Sin datos con estos filtros.</div>'; return; }
+  const mode=o.mode||"single";
+  const W=Math.max(el.clientWidth||560, 260), labelW=Math.min(170, Math.round(W*.32)), valW=mode==="single"?56:74, rowH=26, gap=6, top=4;
+  const H = top + rows.length*(rowH+gap);
+  const bw = W-labelW-valW-8;
+  const max = mode==="pct" ? 1 : Math.max(...rows.map(r=>mode==="stack"?r.ret+r.pen:r.v)) || 1;
+  const sel = o.sel;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfica de barras">`;
+  rows.forEach((r,i)=>{
+    const y = top + i*(rowH+gap), bh=rowH-6, by=y+3;
+    const isSel = sel && r.k===sel, faded = sel && !isSel;
+    const maxCh = Math.floor((labelW-10)/7); const label = r.k.length>maxCh ? r.k.slice(0,maxCh-1)+"…" : r.k;
+    const link = o.onClick && !r.other;
+    s += `<g class="bar-row ${link?"":"nolink"}" ${link?`data-k="${esc(r.k)}"`:""} data-tip="${esc(tipOf(r))}" ${faded?'opacity=".35"':""}>
+      <rect class="bar-hit" x="0" y="${y-gap/2}" width="${W}" height="${rowH+gap}" fill="transparent" rx="6"/>
+      <text x="${labelW-8}" y="${y+rowH/2+4}" text-anchor="end" font-size="12" fill="#22302f" ${isSel?'font-weight="700"':""}>${esc(label)}</text>
+      <rect x="${labelW}" y="${by}" width="${bw}" height="${bh}" fill="#f1f4ef" rx="4"/>`;
+    let valTxt;
+    if(mode==="stack"){
+      const wr = r.ret/max*bw, wp = r.pen/max*bw;
+      if(wp>0){ s += `<path d="${roundedRight(labelW, by, wr+wp, bh, 4)}" fill="${C_PEN}"/>`; }
+      if(wr>0){ s += wp>0 ? `<rect x="${labelW}" y="${by}" width="${Math.max(wr-1,1)}" height="${bh}" fill="${isSel?C_SEL:C_RET}"/>` : `<path d="${roundedRight(labelW, by, Math.max(wr,3), bh, 4)}" fill="${isSel?C_SEL:C_RET}"/>`; }
+      valTxt = `${short(r.ret+r.pen)} · ${fmtP(r.pz?r.ret/r.pz:0)}`;
+    }else if(mode==="pct"){
+      const p = r.pz ? r.ret/r.pz : 0, w = p*bw;
+      s += `<path d="${roundedRight(labelW, by, Math.max(w, p>0?3:0), bh, 4)}" fill="${isSel?C_SEL:C_ONE}"/>`;
+      valTxt = fmtP(p);
+    }else{
+      const w = Math.max(r.v/max*bw, r.v>0?3:0);
+      s += `<path d="${roundedRight(labelW, by, w, bh, 4)}" fill="${isSel?C_SEL:r.other?"#84A98C":C_ONE}"/>`;
+      valTxt = short(r.v);
+    }
+    s += `<text x="${labelW+bw+8}" y="${y+rowH/2+4}" font-size="12" fill="#22302f" style="font-variant-numeric:tabular-nums">${valTxt}</text></g>`;
+  });
+  s += "</svg>";
+  el.innerHTML = s;
+  if(o.onClick) el.querySelectorAll(".bar-row[data-k]").forEach(g=>g.addEventListener("click",()=>{ hideTip(); o.onClick(g.dataset.k); }));
+  bindTips(el);
+}
+
+/* Columnas verticales. rows: {k, label, v | ret/pen, color?, tip}. mode "single" o "stack". */
+function vbar(el, rows, o){
+  if(!rows.length || !rows.some(r=>(o.mode==="stack"?r.ret+r.pen:r.v)>0)){ el.innerHTML='<div class="empty">Sin datos con estos filtros.</div>'; return; }
+  const mode=o.mode||"single";
+  const W=Math.max(el.clientWidth||700, 300), H=o.height||250, L=46, R=8, T=18, B=o.rotate?62:34;
+  const max = niceMax(Math.max(...rows.map(r=>mode==="stack"?r.ret+r.pen:r.v)));
+  const cw = (W-L-R)/rows.length;
+  const bw = Math.max(Math.min(cw*0.7, o.maxBar||44), 2);
+  const ph = H-T-B;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfica de columnas">`;
+  s += `<g class="grid">`; for(let i=0;i<=4;i++){ const y=T+ph*(1-i/4); s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/>`; } s+=`</g>`;
+  s += `<g class="axis">`; for(let i=0;i<=4;i++){ const y=T+ph*(1-i/4); s+=`<text x="${L-6}" y="${y+4}" text-anchor="end">${short(max*i/4)}</text>`; }
+  const every = Math.ceil(rows.length/(o.maxLabels||14));
+  rows.forEach((r,i)=>{ if(i%every) return; const x=L+cw*i+cw/2, lbl=r.label||r.k;
+    s += o.rotate ? `<text transform="translate(${x},${H-B+12}) rotate(-35)" text-anchor="end">${esc(lbl.length>14?lbl.slice(0,13)+"…":lbl)}</text>` : `<text x="${x}" y="${H-B+16}" text-anchor="middle">${esc(lbl)}</text>`; });
+  s += `</g>`;
+  rows.forEach((r,i)=>{
+    const x=L+cw*i+(cw-bw)/2;
+    const isSel = o.sel && r.k===o.sel, faded = o.sel && !isSel;
+    const link = o.onClick && !r.other;
+    s += `<g class="bar-row ${link?"":"nolink"}" ${link?`data-k="${esc(r.k)}"`:""} data-tip="${esc(r.tip||tipOf(r))}" ${faded?'opacity=".35"':""}><rect class="bar-hit" x="${L+cw*i}" y="${T}" width="${cw}" height="${ph}" fill="transparent"/>`;
+    if(mode==="stack"){
+      const hr=ph*r.ret/max, hp=ph*r.pen/max, tot=hr+hp;
+      if(tot>0){
+        if(hp>0) s += `<path d="${roundedTop(x, H-B-tot, bw, tot, 4)}" fill="${C_PEN}"/>`;
+        if(hr>0) s += hp>0 ? `<rect x="${x}" y="${H-B-hr+1}" width="${bw}" height="${Math.max(hr-1,1)}" fill="${isSel?C_SEL:C_RET}"/>` : `<path d="${roundedTop(x, H-B-hr, bw, hr, 4)}" fill="${isSel?C_SEL:C_RET}"/>`;
+        if(o.valueLabels && cw>26) s += `<text x="${x+bw/2}" y="${H-B-tot-5}" text-anchor="middle" font-size="11" fill="#22302f">${short(r.ret+r.pen)}</text>`;
+      }
+    }else{
+      const h=ph*r.v/max;
+      if(h>0) s += `<path d="${roundedTop(x, H-B-h, bw, h, 4)}" fill="${isSel?C_SEL:(r.color||C_ONE)}"/>`;
+      if(o.valueLabels && cw>26) s += `<text x="${x+bw/2}" y="${H-B-h-5}" text-anchor="middle" font-size="11" fill="#22302f">${fmtN(r.v)}</text>`;
+    }
+    s += `</g>`;
+  });
+  s += `<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#b9c4b4"/></svg>`;
+  el.innerHTML = s;
+  if(o.onClick) el.querySelectorAll(".bar-row[data-k]").forEach(g=>g.addEventListener("click",()=>{ hideTip(); o.onClick(g.dataset.k); }));
+  bindTips(el);
+}
+
+// Dona de avance (retrabajadas vs pendientes).
+function donut(ret, pz, size){
+  const p = pz ? Math.min(ret/pz,1) : 0, R=52, C=2*Math.PI*R;
+  return `<svg viewBox="0 0 130 130" style="width:${size||120}px;flex:none" role="img" aria-label="Avance">
+      <circle cx="65" cy="65" r="${R}" fill="none" stroke="${C_PEN}" stroke-width="14"/>
+      ${p>0?`<circle cx="65" cy="65" r="${R}" fill="none" stroke="${C_RET}" stroke-width="14" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 65 65)"/>`:""}
+      <text x="65" y="66" text-anchor="middle" font-size="22" font-weight="700" fill="#2F3E46">${fmtP(p)}</text>
+      <text x="65" y="84" text-anchor="middle" font-size="10" fill="#5d6e6a">avance</text>
+    </svg>`;
+}
+
+// Barra de progreso grande.
+function progressCard(el, ret, pz, ordenes, terminadas){
+  const p = pz ? Math.min(ret/pz,1) : 0;
+  el.innerHTML = `<div class="progress-top">
+      <div><div class="lbl" style="font-size:10.5px;font-weight:700;color:var(--p3);letter-spacing:.5px;text-transform:uppercase">Barra de progreso · piezas retrabajadas</div>
+      <span class="big">${fmtP(p)}</span> <span class="det">${fmtN(ret)} de ${fmtN(pz)} piezas · faltan <b>${fmtN(Math.max(pz-ret,0))}</b></span></div>
+      <div class="det">${fmtN(terminadas)} de ${fmtN(ordenes)} órdenes terminadas</div>
+    </div>
+    <div class="bigbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p*100)}">
+      <div class="fill" style="width:${p*100}%"></div>
+      <div class="lbl"><span>${fmtP(p)}</span></div>
+    </div>
+    <div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>`;
+}
+
+/* ================= tablas ================= */
+const COLS = [
+  {k:"fecha",t:"Fecha",f:o=>fmtD(o.fecha),c:"c"},
+  {k:"marca",t:"Marca"},{k:"modelo",t:"Modelo"},{k:"color",t:"Color"},{k:"carrier",t:"Carrier"},{k:"tipo",t:"Tipo"},
+  {k:"cantidad",t:"Cantidad",f:o=>fmtN(o.cantidad),c:"num"},{k:"retrabajadas",t:"Retrab.",f:o=>fmtN(o.retrabajadas),c:"num"},
+  {k:"pendientes",t:"Pend.",f:o=>fmtN(o.pendientes),c:"num"},{k:"avance",t:"% avance",f:o=>pbar(o.avance),raw:true},
+  {k:"estatusCalc",t:"Estatus",f:o=>pill(o.estatusCalc,o.vencida),raw:true,c:"c"},
+  {k:"responsable",t:"Responsable"},{k:"compromiso",t:"Compromiso",f:o=>fmtD(o.compromiso),c:"c"},
+  {k:"cliente",t:"Cliente destino"},{k:"facturas",t:"Factura(s)",c:"wrap"}
+];
+const C4COLS = [
+  {k:"fecha",t:"Fecha de orden",f:o=>fmtDL(o.fecha),c:"c"},{k:"marca",t:"Marca"},{k:"modelo",t:"Modelo"},{k:"tipo",t:"Tipo de retrabajo"},
+  {k:"carrier",t:"Carrier"},{k:"estatusCalc",t:"Estatus",f:o=>pill(o.estatusCalc,o.vencida),raw:true,c:"c"},
+  {k:"cantidad",t:"Cantidad",f:o=>fmtN(o.cantidad),c:"num"},{k:"retrabajadas",t:"Retrabajadas",f:o=>fmtN(o.retrabajadas),c:"num"},
+  {k:"pendientes",t:"Pendientes",f:o=>fmtN(o.pendientes),c:"num"},{k:"avance",t:"% avance",f:o=>pbar(o.avance),raw:true},
+  {k:"compromiso",t:"Fecha compromiso",f:o=>fmtDL(o.compromiso),c:"c"},{k:"cliente",t:"Cliente destino"}
+];
+const BTN_COL = {k:"_btn",t:"",nosort:true,c:"c stick",raw:true,f:o=>`<button type="button" class="btn sm" data-fila="${esc(o.fila)}">Actualizar</button>`};
+function tableHTML(rows, cols){
+  return rows.map(o=>`<tr class="click" data-fila="${esc(o.fila)}">${cols.map(c=>`<td class="${c.c||""}">${c.raw?c.f(o):esc(c.f?c.f(o):o[c.k])}</td>`).join("")}</tr>`).join("");
+}
+function sortRows(rows, sort){
+  const {k,dir} = sort;
+  return [...rows].sort((a,b)=>{ const x=a[k], y=b[k]; const r = typeof x==="number" ? x-y : String(x||"").localeCompare(String(y||""),"es"); return r*dir || (Number(b.fila)-Number(a.fila)); });
+}
+function headHTML(cols, sort){
+  return cols.map(c=>c.nosort?`<th class="${c.c&&c.c.includes("stick")?"stick":""}"></th>`:`<th class="sort" data-k="${c.k}">${c.t}${sort.k===c.k?(sort.dir>0?" ▲":" ▼"):""}</th>`).join("");
+}
+const nextSort = (cur,k) => ({k, dir: cur.k===k ? -cur.dir : (["fecha","compromiso","cantidad","retrabajadas","pendientes","avance"].includes(k) ? -1 : 1)});
+// Cualquier fila de cualquier tabla abre el diálogo de avance.
+document.addEventListener("click", e=>{
+  const t = e.target.closest("tbody tr.click, button[data-fila]");
+  if(!t || e.target.closest("dialog")) return;
+  openAvance(t.dataset.fila);
+});
+
+/* ================= dashboard general ================= */
 const DIMS = ["marca","tipo","carrier","modelo","cliente","responsable","estatusCalc"];
 const DIM_LABEL = {marca:"Marca",tipo:"Tipo",carrier:"Carrier",modelo:"Modelo",cliente:"Cliente",responsable:"Responsable",estatusCalc:"Estatus"};
 let F = { desde:"", hasta:"", q:"", sel:{} };
 let metric = "piezas", grain = "dia";
-const val = o => metric==="piezas" ? o.cantidad : 1;
-const valDone = o => metric==="piezas" ? o.retrabajadas : (o.estatusCalc==="Terminado"?1:0);
-const metricLabel = () => metric==="piezas" ? "Piezas" : "Órdenes";
-
 function passes(o, skipDim){
   if(F.desde && (!o.fecha || o.fecha < F.desde)) return false;
   if(F.hasta && (!o.fecha || o.fecha > F.hasta)) return false;
@@ -507,18 +798,17 @@ function distinct(arr, key, preferOrder){
   else keys.sort((a,b)=>a.localeCompare(b,"es"));
   return keys;
 }
+const orderFor = dim => dim==="marca"?state.listas.marcas : dim==="tipo"?state.listas.tipos : dim==="carrier"?state.listas.carriers : dim==="estatusCalc"?ESTATUS : null;
 function refreshFilterOptions(){
   $$("#dFilters select[data-dim]").forEach(sel=>{
     const dim = sel.dataset.dim;
-    const pool = state.ordenes.filter(o=>passes(o,dim));
-    const order = dim==="marca"?state.listas.marcas : dim==="tipo"?state.listas.tipos : dim==="carrier"?state.listas.carriers : dim==="estatusCalc"?ESTATUS : null;
-    const vals = distinct(pool, dim, order);
+    const vals = distinct(state.ordenes.filter(o=>passes(o,dim)), dim, orderFor(dim));
     if(F.sel[dim] && !vals.includes(F.sel[dim])) vals.unshift(F.sel[dim]);
     fillSelect(sel, vals, "Todos", F.sel[dim]||"");
   });
 }
 function setSel(dim, v){
-  if(v && F.sel[dim]===v) v=""; // segundo clic quita el filtro
+  if(v && F.sel[dim]===v) v="";
   if(v) F.sel[dim]=v; else delete F.sel[dim];
   renderDash();
 }
@@ -530,177 +820,48 @@ function renderChips(){
   $("#chips").innerHTML = chips.map(c=>`<span class="chip">${esc(c.t)}<button data-k="${c.k}" title="Quitar">×</button></span>`).join("");
 }
 
-/* ================= gráficas (SVG propio) ================= */
-const tip = $("#tip");
-function showTip(e, html){ tip.innerHTML=html; tip.style.display="block"; const x=Math.min(e.clientX+14, innerWidth-tip.offsetWidth-8); const y=Math.min(e.clientY+14, innerHeight-tip.offsetHeight-8); tip.style.left=x+"px"; tip.style.top=y+"px"; }
-function hideTip(){ tip.style.display="none"; }
-function bindTips(root){
-  root.querySelectorAll("[data-tip]").forEach(el=>{
-    el.addEventListener("mousemove", e=>showTip(e, el.dataset.tip));
-    el.addEventListener("mouseleave", hideTip);
-  });
-}
-function niceMax(v){ if(v<=0) return 1; const p=Math.pow(10,Math.floor(Math.log10(v))); const n=v/p; return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p; }
-const short = n => n>=1e6 ? (Math.round(n/1e5)/10)+"M" : n>=1e3 ? (Math.round(n/100)/10)+"k" : String(Math.round(n));
-
-function group(arr, key, topN){
-  const m = {};
-  arr.forEach(o=>{ const k=o[key]||"(vacío)"; const g=m[k]||(m[k]={k,v:0,done:0,n:0,pz:0,ret:0}); g.v+=val(o); g.done+=valDone(o); g.n++; g.pz+=o.cantidad; g.ret+=o.retrabajadas; });
-  let rows = Object.values(m).sort((a,b)=>b.v-a.v || a.k.localeCompare(b.k));
-  if(topN && rows.length>topN){
-    const rest = rows.slice(topN-1); rows = rows.slice(0,topN-1);
-    rows.push(rest.reduce((a,r)=>({k:`Otros (${rest.length})`,other:true,v:a.v+r.v,done:a.done+r.done,n:a.n+r.n,pz:a.pz+r.pz,ret:a.ret+r.ret}),{v:0,done:0,n:0,pz:0,ret:0}));
-  }
-  return rows;
-}
-
-// Barras horizontales. Cada fila es clicable y filtra por esa categoría.
-function hbar(el, rows, dim){
-  if(!rows.length){ el.innerHTML='<div class="empty">Sin datos con estos filtros.</div>'; return; }
-  const W=Math.max(el.clientWidth||560, 260), labelW=Math.min(170, Math.round(W*.32)), valW=56, rowH=26, gap=6, top=4;
-  const H = top + rows.length*(rowH+gap);
-  const max = Math.max(...rows.map(r=>r.v)) || 1;
-  const bw = W-labelW-valW-8;
-  const sel = F.sel[dim];
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfica de barras">`;
-  rows.forEach((r,i)=>{
-    const y = top + i*(rowH+gap);
-    const w = Math.max(r.v/max*bw, r.v>0?3:0);
-    const isSel = sel && r.k===sel, dim2 = sel && !isSel;
-    const fill = isSel ? "#2F3E46" : dim2 ? "#CAD2C5" : r.other ? "#84A98C" : "#52796F";
-    const maxCh = Math.floor((labelW-10)/7); const label = r.k.length>maxCh ? r.k.slice(0,maxCh-1)+"…" : r.k;
-    const t = `<b>${esc(r.k)}</b><br>${fmtN(r.n)} órdenes · ${fmtN(r.pz)} piezas<br>Retrabajadas: ${fmtN(r.ret)} (${fmtP(r.pz?r.ret/r.pz:0)})`;
-    s += `<g class="bar-row" ${r.other?"":`data-k="${esc(r.k)}"`} data-tip="${esc(t)}">
-      <rect class="bar-hit" x="0" y="${y-gap/2}" width="${W}" height="${rowH+gap}" fill="transparent" rx="6"/>
-      <text x="${labelW-8}" y="${y+rowH/2+4}" text-anchor="end" font-size="12" fill="#22302f" ${isSel?'font-weight="700"':""}>${esc(label)}</text>
-      <rect x="${labelW}" y="${y+3}" width="${bw}" height="${rowH-6}" fill="#f1f4ef" rx="4"/>
-      <path d="${roundedRight(labelW, y+3, w, rowH-6, 4)}" fill="${fill}"/>
-      <text x="${labelW+bw+8}" y="${y+rowH/2+4}" font-size="12" fill="#22302f" style="font-variant-numeric:tabular-nums">${short(r.v)}</text>
-    </g>`;
-  });
-  s += "</svg>";
-  el.innerHTML = s;
-  el.querySelectorAll(".bar-row[data-k]").forEach(g=>g.addEventListener("click",()=>{ hideTip(); setSel(dim, g.dataset.k); }));
-  bindTips(el);
-}
-function roundedRight(x,y,w,h,r){
-  if(w<=0) return "";
-  r=Math.min(r,w,h/2);
-  return `M${x},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${y+h-r} Q${x+w},${y+h} ${x+w-r},${y+h} H${x} Z`;
-}
-function roundedTop(x,y,w,h,r){
-  if(h<=0) return "";
-  r=Math.min(r,h,w/2);
-  return `M${x},${y+h} V${y+r} Q${x},${y} ${x+r},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${y+h} Z`;
-}
-
-// Tendencia (barras verticales por día o semana). Clic en una barra = filtrar a ese periodo.
-function trend(el, arr){
+// Tendencia por día o semana. Clic en una barra = filtrar ese periodo.
+function trendRows(arr, desde, hasta, gr, lastN){
   const dated = arr.filter(o=>o.fecha);
-  if(!dated.length){ el.innerHTML='<div class="empty">Sin datos con estos filtros.</div>'; return {}; }
+  if(!dated.length) return {rows:[],hidden:0};
   const dates = dated.map(o=>o.fecha).sort();
-  let maxD = F.hasta || dates[dates.length-1], minD = F.desde || dates[0];
-  // Evita que una fecha capturada con error (p. ej. 2016) estire la gráfica: máximo 180 días hacia atrás.
+  const maxD = hasta || dates[dates.length-1];
+  let minD = desde || dates[0], hidden = 0;
+  if(lastN){ const f=addDays(maxD,-(lastN-1)); if(minD<f) minD=f; }
   const floor = addDays(maxD, -180);
-  let hidden = 0;
-  if(minD < floor){ hidden = dated.filter(o=>o.fecha<floor).length; minD = floor; const real = dates.find(d=>d>=floor); if(real && !F.desde) minD = real; }
-  const buckets = []; const idx = {};
-  const keyOf = d => grain==="semana" ? mondayOf(d) : d;
-  for(let d=keyOf(minD); d<=maxD; d=addDays(d, grain==="semana"?7:1)){ idx[d]=buckets.length; buckets.push({k:d,v:0,n:0,pz:0,ret:0}); }
-  dated.forEach(o=>{ const b=buckets[idx[keyOf(o.fecha)]]; if(b){ b.v+=val(o); b.n++; b.pz+=o.cantidad; b.ret+=o.retrabajadas; } });
-  const W=Math.max(el.clientWidth||820, 300), H=260, L=46, R=8, T=10, B=34;
-  const max = niceMax(Math.max(...buckets.map(b=>b.v)));
-  const cw = (W-L-R)/buckets.length;
-  const bw = Math.max(Math.min(cw-2, 36), 2);
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tendencia">`;
-  s += `<g class="grid">`; for(let i=0;i<=4;i++){ const y=T+(H-T-B)*(1-i/4); s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/>`; } s+=`</g>`;
-  s += `<g class="axis">`; for(let i=0;i<=4;i++){ const y=T+(H-T-B)*(1-i/4); s+=`<text x="${L-6}" y="${y+4}" text-anchor="end">${short(max*i/4)}</text>`; }
-  const every = Math.ceil(buckets.length/12);
-  buckets.forEach((b,i)=>{ if(i%every===0) s+=`<text x="${L+cw*i+cw/2}" y="${H-B+16}" text-anchor="middle">${grain==="semana"?"sem "+fmtDShort(b.k):fmtDShort(b.k)}</text>`; });
-  s += `</g>`;
-  buckets.forEach((b,i)=>{
-    const h = (H-T-B)*b.v/max, x=L+cw*i+(cw-bw)/2, y=H-B-h;
-    const end = grain==="semana" ? addDays(b.k,6) : b.k;
-    const lbl = grain==="semana" ? `Semana del ${fmtD(b.k)} al ${fmtD(end)}` : new Date(b.k+"T12:00").toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"});
-    const t = `<b>${esc(lbl)}</b><br>${fmtN(b.n)} órdenes · ${fmtN(b.pz)} piezas<br>Retrabajadas: ${fmtN(b.ret)}`;
-    s += `<g class="bar-row" data-d="${b.k}" data-e="${end}" data-tip="${esc(t)}"><rect class="bar-hit" x="${L+cw*i}" y="${T}" width="${cw}" height="${H-T-B}" fill="transparent"/>${b.v?`<path d="${roundedTop(x,y,bw,h,Math.min(4,bw/2))}" fill="#52796F"/>`:""}</g>`;
+  if(minD < floor){ hidden = dated.filter(o=>o.fecha<floor).length; const real = dates.find(d=>d>=floor); minD = (!desde && real) ? real : floor; }
+  const keyOf = d => gr==="semana" ? mondayOf(d) : d;
+  const rows=[], idx={};
+  for(let d=keyOf(minD); d<=maxD; d=addDays(d, gr==="semana"?7:1)){ idx[d]=rows.length; rows.push({k:d,v:0,n:0,pz:0,ret:0,pen:0}); }
+  dated.forEach(o=>{ if(o.fecha<minD||o.fecha>maxD) return; const b=rows[idx[keyOf(o.fecha)]]; if(b){ b.v+=metric==="ordenes"?1:o.cantidad; b.n++; b.pz+=o.cantidad; b.ret+=o.retrabajadas; b.pen+=o.pendientes; } });
+  rows.forEach(b=>{
+    const end = gr==="semana" ? addDays(b.k,6) : b.k;
+    b.end = end; b.label = gr==="semana" ? "sem "+fmtDShort(b.k) : fmtDShort(b.k);
+    const lbl = gr==="semana" ? `Semana del ${fmtD(b.k)} al ${fmtD(end)}` : new Date(b.k+"T12:00").toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"});
+    b.tip = `<b>${esc(lbl)}</b><br>${fmtN(b.n)} órdenes · ${fmtN(b.pz)} piezas<br>Retrabajadas: ${fmtN(b.ret)} · Pendientes: ${fmtN(b.pen)}`;
   });
-  s += `<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#b9c4b4"/>`;
-  s += "</svg>";
-  el.innerHTML = s;
-  el.querySelectorAll(".bar-row").forEach(g=>g.addEventListener("click",()=>{
-    hideTip();
-    if(F.desde===g.dataset.d && F.hasta===g.dataset.e){ F.desde=""; F.hasta=""; } else { F.desde=g.dataset.d; F.hasta=g.dataset.e; }
-    $$(".quick button[data-q]").forEach(b=>b.classList.remove("on"));
-    renderDash();
-  }));
-  bindTips(el);
-  return {hidden};
+  return {rows, hidden};
 }
 
-function statusChart(el, arr){
-  const total = arr.reduce((a,o)=>a+val(o),0) || 1;
-  const pz = arr.reduce((a,o)=>a+o.cantidad,0), ret = arr.reduce((a,o)=>a+o.retrabajadas,0);
-  const sel = F.sel.estatusCalc;
-  const rows = ESTATUS.map(st=>{ const g=arr.filter(o=>o.estatusCalc===st); return {st, v:g.reduce((a,o)=>a+val(o),0), n:g.length, pz:g.reduce((a,o)=>a+o.cantidad,0)}; });
-  // dona de avance por piezas
-  const p = pz ? Math.min(ret/pz,1) : 0, R=52, C=2*Math.PI*R;
-  let s = `<div style="display:flex;align-items:center;gap:16px;margin:2px 0 10px">
-    <svg viewBox="0 0 130 130" style="width:120px;flex:none" role="img" aria-label="Avance">
-      <circle cx="65" cy="65" r="${R}" fill="none" stroke="#e7ece5" stroke-width="14"/>
-      <circle cx="65" cy="65" r="${R}" fill="none" stroke="#52796F" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 65 65)"/>
-      <text x="65" y="66" text-anchor="middle" font-size="22" font-weight="700" fill="#2F3E46">${fmtP(p)}</text>
-      <text x="65" y="84" text-anchor="middle" font-size="10" fill="#5d6e6a">avance</text>
-    </svg>
-    <div style="font-size:13px;line-height:1.7"><b style="color:var(--p3)">${fmtN(ret)}</b> retrabajadas<br><b style="color:var(--p5)">${fmtN(Math.max(pz-ret,0))}</b> pendientes<br><span style="color:var(--muted)">de ${fmtN(pz)} piezas</span></div>
-  </div><div class="status-list">`;
-  rows.forEach(r=>{
-    s += `<div class="status-row ${sel===r.st?"sel":""}" data-k="${r.st}" data-tip="${esc(`<b>${r.st}</b><br>${fmtN(r.n)} órdenes · ${fmtN(r.pz)} piezas`)}">
-      <span>${pill(r.st)}</span><div class="trk"><span style="width:${r.v/total*100}%;background:${ESTATUS_COLOR[r.st]}"></span></div><span class="n">${fmtN(r.v)}</span></div>`;
-  });
-  s += "</div>";
-  el.innerHTML = s;
-  el.querySelectorAll(".status-row").forEach(g=>g.addEventListener("click",()=>{ hideTip(); setSel("estatusCalc", g.dataset.k); }));
-  bindTips(el);
-}
-
-/* ================= tablas ================= */
-const COLS = [
-  {k:"fecha",t:"Fecha",f:o=>fmtD(o.fecha),c:"c"},
-  {k:"marca",t:"Marca"},{k:"modelo",t:"Modelo"},{k:"color",t:"Color"},{k:"carrier",t:"Carrier"},{k:"tipo",t:"Tipo"},
-  {k:"cantidad",t:"Cantidad",f:o=>fmtN(o.cantidad),c:"num"},{k:"retrabajadas",t:"Retrab.",f:o=>fmtN(o.retrabajadas),c:"num"},
-  {k:"pendientes",t:"Pend.",f:o=>fmtN(o.pendientes),c:"num"},{k:"avance",t:"% avance",f:o=>pbar(o.avance),raw:true},
-  {k:"estatusCalc",t:"Estatus",f:o=>pill(o.estatusCalc,o.vencida),raw:true,c:"c"},
-  {k:"responsable",t:"Responsable"},{k:"compromiso",t:"Compromiso",f:o=>fmtD(o.compromiso),c:"c"},
-  {k:"cliente",t:"Cliente destino"},{k:"facturas",t:"Factura(s)",c:"wrap"}
-];
-function tableHTML(rows, cols, extra){
-  return rows.map(o=>`<tr>${cols.map(c=>`<td class="${c.c||""}">${c.raw?c.f(o):esc(c.f?c.f(o):o[c.k])}</td>`).join("")}${extra?extra(o):""}</tr>`).join("");
-}
-function sortRows(rows, sort){
-  const {k,dir} = sort;
-  return [...rows].sort((a,b)=>{ const x=a[k], y=b[k]; const r = typeof x==="number" ? x-y : String(x||"").localeCompare(String(y||""),"es"); return r*dir || (b.fila-a.fila); });
-}
-function headHTML(cols, sort, extraTh){
-  return cols.map(c=>`<th class="sort" data-k="${c.k}">${c.t}${sort.k===c.k?(sort.dir>0?" ▲":" ▼"):""}</th>`).join("") + (extraTh||"");
-}
-
-/* ================= render del dashboard ================= */
 let dSort = {k:"fecha",dir:-1}, dLimit = 100, lastFiltered = [];
 function renderDash(){
+  if(!$("#p-dash").classList.contains("active")) { dashDirty = true; return; }
+  dashDirty = false;
   $("#fDesde").value=F.desde; $("#fHasta").value=F.hasta;
   refreshFilterOptions(); renderChips();
   const rows = state.ordenes.filter(o=>passes(o));
   lastFiltered = rows;
-  const pz = rows.reduce((a,o)=>a+o.cantidad,0), ret = rows.reduce((a,o)=>a+o.retrabajadas,0), pen = rows.reduce((a,o)=>a+o.pendientes,0);
+  const pz = sum(rows,o=>o.cantidad), ret = sum(rows,o=>o.retrabajadas), pen = sum(rows,o=>o.pendientes);
   const term = rows.filter(o=>o.estatusCalc==="Terminado").length, venc = rows.filter(o=>o.vencida).length, abiertas = rows.filter(o=>o.abierta).length;
   $("#kOrd").textContent=fmtN(rows.length); $("#kOrdFt").textContent = `${fmtN(abiertas)} abiertas`;
   $("#kTot").textContent=fmtN(pz); $("#kRet").textContent=fmtN(ret); $("#kPen").textContent=fmtN(pen);
-  const av = pz ? Math.min(ret/pz,1) : 0; $("#kAv").textContent=fmtP(av); $("#kAvBar").style.width=(av*100)+"%";
+  $("#kAv").textContent=fmtP(pz ? Math.min(ret/pz,1) : 0);
   $("#kTerm").textContent=fmtN(term); $("#kVen").textContent=fmtN(venc); $("#kVen").className="val"+(venc?" alert":"");
   $("#dSummary").textContent = `${fmtN(rows.length)} de ${fmtN(state.ordenes.length)} órdenes`;
+  progressCard($("#dProgress"), ret, pz, rows.length, term);
 
-  const ml = metricLabel();
+  const ml = metric==="piezas" ? "Piezas" : "Órdenes", mode = metric==="piezas" ? "stack" : "single";
+  $$("#p-dash .lg-stack").forEach(el=>el.style.display = mode==="stack" ? "" : "none");
   $("#tTrend").textContent = `${ml} por ${grain==="semana"?"semana":"día"}`;
   $("#tMarca").textContent = `${ml} por marca`; $("#tTipo").textContent = `${ml} por tipo de retrabajo`;
   $("#tCarrier").textContent = `${ml} por carrier`; $("#tCliente").textContent = `Top clientes destino · ${ml.toLowerCase()}`;
@@ -708,24 +869,99 @@ function renderDash(){
 
   // Cada gráfica ignora su propio filtro para que la barra elegida se vea resaltada junto a las demás.
   const pool = dim => state.ordenes.filter(o=>passes(o,dim));
-  const tr = trend($("#chTrend"), rows);
+  const tr = trendRows(rows, F.desde, F.hasta, grain);
+  vbar($("#chTrend"), tr.rows, {mode, height:260, onClick:k=>{
+    const b=tr.rows.find(r=>r.k===k);
+    if(F.desde===b.k && F.hasta===b.end){ F.desde=""; F.hasta=""; } else { F.desde=b.k; F.hasta=b.end; }
+    $$("#dQuick button[data-q]").forEach(x=>x.classList.remove("on")); renderDash();
+  }});
   $("#cTrend").textContent = "Según la fecha de orden · clic en una barra para filtrar ese periodo" + (tr.hidden?` · ${tr.hidden} orden(es) con fecha anterior no se muestran`:"");
   statusChart($("#chStatus"), pool("estatusCalc"));
-  hbar($("#chMarca"), group(pool("marca"),"marca",12), "marca");
-  hbar($("#chTipo"), group(pool("tipo"),"tipo",8), "tipo");
-  hbar($("#chCarrier"), group(pool("carrier"),"carrier",8), "carrier");
-  hbar($("#chCliente"), group(pool("cliente"),"cliente",10), "cliente");
-  hbar($("#chResp"), group(pool("responsable"),"responsable",10), "responsable");
-  hbar($("#chModelo"), group(pool("modelo"),"modelo",12), "modelo");
-
+  const H = (el, dim, top) => hbar(el, group(pool(dim), dim, top, metric), {mode, sel:F.sel[dim], onClick:k=>setSel(dim,k)});
+  H($("#chMarca"),"marca",12); H($("#chTipo"),"tipo",8); H($("#chCarrier"),"carrier",8);
+  H($("#chCliente"),"cliente",10); H($("#chResp"),"responsable",10); H($("#chModelo"),"modelo",12);
   renderDetail();
 }
+function statusChart(el, arr){
+  const val = o => metric==="piezas" ? o.cantidad : 1;
+  const total = sum(arr,val) || 1;
+  const pz = sum(arr,o=>o.cantidad), ret = sum(arr,o=>o.retrabajadas);
+  const sel = F.sel.estatusCalc;
+  const rows = ESTATUS.map(st=>{ const g=arr.filter(o=>o.estatusCalc===st); return {st, v:sum(g,val), n:g.length, pz:sum(g,o=>o.cantidad)}; });
+  let s = `<div style="display:flex;align-items:center;gap:16px;margin:2px 0 10px">${donut(ret,pz,120)}
+    <div style="font-size:13px;line-height:1.7"><b style="color:var(--p4)">${fmtN(ret)}</b> retrabajadas<br><b style="color:var(--p5)">${fmtN(Math.max(pz-ret,0))}</b> pendientes<br><span style="color:var(--muted)">de ${fmtN(pz)} piezas</span></div>
+  </div><div class="status-list">`;
+  rows.forEach(r=>{
+    s += `<div class="status-row ${sel===r.st?"sel":""}" data-k="${r.st}" data-tip="${esc(`<b>${r.st}</b><br>${fmtN(r.n)} órdenes · ${fmtN(r.pz)} piezas`)}">
+      <span>${pill(r.st)}</span><div class="trk"><span style="width:${r.v/total*100}%;background:${ESTATUS_COLOR[r.st]}"></span></div><span class="n">${fmtN(r.v)}</span></div>`;
+  });
+  el.innerHTML = s + "</div>";
+  el.querySelectorAll(".status-row").forEach(g=>g.addEventListener("click",()=>{ hideTip(); setSel("estatusCalc", g.dataset.k); }));
+  bindTips(el);
+}
 function renderDetail(){
-  $("#dHead").innerHTML = headHTML(COLS, dSort);
+  const cols=[BTN_COL,...COLS];
+  $("#dHead").innerHTML = headHTML(cols, dSort);
   const sorted = sortRows(lastFiltered, dSort);
-  $("#dBody").innerHTML = sorted.length ? tableHTML(sorted.slice(0,dLimit), COLS) : `<tr><td colspan="${COLS.length}" class="empty">Sin órdenes con estos filtros.</td></tr>`;
+  $("#dBody").innerHTML = sorted.length ? tableHTML(sorted.slice(0,dLimit), cols) : `<tr><td colspan="${cols.length}" class="empty">Sin órdenes con estos filtros.</td></tr>`;
   $("#dFoot").textContent = sorted.length ? `Mostrando ${fmtN(Math.min(dLimit,sorted.length))} de ${fmtN(sorted.length)}` : "";
   $("#btnMas").style.display = sorted.length>dLimit ? "" : "none";
+}
+
+/* ================= dashboard C4 ================= */
+let G = { desde:"", hasta:"", marca:"", tipo:"", modelo:"" }, c4Limit = 100, c4Dirty = true, dashDirty = false;
+function applySheetC4(silent){
+  const s = state.dashC4;
+  if(s){ G = { desde:normDate(s.desde), hasta:normDate(s.hasta), marca:s.marca||"", tipo:s.tipo||"", modelo:s.modelo||"" };
+    if(G.marca && canonMarca[G.marca.toLowerCase()]) G.marca = canonMarca[G.marca.toLowerCase()];
+    G.modelo = G.modelo ? upperTrim(G.modelo) : "";
+  }else if(!silent){ alert("No hay filtros de DASHBOARD C4 disponibles. Actualiza el Apps Script con el Code.gs nuevo para leerlos del Sheet."); }
+  else { const t=todayISO(); G = {desde:addDays(t,-14), hasta:t, marca:"", tipo:"", modelo:""}; }
+  $$("#c4Quick button").forEach(b=>b.classList.remove("on"));
+}
+const c4Pass = (o, skip) => (!G.desde || (o.fecha && o.fecha>=G.desde)) && (!G.hasta || (o.fecha && o.fecha<=G.hasta))
+  && (skip==="marca" || !G.marca || o.marca===G.marca) && (skip==="tipo" || !G.tipo || o.tipo===G.tipo) && (skip==="modelo" || !G.modelo || o.modelo===G.modelo);
+function renderC4(){
+  if(!$("#p-c4").classList.contains("active")) { c4Dirty = true; return; }
+  c4Dirty = false;
+  $("#c4Desde").value=G.desde; $("#c4Hasta").value=G.hasta;
+  fillSelect($("#c4Marca"), distinct(state.ordenes.filter(o=>c4Pass(o,"marca")),"marca",state.listas.marcas), "Todas", G.marca);
+  fillSelect($("#c4Tipo"), distinct(state.ordenes.filter(o=>c4Pass(o,"tipo")),"tipo",state.listas.tipos), "Todos", G.tipo);
+  fillSelect($("#c4Modelo"), distinct(state.ordenes.filter(o=>c4Pass(o,"modelo")),"modelo"), "Todos", G.modelo);
+  const rows = state.ordenes.filter(o=>c4Pass(o));
+  const pz=sum(rows,o=>o.cantidad), ret=sum(rows,o=>o.retrabajadas), pen=sum(rows,o=>o.pendientes);
+  const term=rows.filter(o=>o.estatusCalc==="Terminado").length, venc=rows.filter(o=>o.vencida).length;
+  $("#c4Showing").innerHTML = `Mostrando: <b>${G.desde?fmtDL(G.desde):"inicio"}</b> a <b>${G.hasta?fmtDL(G.hasta):"hoy"}</b> &nbsp;|&nbsp; Marca: <b>${esc(G.marca||"Todas")}</b> &nbsp;|&nbsp; Tipo: <b>${esc(G.tipo||"Todos")}</b> &nbsp;|&nbsp; Modelo: <b>${esc(G.modelo||"Todos")}</b> &nbsp;|&nbsp; <b>${fmtN(rows.length)}</b> órdenes`;
+  $("#c4Ord").textContent=fmtN(rows.length); $("#c4Tot").textContent=fmtN(pz); $("#c4Ret").textContent=fmtN(ret); $("#c4Pen").textContent=fmtN(pen);
+  $("#c4Av").textContent=fmtP(pz?Math.min(ret/pz,1):0); $("#c4Ven").textContent=fmtN(venc); $("#c4Ven").className="val"+(venc?" alert":"");
+  progressCard($("#c4Progress"), ret, pz, rows.length, term);
+
+  // 1. Avance global
+  $("#c4Global").innerHTML = rows.length ? `<div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:6px 0">${donut(ret,pz,170)}
+     <div style="font-size:14px;line-height:2">
+       <div><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${C_RET};margin-right:6px"></i>Retrabajadas <b>${fmtN(ret)}</b></div>
+       <div><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${C_PEN};margin-right:6px"></i>Pendientes <b>${fmtN(pen)}</b></div>
+       <div style="color:var(--muted);font-size:12px">${fmtN(pz)} piezas en ${fmtN(rows.length)} órdenes</div></div></div>` : '<div class="empty">Sin datos con estos filtros.</div>';
+  // 2. Avance por marca (columnas apiladas)
+  const gm = group(state.ordenes.filter(o=>c4Pass(o,"marca")), "marca", 10, "piezas");
+  vbar($("#c4MarcaCh"), gm, {mode:"stack", sel:G.marca, rotate:true, valueLabels:true, height:270, onClick:k=>{ G.marca = G.marca===k?"":k; G.modelo=""; renderC4(); }});
+  // 3. % de avance por tipo
+  hbar($("#c4TipoCh"), group(state.ordenes.filter(o=>c4Pass(o,"tipo")), "tipo", 8, "piezas"), {mode:"pct", sel:G.tipo, onClick:k=>{ G.tipo = G.tipo===k?"":k; renderC4(); }});
+  // 4. Órdenes por estatus
+  vbar($("#c4Estatus"), ESTATUS.map(st=>{ const g=rows.filter(o=>o.estatusCalc===st); return {k:st, v:g.length, color:ESTATUS_COLOR[st], tip:`<b>${st}</b><br>${fmtN(g.length)} órdenes · ${fmtN(sum(g,o=>o.cantidad))} piezas`}; }), {mode:"single", valueLabels:true, maxBar:70, height:250});
+  // 5. Avance por modelo (top 10)
+  hbar($("#c4ModeloCh"), group(state.ordenes.filter(o=>c4Pass(o,"modelo")), "modelo", 10, "piezas").filter(r=>!r.other).slice(0,10), {mode:"stack", sel:G.modelo, onClick:k=>{ G.modelo = G.modelo===k?"":k; renderC4(); }});
+  // 6. Avance por día (últimos 15 días)
+  const tr = trendRows(rows, G.desde, G.hasta, "dia", 15);
+  $("#c4DiaCap").textContent = tr.rows.length ? `Del ${fmtD(tr.rows[0].k)} al ${fmtD(tr.rows[tr.rows.length-1].k)} · clic en un día para filtrarlo` : "Sin fechas";
+  vbar($("#c4Dia"), tr.rows, {mode:"stack", height:250, maxLabels:8, onClick:k=>{ G.desde=k; G.hasta=k; $$("#c4Quick button").forEach(b=>b.classList.remove("on")); renderC4(); }});
+  // detalle
+  const cols=[BTN_COL,...C4COLS];
+  const sorted = sortRows(rows, {k:"fecha",dir:-1});
+  $("#c4Head").innerHTML = cols.map(c=>`<th class="${c.k==="_btn"?"stick":""}">${c.t}</th>`).join("");
+  $("#c4Body").innerHTML = sorted.length ? tableHTML(sorted.slice(0,c4Limit), cols) : `<tr><td colspan="${cols.length}" class="empty">Sin órdenes con estos filtros.</td></tr>`;
+  $("#c4Foot").textContent = sorted.length ? `Mostrando ${fmtN(Math.min(c4Limit,sorted.length))} de ${fmtN(sorted.length)}` : "";
+  $("#c4Mas").style.display = sorted.length>c4Limit ? "" : "none";
 }
 
 /* ================= registrar ================= */
@@ -737,8 +973,8 @@ function fillFormLists(){
   f.tipo.innerHTML = `<option value="">Selecciona…</option>` + state.listas.tipos.map(v=>`<option>${esc(v)}</option>`).join("");
   f.estatusManual.innerHTML = `<option value="">Automático (según piezas)</option>` + state.listas.estatus.map(v=>`<option>${esc(v)}</option>`).join("");
   Object.entries(keep).forEach(([k,v])=>{ if(v) f[k].value=v; });
-  $("#formAvance").estatusManual.innerHTML = f.estatusManual.innerHTML;
-  const dl = (id, key, pool) => $(id).innerHTML = distinct(pool||state.ordenes, key).filter(v=>!v.startsWith("(")).map(v=>`<option value="${esc(v)}">`).join("");
+  $("#formAvance").estatusManual.innerHTML = `<option value="">Automático: Pendiente / En proceso / Terminado según las piezas</option>` + state.listas.estatus.map(v=>`<option>${esc(v)}</option>`).join("");
+  const dl = (id, key) => $(id).innerHTML = distinct(state.ordenes, key).filter(v=>!v.startsWith("(")).map(v=>`<option value="${esc(v)}">`).join("");
   dl("#dlColor","color"); dl("#dlResp","responsable"); dl("#dlCliente","cliente");
   updateModelos();
 }
@@ -754,51 +990,97 @@ function preview(el, cant, ret, man){
   el.innerHTML = `<span>Pendientes: <b>${fmtN(Math.max(cant-ret,0))}</b></span>${pbar(o.avance)}${pill(o.estatusCalc)}${bad?'<span class="msg err">Retrabajadas es mayor que la cantidad</span>':""}`;
   return o;
 }
-function regPreview(){
-  const f=$("#formOrden");
-  preview($("#regPreview"), Number(f.cantidad.value)||0, Number(f.retrabajadas.value)||0, f.estatusManual.value);
-}
+function regPreview(){ const f=$("#formOrden"); preview($("#regPreview"), Number(f.cantidad.value)||0, Number(f.retrabajadas.value)||0, f.estatusManual.value); }
 function renderRecent(){
-  const last = [...state.ordenes].sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"") || b.fila-a.fila).slice(0,14);
-  $("#recBody").innerHTML = last.length ? last.map(o=>`<tr><td class="c">${fmtD(o.fecha)}</td><td>${esc(o.marca)}</td><td>${esc(o.modelo)}</td><td>${esc(o.tipo)}</td><td class="num">${fmtN(o.cantidad)}</td><td class="c">${pill(o.estatusCalc,o.vencida)}</td></tr>`).join("") : `<tr><td colspan="6" class="empty">Sin órdenes.</td></tr>`;
+  const last = [...state.ordenes].sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"") || Number(b.fila)-Number(a.fila)).slice(0,14);
+  $("#recBody").innerHTML = last.length ? last.map(o=>`<tr class="click" data-fila="${esc(o.fila)}"><td class="c">${fmtD(o.fecha)}</td><td>${esc(o.marca)}</td><td>${esc(o.modelo)}</td><td class="num">${fmtN(o.cantidad)}</td><td>${pbar(o.avance)}</td><td class="c">${pill(o.estatusCalc,o.vencida)}</td></tr>`).join("") : `<tr><td colspan="6" class="empty">Sin órdenes.</td></tr>`;
 }
 
 /* ================= órdenes ================= */
 let oSort = {k:"fecha",dir:-1}, oLimit = 150;
-const OCOLS = [...COLS.slice(0,15), {k:"observaciones",t:"Observaciones",c:"wrap"}];
+const OCOLS = [BTN_COL, ...COLS, {k:"observaciones",t:"Observaciones",c:"wrap"}];
 function renderOrdenes(){
   const q = $("#oBuscar").value.trim().toLowerCase(), m=$("#oMarca").value, st=$("#oEstatus").value, ab=$("#oAbiertas").checked;
   fillSelect($("#oMarca"), distinct(state.ordenes,"marca",state.listas.marcas), "Todas", m);
   fillSelect($("#oEstatus"), ESTATUS, "Todos", st);
   let rows = state.ordenes.filter(o=>(!m||o.marca===m)&&(!st||o.estatusCalc===st)&&(!ab||o.abierta)&&(!q||[o.modelo,o.facturas,o.upc,o.cliente,o.responsable,o.marca,o.color,o.observaciones,o.tipo].join(" ").toLowerCase().includes(q)));
   rows = sortRows(rows, oSort);
-  $("#oHead").innerHTML = headHTML(OCOLS, oSort, "<th></th>");
-  $("#oBody").innerHTML = rows.length ? tableHTML(rows.slice(0,oLimit), OCOLS, o=>`<td class="c"><button class="btn sm" data-fila="${o.fila}">Avance</button></td>`) : `<tr><td colspan="${OCOLS.length+1}" class="empty">Sin órdenes.</td></tr>`;
+  $("#oHead").innerHTML = headHTML(OCOLS, oSort);
+  $("#oBody").innerHTML = rows.length ? tableHTML(rows.slice(0,oLimit), OCOLS) : `<tr><td colspan="${OCOLS.length}" class="empty">Sin órdenes.</td></tr>`;
   $("#oFoot").textContent = rows.length ? `Mostrando ${fmtN(Math.min(oLimit,rows.length))} de ${fmtN(rows.length)} órdenes` : "";
   $("#oMas").style.display = rows.length>oLimit ? "" : "none";
 }
+
+/* ================= diálogo de avance ================= */
 let editing = null;
+const fa = $("#formAvance");
 function openAvance(fila){
   editing = state.ordenes.find(o=>String(o.fila)===String(fila));
   if(!editing) return;
-  const f=$("#formAvance"), o=editing;
-  $("#avMeta").innerHTML = `<b>${esc(o.marca)} · ${esc(o.modelo)}</b> ${esc(o.color)}<br>${esc(o.tipo)} · ${esc(o.carrier)} · ${esc(o.cliente)}<br>Fecha ${fmtD(o.fecha)} · compromiso ${fmtD(o.compromiso)||"—"} · cantidad <b>${fmtN(o.cantidad)}</b>`;
-  f.retrabajadas.value = o.retrabajadas; f.retrabajadas.max = o.cantidad||"";
-  f.estatusManual.value = state.listas.estatus.includes(o.estatusManual) ? o.estatusManual : "";
-  f.observaciones.value = o.observaciones||"";
-  $("#avMsg").textContent=""; avPreview();
+  const o=editing;
+  $("#avMeta").innerHTML = `<b style="color:var(--p5);font-size:15px">${esc(o.marca)} · ${esc(o.modelo)}</b> ${esc(o.color)}<br>${esc(o.tipo)} · ${esc(o.carrier)} · ${esc(o.cliente)} · ${esc(o.responsable)}<br>Fecha ${fmtD(o.fecha)||"—"} · compromiso ${fmtD(o.compromiso)||"—"} · ${live()?`fila ${esc(o.fila)} del Sheet`:"modo demostración"} · estatus actual ${pill(o.estatusCalc,o.vencida)}`;
+  fa.cantidad.value = o.cantidad || "";
+  fa.retrabajadas.value = o.retrabajadas;
+  fa.sumar.value = "";
+  fa.estatusManual.value = state.listas.estatus.includes(o.estatusManual) ? o.estatusManual : "";
+  fa.observaciones.value = o.observaciones||"";
+  $("#avMsg").textContent=""; $("#avMsg").className="msg";
+  avPreview();
   $("#dlgAvance").showModal();
+  setTimeout(()=>fa.sumar.focus(), 50);
 }
-function avPreview(){ const f=$("#formAvance"); if(editing) preview($("#avPreview"), editing.cantidad, Number(f.retrabajadas.value)||0, f.estatusManual.value); }
+function avValues(){
+  const cant = Number(fa.cantidad.value)||0;
+  const ret = (Number(fa.retrabajadas.value)||0) + (Number(fa.sumar.value)||0);
+  return {cant, ret};
+}
+function avPreview(){
+  if(!editing) return;
+  const {cant, ret} = avValues();
+  preview($("#avPreview"), cant, ret, fa.estatusManual.value);
+}
+["cantidad","retrabajadas","sumar","estatusManual"].forEach(n=>fa[n].addEventListener("input", avPreview));
+$("#avTodas").onclick=()=>{ fa.retrabajadas.value = fa.cantidad.value || 0; fa.sumar.value=""; avPreview(); };
+$("#avCero").onclick=()=>{ fa.retrabajadas.value = 0; fa.sumar.value=""; avPreview(); };
+$("#btnAvCancelar").onclick=()=>$("#dlgAvance").close();
+fa.addEventListener("submit", async e=>{
+  e.preventDefault();
+  const o=editing, msg=$("#avMsg"); if(!o) return;
+  const {cant, ret} = avValues();
+  if(!(cant>0)){ msg.className="msg err"; msg.textContent="La cantidad total debe ser mayor que 0."; return; }
+  if(ret<0 || !Number.isFinite(ret)){ msg.className="msg err"; msg.textContent="Revisa las piezas retrabajadas."; return; }
+  if(ret>cant){ msg.className="msg err"; msg.textContent=`Las retrabajadas (${fmtN(ret)}) no pueden ser más que la cantidad (${fmtN(cant)}).`; return; }
+  const datos = {fila:o.fila, retrabajadas:ret, estatusManual:fa.estatusManual.value, observaciones:fa.observaciones.value};
+  if(cant !== o.cantidad) datos.cantidad = cant;
+  const btn=$("#btnAvGuardar"); btn.disabled=true; msg.className="msg"; msg.textContent="Guardando…";
+  try{
+    if(live()){
+      datos.marca=o.raw.marca; datos.modelo=o.raw.modelo;
+      await api("POST","update",{datos});
+      // Refleja el cambio enseguida y luego vuelve a leer el Sheet.
+      Object.assign(o, canon({...o.raw, cantidad:cant, retrabajadas:ret, estatusManual:datos.estatusManual, observaciones:datos.observaciones, raw:{...o.raw, cantidad:cant, retrabajadas:ret, estatusManual:datos.estatusManual, observaciones:datos.observaciones}}));
+      $("#dlgAvance").close(); renderAll(); flash(`Avance guardado en la fila ${o.fila} del Sheet.`);
+      load();
+    }else{
+      Object.assign(o, canon({...o.raw, cantidad:cant, retrabajadas:ret, estatusManual:datos.estatusManual, observaciones:datos.observaciones, raw:{...o.raw, cantidad:cant, retrabajadas:ret, estatusManual:datos.estatusManual, observaciones:datos.observaciones}}));
+      $("#dlgAvance").close(); renderAll(); flash("Avance actualizado en esta vista (modo demostración, no se guarda).");
+    }
+  }catch(err){ msg.className="msg err"; msg.textContent="No se guardó: "+err.message; }
+  finally{ btn.disabled=false; }
+});
+function flash(t){
+  let el=$("#flash"); if(!el){ el=document.createElement("div"); el.id="flash"; el.style.cssText="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2F3E46;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.2)"; document.body.appendChild(el); }
+  el.textContent=t; el.style.display="block"; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display="none",3500);
+}
 
 /* ================= todo ================= */
 function renderAll(){
-  fillFormLists(); renderDash(); renderRecent(); renderOrdenes();
+  fillFormLists(); renderDash(); renderC4(); renderRecent(); renderOrdenes();
   const raros = state.ordenes.filter(o=>!o.fecha || o.fecha < "2020-01-01" || o.fecha > addDays(todayISO(),60));
   const sinCant = state.ordenes.filter(o=>!o.cantidad);
   const msgs = [];
   if(raros.length) msgs.push(`${raros.length} orden(es) con fecha vacía o fuera de rango (${raros.slice(0,3).map(o=>`${o.modelo||o.marca} ${o.fecha?fmtD(o.fecha):"sin fecha"}`).join(", ")}${raros.length>3?"…":""}).`);
-  if(sinCant.length) msgs.push(`${sinCant.length} orden(es) sin cantidad total.`);
+  if(sinCant.length) msgs.push(`${sinCant.length} orden(es) sin cantidad total (puedes capturarla con Actualizar).`);
   const w=$("#warnFechas"); w.style.display = msgs.length?"block":"none"; w.textContent = msgs.length ? "Revisar en el Sheet: " + msgs.join(" ") : "";
 }
 
@@ -807,29 +1089,30 @@ $$("nav.tabs button").forEach(b=>b.onclick=()=>{
   $$("nav.tabs button").forEach(x=>x.classList.toggle("active",x===b));
   $$(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+b.dataset.tab));
   if(b.dataset.tab==="dash") renderDash();
+  if(b.dataset.tab==="c4") renderC4();
 });
 $("#dFilters").addEventListener("change", e=>{
   const t=e.target;
   if(t.dataset.dim){ if(t.value) F.sel[t.dataset.dim]=t.value; else delete F.sel[t.dataset.dim]; }
-  if(t.id==="fDesde"||t.id==="fHasta"){ F.desde=$("#fDesde").value; F.hasta=$("#fHasta").value; $$(".quick button[data-q]").forEach(b=>b.classList.remove("on")); }
+  if(t.id==="fDesde"||t.id==="fHasta"){ F.desde=$("#fDesde").value; F.hasta=$("#fHasta").value; $$("#dQuick button[data-q]").forEach(b=>b.classList.remove("on")); }
   dLimit=100; renderDash();
 });
 let qTimer; $("#fBuscar").addEventListener("input", e=>{ clearTimeout(qTimer); qTimer=setTimeout(()=>{ F.q=e.target.value.trim().toLowerCase(); dLimit=100; renderDash(); },200); });
-$$(".quick button[data-q]").forEach(b=>b.onclick=()=>{
-  const q=b.dataset.q, t=todayISO();
-  $$(".quick button[data-q]").forEach(x=>x.classList.toggle("on",x===b));
-  if(q==="hoy"){F.desde=t;F.hasta=t;} else if(q==="7"){F.desde=addDays(t,-6);F.hasta=t;} else if(q==="30"){F.desde=addDays(t,-29);F.hasta=t;}
-  else if(q==="mes"){F.desde=t.slice(0,8)+"01";F.hasta=t;} else {F.desde="";F.hasta="";}
-  renderDash();
+function quickRange(q){ const t=todayISO();
+  if(q==="hoy") return [t,t]; if(q==="7") return [addDays(t,-6),t]; if(q==="15") return [addDays(t,-14),t]; if(q==="30") return [addDays(t,-29),t];
+  if(q==="mes") return [t.slice(0,8)+"01",t]; return ["",""]; }
+$$("#dQuick button[data-q]").forEach(b=>b.onclick=()=>{
+  $$("#dQuick button[data-q]").forEach(x=>x.classList.toggle("on",x===b));
+  [F.desde,F.hasta]=quickRange(b.dataset.q); renderDash();
 });
 $("#segMetric").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; metric=b.dataset.m; $$("#segMetric button").forEach(x=>x.classList.toggle("on",x===b)); renderDash(); };
 $("#segGrain").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; grain=b.dataset.g; $$("#segGrain button").forEach(x=>x.classList.toggle("on",x===b)); renderDash(); };
 $("#chips").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; const k=b.dataset.k;
-  if(k==="fecha"){F.desde="";F.hasta=""; $$(".quick button[data-q]").forEach(x=>x.classList.toggle("on",x.dataset.q==="todo"));}
+  if(k==="fecha"){F.desde="";F.hasta=""; $$("#dQuick button[data-q]").forEach(x=>x.classList.toggle("on",x.dataset.q==="todo"));}
   else if(k==="q"){F.q=""; $("#fBuscar").value="";} else delete F.sel[k];
   renderDash(); };
-$("#btnLimpiar").onclick=()=>{ F={desde:"",hasta:"",q:"",sel:{}}; $("#fBuscar").value=""; $$(".quick button[data-q]").forEach(x=>x.classList.toggle("on",x.dataset.q==="todo")); renderDash(); };
-$("#dHead").onclick=e=>{ const th=e.target.closest("th[data-k]"); if(!th) return; const k=th.dataset.k; dSort = {k, dir: dSort.k===k ? -dSort.dir : (["fecha","compromiso"].includes(k)||typeof state.ordenes[0]?.[k]==="number" ? -1 : 1)}; renderDetail(); };
+$("#btnLimpiar").onclick=()=>{ F={desde:"",hasta:"",q:"",sel:{}}; $("#fBuscar").value=""; $$("#dQuick button[data-q]").forEach(x=>x.classList.toggle("on",x.dataset.q==="todo")); renderDash(); };
+$("#dHead").onclick=e=>{ const th=e.target.closest("th[data-k]"); if(!th) return; dSort=nextSort(dSort, th.dataset.k); renderDetail(); };
 $("#btnMas").onclick=()=>{ dLimit+=200; renderDetail(); };
 $("#btnCsv").onclick=()=>{
   const cols=["fecha","orden","marca","modelo","color","upc","carrier","tipo","cantidad","retrabajadas","pendientes","estatusCalc","responsable","compromiso","cliente","facturas","observaciones"];
@@ -838,6 +1121,17 @@ $("#btnCsv").onclick=()=>{
   const csv="﻿"+[head.join(","), ...sortRows(lastFiltered,dSort).map(o=>cols.map(c=>q(o[c])).join(","))].join("\n");
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download=`retrabajo_${todayISO()}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
+
+// C4
+$("#c4Desde").onchange=e=>{ G.desde=e.target.value; $$("#c4Quick button").forEach(b=>b.classList.remove("on")); renderC4(); };
+$("#c4Hasta").onchange=e=>{ G.hasta=e.target.value; $$("#c4Quick button").forEach(b=>b.classList.remove("on")); renderC4(); };
+$("#c4Marca").onchange=e=>{ G.marca=e.target.value; G.modelo=""; renderC4(); };
+$("#c4Tipo").onchange=e=>{ G.tipo=e.target.value; renderC4(); };
+$("#c4Modelo").onchange=e=>{ G.modelo=e.target.value; renderC4(); };
+$$("#c4Quick button").forEach(b=>b.onclick=()=>{ $$("#c4Quick button").forEach(x=>x.classList.toggle("on",x===b)); [G.desde,G.hasta]=quickRange(b.dataset.q); renderC4(); });
+$("#c4Limpiar").onclick=()=>{ G={desde:"",hasta:"",marca:"",tipo:"",modelo:""}; $$("#c4Quick button").forEach(x=>x.classList.toggle("on",x.dataset.q==="todo")); renderC4(); };
+$("#c4Sheet").onclick=()=>{ applySheetC4(false); renderC4(); };
+$("#c4Mas").onclick=()=>{ c4Limit+=200; renderC4(); };
 
 const fo = $("#formOrden");
 fo.marca.addEventListener("change", updateModelos);
@@ -866,34 +1160,11 @@ fo.addEventListener("submit", async e=>{
   finally{ btn.disabled=false; }
 });
 
-$("#oBody").onclick=e=>{ const b=e.target.closest("button[data-fila]"); if(b) openAvance(b.dataset.fila); };
-$("#oHead").onclick=e=>{ const th=e.target.closest("th[data-k]"); if(!th) return; const k=th.dataset.k; oSort={k, dir: oSort.k===k?-oSort.dir:(["fecha","compromiso"].includes(k)||typeof state.ordenes[0]?.[k]==="number"?-1:1)}; renderOrdenes(); };
+$("#oHead").onclick=e=>{ const th=e.target.closest("th[data-k]"); if(!th) return; oSort=nextSort(oSort, th.dataset.k); renderOrdenes(); };
 ["oBuscar","oMarca","oEstatus","oAbiertas"].forEach(id=>$("#"+id).addEventListener(id==="oBuscar"?"input":"change", ()=>{ oLimit=150; renderOrdenes(); }));
 $("#oMas").onclick=()=>{ oLimit+=300; renderOrdenes(); };
-const fa=$("#formAvance");
-["retrabajadas","estatusManual"].forEach(n=>fa[n].addEventListener("input", avPreview));
-fa.addEventListener("submit", async e=>{
-  if(e.submitter && e.submitter.value!=="save") return;
-  e.preventDefault();
-  const o=editing, msg=$("#avMsg"); if(!o) return;
-  const ret=Number(fa.retrabajadas.value);
-  if(isNaN(ret)||ret<0||(o.cantidad&&ret>o.cantidad)){ msg.className="msg err"; msg.textContent="Revisa las piezas retrabajadas."; return; }
-  const datos={fila:o.fila, retrabajadas:ret, estatusManual:fa.estatusManual.value, observaciones:fa.observaciones.value};
-  const btn=$("#btnAvGuardar"); btn.disabled=true; msg.className="msg"; msg.textContent="Guardando…";
-  try{
-    if(live()){
-      datos.marca=o.raw.marca; datos.modelo=o.raw.modelo;
-      await api("POST","update",{datos});
-      $("#dlgAvance").close(); await load();
-    }else{
-      Object.assign(o, canon({...o.raw, retrabajadas:ret, estatusManual:datos.estatusManual, observaciones:datos.observaciones}), {raw:{...o.raw, retrabajadas:ret, estatusManual:datos.estatusManual, observaciones:datos.observaciones}});
-      $("#dlgAvance").close(); renderAll();
-    }
-  }catch(err){ msg.className="msg err"; msg.textContent="No se guardó: "+err.message; }
-  finally{ btn.disabled=false; }
-});
 
-let rzT, lastW=innerWidth; addEventListener("resize",()=>{ clearTimeout(rzT); rzT=setTimeout(()=>{ if(Math.abs(innerWidth-lastW)>20){ lastW=innerWidth; renderDash(); } },200); });
+let rzT, lastW=innerWidth; addEventListener("resize",()=>{ clearTimeout(rzT); rzT=setTimeout(()=>{ if(Math.abs(innerWidth-lastW)>20){ lastW=innerWidth; renderDash(); renderC4(); } },200); });
 $("#btnRefresh").onclick=load;
 $("#btnConfig").onclick=()=>{ const f=$("#formConfig"); f.url.value=cfg.url; f.pin.value=cfg.pin; $("#dlgConfig").showModal(); };
 $("#dlgConfig").addEventListener("close",()=>{

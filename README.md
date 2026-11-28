@@ -9,8 +9,10 @@ Página web para el **TRACKER RW**: dashboard con gráficas que se filtran, regi
   - **Clic en cualquier barra** para filtrar por esa categoría; otro clic lo quita. En la gráfica por día, clic en una barra filtra ese día o esa semana.
   - Botón **Piezas / Órdenes** para cambiar lo que miden las gráficas.
   - Tabla de detalle ordenable y botón **Descargar CSV** con lo filtrado.
+- **Dashboard C4:** la hoja DASHBOARD C4 del Sheet en la página: filtros de fecha, marca, tipo y modelo, indicadores, barra de progreso y sus 6 gráficas (avance global, por marca, % por tipo, órdenes por estatus, top 10 modelos y últimos 15 días). El botón **Usar filtros del Sheet** toma los filtros que tenga puestos esa hoja.
+- **Barra de progreso** de piezas retrabajadas en los dos dashboards.
 - **Registrar orden:** captura una orden nueva en la primera fila libre de la tabla (la columna A puede venir prellenada). Calcula pendientes, % de avance y estatus mientras escribes.
-- **Órdenes:** todas las órdenes con búsqueda, filtro de marca/estatus y "Solo abiertas". Botón **Avance** para actualizar piezas retrabajadas, estatus manual y observaciones.
+- **Órdenes:** todas las órdenes con búsqueda, filtro de marca/estatus y "Solo abiertas". Botón **Actualizar** al inicio de cada fila (o clic en cualquier fila de cualquier tabla) para cambiar cantidad, piezas retrabajadas (o sumar las hechas), estatus y observaciones.
 
 Sin conexión, la página abre en **modo demostración**: usa `datos-demo.js` si existe (una copia de los datos) o un ejemplo mínimo. En ese modo nada se guarda.
 

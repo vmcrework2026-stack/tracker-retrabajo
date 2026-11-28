@@ -4,11 +4,12 @@ Página web para el **TRACKER RW**: dashboard con gráficas que se filtran, regi
 
 ## Qué hace la página
 
-- **Dashboard:** indicadores (órdenes, piezas, retrabajadas, pendientes, % avance, terminadas, vencidas) y gráficas por día/semana, estatus, marca, tipo de retrabajo, carrier, cliente, responsable y modelo.
-  - Filtros por fechas (Hoy, 7 días, 30 días, Este mes o rango libre), marca, tipo, carrier, modelo, cliente, responsable, estatus y búsqueda libre.
-  - **Clic en cualquier barra** para filtrar por esa categoría; otro clic lo quita. En la gráfica por día, clic en una barra filtra ese día o esa semana.
-  - Botón **Piezas / Órdenes** para cambiar lo que miden las gráficas.
-  - Tabla de detalle ordenable y botón **Descargar CSV** con lo filtrado.
+- **Dashboard (página principal):** tema oscuro con la paleta verde. Tarjetas con tendencia de 15 días (órdenes, piezas, retrabajadas, pendientes), barra de progreso y 3 gráficas:
+  1. **Avance por día/semana** (retrabajadas vs pendientes). Clic en una barra filtra ese periodo.
+  2. **Estatus de órdenes**, con indicador circular de avance. Clic en un estatus para filtrar.
+  3. **Avance por categoría**, con pestañas Marca / Tipo / Modelo / Carrier / Cliente / Responsable. Clic en una barra para filtrar.
+  - Filtros rápidos (Hoy, 7 días, 30 días, Este mes, Todo), **Más filtros** para el resto, Piezas / Órdenes y tabla de detalle con CSV.
+- **Calendario lateral** (botón **Calendario**): anillo de avance del mes o del día elegido y calendario donde cada día muestra su avance (verde = 100 %, ámbar = en avance, punto rojo = vencida). Al elegir un día se listan sus órdenes; clic en una para actualizarla, o **Ver en dashboard** para filtrar todo a ese día.
 - **Dashboard C4:** la hoja DASHBOARD C4 del Sheet en la página: filtros de fecha, marca, tipo y modelo, indicadores, barra de progreso y sus 6 gráficas (avance global, por marca, % por tipo, órdenes por estatus, top 10 modelos y últimos 15 días). El botón **Usar filtros del Sheet** toma los filtros que tenga puestos esa hoja.
 - **Barra de progreso** de piezas retrabajadas en los dos dashboards.
 - **Registrar orden:** captura una orden nueva en la primera fila libre de la tabla (la columna A puede venir prellenada). Calcula pendientes, % de avance y estatus mientras escribes.

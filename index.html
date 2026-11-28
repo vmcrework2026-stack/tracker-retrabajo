@@ -7,144 +7,177 @@
 <style>
   :root{
     --p1:#CAD2C5; --p2:#84A98C; --p3:#52796F; --p4:#354F52; --p5:#2F3E46;
-    --bg:#eef1ec; --card:#ffffff; --line:#dbe2d8; --soft:#f5f7f3;
-    --ink:#22302f; --muted:#5d6e6a;
-    --c-ret:#354F52; --c-pen:#9fbfa6;
-    --st-term-bg:#d7e6dc; --st-term-fg:#2c5246;
-    --st-proc-bg:#e3eedf; --st-proc-fg:#3d6b4b;
-    --st-pend-bg:#f6e7b8; --st-pend-fg:#735700;
-    --st-pausa-bg:#e1e5e8; --st-pausa-fg:#45525b;
-    --st-canc-bg:#f3cdc6; --st-canc-fg:#86281b;
-    --bad:#b23a2a;
-    --radius:12px;
+    --bg:#1c262b; --bg2:#222e34; --card:#27353b; --card2:#2d3d44; --line:#36474e; --soft:#2f4047; --track:#34464d;
+    --ink:#e7ede5; --muted:#9fb0aa; --head:#1f2a2f;
+    --c-ret:#84A98C; --c-pen:#d9b452;
+    --st-term-bg:rgba(132,169,140,.18); --st-term-fg:#a9cdb1;
+    --st-proc-bg:rgba(202,210,197,.14); --st-proc-fg:#d3ddd0;
+    --st-pend-bg:rgba(217,180,82,.18); --st-pend-fg:#e9c96f;
+    --st-pausa-bg:rgba(160,174,184,.18); --st-pausa-fg:#bcc6cd;
+    --st-canc-bg:rgba(220,110,95,.18); --st-canc-fg:#f0a092;
+    --bad:#ef7d6b;
+    --radius:16px;
+    --shadow:0 8px 24px rgba(0,0,0,.22);
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
-  header{background:var(--p5);color:#fff;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:4px solid var(--p3)}
-  header h1{margin:0;font-size:21px;letter-spacing:.6px;font-weight:700}
-  header .sub{font-size:12px;color:var(--p1);margin-top:3px}
+  html{color-scheme:dark}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+  header{background:var(--head);color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--p2),var(--p4));display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px;letter-spacing:.5px}
+  header h1{margin:0;font-size:18px;letter-spacing:.4px;font-weight:700}
+  header .sub{font-size:12px;color:var(--muted);margin-top:2px}
   .hdr-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .badge{font-size:11px;padding:4px 10px;border-radius:999px;font-weight:600}
-  .badge.demo{background:#f6e7b8;color:#735700}
-  .badge.live{background:var(--p1);color:var(--p5)}
-  button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:8px 14px}
+  .badge{font-size:11px;padding:5px 11px;border-radius:999px;font-weight:600}
+  .badge.demo{background:rgba(217,180,82,.18);color:#e9c96f}
+  .badge.live{background:rgba(132,169,140,.2);color:#a9cdb1}
+  button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:8px 14px}
   .btn{background:var(--p3);color:#fff}
-  .btn:hover{background:var(--p4)}
+  .btn:hover{background:var(--p2)}
   .btn:disabled{opacity:.55;cursor:wait}
-  .btn.ghost{background:transparent;border:1px solid rgba(202,210,197,.7);color:#fff}
-  .btn.ghost:hover{background:rgba(202,210,197,.15)}
-  .btn.light{background:var(--p1);color:var(--p5)}
-  .btn.light:hover{background:#bcc7b6}
-  .btn.sm{padding:5px 10px;font-size:12px}
-  main{max-width:1440px;margin:0 auto;padding:18px 28px 60px}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .btn.ghost:hover{background:var(--soft)}
+  .btn.ghost.on{background:var(--p3);border-color:var(--p3)}
+  .btn.light{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+  .btn.light:hover{background:var(--card2)}
+  .btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+  main{max-width:1560px;margin:0 auto;padding:16px 24px 60px}
 
-  nav.tabs{display:flex;gap:4px;border-bottom:2px solid var(--p1);margin-bottom:16px;flex-wrap:wrap}
-  nav.tabs button{background:transparent;color:var(--muted);border-radius:9px 9px 0 0;padding:10px 18px;font-weight:600}
-  nav.tabs button:hover{color:var(--p4);background:rgba(202,210,197,.4)}
-  nav.tabs button.active{background:var(--p3);color:#fff}
+  nav.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px;width:max-content;max-width:100%}
+  nav.tabs button{background:transparent;color:var(--muted);border-radius:10px;padding:9px 16px;font-weight:600}
+  nav.tabs button:hover{color:var(--ink);background:var(--soft)}
+  nav.tabs button.active{background:var(--p3);color:#fff;box-shadow:0 4px 14px rgba(82,121,111,.45)}
   .panel{display:none}.panel.active{display:block}
 
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
-  .card h2{margin:0 0 12px;font-size:16px;color:var(--p4)}
-  .card h3{margin:0;font-size:14px;color:var(--p4)}
-  .card .cap{font-size:12px;color:var(--muted);margin-top:2px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .card h2{margin:0 0 12px;font-size:16px;color:var(--ink)}
+  .card h3{margin:0;font-size:13px;color:var(--ink);text-transform:uppercase;letter-spacing:.6px}
+  .card .cap{font-size:12px;color:var(--muted);margin-top:3px}
 
   /* filtros */
   .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:10px}
   .f{display:flex;flex-direction:column;gap:3px;min-width:120px}
-  .f label{font-size:10.5px;font-weight:700;color:var(--p3);text-transform:uppercase;letter-spacing:.4px}
-  .f input,.f select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:13px;min-width:0}
+  .f label{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .f input,.f select{padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg2);color:var(--ink);font:inherit;font-size:13px;min-width:0}
   .f.grow{flex:1;min-width:180px}
-  .f.y input,.f.y select{background:#fbf6e4;border-color:#e8d89c}
-  .quick{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
-  .quick button{background:var(--soft);border:1px solid var(--line);color:var(--p4);padding:5px 11px;font-size:12px;border-radius:999px}
-  .quick button.on{background:var(--p4);color:#fff;border-color:var(--p4)}
-  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--soft)}
-  .seg button{border-radius:0;background:transparent;color:var(--p4);padding:5px 12px;font-size:12px}
+  .f.y input,.f.y select{border-color:rgba(217,180,82,.45)}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+  .quick button{background:var(--bg2);border:1px solid var(--line);color:var(--ink);padding:5px 12px;font-size:12px;border-radius:999px}
+  .quick button.on{background:var(--p2);color:#14201c;border-color:var(--p2);font-weight:600}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg2)}
+  .seg button{border-radius:0;background:transparent;color:var(--muted);padding:5px 12px;font-size:12px}
   .seg button.on{background:var(--p3);color:#fff}
-  .chips{display:flex;gap:6px;flex-wrap:wrap;min-height:4px;margin-bottom:4px}
-  .chip{background:var(--p1);color:var(--p5);border-radius:999px;padding:3px 6px 3px 11px;font-size:12px;display:inline-flex;gap:6px;align-items:center}
-  .chip button{background:transparent;padding:0 5px;color:var(--p4);font-weight:700}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;min-height:4px}
+  .chip{background:var(--soft);color:var(--ink);border-radius:999px;padding:3px 6px 3px 11px;font-size:12px;display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line)}
+  .chip button{background:transparent;padding:0 5px;color:var(--p2);font-weight:700}
   .summary{font-size:12px;color:var(--muted);margin-left:auto}
-  .showing{font-size:13px;color:var(--p4);background:var(--soft);border-radius:8px;padding:8px 12px;margin-top:4px}
+  .showing{font-size:13px;color:var(--ink);background:var(--bg2);border-radius:10px;padding:8px 12px;margin-top:4px}
+  details.more summary{cursor:pointer;font-size:12px;color:var(--p2);margin:2px 0 8px;list-style:none;font-weight:600}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary::before{content:"▸ ";}
+  details.more[open] summary::before{content:"▾ ";}
 
-  /* KPIs */
+  /* encabezado de la página principal */
+  .hello{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:2px 0 14px}
+  .hello h2{margin:0;font-size:22px}
+  .hello .cap{color:var(--muted);font-size:13px;margin-top:3px}
+
+  /* KPIs con degradado */
+  .gkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+  .gk{border-radius:16px;padding:14px 16px 0;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);min-height:132px;display:flex;flex-direction:column}
+  .gk .lbl{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;opacity:.9}
+  .gk .val{font-size:26px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+  .gk .ft{font-size:12px;opacity:.9;margin-top:1px}
+  .gk svg{display:block;width:100%;height:46px;margin-top:auto}
+  .g1{background:linear-gradient(135deg,#52796F,#84A98C)}
+  .g2{background:linear-gradient(135deg,#354F52,#52796F)}
+  .g3{background:linear-gradient(135deg,#6f9a7b,#a7c3a5)}
+  .g4{background:linear-gradient(135deg,#a77d22,#d9b452)}
+
   .kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-bottom:14px}
   .kpis.six{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;border-top:4px solid var(--p2)}
-  .kpi.main{border-top-color:var(--p4)}
-  .kpi .lbl{font-size:10.5px;font-weight:700;color:var(--p3);letter-spacing:.5px;text-transform:uppercase}
-  .kpi .val{font-size:24px;font-weight:700;margin-top:6px;color:var(--p5);font-variant-numeric:tabular-nums}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;border-top:3px solid var(--p2);box-shadow:var(--shadow)}
+  .kpi.main{border-top-color:var(--p1)}
+  .kpi .lbl{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+  .kpi .val{font-size:24px;font-weight:700;margin-top:6px;color:var(--ink);font-variant-numeric:tabular-nums}
   .kpi .val.alert{color:var(--bad)}
   .kpi .ft{font-size:11px;color:var(--muted);margin-top:2px}
 
   /* barra de progreso grande */
   .progress-card{margin-bottom:14px}
-  .progress-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
-  .progress-top .big{font-size:26px;font-weight:800;color:var(--p5);font-variant-numeric:tabular-nums}
+  .progress-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .progress-top .big{font-size:26px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
   .progress-top .det{font-size:13px;color:var(--muted)}
-  .bigbar{position:relative;height:28px;background:#e6ebe3;border-radius:999px;overflow:hidden}
-  .bigbar .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--p3),var(--p4));border-radius:999px;transition:width .5s ease}
-  .bigbar .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--p5);mix-blend-mode:normal}
-  .bigbar .lbl span{background:rgba(255,255,255,.85);padding:1px 10px;border-radius:999px}
-  .ticks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:4px;padding:0 2px}
-  .progress-legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+  .progress-top .det b{color:var(--ink)}
+  .bigbar{position:relative;height:26px;background:var(--track);border-radius:999px;overflow:hidden}
+  .bigbar .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--p3),var(--p2) 70%,var(--p1));border-radius:999px;transition:width .6s ease;box-shadow:0 0 18px rgba(132,169,140,.45)}
+  .bigbar .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px}
+  .bigbar .lbl span{background:rgba(28,38,43,.75);color:#fff;padding:1px 10px;border-radius:999px}
+  .ticks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:5px;padding:0 2px}
 
   /* gráficas */
   .charts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-bottom:16px}
   .span12{grid-column:span 12}.span8{grid-column:span 8}.span6{grid-column:span 6}.span4{grid-column:span 4}.span5{grid-column:span 5}.span7{grid-column:span 7}
-  .chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+  .chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;flex-wrap:wrap}
   .chart svg{display:block;width:100%;height:auto;overflow:visible}
   .chart .empty{padding:30px 0}
   .legend{display:flex;gap:12px;font-size:12px;color:var(--ink);align-items:center;flex-wrap:wrap}
-  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
   .hint-click{font-size:11px;color:var(--muted)}
   .bar-row{cursor:pointer}
   .bar-row.nolink{cursor:default}
-  .bar-row:hover .bar-hit{fill:rgba(202,210,197,.35)}
+  .bar-row:hover .bar-hit{fill:rgba(255,255,255,.05)}
+  .svgt{fill:var(--ink)}
+  .svgm{fill:var(--muted)}
+  .trk-r{fill:var(--track)}
   .axis text{font-size:11px;fill:var(--muted)}
-  .grid line{stroke:#e6ebe4}
-  #tip{position:fixed;pointer-events:none;background:var(--p5);color:#fff;font-size:12px;padding:7px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:50;display:none;max-width:280px;line-height:1.45}
+  .grid line{stroke:rgba(255,255,255,.07)}
+  .base{stroke:var(--line)}
+  .tabsmini{display:flex;gap:4px;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px}
+  .tabsmini button{background:transparent;color:var(--muted);padding:5px 11px;font-size:12px;border-radius:8px}
+  .tabsmini button.on{background:var(--p3);color:#fff}
+  #tip{position:fixed;pointer-events:none;background:#0f1619;color:#fff;font-size:12px;padding:8px 11px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.4);z-index:50;display:none;max-width:280px;line-height:1.45;border:1px solid var(--line)}
   #tip b{color:var(--p1)}
   .status-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
-  .status-row{display:grid;grid-template-columns:100px 1fr 70px;gap:10px;align-items:center;cursor:pointer;padding:2px 4px;border-radius:6px}
+  .status-row{display:grid;grid-template-columns:100px 1fr 64px;gap:10px;align-items:center;cursor:pointer;padding:3px 6px;border-radius:8px}
   .status-row:hover{background:var(--soft)}
-  .status-row.sel{background:var(--p1)}
-  .status-row .trk{height:12px;background:#eef1ec;border-radius:4px;overflow:hidden}
-  .status-row .trk span{display:block;height:100%;border-radius:0 4px 4px 0}
+  .status-row.sel{background:var(--soft);outline:1px solid var(--p3)}
+  .status-row .trk{height:8px;background:var(--track);border-radius:999px;overflow:hidden}
+  .status-row .trk span{display:block;height:100%;border-radius:999px}
   .status-row .n{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+  .gauge-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 12px}
+  .gauge-legend{display:flex;gap:18px;font-size:12px;color:var(--muted)}
+  .gauge-legend b{display:block;color:var(--ink);font-size:15px}
 
   /* tablas */
   .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:auto;max-height:640px}
   table{border-collapse:collapse;width:100%}
   table.big{min-width:1350px}
   table.mid{min-width:1100px}
-  thead th{position:sticky;top:0;z-index:2;background:var(--p4);color:#fff;font-size:11px;font-weight:700;padding:9px 8px;text-transform:uppercase;letter-spacing:.3px;text-align:center;white-space:nowrap}
+  thead th{position:sticky;top:0;z-index:2;background:var(--head);color:var(--muted);font-size:11px;font-weight:700;padding:10px 8px;text-transform:uppercase;letter-spacing:.4px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
   thead th.sort{cursor:pointer}
-  thead th.sort:hover{background:var(--p3)}
-  td{padding:7px 8px;border-bottom:1px solid #e9ede7;white-space:nowrap;background:#fff}
-  tbody tr:nth-child(even) td{background:#fafbf9}
+  thead th.sort:hover{color:var(--ink)}
+  td{padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--card)}
+  tbody tr:nth-child(even) td{background:#2a393f}
   tbody tr.click{cursor:pointer}
-  tbody tr.click:hover td{background:#e8f0e6}
+  tbody tr.click:hover td{background:#33474e}
   td.wrap{white-space:normal;min-width:180px;max-width:280px}
   td.num{text-align:right;font-variant-numeric:tabular-nums}
   td.c{text-align:center}
-  /* la primera columna (botón de avance) queda fija al desplazar la tabla */
   th.stick,td.stick{position:sticky;left:0;z-index:1}
   th.stick{z-index:3}
-  td.stick{box-shadow:2px 0 0 #e9ede7}
+  td.stick{box-shadow:2px 0 0 var(--line)}
   .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
   .s-Terminado{background:var(--st-term-bg);color:var(--st-term-fg)}
   .s-En-proceso{background:var(--st-proc-bg);color:var(--st-proc-fg)}
   .s-Pendiente{background:var(--st-pend-bg);color:var(--st-pend-fg)}
   .s-En-pausa{background:var(--st-pausa-bg);color:var(--st-pausa-fg)}
   .s-Cancelado{background:var(--st-canc-bg);color:var(--st-canc-fg)}
-  .venc{display:inline-block;margin-left:4px;font-size:10px;font-weight:700;color:#fff;background:var(--bad);border-radius:4px;padding:1px 5px}
-  .pbar{position:relative;height:16px;background:#e9eee7;border-radius:4px;overflow:hidden;min-width:90px}
-  .pbar span{position:absolute;inset:0 auto 0 0;background:var(--p2)}
-  .pbar.full span{background:var(--p3)}
-  .pbar b{position:relative;font-size:11px;display:block;text-align:center;line-height:16px;color:var(--p5)}
-  .pbar.full b{color:#fff}
+  .venc{display:inline-block;margin-left:4px;font-size:10px;font-weight:700;color:#fff;background:#b84a3a;border-radius:4px;padding:1px 5px}
+  .pbar{position:relative;height:16px;background:var(--track);border-radius:999px;overflow:hidden;min-width:90px}
+  .pbar span{position:absolute;inset:0 auto 0 0;background:var(--c-pen);border-radius:999px}
+  .pbar.full span{background:var(--p2)}
+  .pbar b{position:relative;font-size:11px;display:block;text-align:center;line-height:16px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
   .table-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px;font-size:12px;color:var(--muted);flex-wrap:wrap}
 
   /* formularios */
@@ -154,40 +187,86 @@
   .full{grid-column:1/-1}
   .sect{font-size:11px;font-weight:700;color:var(--p2);letter-spacing:.8px;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:4px;margin:16px 0 10px}
   .sect:first-of-type{margin-top:0}
-  .field label{display:block;font-size:11px;font-weight:700;color:var(--p4);text-transform:uppercase;margin-bottom:4px}
+  .field label{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
   .field label .req{color:var(--bad)}
-  .field input,.field select,.field textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  .field input,.field select,.field textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg2);color:var(--ink)}
   .field input:focus,.field select:focus,.field textarea:focus,.f input:focus,.f select:focus{outline:2px solid var(--p2);outline-offset:0;border-color:var(--p2)}
   .field textarea{min-height:64px;resize:vertical}
-  .preview{display:flex;gap:12px;align-items:center;background:var(--soft);border:1px dashed var(--p1);border-radius:10px;padding:10px 12px;margin-top:14px;font-size:13px;flex-wrap:wrap}
+  .preview{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:14px;font-size:13px;flex-wrap:wrap}
   .preview .pbar{flex:1;min-width:140px;height:20px}
   .preview .pbar b{line-height:20px}
   .actions{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .msg{font-size:13px}
   .msg.ok{color:var(--st-term-fg);font-weight:600}.msg.err{color:var(--bad);font-weight:600}
   .recent table td{font-size:13px}
-  .recent .table-wrap{max-height:560px}
-  .warn-box{background:#fbf3dc;border:1px solid #efd99a;color:#6b5200;border-radius:10px;padding:8px 12px;font-size:12px;margin-bottom:12px;display:none}
+  .recent .table-wrap{max-height:560px;box-shadow:none}
+  .warn-box{background:rgba(217,180,82,.12);border:1px solid rgba(217,180,82,.35);color:#e9c96f;border-radius:12px;padding:8px 12px;font-size:12px;margin-bottom:12px;display:none}
   .row-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 
-  dialog{border:0;border-radius:14px;padding:0;max-width:580px;width:94%;color:var(--ink)}
-  dialog::backdrop{background:rgba(47,62,70,.5)}
-  dialog .dh{background:var(--p5);color:#fff;padding:14px 18px;font-weight:700;border-bottom:3px solid var(--p3)}
+  /* ===== página principal + panel lateral de calendario ===== */
+  .dash-layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px;align-items:start}
+  body.cal-closed .dash-layout{grid-template-columns:minmax(0,1fr)}
+  body.cal-closed .calside{display:none}
+  .calside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:linear-gradient(180deg,#354F52 0%,#2b4044 55%,#263a3e 100%);border-radius:22px;padding:20px 18px;box-shadow:var(--shadow);border:1px solid rgba(202,210,197,.12);scrollbar-width:thin}
+  .calside .ttl{display:flex;justify-content:space-between;align-items:center}
+  .calside .ttl h3{margin:0;font-size:17px;color:#fff;letter-spacing:.2px;text-transform:none}
+  .calside .ttl button{width:34px;height:34px;border-radius:50%;padding:0;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:15px;line-height:1}
+  .cal-ring{display:flex;justify-content:center;margin:10px 0 2px}
+  .cal-sub{text-align:center;font-size:12.5px;color:var(--p1);opacity:.85;margin-bottom:6px}
+  .cal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 14px}
+  .cal-stats div{background:rgba(255,255,255,.07);border-radius:12px;padding:8px;text-align:center}
+  .cal-stats b{display:block;font-size:16px;color:#fff;font-variant-numeric:tabular-nums}
+  .cal-stats span{font-size:10.5px;color:var(--p1);text-transform:uppercase;letter-spacing:.4px}
+  .cal-sep{height:1px;background:rgba(255,255,255,.12);margin:4px -18px 12px}
+  .months{display:flex;justify-content:space-between;align-items:baseline;overflow:hidden;margin-bottom:8px}
+  .months button{background:transparent;padding:0;color:rgba(202,210,197,.35);font-size:19px;font-weight:700;white-space:nowrap}
+  .months button:hover{color:rgba(202,210,197,.7)}
+  .months .cur{font-size:26px;font-weight:800;color:#a9d6b5;text-transform:capitalize}
+  .months .yr{font-size:12px;color:var(--p1);opacity:.7;margin-left:4px;font-weight:600}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .cal-grid .dow{font-size:12px;font-weight:700;color:#fff;padding:4px 0 6px}
+  .day{position:relative;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:#fff;font-size:13px;font-variant-numeric:tabular-nums;background:transparent;padding:0}
+  .day.out{color:rgba(255,255,255,.25)}
+  .day:hover{background:rgba(255,255,255,.08)}
+  .day .ring{position:absolute;width:32px;height:32px;border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 12.5px,#000 13px);mask:radial-gradient(circle,transparent 12.5px,#000 13px)}
+  .day .num{position:relative}
+  .day.today .num{text-decoration:underline;text-underline-offset:3px}
+  .day.sel{background:#fff;color:var(--p5);font-weight:800}
+  .day.sel .ring{opacity:.9}
+  .day .vd{position:absolute;top:3px;right:5px;width:6px;height:6px;border-radius:50%;background:#ef7d6b}
+  .cal-key{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--p1);margin:10px 0 4px;opacity:.85}
+  .cal-key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+  .cal-day{margin-top:12px}
+  .cal-day h4{margin:0 0 8px;font-size:13px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .cal-item{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.06);margin-bottom:6px;cursor:pointer}
+  .cal-item:hover{background:rgba(255,255,255,.12)}
+  .cal-item .t{font-size:12.5px;color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cal-item .s{font-size:11px;color:var(--p1);opacity:.85}
+  .cal-item .pbar{grid-column:1/-1;height:6px;min-width:0;margin-top:4px;background:rgba(255,255,255,.12)}
+  .cal-item .pbar b{display:none}
+  .cal-empty{font-size:12px;color:var(--p1);opacity:.7;text-align:center;padding:10px}
+
+  dialog{border:1px solid var(--line);border-radius:18px;padding:0;max-width:580px;width:94%;color:var(--ink);background:var(--card)}
+  dialog::backdrop{background:rgba(10,15,18,.65)}
+  dialog .dh{background:var(--head);color:#fff;padding:14px 18px;font-weight:700;border-bottom:2px solid var(--p3)}
   dialog .db{padding:18px}
   dialog .meta{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+  dialog .meta b{color:var(--ink)}
   .empty{padding:30px;text-align:center;color:var(--muted)}
-  @media (max-width:1200px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis.six{grid-template-columns:repeat(3,minmax(0,1fr))}.span4,.span5,.span7{grid-column:span 6}.span8{grid-column:span 12}}
-  @media (max-width:820px){.kpis,.kpis.six{grid-template-columns:repeat(2,1fr)}.span6,.span4,.span5,.span7{grid-column:span 12}.forms{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}main{padding:14px}}
+  @media (max-width:1280px){.dash-layout{grid-template-columns:minmax(0,1fr) 320px}}
+  @media (max-width:1100px){.dash-layout{grid-template-columns:minmax(0,1fr)}.calside{position:static;max-height:none}.gkpis{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis.six{grid-template-columns:repeat(3,minmax(0,1fr))}.span4,.span5,.span7{grid-column:span 6}.span8{grid-column:span 12}}
+  @media (max-width:820px){.kpis,.kpis.six{grid-template-columns:repeat(2,1fr)}.span6,.span4,.span5,.span7{grid-column:span 12}.forms{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}main{padding:12px}}
 </style>
 </head>
 <body>
 <header>
-  <div>
-    <h1>TRACKER DE RETRABAJO</h1>
-    <div class="sub">Órdenes por marca, modelo, carrier y cliente · avance de piezas y estatus</div>
+  <div class="brand">
+    <div class="logo">RW</div>
+    <div><h1>Tracker de Retrabajo</h1><div class="sub">Órdenes por marca, modelo, carrier y cliente · avance de piezas y estatus</div></div>
   </div>
   <div class="hdr-actions">
     <span id="modo" class="badge demo">Modo demostración</span>
+    <button class="btn ghost on" id="btnCal" title="Mostrar u ocultar el calendario de progreso">Calendario</button>
     <button class="btn ghost" id="btnRefresh" title="Volver a cargar los datos del Sheet">Actualizar</button>
     <button class="btn ghost" id="btnConfig">Conexión</button>
   </div>
@@ -203,96 +282,105 @@
 
   <!-- ================= DASHBOARD GENERAL ================= -->
   <section class="panel active" id="p-dash">
-    <div class="card" style="margin-bottom:14px">
-      <div class="quick" id="dQuick">
-        <button data-q="hoy">Hoy</button>
-        <button data-q="7">Últimos 7 días</button>
-        <button data-q="30">Últimos 30 días</button>
-        <button data-q="mes">Este mes</button>
-        <button data-q="todo" class="on">Todo</button>
-        <span style="width:10px"></span>
-        <span class="hint-click">Medir por:</span>
-        <span class="seg" id="segMetric"><button data-m="piezas" class="on">Piezas</button><button data-m="ordenes">Órdenes</button></span>
+   <div class="dash-layout">
+    <div class="dash-main">
+      <div class="hello">
+        <div><h2 id="helloTxt">Hola, bienvenido</h2><div class="cap" id="helloCap">Resumen del avance de retrabajo</div></div>
         <span class="summary" id="dSummary"></span>
       </div>
-      <div class="filters" id="dFilters">
-        <div class="f"><label>Desde</label><input type="date" id="fDesde"></div>
-        <div class="f"><label>Hasta</label><input type="date" id="fHasta"></div>
-        <div class="f"><label>Marca</label><select data-dim="marca"></select></div>
-        <div class="f"><label>Tipo de retrabajo</label><select data-dim="tipo"></select></div>
-        <div class="f"><label>Carrier</label><select data-dim="carrier"></select></div>
-        <div class="f"><label>Modelo</label><select data-dim="modelo"></select></div>
-        <div class="f"><label>Cliente destino</label><select data-dim="cliente"></select></div>
-        <div class="f"><label>Responsable</label><select data-dim="responsable"></select></div>
-        <div class="f"><label>Estatus</label><select data-dim="estatusCalc"></select></div>
-        <div class="f grow"><label>Buscar</label><input type="search" id="fBuscar" placeholder="Modelo, factura, UPC, cliente…"></div>
-        <button class="btn light" id="btnLimpiar">Limpiar filtros</button>
-      </div>
-      <div class="chips" id="chips"></div>
-    </div>
 
-    <div class="warn-box" id="warnFechas"></div>
-
-    <section class="kpis">
-      <div class="kpi main"><div class="lbl">Órdenes</div><div class="val" id="kOrd">—</div><div class="ft" id="kOrdFt"></div></div>
-      <div class="kpi main"><div class="lbl">Piezas totales</div><div class="val" id="kTot">—</div></div>
-      <div class="kpi"><div class="lbl">Retrabajadas</div><div class="val" id="kRet">—</div></div>
-      <div class="kpi"><div class="lbl">Pendientes</div><div class="val" id="kPen">—</div></div>
-      <div class="kpi"><div class="lbl">% avance</div><div class="val" id="kAv">—</div></div>
-      <div class="kpi"><div class="lbl">Terminadas</div><div class="val" id="kTerm">—</div></div>
-      <div class="kpi"><div class="lbl">Vencidas</div><div class="val" id="kVen">—</div><div class="ft">compromiso pasado y sin terminar</div></div>
-    </section>
-
-    <div class="card progress-card" id="dProgress"></div>
-
-    <section class="charts">
-      <div class="card chart span8">
-        <div class="chart-head">
-          <div><h3 id="tTrend">Piezas por día</h3><div class="cap" id="cTrend">Según la fecha de orden</div></div>
-          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="legend lg-stack"></span><span class="seg" id="segGrain"><button data-g="dia" class="on">Día</button><button data-g="semana">Semana</button></span></div>
+      <div class="card" style="margin-bottom:14px;padding:12px 16px">
+        <div class="quick" id="dQuick" style="margin-bottom:4px">
+          <button data-q="hoy">Hoy</button>
+          <button data-q="7">7 días</button>
+          <button data-q="30">30 días</button>
+          <button data-q="mes">Este mes</button>
+          <button data-q="todo" class="on">Todo</button>
+          <span style="width:8px"></span>
+          <span class="hint-click">Medir por</span>
+          <span class="seg" id="segMetric"><button data-m="piezas" class="on">Piezas</button><button data-m="ordenes">Órdenes</button></span>
+          <span style="flex:1"></span>
+          <button class="btn light sm" id="btnLimpiar">Limpiar filtros</button>
         </div>
-        <div id="chTrend"></div>
+        <details class="more" id="dMore">
+          <summary>Más filtros</summary>
+          <div class="filters" id="dFilters" style="margin-bottom:4px">
+            <div class="f"><label>Desde</label><input type="date" id="fDesde"></div>
+            <div class="f"><label>Hasta</label><input type="date" id="fHasta"></div>
+            <div class="f"><label>Marca</label><select data-dim="marca"></select></div>
+            <div class="f"><label>Tipo de retrabajo</label><select data-dim="tipo"></select></div>
+            <div class="f"><label>Carrier</label><select data-dim="carrier"></select></div>
+            <div class="f"><label>Modelo</label><select data-dim="modelo"></select></div>
+            <div class="f"><label>Cliente destino</label><select data-dim="cliente"></select></div>
+            <div class="f"><label>Responsable</label><select data-dim="responsable"></select></div>
+            <div class="f"><label>Estatus</label><select data-dim="estatusCalc"></select></div>
+            <div class="f grow"><label>Buscar</label><input type="search" id="fBuscar" placeholder="Modelo, factura, UPC, cliente…"></div>
+          </div>
+        </details>
+        <div class="chips" id="chips"></div>
       </div>
-      <div class="card chart span4">
-        <div class="chart-head"><div><h3>Estatus</h3><div class="cap">Clic para filtrar por estatus</div></div></div>
-        <div id="chStatus"></div>
-      </div>
-      <div class="card chart span6">
-        <div class="chart-head"><div><h3 id="tMarca">Por marca</h3><div class="cap">Clic en una barra para filtrar</div></div><span class="legend lg-stack"></span></div>
-        <div id="chMarca"></div>
-      </div>
-      <div class="card chart span6">
-        <div class="chart-head"><div><h3 id="tTipo">Por tipo de retrabajo</h3><div class="cap">Clic en una barra para filtrar</div></div><span class="legend lg-stack"></span></div>
-        <div id="chTipo"></div>
-      </div>
-      <div class="card chart span4">
-        <div class="chart-head"><div><h3 id="tCarrier">Por carrier</h3><div class="cap">Clic en una barra para filtrar</div></div></div>
-        <div id="chCarrier"></div>
-      </div>
-      <div class="card chart span4">
-        <div class="chart-head"><div><h3 id="tCliente">Top clientes destino</h3><div class="cap">Los 10 principales</div></div></div>
-        <div id="chCliente"></div>
-      </div>
-      <div class="card chart span4">
-        <div class="chart-head"><div><h3 id="tResp">Por responsable</h3><div class="cap">Los 10 principales</div></div></div>
-        <div id="chResp"></div>
-      </div>
-      <div class="card chart span12">
-        <div class="chart-head"><div><h3 id="tModelo">Top modelos</h3><div class="cap">Los 12 principales con los filtros actuales</div></div><span class="legend lg-stack"></span></div>
-        <div id="chModelo"></div>
-      </div>
-    </section>
 
-    <div class="card" style="padding:14px 14px 4px">
-      <div class="chart-head">
-        <div><h3>Detalle de órdenes</h3><div class="cap">Con los filtros actuales · clic en una fila para actualizar su avance · clic en un encabezado para ordenar</div></div>
-        <button class="btn light sm" id="btnCsv">Descargar CSV</button>
+      <div class="warn-box" id="warnFechas"></div>
+
+      <section class="gkpis">
+        <div class="gk g1"><div class="lbl">Órdenes</div><div class="val" id="kOrd">—</div><div class="ft" id="kOrdFt"></div><div id="sp1"></div></div>
+        <div class="gk g2"><div class="lbl">Piezas totales</div><div class="val" id="kTot">—</div><div class="ft" id="kTotFt"></div><div id="sp2"></div></div>
+        <div class="gk g3"><div class="lbl">Retrabajadas</div><div class="val" id="kRet">—</div><div class="ft" id="kRetFt"></div><div id="sp3"></div></div>
+        <div class="gk g4"><div class="lbl">Pendientes</div><div class="val" id="kPen">—</div><div class="ft" id="kPenFt"></div><div id="sp4"></div></div>
+      </section>
+
+      <div class="card progress-card" id="dProgress"></div>
+
+      <section class="charts">
+        <div class="card chart span8">
+          <div class="chart-head">
+            <div><h3 id="tTrend">Avance por día</h3><div class="cap" id="cTrend">Según la fecha de orden</div></div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="legend lg-stack"></span><span class="seg" id="segGrain"><button data-g="dia" class="on">Día</button><button data-g="semana">Semana</button></span></div>
+          </div>
+          <div id="chTrend"></div>
+        </div>
+        <div class="card chart span4">
+          <div class="chart-head"><div><h3>Estatus de órdenes</h3><div class="cap">Clic en un estatus para filtrar</div></div></div>
+          <div id="chStatus"></div>
+        </div>
+        <div class="card chart span12">
+          <div class="chart-head">
+            <div><h3 id="tCat">Avance por marca</h3><div class="cap">Clic en una barra para filtrar · cambia la vista con las pestañas</div></div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="legend lg-stack"></span>
+              <div class="tabsmini" id="catTabs">
+                <button data-d="marca" class="on">Marca</button><button data-d="tipo">Tipo</button><button data-d="modelo">Modelo</button>
+                <button data-d="carrier">Carrier</button><button data-d="cliente">Cliente</button><button data-d="responsable">Responsable</button>
+              </div></div>
+          </div>
+          <div id="chCat"></div>
+        </div>
+      </section>
+
+      <div class="card" style="padding:14px 14px 4px">
+        <div class="chart-head">
+          <div><h3>Detalle de órdenes</h3><div class="cap">Con los filtros actuales · clic en una fila para actualizar su avance · clic en un encabezado para ordenar</div></div>
+          <button class="btn light sm" id="btnCsv">Descargar CSV</button>
+        </div>
+        <div class="table-wrap" style="max-height:520px;box-shadow:none">
+          <table class="big"><thead><tr id="dHead"></tr></thead><tbody id="dBody"></tbody></table>
+        </div>
+        <div class="table-foot"><span id="dFoot"></span><button class="btn light sm" id="btnMas" style="display:none">Mostrar más</button></div>
       </div>
-      <div class="table-wrap" style="max-height:520px">
-        <table class="big"><thead><tr id="dHead"></tr></thead><tbody id="dBody"></tbody></table>
-      </div>
-      <div class="table-foot"><span id="dFoot"></span><button class="btn light sm" id="btnMas" style="display:none">Mostrar más</button></div>
     </div>
+
+    <!-- panel lateral: progreso por calendario -->
+    <aside class="calside" id="calSide">
+      <div class="ttl"><h3 id="calTitle">Progreso del mes</h3><button id="calClose" title="Ocultar calendario">×</button></div>
+      <div class="cal-ring" id="calRing"></div>
+      <div class="cal-sub" id="calSub"></div>
+      <div class="cal-stats" id="calStats"></div>
+      <div class="cal-sep"></div>
+      <div class="months" id="calMonths"></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-key"><span><i style="background:#84A98C"></i>100 %</span><span><i style="background:#d9b452"></i>En avance</span><span><i style="background:#ef7d6b"></i>Vencida</span></div>
+      <div class="cal-day" id="calDay"></div>
+    </aside>
+   </div>
   </section>
 
   <!-- ================= DASHBOARD C4 ================= -->
@@ -477,8 +565,8 @@
 const DEFAULT_URL = "";   // Si quieres que la URL venga puesta para todos, pégala aquí.
 const ORDEN_DEFAULT = "VMC-ASRE-F01-01";
 const ESTATUS = ["Pendiente","En proceso","En pausa","Terminado","Cancelado"];
-const ESTATUS_COLOR = {"Terminado":"#52796F","En proceso":"#84A98C","Pendiente":"#d4a72c","En pausa":"#8b98a1","Cancelado":"#c0574a"};
-const C_RET = "#354F52", C_PEN = "#9fbfa6", C_ONE = "#52796F", C_SEL = "#2F3E46", C_DIM = "#dfe5dc";
+const ESTATUS_COLOR = {"Terminado":"#84A98C","En proceso":"#CAD2C5","Pendiente":"#d9b452","En pausa":"#9aa8b1","Cancelado":"#ef7d6b"};
+const C_RET = "#84A98C", C_PEN = "#d9b452", C_ONE = "#84A98C", C_SEL = "#CAD2C5", C_DIM = "#34464d";
 const LISTAS_BASE = {
   marcas:["Oppo","Realme","Xiaomi","ZTE","DJI","Insta","Gaboor","RoboRock","Banbulab","VIVO","Phone Bridge"],
   carriers:["Telcel","AT&T","Movistar","Unefon","Liberado / Abierto","Otro"],
@@ -645,8 +733,8 @@ function hbar(el, rows, o){
     const link = o.onClick && !r.other;
     s += `<g class="bar-row ${link?"":"nolink"}" ${link?`data-k="${esc(r.k)}"`:""} data-tip="${esc(tipOf(r))}" ${faded?'opacity=".35"':""}>
       <rect class="bar-hit" x="0" y="${y-gap/2}" width="${W}" height="${rowH+gap}" fill="transparent" rx="6"/>
-      <text x="${labelW-8}" y="${y+rowH/2+4}" text-anchor="end" font-size="12" fill="#22302f" ${isSel?'font-weight="700"':""}>${esc(label)}</text>
-      <rect x="${labelW}" y="${by}" width="${bw}" height="${bh}" fill="#f1f4ef" rx="4"/>`;
+      <text x="${labelW-8}" y="${y+rowH/2+4}" text-anchor="end" font-size="12" class="svgt" ${isSel?'font-weight="700"':""}>${esc(label)}</text>
+      <rect x="${labelW}" y="${by}" width="${bw}" height="${bh}" class="trk-r" rx="4"/>`;
     let valTxt;
     if(mode==="stack"){
       const wr = r.ret/max*bw, wp = r.pen/max*bw;
@@ -659,10 +747,10 @@ function hbar(el, rows, o){
       valTxt = fmtP(p);
     }else{
       const w = Math.max(r.v/max*bw, r.v>0?3:0);
-      s += `<path d="${roundedRight(labelW, by, w, bh, 4)}" fill="${isSel?C_SEL:r.other?"#84A98C":C_ONE}"/>`;
+      s += `<path d="${roundedRight(labelW, by, w, bh, 4)}" fill="${isSel?C_SEL:r.other?"#52796F":C_ONE}"/>`;
       valTxt = short(r.v);
     }
-    s += `<text x="${labelW+bw+8}" y="${y+rowH/2+4}" font-size="12" fill="#22302f" style="font-variant-numeric:tabular-nums">${valTxt}</text></g>`;
+    s += `<text x="${labelW+bw+8}" y="${y+rowH/2+4}" font-size="12" class="svgt" style="font-variant-numeric:tabular-nums">${valTxt}</text></g>`;
   });
   s += "</svg>";
   el.innerHTML = s;
@@ -696,16 +784,16 @@ function vbar(el, rows, o){
       if(tot>0){
         if(hp>0) s += `<path d="${roundedTop(x, H-B-tot, bw, tot, 4)}" fill="${C_PEN}"/>`;
         if(hr>0) s += hp>0 ? `<rect x="${x}" y="${H-B-hr+1}" width="${bw}" height="${Math.max(hr-1,1)}" fill="${isSel?C_SEL:C_RET}"/>` : `<path d="${roundedTop(x, H-B-hr, bw, hr, 4)}" fill="${isSel?C_SEL:C_RET}"/>`;
-        if(o.valueLabels && cw>26) s += `<text x="${x+bw/2}" y="${H-B-tot-5}" text-anchor="middle" font-size="11" fill="#22302f">${short(r.ret+r.pen)}</text>`;
+        if(o.valueLabels && cw>26) s += `<text x="${x+bw/2}" y="${H-B-tot-5}" text-anchor="middle" font-size="11" class="svgt">${short(r.ret+r.pen)}</text>`;
       }
     }else{
       const h=ph*r.v/max;
       if(h>0) s += `<path d="${roundedTop(x, H-B-h, bw, h, 4)}" fill="${isSel?C_SEL:(r.color||C_ONE)}"/>`;
-      if(o.valueLabels && cw>26) s += `<text x="${x+bw/2}" y="${H-B-h-5}" text-anchor="middle" font-size="11" fill="#22302f">${fmtN(r.v)}</text>`;
+      if(o.valueLabels && cw>26) s += `<text x="${x+bw/2}" y="${H-B-h-5}" text-anchor="middle" font-size="11" class="svgt">${fmtN(r.v)}</text>`;
     }
     s += `</g>`;
   });
-  s += `<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#b9c4b4"/></svg>`;
+  s += `<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" class="base"/></svg>`;
   el.innerHTML = s;
   if(o.onClick) el.querySelectorAll(".bar-row[data-k]").forEach(g=>g.addEventListener("click",()=>{ hideTip(); o.onClick(g.dataset.k); }));
   bindTips(el);
@@ -715,10 +803,10 @@ function vbar(el, rows, o){
 function donut(ret, pz, size){
   const p = pz ? Math.min(ret/pz,1) : 0, R=52, C=2*Math.PI*R;
   return `<svg viewBox="0 0 130 130" style="width:${size||120}px;flex:none" role="img" aria-label="Avance">
-      <circle cx="65" cy="65" r="${R}" fill="none" stroke="${C_PEN}" stroke-width="14"/>
-      ${p>0?`<circle cx="65" cy="65" r="${R}" fill="none" stroke="${C_RET}" stroke-width="14" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 65 65)"/>`:""}
-      <text x="65" y="66" text-anchor="middle" font-size="22" font-weight="700" fill="#2F3E46">${fmtP(p)}</text>
-      <text x="65" y="84" text-anchor="middle" font-size="10" fill="#5d6e6a">avance</text>
+      <circle cx="65" cy="65" r="${R}" fill="none" stroke="var(--track)" stroke-width="12"/>
+      ${p>0?`<circle cx="65" cy="65" r="${R}" fill="none" stroke="${C_RET}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 65 65)"/>`:""}
+      <text x="65" y="66" text-anchor="middle" font-size="22" font-weight="700" class="svgt">${fmtP(p)}</text>
+      <text x="65" y="84" text-anchor="middle" font-size="10" class="svgm">avance</text>
     </svg>`;
 }
 
@@ -726,7 +814,7 @@ function donut(ret, pz, size){
 function progressCard(el, ret, pz, ordenes, terminadas){
   const p = pz ? Math.min(ret/pz,1) : 0;
   el.innerHTML = `<div class="progress-top">
-      <div><div class="lbl" style="font-size:10.5px;font-weight:700;color:var(--p3);letter-spacing:.5px;text-transform:uppercase">Barra de progreso · piezas retrabajadas</div>
+      <div><div class="lbl" style="font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase">Barra de progreso · piezas retrabajadas</div>
       <span class="big">${fmtP(p)}</span> <span class="det">${fmtN(ret)} de ${fmtN(pz)} piezas · faltan <b>${fmtN(Math.max(pz-ret,0))}</b></span></div>
       <div class="det">${fmtN(terminadas)} de ${fmtN(ordenes)} órdenes terminadas</div>
     </div>
@@ -843,7 +931,21 @@ function trendRows(arr, desde, hasta, gr, lastN){
   return {rows, hidden};
 }
 
-let dSort = {k:"fecha",dir:-1}, dLimit = 100, lastFiltered = [];
+let dSort = {k:"fecha",dir:-1}, dLimit = 100, lastFiltered = [], catDim = "marca";
+const CAT_LABEL = {marca:"marca",tipo:"tipo de retrabajo",modelo:"modelo",carrier:"carrier",cliente:"cliente destino",responsable:"responsable"};
+
+// Mini gráfica de línea (sparkline) para las tarjetas de arriba.
+function sparkline(vals){
+  if(!vals.length || !vals.some(v=>v>0)) return `<svg viewBox="0 0 200 46" preserveAspectRatio="none"></svg>`;
+  const W=200,H=46,max=Math.max(...vals)||1, n=vals.length;
+  const pts = vals.map((v,i)=>[n===1?W/2:i*(W/(n-1)), H-4-(v/max)*(H-12)]);
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for(let i=1;i<pts.length;i++){ const [x0,y0]=pts[i-1],[x1,y1]=pts[i], cx=(x0+x1)/2; d+=` C${cx},${y0} ${cx},${y1} ${x1},${y1}`; }
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+    <path d="${d} L${W},${H} L0,${H} Z" fill="rgba(255,255,255,.18)"/>
+    <path d="${d}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
 function renderDash(){
   if(!$("#p-dash").classList.contains("active")) { dashDirty = true; return; }
   dashDirty = false;
@@ -853,34 +955,47 @@ function renderDash(){
   lastFiltered = rows;
   const pz = sum(rows,o=>o.cantidad), ret = sum(rows,o=>o.retrabajadas), pen = sum(rows,o=>o.pendientes);
   const term = rows.filter(o=>o.estatusCalc==="Terminado").length, venc = rows.filter(o=>o.vencida).length, abiertas = rows.filter(o=>o.abierta).length;
-  $("#kOrd").textContent=fmtN(rows.length); $("#kOrdFt").textContent = `${fmtN(abiertas)} abiertas`;
-  $("#kTot").textContent=fmtN(pz); $("#kRet").textContent=fmtN(ret); $("#kPen").textContent=fmtN(pen);
-  $("#kAv").textContent=fmtP(pz ? Math.min(ret/pz,1) : 0);
-  $("#kTerm").textContent=fmtN(term); $("#kVen").textContent=fmtN(venc); $("#kVen").className="val"+(venc?" alert":"");
-  $("#dSummary").textContent = `${fmtN(rows.length)} de ${fmtN(state.ordenes.length)} órdenes`;
+  const av = pz ? Math.min(ret/pz,1) : 0;
+  const h = new Date().getHours();
+  $("#helloTxt").textContent = (h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches") + ", bienvenido";
+  $("#helloCap").textContent = new Date().toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"}) + " · resumen del avance de retrabajo";
+  $("#dSummary").textContent = `${fmtN(rows.length)} de ${fmtN(state.ordenes.length)} órdenes con los filtros`;
+
+  // Tarjetas con degradado + tendencia de los últimos 15 días
+  const sp = trendRows(rows, "", F.hasta, "dia", 15).rows;
+  $("#kOrd").textContent=fmtN(rows.length); $("#kOrdFt").textContent=`${fmtN(abiertas)} abiertas · ${fmtN(term)} terminadas`;
+  $("#kTot").textContent=fmtN(pz); $("#kTotFt").textContent="Cantidad total de las órdenes";
+  $("#kRet").textContent=fmtN(ret); $("#kRetFt").textContent=`${fmtP(av)} de avance`;
+  $("#kPen").textContent=fmtN(pen); $("#kPenFt").textContent= venc ? `${fmtN(venc)} orden(es) vencida(s)` : "Sin órdenes vencidas";
+  $("#sp1").innerHTML=sparkline(sp.map(b=>b.n)); $("#sp2").innerHTML=sparkline(sp.map(b=>b.pz));
+  $("#sp3").innerHTML=sparkline(sp.map(b=>b.ret)); $("#sp4").innerHTML=sparkline(sp.map(b=>b.pen));
+
   progressCard($("#dProgress"), ret, pz, rows.length, term);
 
-  const ml = metric==="piezas" ? "Piezas" : "Órdenes", mode = metric==="piezas" ? "stack" : "single";
+  const mode = metric==="piezas" ? "stack" : "single";
   $$("#p-dash .lg-stack").forEach(el=>el.style.display = mode==="stack" ? "" : "none");
-  $("#tTrend").textContent = `${ml} por ${grain==="semana"?"semana":"día"}`;
-  $("#tMarca").textContent = `${ml} por marca`; $("#tTipo").textContent = `${ml} por tipo de retrabajo`;
-  $("#tCarrier").textContent = `${ml} por carrier`; $("#tCliente").textContent = `Top clientes destino · ${ml.toLowerCase()}`;
-  $("#tResp").textContent = `${ml} por responsable`; $("#tModelo").textContent = `Top modelos · ${ml.toLowerCase()}`;
+  const ml = metric==="piezas" ? "Piezas" : "Órdenes";
 
-  // Cada gráfica ignora su propio filtro para que la barra elegida se vea resaltada junto a las demás.
-  const pool = dim => state.ordenes.filter(o=>passes(o,dim));
+  // 1. Avance por día / semana
+  $("#tTrend").textContent = `${metric==="piezas"?"Avance":"Órdenes"} por ${grain==="semana"?"semana":"día"}`;
   const tr = trendRows(rows, F.desde, F.hasta, grain);
-  vbar($("#chTrend"), tr.rows, {mode, height:260, onClick:k=>{
+  vbar($("#chTrend"), tr.rows, {mode, height:270, onClick:k=>{
     const b=tr.rows.find(r=>r.k===k);
     if(F.desde===b.k && F.hasta===b.end){ F.desde=""; F.hasta=""; } else { F.desde=b.k; F.hasta=b.end; }
     $$("#dQuick button[data-q]").forEach(x=>x.classList.remove("on")); renderDash();
   }});
-  $("#cTrend").textContent = "Según la fecha de orden · clic en una barra para filtrar ese periodo" + (tr.hidden?` · ${tr.hidden} orden(es) con fecha anterior no se muestran`:"");
-  statusChart($("#chStatus"), pool("estatusCalc"));
-  const H = (el, dim, top) => hbar(el, group(pool(dim), dim, top, metric), {mode, sel:F.sel[dim], onClick:k=>setSel(dim,k)});
-  H($("#chMarca"),"marca",12); H($("#chTipo"),"tipo",8); H($("#chCarrier"),"carrier",8);
-  H($("#chCliente"),"cliente",10); H($("#chResp"),"responsable",10); H($("#chModelo"),"modelo",12);
+  $("#cTrend").textContent = "Clic en una barra para filtrar ese periodo" + (tr.hidden?` · ${tr.hidden} orden(es) con fecha anterior no se muestran`:"");
+
+  // 2. Estatus (indicador circular + lista)
+  statusChart($("#chStatus"), state.ordenes.filter(o=>passes(o,"estatusCalc")));
+
+  // 3. Una sola gráfica por categoría, con pestañas
+  $("#tCat").textContent = `${metric==="piezas"?"Avance":"Órdenes"} por ${CAT_LABEL[catDim]}`;
+  $$("#catTabs button").forEach(b=>b.classList.toggle("on", b.dataset.d===catDim));
+  hbar($("#chCat"), group(state.ordenes.filter(o=>passes(o,catDim)), catDim, 10, metric), {mode, sel:F.sel[catDim], onClick:k=>setSel(catDim,k)});
+
   renderDetail();
+  renderCal();
 }
 function statusChart(el, arr){
   const val = o => metric==="piezas" ? o.cantidad : 1;
@@ -888,9 +1003,9 @@ function statusChart(el, arr){
   const pz = sum(arr,o=>o.cantidad), ret = sum(arr,o=>o.retrabajadas);
   const sel = F.sel.estatusCalc;
   const rows = ESTATUS.map(st=>{ const g=arr.filter(o=>o.estatusCalc===st); return {st, v:sum(g,val), n:g.length, pz:sum(g,o=>o.cantidad)}; });
-  let s = `<div style="display:flex;align-items:center;gap:16px;margin:2px 0 10px">${donut(ret,pz,120)}
-    <div style="font-size:13px;line-height:1.7"><b style="color:var(--p4)">${fmtN(ret)}</b> retrabajadas<br><b style="color:var(--p5)">${fmtN(Math.max(pz-ret,0))}</b> pendientes<br><span style="color:var(--muted)">de ${fmtN(pz)} piezas</span></div>
-  </div><div class="status-list">`;
+  const nTerm = arr.filter(o=>o.estatusCalc==="Terminado").length;
+  let s = `<div class="gauge-wrap">${donut(ret,pz,150)}
+    <div class="gauge-legend"><span><b>${fmtN(nTerm)}</b>terminadas</span><span><b>${fmtN(arr.length-nTerm)}</b>sin terminar</span></div></div><div class="status-list">`;
   rows.forEach(r=>{
     s += `<div class="status-row ${sel===r.st?"sel":""}" data-k="${r.st}" data-tip="${esc(`<b>${r.st}</b><br>${fmtN(r.n)} órdenes · ${fmtN(r.pz)} piezas`)}">
       <span>${pill(r.st)}</span><div class="trk"><span style="width:${r.v/total*100}%;background:${ESTATUS_COLOR[r.st]}"></span></div><span class="n">${fmtN(r.v)}</span></div>`;
@@ -899,6 +1014,68 @@ function statusChart(el, arr){
   el.querySelectorAll(".status-row").forEach(g=>g.addEventListener("click",()=>{ hideTip(); setSel("estatusCalc", g.dataset.k); }));
   bindTips(el);
 }
+
+/* ================= calendario lateral ================= */
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+let calMonth = null, calSel = null;   // calMonth "yyyy-mm", calSel "yyyy-mm-dd"
+const passesNoDate = o => { const d=F.desde,h=F.hasta; F.desde=""; F.hasta=""; const r=passes(o); F.desde=d; F.hasta=h; return r; };
+function shiftMonth(ym, n){ const [y,m]=ym.split("-").map(Number); const d=new Date(y,m-1+n,1); return `${d.getFullYear()}-${pad(d.getMonth()+1)}`; }
+function renderCal(){
+  if(document.body.classList.contains("cal-closed")) return;
+  const pool = state.ordenes.filter(passesNoDate);
+  if(!calMonth){ const last = pool.map(o=>o.fecha).filter(Boolean).sort().pop(); const t=todayISO(); calMonth = (last && last.slice(0,7) < t.slice(0,7) ? last : t).slice(0,7); }
+  const byDay = {};
+  pool.forEach(o=>{ if(!o.fecha) return; const g=byDay[o.fecha]||(byDay[o.fecha]={n:0,pz:0,ret:0,pen:0,venc:0,list:[]}); g.n++; g.pz+=o.cantidad; g.ret+=o.retrabajadas; g.pen+=o.pendientes; if(o.vencida) g.venc++; g.list.push(o); });
+  const [y,m] = calMonth.split("-").map(Number);
+  // resumen: día elegido o mes completo
+  const inSel = calSel ? [calSel] : Object.keys(byDay).filter(k=>k.startsWith(calMonth));
+  const agg = inSel.reduce((a,k)=>{ const g=byDay[k]; if(g){ a.n+=g.n; a.pz+=g.pz; a.ret+=g.ret; a.pen+=g.pen; } return a; },{n:0,pz:0,ret:0,pen:0});
+  $("#calTitle").textContent = calSel ? "Progreso del día" : "Progreso del mes";
+  $("#calRing").innerHTML = ring(agg.pz ? agg.ret/agg.pz : 0, agg.pz ? "retrabajado" : "sin órdenes");
+  $("#calSub").textContent = calSel ? new Date(calSel+"T12:00").toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"}) : `${MESES[m-1]} ${y} · ${fmtN(agg.n)} órdenes`;
+  $("#calStats").innerHTML = `<div><b>${fmtN(agg.n)}</b><span>Órdenes</span></div><div><b>${short(agg.ret)}</b><span>Retrab.</span></div><div><b>${short(agg.pen)}</b><span>Pend.</span></div>`;
+  const prev = shiftMonth(calMonth,-1), next = shiftMonth(calMonth,1);
+  const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+  $("#calMonths").innerHTML = `<button data-m="${prev}" title="Mes anterior">${cap(MESES[+prev.slice(5)-1]).slice(0,3)}</button>
+    <span><span class="cur">${MESES[m-1]}</span><span class="yr">${y}</span></span>
+    <button data-m="${next}" title="Mes siguiente">${cap(MESES[+next.slice(5)-1]).slice(0,3)}</button>`;
+  // cuadrícula (lunes a domingo)
+  const first = new Date(y,m-1,1), start = new Date(y,m-1,1-((first.getDay()+6)%7));
+  let g = ["Lu","Ma","Mi","Ju","Vi","Sá","Do"].map(d=>`<div class="dow">${d}</div>`).join("");
+  const t = todayISO();
+  for(let i=0;i<42;i++){
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate()+i), iso = toISO(d);
+    if(i>=35 && d.getMonth()!==m-1) break;
+    const info = byDay[iso], out = d.getMonth()!==m-1;
+    let ringHtml = "", tipTxt = "";
+    if(info){
+      const p = info.pz ? Math.min(info.ret/info.pz,1) : 0, col = p>=1 ? "#84A98C" : "#d9b452";
+      ringHtml = `<span class="ring" style="background:conic-gradient(${col} ${p*360}deg, rgba(255,255,255,.16) 0)"></span>${info.venc?'<span class="vd"></span>':""}`;
+      tipTxt = `<b>${fmtD(iso)}</b><br>${fmtN(info.n)} órdenes · ${fmtN(info.pz)} piezas<br>Avance ${fmtP(p)}${info.venc?` · ${info.venc} vencida(s)`:""}`;
+    }
+    g += `<button class="day ${out?"out":""} ${iso===t?"today":""} ${iso===calSel?"sel":""}" data-d="${iso}" ${tipTxt?`data-tip="${esc(tipTxt)}"`:""}>${ringHtml}<span class="num">${d.getDate()}</span></button>`;
+  }
+  $("#calGrid").innerHTML = g;
+  bindTips($("#calGrid"));
+  // detalle del día elegido
+  const el = $("#calDay");
+  if(!calSel){ el.innerHTML = `<div class="cal-empty">Elige un día del calendario para ver sus órdenes y su avance.</div>`; return; }
+  const info = byDay[calSel];
+  const list = info ? [...info.list].sort((a,b)=>a.avance-b.avance) : [];
+  el.innerHTML = `<h4><span>${fmtN(list.length)} orden(es) del ${fmtD(calSel)}</span><span style="display:flex;gap:6px"><button class="btn sm" id="calFiltrar">Ver en dashboard</button><button class="btn ghost sm" id="calQuitar" style="border-color:rgba(255,255,255,.3);color:#fff">Quitar</button></span></h4>` +
+    (list.length ? list.map(o=>`<div class="cal-item" data-fila="${esc(o.fila)}"><span class="t">${esc(o.marca)} · ${esc(o.modelo)}</span><span class="s">${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)}</span><span class="s">${esc(o.tipo)} · ${esc(o.cliente)}</span><span class="s">${esc(o.estatusCalc)}</span>${pbar(o.avance)}</div>`).join("") : `<div class="cal-empty">Sin órdenes ese día.</div>`);
+}
+// Anillo grande del panel lateral (estilo "67 % tested").
+function ring(p, label){
+  const R=70, C=2*Math.PI*R, v=Math.max(0,Math.min(1,p));
+  return `<svg viewBox="0 0 180 180" style="width:170px" role="img" aria-label="Avance ${fmtP(v)}">
+    <circle cx="90" cy="90" r="${R}" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="16"/>
+    ${v>0?`<circle cx="90" cy="90" r="${R}" fill="none" stroke="url(#rg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C*v} ${C}" transform="rotate(-90 90 90)"/>`:""}
+    <defs><linearGradient id="rg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#CAD2C5"/><stop offset="1" stop-color="#84A98C"/></linearGradient></defs>
+    <text x="90" y="92" text-anchor="middle" font-size="32" font-weight="800" fill="#fff">${fmtP(v)}</text>
+    <text x="90" y="116" text-anchor="middle" font-size="13" fill="#CAD2C5">${esc(label)}</text></svg>`;
+}
+
 function renderDetail(){
   const cols=[BTN_COL,...COLS];
   $("#dHead").innerHTML = headHTML(cols, dSort);
@@ -1166,6 +1343,18 @@ $("#oMas").onclick=()=>{ oLimit+=300; renderOrdenes(); };
 
 let rzT, lastW=innerWidth; addEventListener("resize",()=>{ clearTimeout(rzT); rzT=setTimeout(()=>{ if(Math.abs(innerWidth-lastW)>20){ lastW=innerWidth; renderDash(); renderC4(); } },200); });
 $("#btnRefresh").onclick=load;
+function setCal(open){ document.body.classList.toggle("cal-closed", !open); $("#btnCal").classList.toggle("on", open); store.set("trw_cal", open?"1":"0"); if(open && !$("#p-dash").classList.contains("active")) $$("nav.tabs button")[0].click(); renderDash(); }
+$("#btnCal").onclick=()=>setCal(document.body.classList.contains("cal-closed"));
+$("#calClose").onclick=()=>setCal(false);
+if(store.get("trw_cal")==="0") { document.body.classList.add("cal-closed"); $("#btnCal").classList.remove("on"); }
+$("#calMonths").onclick=e=>{ const b=e.target.closest("button[data-m]"); if(!b) return; calMonth=b.dataset.m; calSel=null; renderCal(); };
+$("#calGrid").onclick=e=>{ const b=e.target.closest(".day"); if(!b) return; hideTip(); const d=b.dataset.d; calSel = calSel===d ? null : d; if(d.slice(0,7)!==calMonth) calMonth=d.slice(0,7); renderCal(); };
+$("#calDay").onclick=e=>{
+  if(e.target.closest("#calFiltrar")){ F.desde=calSel; F.hasta=calSel; $$("#dQuick button[data-q]").forEach(x=>x.classList.remove("on")); renderDash(); window.scrollTo({top:0,behavior:"smooth"}); return; }
+  if(e.target.closest("#calQuitar")){ calSel=null; renderCal(); return; }
+  const it=e.target.closest(".cal-item"); if(it) openAvance(it.dataset.fila);
+};
+$("#catTabs").onclick=e=>{ const b=e.target.closest("button[data-d]"); if(!b) return; catDim=b.dataset.d; renderDash(); };
 $("#btnConfig").onclick=()=>{ const f=$("#formConfig"); f.url.value=cfg.url; f.pin.value=cfg.pin; $("#dlgConfig").showModal(); };
 $("#dlgConfig").addEventListener("close",()=>{
   if($("#dlgConfig").returnValue!=="save") return;

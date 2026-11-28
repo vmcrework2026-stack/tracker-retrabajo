@@ -55,13 +55,20 @@ function sheet_() {
   return sh;
 }
 
-// Busca la fila de encabezados ("Orden de trabajo" en la columna A).
+// Busca la fila de encabezados ("Orden de trabajo" en la columna A), en cualquier fila de las primeras 300.
 function headerRow_(sh) {
-  const vals = sh.getRange(1, 1, 40, 1).getDisplayValues();
+  const n = Math.min(Math.max(sh.getLastRow(), 1), 300);
+  const vals = sh.getRange(1, 1, n, 1).getDisplayValues();
   for (let i = 0; i < vals.length; i++) {
-    if (String(vals[i][0]).trim().toLowerCase() === 'orden de trabajo') return i + 1;
+    if (norm_(vals[i][0]) === 'orden de trabajo') return i + 1;
   }
   throw new Error('No encontré el encabezado "Orden de trabajo" en la columna A');
+}
+
+// Minúsculas, sin acentos y sin espacios de más.
+function norm_(v) {
+  return String(v == null ? '' : v).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ').trim().toLowerCase();
 }
 
 /* ---------- lectura ---------- */
@@ -103,7 +110,7 @@ function readListas_(sh, hr) {
   const map = { 'marca': 'marcas', 'carrier': 'carriers', 'tipo de retrabajo': 'tipos', 'estatus manual': 'estatus' };
   const n = Math.max(sh.getLastRow() - hr, 1);
   heads.forEach((h, i) => {
-    const key = map[String(h).trim().toLowerCase()];
+    const key = map[norm_(h)];
     if (!key || out[key].length) return;
     sh.getRange(hr + 1, startCol + i, n, 1).getDisplayValues().forEach(v => {
       const s = String(v[0]).trim();

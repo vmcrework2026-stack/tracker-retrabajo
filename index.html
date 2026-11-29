@@ -358,6 +358,32 @@
   body.light #tip{background:var(--p5);border-color:var(--p5)}
   body.light dialog::backdrop{background:rgba(47,62,70,.5)}
   body.light .logo-img{filter:drop-shadow(0 3px 8px rgba(0,0,0,.25))}
+
+  /* ===== botón de menú y panel lateral desplegable ===== */
+  .menu-btn{position:relative;display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;border:1px solid rgba(202,210,197,.35);border-radius:12px;padding:8px 14px}
+  .menu-btn:hover{background:rgba(202,210,197,.12)}
+  .menu-btn .dot{position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#d9b452;border:2px solid var(--head)}
+  .menu-btn .dot.live{background:#84A98C}
+  .menu-btn .dot.err{background:#ef7d6b}
+  .drawer-bg{position:fixed;inset:0;background:rgba(10,15,18,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:70}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:320px;max-width:88vw;background:var(--card);border-left:1px solid var(--line);box-shadow:-12px 0 30px rgba(0,0,0,.35);
+    transform:translateX(105%);transition:transform .28s ease;z-index:71;display:flex;flex-direction:column;overflow:auto}
+  body.drawer-open .drawer{transform:none}
+  body.drawer-open .drawer-bg{opacity:1;pointer-events:auto}
+  .dr-head{display:flex;align-items:center;gap:12px;padding:18px 18px 16px;background:var(--head);color:#fff;border-bottom:3px solid var(--p3)}
+  .dr-head b{display:block;font-size:16px}
+  .dr-head span{font-size:12px;color:#CAD2C5}
+  .dr-logo{height:44px;width:auto}
+  .dr-close{margin-left:auto;width:34px;height:34px;padding:0;border-radius:50%;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:18px;line-height:1}
+  .dr-close:hover{background:rgba(255,255,255,.1)}
+  .dr-sec{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+  .dr-lbl{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .dr-btn{width:100%;display:flex;align-items:center;gap:10px;justify-content:flex-start;padding:11px 14px;color:var(--ink);border-color:var(--line)}
+  .dr-btn:hover{background:var(--soft)}
+  .dr-btn.on{color:#fff}
+  .drawer .badge{font-size:12px;padding:6px 12px;white-space:normal;line-height:1.4}
+  .drawer .theme-sw{color:var(--ink);border-color:var(--line);padding:6px 12px}
+  @media (max-width:600px){.menu-btn .menu-txt{display:none}}
 </style>
 </head>
 <body>
@@ -367,17 +393,51 @@
     <div><h1>Tracker de Retrabajo</h1><div class="sub">VMC Project Management · órdenes, avance de piezas y estatus</div></div>
   </div>
   <div class="hdr-actions">
-    <label class="theme-sw" title="Cambiar entre tema claro y oscuro">
+    <button class="menu-btn" id="btnMenu" aria-label="Abrir opciones" aria-controls="drawer" aria-expanded="false" title="Opciones">
+      <span class="dot" id="menuDot"></span>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="menu-txt">Opciones</span>
+    </button>
+  </div>
+</header>
+
+<!-- panel lateral desplegable de opciones -->
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Opciones">
+  <div class="dr-head">
+    <img src="assets/logo-vmc.png" alt="" class="dr-logo">
+    <div><b>Opciones</b><span>Tracker de Retrabajo</span></div>
+    <button class="dr-close" id="drawerClose" aria-label="Cerrar opciones">×</button>
+  </div>
+  <div class="dr-sec">
+    <div class="dr-lbl">Estado</div>
+    <span id="modo" class="badge demo">Modo demostración</span>
+  </div>
+  <div class="dr-sec">
+    <div class="dr-lbl">Tema</div>
+      <label class="theme-sw" title="Cambiar entre tema claro y oscuro">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
       <input type="checkbox" id="themeSw" aria-label="Tema claro"><span class="track"><span class="knob"></span></span>
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
     </label>
-    <span id="modo" class="badge demo">Modo demostración</span>
-    <button class="btn ghost on" id="btnCal" title="Mostrar u ocultar el calendario de progreso">Calendario</button>
-    <button class="btn ghost" id="btnRefresh" title="Volver a cargar los datos del Sheet">Actualizar</button>
-    <button class="btn ghost" id="btnConfig">Conexión</button>
   </div>
-</header>
+  <div class="dr-sec">
+    <div class="dr-lbl">Vista</div>
+    <button class="btn ghost on dr-btn" id="btnCal" title="Mostrar u ocultar el calendario de progreso">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Calendario de progreso</button>
+  </div>
+  <div class="dr-sec">
+    <div class="dr-lbl">Datos</div>
+    <button class="btn ghost dr-btn" id="btnRefresh" title="Volver a cargar los datos del Sheet">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Actualizar datos</button>
+    <button class="btn ghost dr-btn" id="btnConfig">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Conexión con el Sheet</button>
+  </div>
+</aside>
+
 
 <main>
   <nav class="tabs">
@@ -1572,6 +1632,21 @@ $("#oHead").onclick=e=>{ const th=e.target.closest("th[data-k]"); if(!th) return
 $("#oMas").onclick=()=>{ oLimit+=300; renderOrdenes(); };
 
 let rzT, lastW=innerWidth; addEventListener("resize",()=>{ clearTimeout(rzT); rzT=setTimeout(()=>{ if(Math.abs(innerWidth-lastW)>20){ lastW=innerWidth; renderDash(); renderC4(); } },200); });
+
+/* panel lateral de opciones */
+function setDrawer(open){
+  document.body.classList.toggle("drawer-open", open);
+  $("#drawer").setAttribute("aria-hidden", open ? "false" : "true");
+  $("#btnMenu").setAttribute("aria-expanded", open ? "true" : "false");
+  if(open) setTimeout(()=>$("#drawerClose").focus(), 50);
+}
+$("#btnMenu").onclick=()=>setDrawer(true);
+$("#drawerClose").onclick=()=>setDrawer(false);
+$("#drawerBg").onclick=()=>setDrawer(false);
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && document.body.classList.contains("drawer-open")) setDrawer(false); });
+// el punto del botón de menú refleja el estado de la conexión
+new MutationObserver(()=>{ const m=$("#modo"), t=m.textContent; $("#menuDot").className = "dot" + (/^Sin conexión/.test(t) ? " err" : m.classList.contains("live") ? " live" : ""); $("#btnMenu").title = "Opciones · " + t; })
+  .observe($("#modo"), {childList:true, characterData:true, subtree:true, attributes:true});
 $("#btnRefresh").onclick=load;
 $("#themeSw").addEventListener("change", e=>{ setTheme(e.target.checked ? "light" : "dark"); renderAll(); });
 $("#fab").onclick=()=>{ $$("nav.tabs button").find(b=>b.dataset.tab==="reg").click(); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>$("#formOrden").marca.focus(),300); };
@@ -1587,7 +1662,7 @@ $("#calDay").onclick=e=>{
   const it=e.target.closest(".cal-item"); if(it) openAvance(it.dataset.fila);
 };
 $("#catTabs").onclick=e=>{ const b=e.target.closest("button[data-d]"); if(!b) return; catDim=b.dataset.d; renderDash(); };
-$("#btnConfig").onclick=()=>{ const f=$("#formConfig"); f.url.value=cfg.url; f.pin.value=cfg.pin; $("#dlgConfig").showModal(); };
+$("#btnConfig").onclick=()=>{ setDrawer(false); const f=$("#formConfig"); f.url.value=cfg.url; f.pin.value=cfg.pin; $("#dlgConfig").showModal(); };
 $("#dlgConfig").addEventListener("close",()=>{
   if($("#dlgConfig").returnValue!=="save") return;
   const f=$("#formConfig"); cfg={url:f.url.value.trim(), pin:f.pin.value.trim()};

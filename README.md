@@ -4,7 +4,7 @@ Página web para el **TRACKER RW**: dashboard con gráficas que se filtran, regi
 
 ## Qué hace la página
 
-- **Dashboard (página principal):** tema oscuro con la paleta verde. Tarjetas con tendencia de 15 días (órdenes, piezas, retrabajadas, pendientes), barra de progreso y 3 gráficas:
+- **DASHBOARD (página principal):** tema oscuro con la paleta verde. Tarjetas con tendencia de 15 días (órdenes, piezas, retrabajadas, pendientes), barra de progreso y 3 gráficas:
   1. **Avance por día/semana** (retrabajadas vs pendientes). Clic en una barra filtra ese periodo.
   2. **Estatus de órdenes**, con indicador circular de avance. Clic en un estatus para filtrar.
   3. **Avance por categoría**, con pestañas Marca / Tipo / Modelo / Carrier / Cliente / Responsable. Clic en una barra para filtrar.
@@ -15,8 +15,8 @@ Página web para el **TRACKER RW**: dashboard con gráficas que se filtran, regi
 - **Menú Opciones** (arriba a la derecha): panel lateral con el estado de la conexión, el tema claro / oscuro, mostrar u ocultar el calendario, Actualizar datos y Conexión con el Sheet. El punto del botón es verde si está conectado, ámbar en modo demostración y rojo si falla la conexión.
 - **Tema claro / oscuro:** interruptor dentro del menú Opciones (luna / sol). La página recuerda el tema elegido en cada navegador.
 - **Botón flotante +** (abajo a la derecha): lleva directo a Registrar orden.
-- **Registrar orden:** captura una orden nueva en la primera fila libre de la tabla (la columna A puede venir prellenada). Calcula pendientes, % de avance y estatus mientras escribes.
-- **Órdenes:** todas las órdenes con búsqueda, filtro de marca/estatus y "Solo abiertas". Botón **Actualizar** al inicio de cada fila (o clic en cualquier fila de cualquier tabla) para cambiar cantidad, piezas retrabajadas (o sumar las hechas), estatus y observaciones.
+- **REGISTRAR ORDEN:** captura una orden nueva en la primera fila libre de la tabla (la columna A puede venir prellenada). Calcula pendientes, % de avance y estatus mientras escribes.
+- **ACTUALIZAR AVANCE:** todas las órdenes con búsqueda, filtro de marca/estatus y "Solo abiertas". Botón **Actualizar** al inicio de cada fila (o clic en cualquier fila de cualquier tabla) para cambiar cantidad, piezas retrabajadas (o sumar las hechas), estatus y observaciones.
 
 Sin conexión, la página abre en **modo demostración**: usa `datos-demo.js` si existe (una copia de los datos) o un ejemplo mínimo. En ese modo nada se guarda.
 

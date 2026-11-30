@@ -85,3 +85,16 @@ Estilo claro inspirado en paneles financieros modernos (**Opciones → Aparienci
 - Dock arriba al centro como pastillas de vidrio con ícono y nombre.
 - Gráficas propias: matriz de puntos para series por día, barras redondeadas con trama diagonal en la mayor, barras segmentadas para avances y líneas con punto final.
 - Tipografías Manrope (texto) y Outfit (títulos y cifras); logotipo VMC en tonos azules y blancos (`assets/logo-vmc-azul.png`).
+
+### Estilos Nothing y Nothing claro
+Inspirados en Nothing Phone: monocromo con acento rojo, tipografía de matriz de puntos (Doto) y monoespaciada (Space Mono), tarjetas numeradas 01, 02…, anillos de puntos, barras de puntos, gráficas de matriz de puntos y líneas punteadas con punto rojo al final. Están en **Opciones → Apariencia**.
+
+### Perfil de solo vista
+- **Seguro (recomendado):** en `apps-script/Code.gs` pon un `PIN_VISTA` distinto al `PIN`, guarda y publica una **Nueva versión**. Quien se conecte con el PIN de solo vista ve todos los datos, pero la página oculta registrar/actualizar/reporte de turno/metas y el servidor rechaza cualquier cambio.
+- **Rápido:** en Opciones → Perfil → **Modo solo vista**, o abre la página con `?vista=1` (`?vista=0` lo quita). Esto solo oculta la edición en ese navegador; para impedir cambios de verdad usa el PIN de solo vista.
+
+### Consulta: interruptor Por OT / Totales
+Junto al selector de orden. **Por OT** (encendido) muestra una orden a la vez; **Totales** (apagado) suma todas las órdenes que dejan pasar los filtros: piezas, avance, órdenes abiertas/terminadas/vencidas, marcas, tipos y modelos principales.
+
+### Mesas de trabajo: personas asignadas
+Cada tarjeta de mesa muestra las personas asignadas en el día y turno elegidos (con desglose por turno cuando hay más de uno).

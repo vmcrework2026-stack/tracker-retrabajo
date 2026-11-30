@@ -4,7 +4,9 @@
  * Cómo instalarlo (una sola vez):
  * 1. Abre el Google Sheet del TRACKER RW.
  * 2. Menú Extensiones > Apps Script. Borra lo que haya y pega este archivo completo.
- * 3. Cambia el PIN de abajo por uno tuyo y guarda.
+ * 3. Cambia el PIN de abajo por uno tuyo y guarda. Si quieres compartir el tracker
+ *    sin permiso de edición, pon también un PIN_VISTA distinto: con ese PIN la
+ *    página solo muestra los datos y el servidor rechaza cualquier cambio.
  * 4. Implementar > Nueva implementación > tipo "Aplicación web".
  *      Ejecutar como: Yo.   Quién tiene acceso: Cualquier persona.
  * 5. Autoriza los permisos y copia la URL que termina en /exec.
@@ -14,7 +16,8 @@
  * editar (lápiz) > Versión: "Nueva versión". Así la URL no cambia.
  */
 
-const PIN = 'CAMBIA-ESTE-PIN';
+const PIN = 'CAMBIA-ESTE-PIN';          // PIN de edición (registrar, actualizar, reportes, metas)
+const PIN_VISTA = '';                    // PIN de solo vista (déjalo vacío si no lo usas)
 const SHEET_ID = '155l4W3e9fQ7HxY9pmGF4uWUq0BffD-DyrDwXQ06AeOU';
 const SHEET_NAME = 'TRACKER';
 const ORDEN_DEFAULT = 'VMC-ASRE-F01-01';
@@ -31,10 +34,10 @@ const FORMULA_COLS = [C.pendientes, C.avance, C.estatus];
 
 function doGet(e) {
   return handle_(() => {
-    checkPin_(e.parameter.pin);
+    const rol = rolDe_(e.parameter.pin);
     const action = e.parameter.action || 'data';
-    if (action === 'data') return readAll_();
-    if (action === 'prod') return readProd_();
+    if (action === 'data') return Object.assign(readAll_(), { rol: rol });
+    if (action === 'prod') return Object.assign(readProd_(), { rol: rol });
     throw new Error('Acción no válida');
   });
 }
@@ -236,8 +239,18 @@ function handle_(fn) {
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
 
+// Escritura: solo el PIN de edición.
 function checkPin_(pin) {
-  if (String(pin || '') !== PIN) throw new Error('PIN incorrecto');
+  const p = String(pin || '');
+  if (p !== PIN) throw new Error(PIN_VISTA && p === PIN_VISTA ? 'Este PIN es de solo vista: no permite hacer cambios' : 'PIN incorrecto');
+}
+
+// Lectura: PIN de edición o de solo vista. Devuelve el rol para que la página se ajuste.
+function rolDe_(pin) {
+  const p = String(pin || '');
+  if (p === PIN) return 'editor';
+  if (PIN_VISTA && p === PIN_VISTA) return 'vista';
+  throw new Error('PIN incorrecto');
 }
 
 function str_(v) {

@@ -6,7 +6,7 @@
 <title>Tracker de Retrabajo · VMC</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500&family=Unbounded:wght@400;500;600&family=Sora:wght@300;400;500;600&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Doto:wght@500;700;900&family=Space+Mono:wght@400;700&family=Manrope:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500&family=Unbounded:wght@400;500;600&family=Sora:wght@300;400;500;600&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
 <style id="mainCss">
   :root{
     --p1:#CAD2C5; --p2:#84A98C; --p3:#52796F; --p4:#354F52; --p5:#2F3E46;
@@ -1232,29 +1232,29 @@
   body.nocturno .deco-wm{display:none}
   .logo-up .cap{font-size:12px;color:var(--muted);line-height:1.45;margin:6px 0 2px}
   /* tarjetas por marca: degradado de color con el logotipo difuminado */
-  body.nocturno .bcards, body.lumio .bcards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-  body.nocturno .bcard, body.lumio .bcard{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;padding:16px 18px 18px;min-height:250px;
+  body.nocturno .bcards, body.lumio .bcards, body.nothing .bcards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  body.nocturno .bcard, body.lumio .bcard, body.nothing .bcard{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;padding:16px 18px 18px;min-height:250px;
     background:linear-gradient(160deg, hsl(var(--bh) 55% 30% / .9) 0%, hsl(var(--bh) 45% 16% / .92) 45%, #0B1020 100%);
     border:1px solid hsl(var(--bh) 70% 70% / .18);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 36px rgba(0,0,0,.35)}
-  body.nocturno .bcard:hover, body.lumio .bcard:hover{transform:translateY(-3px);border-color:hsl(var(--bh) 80% 70% / .45)}
-  body.nocturno .bcard.sel, body.lumio .bcard.sel{border-color:#60A5FA;box-shadow:0 0 0 2px rgba(96,165,250,.45),0 0 28px rgba(59,130,246,.35)}
-  body.nocturno .bc-ghost, body.lumio .bc-ghost{display:block;position:absolute;right:-40px;top:40px;width:200px;height:150px;border-radius:28px;z-index:-1;transform:rotate(-14deg);
+  body.nocturno .bcard:hover, body.lumio .bcard:hover, body.nothing .bcard:hover{transform:translateY(-3px);border-color:hsl(var(--bh) 80% 70% / .45)}
+  body.nocturno .bcard.sel, body.lumio .bcard.sel, body.nothing .bcard.sel{border-color:#60A5FA;box-shadow:0 0 0 2px rgba(96,165,250,.45),0 0 28px rgba(59,130,246,.35)}
+  body.nocturno .bc-ghost, body.lumio .bc-ghost, body.nothing .bc-ghost{display:block;position:absolute;right:-40px;top:40px;width:200px;height:150px;border-radius:28px;z-index:-1;transform:rotate(-14deg);
     background:linear-gradient(150deg, rgba(255,255,255,.22), rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);filter:blur(1.5px);opacity:.75;display:grid;place-items:center;overflow:hidden}
-  body.nocturno .bc-ghost img, body.lumio .bc-ghost img{width:82%;height:70%;object-fit:contain;filter:blur(2px) drop-shadow(0 0 10px rgba(255,255,255,.35));opacity:.55}
-  body.nocturno .bc-ghost i, body.lumio .bc-ghost i{font-style:normal;font-weight:800;font-size:110px;color:rgba(255,255,255,.18);filter:blur(2px)}
-  body.nocturno .bc-ghost img + i, body.lumio .bc-ghost img + i{display:none}
-  body.nocturno .bc-head, body.lumio .bc-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-  body.nocturno .bc-ico, body.lumio .bc-ico{width:44px;height:44px;border-radius:14px;background:rgba(10,14,28,.55);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-  body.nocturno .bc-ico i, body.lumio .bc-ico i{font-size:18px;color:hsl(var(--bh) 90% 75%)}
-  body.nocturno .bc-name, body.lumio .bc-name{margin:0;font-size:16px}
-  body.nocturno .bc-sub, body.lumio .bc-sub{font-size:12px;color:rgba(230,237,247,.65)}
-  body.nocturno .bc-amt, body.lumio .bc-amt{display:block;margin:34px 0 10px}
-  body.nocturno .bc-amt span, body.lumio .bc-amt span{font-size:30px;font-weight:600;letter-spacing:-1px}
-  body.nocturno .bc-amt small, body.lumio .bc-amt small{font-size:12px;color:rgba(230,237,247,.65)}
-  body.nocturno #chCat .bc-top, body.lumio #chCat .bc-top{display:none}
+  body.nocturno .bc-ghost img, body.lumio .bc-ghost img, body.nothing .bc-ghost img{width:82%;height:70%;object-fit:contain;filter:blur(2px) drop-shadow(0 0 10px rgba(255,255,255,.35));opacity:.55}
+  body.nocturno .bc-ghost i, body.lumio .bc-ghost i, body.nothing .bc-ghost i{font-style:normal;font-weight:800;font-size:110px;color:rgba(255,255,255,.18);filter:blur(2px)}
+  body.nocturno .bc-ghost img + i, body.lumio .bc-ghost img + i, body.nothing .bc-ghost img + i{display:none}
+  body.nocturno .bc-head, body.lumio .bc-head, body.nothing .bc-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  body.nocturno .bc-ico, body.lumio .bc-ico, body.nothing .bc-ico{width:44px;height:44px;border-radius:14px;background:rgba(10,14,28,.55);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  body.nocturno .bc-ico i, body.lumio .bc-ico i, body.nothing .bc-ico i{font-size:18px;color:hsl(var(--bh) 90% 75%)}
+  body.nocturno .bc-name, body.lumio .bc-name, body.nothing .bc-name{margin:0;font-size:16px}
+  body.nocturno .bc-sub, body.lumio .bc-sub, body.nothing .bc-sub{font-size:12px;color:rgba(230,237,247,.65)}
+  body.nocturno .bc-amt, body.lumio .bc-amt, body.nothing .bc-amt{display:block;margin:34px 0 10px}
+  body.nocturno .bc-amt span, body.lumio .bc-amt span, body.nothing .bc-amt span{font-size:30px;font-weight:600;letter-spacing:-1px}
+  body.nocturno .bc-amt small, body.lumio .bc-amt small, body.nothing .bc-amt small{font-size:12px;color:rgba(230,237,247,.65)}
+  body.nocturno #chCat .bc-top, body.lumio #chCat .bc-top, body.nothing #chCat .bc-top{display:none}
   .bcard{--bh:205}
-  body.nocturno .bcard .kbar .kt, body.lumio .bcard .kbar .kt{background:rgba(255,255,255,.1)}
-  body.nocturno .bcard .kbar .kl, body.lumio .bcard .kbar .kl{color:rgba(230,237,247,.7)}
+  body.nocturno .bcard .kbar .kt, body.lumio .bcard .kbar .kt, body.nothing .bcard .kbar .kt{background:rgba(255,255,255,.1)}
+  body.nocturno .bcard .kbar .kl, body.lumio .bcard .kbar .kl, body.nothing .bcard .kbar .kl{color:rgba(230,237,247,.7)}
 
   /* ===== estilo Brisa: fondo azul difuminado, vidrio blanco, dock superior ===== */
   .sp-end{display:none}
@@ -1315,6 +1315,7 @@
   body.lumio .f input,body.lumio .f select,body.lumio .field input,body.lumio .field select,body.lumio .field textarea,body.lumio .rt-line input,body.lumio .rt-line select,body.lumio .met-in{background:rgba(255,255,255,.9);border:1px solid rgba(16,32,42,.1);border-radius:14px;color:var(--ink)}
   body.lumio .cal-stats div,body.lumio .ord-info div,body.lumio .showing,body.lumio .preview{background:rgba(255,255,255,.7);border:1px solid rgba(16,32,42,.06);border-radius:16px}
   body.lumio thead th{background:rgba(246,249,250,.95);color:var(--muted);font-weight:600}
+  body.nothing table:not(.heat) td{background:transparent!important;border-bottom:1px solid var(--line)}
   body.lumio table:not(.heat) td{background:transparent!important;border-bottom:1px solid rgba(16,32,42,.06)}
   body.lumio td.stick{background:#F7FAFB!important}
   body.lumio #tip{background:#10202A;border-color:#10202A;border-radius:10px}
@@ -1356,6 +1357,148 @@
   body.lumio #prMesas .bcard .kbar .kt,body.lumio #prWhCmp .bcard .kbar .kt{background:repeating-linear-gradient(90deg,#DCE7EC 0 6px,transparent 6px 9px)}
   body.lumio #prMesas .bcard .kbar .kf,body.lumio #prWhCmp .bcard .kbar .kf{background:#0F5468!important}
   body.lumio #prMesas .bcard:hover,body.lumio #prWhCmp .bcard:hover{border-color:rgba(15,84,104,.25)}
+
+  /* personas por mesa */
+  .bc-pp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;margin:3px 0 4px;color:var(--ink)}
+  .bc-pp em{font-style:normal;color:var(--muted)}
+  .pp-ic{display:inline-flex;gap:2px;align-items:center}
+  .pp-ic svg{width:13px;height:13px;fill:currentColor;opacity:.85}
+  .pp-ic small{font-size:11px;margin-left:2px}
+
+  /* interruptor Por OT / Totales en Consulta */
+  .lock-sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;align-self:flex-end;padding:6px 12px 6px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);user-select:none}
+  .lock-sw input{position:absolute;opacity:0;width:1px;height:1px}
+  .lock-sw .track{width:42px;height:23px;border-radius:999px;background:var(--track);position:relative;flex:none;transition:background .2s}
+  .lock-sw .knob{position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+  .lock-sw input:checked + .track{background:var(--p3,#52796F)}
+  .lock-sw input:checked + .track .knob{transform:translateX(19px)}
+  .lock-sw input:focus-visible + .track{outline:2px solid var(--p2,#84A98C);outline-offset:2px}
+  .lock-t{display:flex;flex-direction:column;line-height:1.15}
+  .lock-t b{font-size:13px}
+  .lock-t small{font-size:11px;color:var(--muted)}
+  #c4Orden:disabled{opacity:.45}
+  .c4-agr .eq-row.sel,.c4-agr .tl-item.sel{outline:none}
+
+  /* perfil de solo vista */
+  .sv-badge{display:none;vertical-align:middle;margin-left:8px;font-size:11px;font-weight:600;letter-spacing:.3px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3)}
+  body.light:not(.lumio) .sv-badge{background:var(--bg2);border-color:var(--line)}
+  body.solo-vista .sv-badge{display:inline-block}
+  .sv-sw{align-self:auto;width:100%;box-sizing:border-box}
+  body.solo-vista nav.tabs button[data-tab="reg"],body.solo-vista nav.tabs button[data-tab="ord"],body.solo-vista #fab,body.solo-vista #c4Upd,
+  body.solo-vista #prViews button[data-v="cap"],body.solo-vista #metGuardar,body.solo-vista #metUsar,body.solo-vista button.btn[data-fila],body.solo-vista #prGoCap{display:none!important}
+  body.solo-vista tr.click,body.solo-vista .cal-item,body.solo-vista .bd-ord{cursor:default}
+  body.solo-vista .met-in{pointer-events:none;opacity:.7}
+  body.solo-vista .fab.fab2{bottom:24px}
+  /* ===== estilo Nothing: monocromo, rojo, matriz de puntos ===== */
+  body.nothing{--ncard:#141414;--ncard2:#101010;--nink:#EDEDED;--nmut:#8C8C8C;--nline:rgba(255,255,255,.07);--ngh:#2A2A2A;--nred:#D71921;--ninv:#0A0A0A;
+    --ink:var(--nink);--muted:var(--nmut);--line:var(--nline);--track:var(--ngh);--radius:22px;
+    font-family:"Inter Tight",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+    background:radial-gradient(1100px 700px at -10% -15%, rgba(196,120,72,.28), transparent 65%) fixed,radial-gradient(800px 600px at 110% 110%, rgba(120,120,120,.10), transparent 70%) fixed,#0A0A0A}
+  body.nothing.nl{--ncard:#F6F6F4;--ncard2:#EFEFED;--nink:#141414;--nmut:#7A7A78;--nline:rgba(0,0,0,.07);--ngh:#D6D6D4;--ninv:#FFFFFF;
+    background:radial-gradient(900px 600px at 50% -20%, #FFFFFF, transparent 70%) fixed,#E7E7E5}
+  body.nothing header{background:transparent;border:0}
+  body.nothing h1{font-family:"Space Mono",monospace;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:17px}
+  body.nothing header .sub{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.5px;color:var(--nmut)}
+  body.nothing header .sub::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--nred);margin-right:8px;vertical-align:1px}
+  body.nothing .logo-img,body.nothing .dr-logo{filter:grayscale(1) contrast(1.1)}
+  body.nothing .hello h2,body.nothing .pr-top h2,body.nothing .c4-top h2{font-family:Doto,"Space Mono",monospace;font-weight:900;letter-spacing:1px;font-size:38px!important;text-transform:uppercase}
+  body.nothing .cap,body.nothing .lbl,body.nothing .g-s,body.nothing .note{font-family:"Space Mono",monospace;letter-spacing:.2px}
+  body.nothing .card,body.nothing .table-wrap,body.nothing .rt-b,body.nothing .calside,body.nothing .gk,body.nothing .kpi,body.nothing dialog,body.nothing .drawer,body.nothing .bcard{
+    background:linear-gradient(170deg,var(--ncard),var(--ncard2));border:1px solid var(--nline);border-radius:22px;color:var(--nink);
+    box-shadow:0 22px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
+  body.nothing.nl .card,body.nothing.nl .table-wrap,body.nothing.nl .rt-b,body.nothing.nl .calside,body.nothing.nl .gk,body.nothing.nl .kpi,body.nothing.nl dialog,body.nothing.nl .drawer,body.nothing.nl .bcard{
+    box-shadow:0 18px 36px rgba(0,0,0,.08),inset 0 1px 0 #fff}
+  /* títulos numerados 01, 02... */
+  body.nothing .panel{counter-reset:nc}
+  body.nothing .card .chart-head h3,body.nothing .card > h3{font-family:"Space Mono",monospace;font-weight:400;font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--nink)}
+  body.nothing .card .chart-head h3::before{counter-increment:nc;content:counter(nc,decimal-leading-zero);margin-right:10px;color:var(--nmut)}
+  body.nothing .deco-wm,body.nothing .deco-plus{display:none}
+  body.nothing .deco-ic{background:transparent;border:1px solid var(--nline);color:var(--nink);border-radius:50%}
+  /* indicadores */
+  body.nothing .gk .lbl{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.8}
+  body.nothing .gk .val,body.nothing .progress-top .big,body.nothing .big-pct .n,body.nothing .kpi .val,body.nothing .bc-amt span,body.nothing .gk .val *{font-family:Doto,"Space Mono",monospace!important;font-weight:900;letter-spacing:0}
+  body.nothing .gk .val{font-size:44px}
+  body.nothing .gk .ft{font-family:"Space Mono",monospace;font-size:11px;opacity:.75}
+  body.nothing .gk.g1{background:#EDEDED;color:#0A0A0A;border-color:transparent}
+  body.nothing.nl .gk.g1{background:#141414;color:#F2F2F2}
+  body.nothing .gk [id^="sp"] svg path:first-child,body.nothing .gk [id^="psp"] svg path:first-child{fill:transparent}
+  body.nothing .gk [id^="sp"] svg path:last-child,body.nothing .gk [id^="psp"] svg path:last-child{stroke:var(--nink);stroke-width:2.6;stroke-dasharray:.1 6;stroke-linecap:round}
+  body.nothing .gk.g1 [id^="sp"] svg path:last-child,body.nothing .gk.g1 [id^="psp"] svg path:last-child{stroke:#0A0A0A}
+  body.nothing.nl .gk.g1 [id^="sp"] svg path:last-child,body.nothing.nl .gk.g1 [id^="psp"] svg path:last-child{stroke:#F2F2F2}
+  body.nothing .gk [id^="sp"],body.nothing .gk [id^="psp"]{position:relative}
+  body.nothing .sp-end{display:block;position:absolute;width:11px;height:11px;border-radius:50%;background:var(--nred);transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(215,25,33,.2)}
+  body.nothing .big-pct .n{background:none;-webkit-text-fill-color:var(--nink)}
+  /* gráficas */
+  body.nothing svg text{font-family:"Space Mono",monospace}
+  body.nothing svg text.nd{font-family:Doto,"Space Mono",monospace;font-weight:900}
+  body.nothing .card svg path[fill="none"]{stroke-dasharray:.1 5.5;stroke-linecap:round;stroke-width:2.6}
+  body.nothing .card svg .grid line{stroke:var(--nline);stroke-dasharray:1 5}
+  body.nothing .trk-r{display:none}
+  body.nothing .bigbar{height:14px;box-shadow:none;overflow:visible;background:radial-gradient(circle,var(--ngh) 3.4px,transparent 4px) 0 50%/11px 14px repeat-x}
+  body.nothing .bigbar .fill{background:var(--nink)!important;box-shadow:none;border-radius:0;-webkit-mask:radial-gradient(circle,#000 3.4px,transparent 4px) 0 50%/11px 14px repeat-x;mask:radial-gradient(circle,#000 3.4px,transparent 4px) 0 50%/11px 14px repeat-x}
+  body.nothing .bigbar .lbl span{background:var(--nred);color:#fff;font-family:"Space Mono",monospace}
+  body.nothing .kbar .kt{height:9px;border-radius:0;background:radial-gradient(circle,var(--ngh) 2.6px,transparent 3px) 0 50%/8px 9px repeat-x}
+  body.nothing .kbar .kf{background:var(--nink)!important;border-radius:0;-webkit-mask:radial-gradient(circle,#000 2.6px,transparent 3px) 0 50%/8px 9px repeat-x;mask:radial-gradient(circle,#000 2.6px,transparent 3px) 0 50%/8px 9px repeat-x}
+  body.nothing .kbar .kk{display:none}
+  body.nothing .kbar .kl{font-family:"Space Mono",monospace;font-size:11px}
+  body.nothing .bar{background:radial-gradient(circle,var(--ngh) 2.6px,transparent 3px) 0 50%/8px 100% repeat-x;box-shadow:none}
+  body.nothing .bar span{background:var(--nink)!important;-webkit-mask:radial-gradient(circle,#000 2.6px,transparent 3px) 0 50%/8px 100% repeat-x;mask:radial-gradient(circle,#000 2.6px,transparent 3px) 0 50%/8px 100% repeat-x}
+  body.nothing .eq i{border-radius:50%!important;aspect-ratio:1}
+  body.nothing .eq i[style]{background:var(--nink)!important}
+  body.nothing .eq-row.sel .eq i[style]{background:var(--nred)!important}
+  body.nothing .heat td{font-family:"Space Mono",monospace}
+  body.nothing:not(.nl) .heat td[style*="color:#fff"]{color:#0A0A0A!important}
+  /* controles */
+  body.nothing .btn,body.nothing .quick button,body.nothing .seg,body.nothing .tabsmini,body.nothing .chip,body.nothing .pal,body.nothing .filt-btn,body.nothing .menu-btn{border-radius:999px;font-family:"Space Mono",monospace;letter-spacing:.3px}
+  body.nothing .btn:not(.light):not(.ghost),body.nothing .seg button.on,body.nothing .tabsmini button.on,body.nothing .quick button.on,body.nothing .btn.ghost.on,body.nothing .dr-btn.on,body.nothing .day.sel,body.nothing .pc-d.sel{
+    background:var(--nink);color:var(--ninv);border:0;box-shadow:none}
+  body.nothing .btn.light,body.nothing .btn.ghost,body.nothing .quick button,body.nothing .filt-btn,body.nothing .chip,body.nothing .pal,body.nothing .seg,body.nothing .tabsmini,body.nothing .menu-btn,body.nothing .lock-sw{
+    background:transparent;border:1px solid var(--nline);color:var(--nink);box-shadow:none}
+  body.nothing .fab{background:var(--nink);color:var(--ninv);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+  body.nothing .fab.fab2{background:var(--nred);color:#fff}
+  body.nothing .lock-sw input:checked + .track{background:var(--nred)}
+  body.nothing .f input,body.nothing .f select,body.nothing .field input,body.nothing .field select,body.nothing .field textarea,body.nothing .rt-line input,body.nothing .rt-line select,body.nothing .met-in{
+    background:transparent;border:1px solid var(--nline);border-radius:999px;color:var(--nink);font-family:"Space Mono",monospace;font-size:12.5px}
+  body.nothing .field textarea{border-radius:18px}
+  body.nothing label,body.nothing th{font-family:"Space Mono",monospace;letter-spacing:.6px}
+  body.nothing thead th{background:var(--ncard);color:var(--nmut);text-transform:uppercase;font-weight:400}
+  body.nothing td.stick{background:var(--ncard)!important}
+  body.nothing .pill{background:transparent!important;border:1px solid var(--nline);color:var(--nink)!important;font-family:"Space Mono",monospace;text-transform:uppercase;font-size:10.5px;letter-spacing:.6px}
+  body.nothing .pill::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+  body.nothing .pill.venc::before,body.nothing .pill.s-Pendiente::before,body.nothing .pill.s-Vencida::before{background:var(--nred)}
+  body.nothing .cal-stats div,body.nothing .ord-info div,body.nothing .showing,body.nothing .preview{background:transparent;border:1px solid var(--nline);border-radius:16px}
+  body.nothing .cal-stats b,body.nothing .ord-info b{font-family:"Space Mono",monospace}
+  body.nothing .months .cur{font-family:Doto,"Space Mono",monospace;font-weight:900}
+  body.nothing #tip{background:var(--nink);color:var(--ninv);border:0;border-radius:12px;font-family:"Space Mono",monospace}
+  body.nothing .warn-box{background:transparent;border:1px dashed var(--nred);color:var(--nink);border-radius:16px;font-family:"Space Mono",monospace;font-size:12px}
+  body.nothing .sv-badge{background:var(--nred);border:0;color:#fff;font-family:"Space Mono",monospace}
+  /* dock: píldora con botón activo relleno */
+  body.nothing nav.tabs.dock{background:var(--ncard);border:1px solid var(--nline);box-shadow:0 18px 36px rgba(0,0,0,.35)}
+  body.nothing nav.tabs.dock button{color:var(--nmut)}
+  body.nothing nav.tabs.dock button.active{background:var(--ngh);color:var(--nink);box-shadow:none}
+  body.nothing nav.tabs.dock button.active::after{content:"";position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--nred)}
+  body.nothing nav.tabs.dock button{position:relative}
+  body.nothing nav.tabs.dock button .lbl{background:var(--nink)!important;color:var(--ninv);font-family:"Space Mono",monospace}
+  /* tarjetas por marca y mesas */
+  body.nothing .bcard{--bh:0}
+  body.nothing .bc-ico{background:transparent;border:1px solid var(--nline);border-radius:50%}
+  body.nothing .bc-ico i{color:var(--nink);font-family:Doto,monospace;font-weight:900}
+  body.nothing .bc-ghost{background:radial-gradient(circle,rgba(255,255,255,.10) 1.3px,transparent 1.8px) 0 0/7px 7px;border:1px dashed var(--nline);opacity:.9}
+  body.nothing .bc-ghost img{filter:blur(1.5px);opacity:.38}
+  body.nothing.nl .bc-ghost{background:radial-gradient(circle,rgba(0,0,0,.10) 1.3px,transparent 1.8px) 0 0/7px 7px}
+  body.nothing.nl .bc-ghost img,body.nothing.nl .bc-ico img{filter:invert(1) blur(0)}
+  body.nothing.nl .bc-ghost img{filter:invert(1) blur(1.5px)}
+  body.nothing .bc-sub,body.nothing .bc-amt small{color:var(--nmut);font-family:"Space Mono",monospace}
+  body.nothing .bc-name{font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:1px;font-size:14px}
+  body.nothing .bcard:hover{border-color:var(--nmut)}
+  body.nothing .bcard.sel{border-color:var(--nred);box-shadow:0 0 0 1px var(--nred)}
+  body.nothing .bc-pp{font-family:"Space Mono",monospace;font-size:11.5px}
+  body.nothing .pp-ic svg{fill:var(--nink)}
+  body.nothing.nl header,body.nothing.nl header h1{color:var(--nink)}
+  body.nothing.nl .menu-btn{color:var(--nink)}
+  body.nothing.nl .calside{background:linear-gradient(170deg,#161616,#0E0E0E);color:#F2F2F2;border-color:transparent;--nink:#F2F2F2;--nmut:#8C8C8C;--nline:rgba(255,255,255,.08);--ngh:#2A2A2A;--ninv:#0A0A0A}
+  body.nothing .bcard .kbar .kt{background:radial-gradient(circle,var(--ngh) 2.6px,transparent 3px) 0 50%/8px 9px repeat-x}
+  body.nothing .bcard .kbar .kf{background:var(--nink)!important}
 </style>
 </head>
 <body>
@@ -1363,7 +1506,7 @@
 <header>
   <div class="brand">
     <a href="#" class="logo-link" id="logoHome" title="Ir al inicio" aria-label="Ir al inicio"><img class="logo-img" src="assets/logo-vmc.png" alt="VMC Project Management"></a>
-    <div><h1>Tracker de Retrabajo</h1><div class="sub">VMC Project Management · órdenes, avance de piezas y estatus</div></div>
+    <div><h1>Tracker de Retrabajo <span class="sv-badge" title="Solo puedes consultar: registrar y actualizar están desactivados">Solo vista</span></h1><div class="sub">VMC Project Management · órdenes, avance de piezas y estatus</div></div>
   </div>
   <div class="hdr-actions">
     <button class="menu-btn" id="btnMenu" aria-label="Abrir opciones" aria-controls="drawer" aria-expanded="false" title="Opciones">
@@ -1396,7 +1539,7 @@
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
     </label>
     <div class="dr-lbl" style="margin-top:6px">Estilo de interfaz</div>
-    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button><button type="button" data-st="celeste">Celeste</button><button type="button" data-st="glow-ocaso">Halo Ocaso</button><button type="button" data-st="glow-obsidiana">Halo Obsidiana</button><button type="button" data-st="glow-azur">Halo Azur</button><button type="button" data-st="glow-brasa">Halo Brasa</button><button type="button" data-st="nocturno">Nocturno</button><button type="button" data-st="lumio">Brisa</button></span>
+    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button><button type="button" data-st="celeste">Celeste</button><button type="button" data-st="glow-ocaso">Halo Ocaso</button><button type="button" data-st="glow-obsidiana">Halo Obsidiana</button><button type="button" data-st="glow-azur">Halo Azur</button><button type="button" data-st="glow-brasa">Halo Brasa</button><button type="button" data-st="nocturno">Nocturno</button><button type="button" data-st="lumio">Brisa</button><button type="button" data-st="nothing">Nothing</button><button type="button" data-st="nothingl">Nothing claro</button></span>
     <div class="mono-colors" id="monoColors"><label>Color principal <input type="color" id="monoA"></label><label>Color secundario <input type="color" id="monoS"></label><button type="button" class="btn light sm" id="monoReset">Restablecer</button></div>
     <div class="cap sty-note" id="styleNote"></div>
     <details class="logo-up" id="logoUp"><summary>Logotipos de marcas (tarjetas por marca)</summary>
@@ -1413,6 +1556,12 @@
     </div>
     </div>
   </details>
+  <div class="dr-sec">
+    <div class="dr-lbl">Perfil</div>
+    <label class="lock-sw sv-sw" title="Oculta registrar, actualizar avance, reporte de turno y guardar metas">
+      <input type="checkbox" id="vistaSw"><span class="track"><span class="knob"></span></span>
+      <span class="lock-t"><b>Modo solo vista</b><small id="vistaNote">para consultar sin editar</small></span></label>
+  </div>
   <div class="dr-sec">
     <div class="dr-lbl">Vista</div>
     <button class="btn ghost on dr-btn" id="btnCal" title="Mostrar u ocultar el calendario de progreso">
@@ -1584,6 +1733,9 @@
     </div>
     <div class="card" style="margin-bottom:14px;padding:12px 16px">
       <div class="filters" style="margin:0;align-items:center">
+        <label class="lock-sw" id="c4LockLbl" title="Encendido: ves una OT a la vez. Apagado: ves la suma de todas las órdenes que dejan pasar los filtros.">
+          <input type="checkbox" id="c4Lock" checked><span class="track"><span class="knob"></span></span>
+          <span class="lock-t"><b id="c4LockT">Por OT</b><small id="c4LockS">viendo una orden</small></span></label>
         <div class="f grow" style="min-width:280px"><label>Orden de retrabajo</label><select id="c4Orden"></select></div>
         <div style="display:flex;gap:6px;align-self:flex-end">
           <button class="btn light sm" id="c4Prev" title="Orden anterior">◀ Anterior</button>
@@ -1812,6 +1964,7 @@
   <form class="db" method="dialog" id="formConfig">
     <div class="field" style="margin-bottom:12px"><label>URL de la aplicación web (termina en /exec)</label><input name="url" placeholder="https://script.google.com/macros/s/.../exec"></div>
     <div class="field"><label>PIN</label><input name="pin" type="password"></div>
+    <p class="cap" style="font-size:12px;color:var(--muted)">Con el PIN de edición puedes registrar y actualizar. Con el PIN de solo vista (si el Apps Script lo tiene) la página solo muestra los datos.</p>
     <p class="cap" style="font-size:12px;color:var(--muted)">Se guarda solo en este navegador. Déjalo vacío y guarda para volver al modo demostración.</p>
     <div class="actions"><button class="btn" value="save">Guardar y conectar</button><button class="btn light" value="cancel" formnovalidate>Cancelar</button></div>
   </form>
@@ -1873,6 +2026,12 @@ const PALETAS = {
     "#D7E6DC":"#FFE1D6","#2C5246":"#D9301F","#E3EEDF":"#ECEDF3","#3D6B4B":"#5A5F78","#F8FAF7":"#EBECF2","#E8F0E6":"#F2E6E3","#E6EBE4":"#DEE0E8",
     "rgba(132,169,140":"rgba(255,106,61","rgba(202,210,197":"rgba(255,179,107","rgba(217,180,82":"rgba(169,174,192","rgba(47,62,70":"rgba(35,38,57",
     "rgba(82,121,111":"rgba(255,61,61","rgba(53,79,82":"rgba(42,46,69","rgba(28,38,43":"rgba(31,34,53","rgba(10,15,18":"rgba(14,15,26","rgba(220,110,95":"rgba(255,46,85"
+  },
+  nothingD: {
+    "#2F3E46":"#0B0B0B","#354F52":"#1B1B1B","#52796F":"#E6E6E6","#84A98C":"#BDBDBD","#CAD2C5":"#F2F2F2","#D9B452":"#D71921","#A77D22":"#9E1016","#F0D78C":"#FF6B6B","#E9C96F":"#E8454B","#F6E7B8":"#FFD6D6","#735700":"#5A0A0D","#A9CDB1":"#CFCFCF","#A9D6B5":"#CFCFCF","#6F9A7B":"#8C8C8C","#A7C3A5":"#A6A6A6","#7D9BB3":"#8A8A8A","#9AA8B1":"#8A8A8A","#9FBFA6":"#B0B0B0","#EF7D6B":"#D71921","#B84A3A":"#9E1016","#14201C":"#0A0A0A","#1C262B":"#0E0E0E","#222E34":"#101010","#27353B":"#151515","#2D3D44":"#1A1A1A","#36474E":"#242424","#2F4047":"#171717","#34464D":"#202020","#1F2A2F":"#0C0C0C","#2A393F":"#161616","#33474E":"#1F1F1F","#26363C":"#141414","#1F2D32":"#0E0E0E","#2B4044":"#181818","#263A3E":"#151515","#0F1619":"#050505","#E7EDE5":"#F2F2F2","#9FB0AA":"#8F8F8F","#D3DDD0":"#DADADA","#BCC6CD":"#A8A8A8","#DFE5DC":"#E4E4E2","#EEF1EC":"#EFEFED","#F6F8F4":"#F7F7F5","#DBE2D8":"#DDDDDB","#EEF2EC":"#EFEFED","#E3E9E1":"#E5E5E3","#F2F5F0":"#F3F3F1","#22302F":"#161616","#5D6E6A":"#6B6B6B","#D7E6DC":"#E2E2E0","#2C5246":"#1A1A1A","#E3EEDF":"#E8E8E6","#3D6B4B":"#2A2A2A","#F8FAF7":"#F9F9F8","#E8F0E6":"#ECECEA","#E6EBE4":"#E8E8E6","rgba(132,169,140":"rgba(190,190,190","rgba(202,210,197":"rgba(230,230,230","rgba(217,180,82":"rgba(215,25,33","rgba(47,62,70":"rgba(20,20,20","rgba(82,121,111":"rgba(200,200,200","rgba(53,79,82":"rgba(40,40,40","rgba(28,38,43":"rgba(14,14,14","rgba(10,15,18":"rgba(0,0,0","rgba(220,110,95":"rgba(215,25,33"
+  },
+  nothingL: {
+    "#2F3E46":"#111111","#354F52":"#2A2A2A","#52796F":"#1A1A1A","#84A98C":"#6E6E6E","#CAD2C5":"#CFCFCD","#D9B452":"#D71921","#A77D22":"#9E1016","#F0D78C":"#FF6B6B","#E9C96F":"#E8454B","#F6E7B8":"#FFD6D6","#735700":"#5A0A0D","#A9CDB1":"#9A9A9A","#A9D6B5":"#9A9A9A","#6F9A7B":"#4A4A4A","#A7C3A5":"#8A8A8A","#7D9BB3":"#8A8A8A","#9AA8B1":"#8A8A8A","#9FBFA6":"#A0A0A0","#EF7D6B":"#D71921","#B84A3A":"#9E1016","#14201C":"#0A0A0A","#1C262B":"#0E0E0E","#222E34":"#101010","#27353B":"#151515","#2D3D44":"#1A1A1A","#36474E":"#242424","#2F4047":"#171717","#34464D":"#202020","#1F2A2F":"#0C0C0C","#2A393F":"#161616","#33474E":"#1F1F1F","#26363C":"#141414","#1F2D32":"#0E0E0E","#2B4044":"#181818","#263A3E":"#151515","#0F1619":"#050505","#E7EDE5":"#FFFFFF","#9FB0AA":"#B5B5B3","#D3DDD0":"#E6E6E4","#BCC6CD":"#C9C9C7","#DFE5DC":"#E4E4E2","#EEF1EC":"#EFEFED","#F6F8F4":"#F7F7F5","#DBE2D8":"#DDDDDB","#EEF2EC":"#EFEFED","#E3E9E1":"#E5E5E3","#F2F5F0":"#F3F3F1","#22302F":"#161616","#5D6E6A":"#6B6B6B","#D7E6DC":"#E2E2E0","#2C5246":"#1A1A1A","#E3EEDF":"#E8E8E6","#3D6B4B":"#2A2A2A","#F8FAF7":"#F9F9F8","#E8F0E6":"#ECECEA","#E6EBE4":"#E8E8E6","rgba(132,169,140":"rgba(110,110,110","rgba(202,210,197":"rgba(207,207,205","rgba(217,180,82":"rgba(215,25,33","rgba(47,62,70":"rgba(20,20,20","rgba(82,121,111":"rgba(26,26,26","rgba(53,79,82":"rgba(42,42,42","rgba(28,38,43":"rgba(14,14,14","rgba(10,15,18":"rgba(0,0,0","rgba(220,110,95":"rgba(215,25,33"
   },
   lumio: {
     "#2F3E46":"#0B3A4A","#354F52":"#145466","#52796F":"#0F5468","#84A98C":"#3E8BA3","#CAD2C5":"#C9DEE6",
@@ -2107,7 +2266,21 @@ $$(".lg-stack,.lg-stack2").forEach(el=>el.innerHTML=`<span><i style="background:
 /* ================= conexión ================= */
 let cfg = { url: store.get("trw_url") || DEFAULT_URL, pin: store.get("trw_pin") || "" };
 const live = () => !!(cfg.url && cfg.pin);
+/* ================= perfil: edición o solo vista ================= */
+let ROL = "editor";
+const soloVista = () => document.body.classList.contains("solo-vista");
+const vistaPref = () => { try{ return localStorage.getItem("trw_vista")==="1"; }catch(e){ return false; } };
+function aplicarVista(){
+  const forzado = ROL==="vista", on = forzado || vistaPref();
+  document.body.classList.toggle("solo-vista", on);
+  const sw=$("#vistaSw"); if(sw){ sw.checked=on; sw.disabled=forzado; }
+  const nt=$("#vistaNote"); if(nt) nt.textContent = forzado ? "tu PIN es de solo vista" : on ? "registrar y actualizar ocultos" : "para consultar sin editar";
+  if(on){ const act=$$("nav.tabs button").find(b=>b.classList.contains("active")); if(act && ["reg","ord"].includes(act.dataset.tab)){ const d=$$("nav.tabs button").find(b=>b.dataset.tab==="dash"); if(d) d.click(); }
+    if(typeof prView!=="undefined" && prView==="cap"){ prView="ind"; if(typeof renderProd==="function") renderProd(); }
+    const dlg=$("#dlgAvance"); if(dlg && dlg.open) dlg.close(); }
+}
 async function api(method, action, payload){
+  if(method==="POST" && soloVista()) throw new Error("Modo solo vista: no se pueden hacer cambios.");
   let r;
   try{
     if(method==="POST") r = await fetch(cfg.url,{method:"POST",body:JSON.stringify({pin:cfg.pin,action,...payload})});
@@ -2116,6 +2289,7 @@ async function api(method, action, payload){
   let j;
   try{ j = await r.json(); }catch(e){ throw new Error("El Apps Script no respondió con datos. Revisa que la implementación tenga acceso para \"Cualquier persona\"."); }
   if(!j.ok) throw new Error(j.error || "Error del servidor");
+  if(j.rol && j.rol!==ROL){ ROL=j.rol; aplicarVista(); }
   return j;
 }
 
@@ -2227,9 +2401,11 @@ function hbar(el, rows, o){
       <rect x="${labelW}" y="${by}" width="${bw}" height="${bh}" class="trk-r" rx="4"/>`;
     let valTxt; const lm=LM();
     if(lm){ const n=Math.max(4,Math.floor((bw+3)/9)), sh=Math.min(bh,16), sy=by+(bh-sh)/2;
-      const parts = mode==="stack" ? [[r.ret/max,isSel?"#0B3A4A":"#0F5468"],[r.pen/max,"#8DB8C6"]] : mode==="pct" ? [[r.pz?r.ret/r.pz:0,isSel?"#0B3A4A":"#0F5468"]] : [[r.v/max,isSel?"#0B3A4A":"#0F5468"]];
+      const dc=DOTC(), cs=isSel?dc.sel:dc.seg;
+      const parts = mode==="stack" ? [[r.ret/max,cs],[r.pen/max,dc.segPen]] : mode==="pct" ? [[r.pz?r.ret/r.pz:0,cs]] : [[r.v/max,cs]];
       let acc=0; const cuts=parts.map(([f,c])=>{ acc+=f; return [Math.round(acc*n),c]; });
-      for(let i=0;i<n;i++){ const c=(cuts.find(([k])=>i<k)||[0,"#DCE7EC"])[1]; s+=`<rect x="${labelW+i*9}" y="${sy}" width="6" height="${sh}" rx="3" fill="${c}"/>`; } }
+      for(let i=0;i<n;i++){ const c=(cuts.find(([k])=>i<k)||[0,dc.segGhost])[1];
+        s+= dc.dots ? `<circle cx="${labelW+i*9+3}" cy="${by+bh/2}" r="3.1" fill="${c}"/>` : `<rect x="${labelW+i*9}" y="${sy}" width="6" height="${sh}" rx="3" fill="${c}"/>`; } }
     if(mode==="stack"){
       const wr = r.ret/max*bw, wp = r.pen/max*bw;
       if(!lm && wp>0){ s += `<path d="${roundedRight(labelW, by, wr+wp, bh, 4)}" fill="${C_PEN}"/>`; }
@@ -2268,7 +2444,7 @@ function vbar(el, rows, o){
   rows.forEach((r,i)=>{ if(i%every) return; const x=L+cw*i+cw/2, lbl=r.label||r.k;
     s += o.rotate ? `<text transform="translate(${x},${H-B+12}) rotate(-35)" text-anchor="end">${esc(lbl.length>14?lbl.slice(0,13)+"…":lbl)}</text>` : `<text x="${x}" y="${H-B+16}" text-anchor="middle">${esc(lbl)}</text>`; });
   s += `</g>`;
-  const lm=LM(), tot=r=>mode==="stack"?r.ret+r.pen:r.v, dense=rows.length>12, imax=rows.reduce((m,r,i)=>tot(r)>tot(rows[m])?i:m,0);
+  const lm=LM(), tot=r=>mode==="stack"?r.ret+r.pen:r.v, dense=rows.length>12||NT(), dc=DOTC(), imax=rows.reduce((m,r,i)=>tot(r)>tot(rows[m])?i:m,0);
   rows.forEach((r,i)=>{
     const x=L+cw*i+(cw-bw)/2;
     const isSel = o.sel && r.k===o.sel, faded = o.sel && !isSel;
@@ -2278,7 +2454,7 @@ function vbar(el, rows, o){
         const nT=Math.round(tot(r)/max*lv), nR=mode==="stack"?Math.round(r.ret/max*lv):nT;
         for(let c=0;c<cols;c++){ const cx=x+bw/2+(c-(cols-1)/2)*d;
           for(let j=0;j<lv;j++){ const cy=H-B-d/2-j*d, top=j===nT-1, on=j<nT;
-            s+=`<circle cx="${cx}" cy="${cy}" r="${top?rr*1.3:rr}" fill="${!on?"#E2EBEF":top?"#0B3A4A":(j<nR?(isSel?"#0B3A4A":"#2C7189"):"#9CC6D4")}"/>`; } } }
+            s+=`<circle cx="${cx}" cy="${cy}" r="${top?rr*1.3:rr}" fill="${!on?dc.ghost:top?dc.top:(j<nR?(isSel?dc.sel:dc.on):dc.pen)}"/>`; } } }
       else { const h=ph*tot(r)/max, w=Math.min(bw,64), xx=x+(bw-w)/2, hi=isSel||(!o.sel&&i===imax);
         if(h>0) s+=`<path d="${roundedTop(xx, H-B-h, w, h, 10)}" fill="${hi?"url(#lmHatch)":(i%2?"#E3ECF0":"#CFE2E9")}"/>`;
         if(hi&&h>0){ const t=short(tot(r)), tw=t.length*7+20; s+=`<rect x="${xx+w/2-tw/2}" y="${H-B-h-30}" width="${tw}" height="22" rx="7" fill="#10202A"/><text x="${xx+w/2}" y="${H-B-h-15}" text-anchor="middle" font-size="11.5" fill="#fff">${t}</text><circle cx="${xx+w/2}" cy="${H-B-h}" r="4.5" fill="#10202A" stroke="#fff" stroke-width="2"/>`; } }
@@ -2308,6 +2484,8 @@ function vbar(el, rows, o){
 // Dona de avance (retrabajadas vs pendientes).
 function donut(ret, pz, size){
   const p = pz ? Math.min(ret/pz,1) : 0, R=52, C=2*Math.PI*R;
+  if(NT()) return `<svg viewBox="0 0 130 130" style="width:${size||120}px;flex:none" role="img" aria-label="Avance">${dotRing(65,65,54,p,48,2.6)}
+      <text x="65" y="68" text-anchor="middle" font-size="24" class="svgt nd">${fmtP(p)}</text><text x="65" y="86" text-anchor="middle" font-size="9" class="svgm">AVANCE</text></svg>`;
   return `<svg viewBox="0 0 130 130" style="width:${size||120}px;flex:none" role="img" aria-label="Avance">
       <circle cx="65" cy="65" r="${R}" fill="none" stroke="var(--track)" stroke-width="12"/>
       ${p>0?`<circle cx="65" cy="65" r="${R}" fill="none" stroke="${C_RET}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 65 65)"/>`:""}
@@ -2448,7 +2626,19 @@ let dSort = {k:"fecha",dir:-1}, dLimit = 100, lastFiltered = [], catDim = "marca
 const CAT_LABEL = {marca:"marca",tipo:"tipo de retrabajo",modelo:"modelo",carrier:"carrier",cliente:"cliente destino",responsable:"responsable"};
 
 // Mini gráfica de línea (sparkline) para las tarjetas de arriba.
-const LM = () => document.body.classList.contains("lumio");
+const NT = () => document.body.classList.contains("nothing");
+const LM = () => document.body.classList.contains("lumio") || NT();
+// colores de las gráficas de puntos/segmentos (Brisa y Nothing)
+function DOTC(){
+  if(!NT()) return {on:"#2C7189", sel:"#0B3A4A", top:"#0B3A4A", ghost:"#E2EBEF", pen:"#9CC6D4", seg:"#0F5468", segGhost:"#DCE7EC", segPen:"#8DB8C6", dots:false};
+  const lt=document.body.classList.contains("nl");
+  return lt ? {on:"#1A1A1A", sel:"#000", top:"#D71921", ghost:"#D4D4D2", pen:"#9A9A9A", seg:"#1A1A1A", segGhost:"#D6D6D4", segPen:"#D71921", dots:true}
+            : {on:"#E8E8E8", sel:"#fff", top:"#D71921", ghost:"#262626", pen:"#6E6E6E", seg:"#E8E8E8", segGhost:"#2A2A2A", segPen:"#D71921", dots:true};
+}
+// anillo de puntos estilo Nothing (cx,cy,R, avance, número de puntos, radio del punto)
+function dotRing(cx,cy,R,p,n,r){ const c=DOTC(), k=Math.round(Math.max(0,Math.min(1,p))*n); let s="";
+  for(let i=0;i<n;i++){ const a=(i/n)*2*Math.PI-Math.PI/2, last=i===k-1; s+=`<circle cx="${(cx+R*Math.cos(a)).toFixed(2)}" cy="${(cy+R*Math.sin(a)).toFixed(2)}" r="${last?r*1.35:r}" fill="${i<k?(last&&p<1?c.top:c.on):c.ghost}"/>`; }
+  return s; }
 function sparkline(vals){
   if(!vals.length || !vals.some(v=>v>0)) return `<svg viewBox="0 0 200 46" preserveAspectRatio="none"></svg>`;
   const W=200,H=46,max=Math.max(...vals)||1, n=vals.length;
@@ -2536,6 +2726,7 @@ function statusChart(el, arr){
 /* ===== avance por marca en tarjetas (anillo + barras) ===== */
 function bRing(p){
   const R=38, C=2*Math.PI*R, v=Math.max(0,Math.min(1,p)), col = v>=1 ? C_RET : C_PEN;
+  if(NT()) return `<svg viewBox="0 0 92 92" aria-hidden="true">${dotRing(46,46,38,v,36,2.4)}<text x="46" y="51" text-anchor="middle" font-size="15" class="svgt nd">${v<1 ? (Math.floor(v*1000)/10).toLocaleString("es-MX")+"%" : "100%"}</text></svg>`;
   return `<svg viewBox="0 0 92 92" aria-hidden="true">
     <circle cx="46" cy="46" r="${R}" fill="none" stroke="var(--track)" stroke-width="13"/>
     ${v>0?`<circle cx="46" cy="46" r="${R}" fill="none" stroke="${col}" stroke-width="13" stroke-dasharray="${C*v} ${C}" transform="rotate(-90 46 46)"/>`:""}
@@ -2705,6 +2896,10 @@ function segGauge(p, center, sub, stops, size){
   const N=36, R=54, r=40, cx=70, cy=70, gap=3.2;
   const filled = Math.round(Math.max(0,Math.min(1,p))*N);
   let s = `<svg viewBox="0 0 140 140" ${size?`style="width:${size}px;height:${size}px"`:""} role="img" aria-label="${esc(center)}">`;
+  if(NT()){ s += dotRing(70,70,56,p,60,2.3) + dotRing(70,70,46,p,48,1.6);
+    s += `<text x="70" y="${sub?73:78}" text-anchor="middle" font-size="${String(center).length>6?17:22}" class="svgt nd">${esc(center)}</text>`;
+    if(sub) s += `<text x="70" y="90" text-anchor="middle" font-size="9" class="svgm">${esc(String(sub).toUpperCase())}</text>`;
+    return s + `</svg>`; }
   for(let i=0;i<N;i++){
     const a0=(i/N)*360-90+gap/2, a1=((i+1)/N)*360-90-gap/2, rad=d=>d*Math.PI/180;
     const p1=[cx+R*Math.cos(rad(a0)),cy+R*Math.sin(rad(a0))], p2=[cx+R*Math.cos(rad(a1)),cy+R*Math.sin(rad(a1))];
@@ -2719,6 +2914,7 @@ function segGauge(p, center, sub, stops, size){
 // Anillo continuo con degradado (línea de tiempo).
 function ringSmall(p, stops){
   const R=26, C=2*Math.PI*R, v=Math.max(0,Math.min(1,p)), id="g"+Math.random().toString(36).slice(2,8);
+  if(NT()) return `<svg viewBox="0 0 66 66" aria-hidden="true">${dotRing(33,33,27,v,24,1.9)}<text x="33" y="37" text-anchor="middle" font-size="11" class="svgt">${Math.round(v*100)}%</text></svg>`;
   return `<svg viewBox="0 0 66 66" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="${stops[0]}"/><stop offset="1" stop-color="${stops[stops.length-1]}"/></linearGradient></defs>
     <circle cx="33" cy="33" r="${R}" fill="none" stroke="${EMPTY}" stroke-width="6"/>
     ${v>0?`<circle cx="33" cy="33" r="${R}" fill="none" stroke="url(#${id})" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*v} ${C}" transform="rotate(-90 33 33)"/>`:""}
@@ -2754,6 +2950,17 @@ function areaChart(el, rows){
   bindTips(el);
 }
 
+let c4Lock = (()=>{ try{ return localStorage.getItem("trw_c4lock")!=="0"; }catch(e){ return true; } })();
+function setC4Lock(on){ c4Lock=!!on; try{ localStorage.setItem("trw_c4lock", c4Lock?"1":"0"); }catch(e){} }
+// Suma de todas las órdenes filtradas, con la misma forma que una orden para reutilizar los medidores
+function c4Agregado(rows){
+  const uno = k => { const v=[...new Set(rows.map(o=>o[k]).filter(Boolean))]; return v.length===1 ? v[0] : v.length ? `${v.length} ${k==="marca"?"marcas":k==="modelo"?"modelos":k==="tipo"?"tipos":"valores"}` : ""; };
+  const cant=sum(rows,o=>o.cantidad), ret=sum(rows,o=>o.retrabajadas), fechas=rows.map(o=>o.fecha).filter(Boolean).sort();
+  const abiertas=rows.filter(o=>o.abierta).length, term=rows.filter(o=>o.estatusCalc==="Terminado").length, venc=rows.filter(o=>o.vencida).length;
+  return { _agr:true, n:rows.length, abiertas, term, venc, marca:uno("marca"), modelo:uno("modelo"), tipo:uno("tipo"), color:"",
+    fecha:fechas[0]||"", fechaFin:fechas[fechas.length-1]||"", cantidad:cant, retrabajadas:ret, pendientes:Math.max(cant-ret,0), avance:cant?ret/cant:0,
+    estatusCalc: term===rows.length ? "Terminado" : "En proceso", vencida: venc>0 };
+}
 function renderC4(){
   if(!$("#p-c4").classList.contains("active")) { c4Dirty = true; return; }
   c4Dirty = false;
@@ -2768,7 +2975,7 @@ function renderC4(){
   const idx = rows.findIndex(o=>String(o.fila)===String(c4Sel));
   $("#c4Prev").disabled = idx<=0; $("#c4Next").disabled = idx<0 || idx>=rows.length-1;
   const pz=sum(rows,o=>o.cantidad), ret=sum(rows,o=>o.retrabajadas);
-  $("#c4Showing").innerHTML = `Filtro: ${(G.desde||G.hasta)?`<b>${G.desde?fmtDL(G.desde):"inicio"}</b> a <b>${G.hasta?fmtDL(G.hasta):"hoy"}</b>`:"<b>Todas las fechas</b>"} · Marca <b>${esc(G.marca||"Todas")}</b> · Tipo <b>${esc(G.tipo||"Todos")}</b> · Modelo <b>${esc(G.modelo||"Todos")}</b> · Estatus <b>${esc(G.est||"Todos")}</b> &nbsp;|&nbsp; <b>${fmtN(rows.length)}</b> órdenes · ${fmtN(ret)} de ${fmtN(pz)} piezas (${fmtP(pz?ret/pz:0)})${idx>=0?` &nbsp;|&nbsp; viendo la orden <b>${idx+1}</b> de ${rows.length}`:""}`;
+  $("#c4Showing").innerHTML = `Filtro: ${(G.desde||G.hasta)?`<b>${G.desde?fmtDL(G.desde):"inicio"}</b> a <b>${G.hasta?fmtDL(G.hasta):"hoy"}</b>`:"<b>Todas las fechas</b>"} · Marca <b>${esc(G.marca||"Todas")}</b> · Tipo <b>${esc(G.tipo||"Todos")}</b> · Modelo <b>${esc(G.modelo||"Todos")}</b> · Estatus <b>${esc(G.est||"Todos")}</b> &nbsp;|&nbsp; <b>${fmtN(rows.length)}</b> órdenes · ${fmtN(ret)} de ${fmtN(pz)} piezas (${fmtP(pz?ret/pz:0)})${idx>=0?` &nbsp;|&nbsp; ${c4Lock?`viendo la orden <b>${idx+1}</b> de ${rows.length}`:`viendo los <b>totales</b> de ${rows.length} órdenes`}`:""}`;
   const c4c = [];
   if(G.desde||G.hasta) c4c.push({k:"fecha", t:`Fechas: ${G.desde?fmtD(G.desde):"inicio"} – ${G.hasta?fmtD(G.hasta):"hoy"}`});
   if(G.marca) c4c.push({k:"marca",t:`Marca: ${G.marca}`}); if(G.tipo) c4c.push({k:"tipo",t:`Tipo: ${G.tipo}`});
@@ -2782,25 +2989,41 @@ function renderC4(){
   $("#c4Empty").style.display = rows.length ? "none" : "block";
   $("#c4Body").style.display = rows.length ? "" : "none";
   if(!rows.length) return;
-  const o = rows[idx];
+  const agr = !c4Lock;
+  const o = agr ? c4Agregado(rows) : rows[idx];
+  $("#c4Lock").checked = c4Lock; $("#c4LockLbl").classList.toggle("off", agr);
+  $("#c4LockT").textContent = agr ? "Totales" : "Por OT";
+  $("#c4LockS").textContent = agr ? `suma de ${fmtN(rows.length)} órdenes` : "viendo una orden";
+  $("#c4Orden").disabled = agr; if(agr) $("#c4Orden").insertAdjacentHTML("afterbegin", `<option selected>Todas las órdenes del filtro (${fmtN(rows.length)})</option>`); if(agr){ $("#c4Prev").disabled = true; $("#c4Next").disabled = true; }
+  $("#c4Body").classList.toggle("c4-agr", agr);
+  const h3Of = el => el.closest(".card").querySelector(".chart-head h3");
+  h3Of($("#c4OrdTitle")).textContent = agr ? "Piezas del filtro" : "Piezas de la orden";
+  h3Of($("#c4Info")).textContent = agr ? "Resumen del filtro" : "Datos de la orden";
+  $("#c4Upd").style.display = agr ? "none" : "";
 
-  // 1. Medidores segmentados de la orden
-  $("#c4OrdTitle").textContent = `${o.marca} · ${o.modelo}${o.color?" · "+o.color:""} · ${fmtD(o.fecha)}`;
+  // 1. Medidores segmentados de la orden (o de todas las filtradas)
+  $("#c4OrdTitle").textContent = agr ? `${fmtN(o.n)} órdenes · ${fmtD(o.fecha)} a ${fmtD(o.fechaFin)}` : `${o.marca} · ${o.modelo}${o.color?" · "+o.color:""} · ${fmtD(o.fecha)}`;
   const pp = o.cantidad ? o.pendientes/o.cantidad : 0;
   $("#c4Gauges").innerHTML = `
-    <div>${segGauge(1, fmtN(o.cantidad), "piezas", GRAD)}<div class="g-l" style="color:${HL}">Cantidad</div><div class="g-s">total de la orden</div></div>
+    <div>${segGauge(1, fmtN(o.cantidad), "piezas", GRAD)}<div class="g-l" style="color:${HL}">Cantidad</div><div class="g-s">${agr?"total del filtro":"total de la orden"}</div></div>
     <div>${segGauge(o.avance, fmtN(o.retrabajadas), fmtP(o.avance), GRAD)}<div class="g-l" style="color:#84A98C">Retrabajadas</div><div class="g-s">piezas listas</div></div>
     <div>${segGauge(pp, fmtN(o.pendientes), fmtP(pp), GRAD_PEN)}<div class="g-l" style="color:#d9b452">Pendientes</div><div class="g-s">por retrabajar</div></div>`;
 
   // 2. Porcentaje grande
   const venceTxt = o.compromiso ? (()=>{ const d=daysBetween(todayISO(), o.compromiso); return o.estatusCalc==="Terminado" ? "Terminada" : d<0 ? `<b style="color:var(--bad)">Vencida hace ${-d} día(s)</b>` : d===0 ? "<b>Vence hoy</b>" : `Vence en <b>${d}</b> día(s)`; })() : "Sin fecha compromiso";
-  $("#c4Big").innerHTML = `<div class="k">Avance de la orden</div><div class="n">${fmtP(o.avance)}</div>
+  if(agr) $("#c4Big").innerHTML = `<div class="k">Avance del filtro</div><div class="n">${fmtP(o.avance)}</div>
+    <div>${pill(o.estatusCalc,o.vencida)}</div>
+    <div class="d">Órdenes <b>${fmtN(o.n)}</b> · abiertas <b>${fmtN(o.abiertas)}</b><br>Terminadas <b>${fmtN(o.term)}</b> · vencidas <b>${fmtN(o.venc)}</b><br>Del <b>${fmtDL(o.fecha)||"—"}</b> al <b>${fmtDL(o.fechaFin)||"—"}</b></div>`;
+  else $("#c4Big").innerHTML = `<div class="k">Avance de la orden</div><div class="n">${fmtP(o.avance)}</div>
     <div>${pill(o.estatusCalc,o.vencida)}</div>
     <div class="d">Fecha de orden <b>${fmtDL(o.fecha)||"—"}</b><br>Compromiso <b>${fmtDL(o.compromiso)||"—"}</b><br>${venceTxt}</div>`;
 
   // 3. Barras de seguimiento con degradado
   let lines = `<div class="gl"><div class="top"><span style="color:#84A98C">Piezas retrabajadas</span><span>${fmtN(o.retrabajadas)} / ${fmtN(o.cantidad)}</span></div>${gradBar(o.avance, GRAD)}</div>`;
-  if(o.fecha && o.compromiso){
+  if(agr){
+    lines += `<div class="gl"><div class="top"><span style="color:#d9b452">Órdenes terminadas</span><span>${fmtN(o.term)} / ${fmtN(o.n)}</span></div>${gradBar(o.n?o.term/o.n:0, GRAD_PEN)}
+      <div class="note">${o.venc?`${fmtN(o.venc)} orden(es) vencida(s) con los filtros actuales.`:"Ninguna orden vencida con los filtros actuales."}</div></div>`;
+  }else if(o.fecha && o.compromiso){
     const plazo = Math.max(daysBetween(o.fecha,o.compromiso),1), pasado = Math.max(daysBetween(o.fecha,todayISO()),0);
     const pt = plazo ? Math.min(pasado/plazo,1) : 1;
     lines += `<div class="gl"><div class="top"><span style="color:#d9b452">Tiempo usado del plazo</span><span>${fmtN(Math.min(pasado,plazo))} de ${fmtN(plazo)} día(s)</span></div>${gradBar(pt, GRAD_PEN)}
@@ -2808,8 +3031,8 @@ function renderC4(){
   }else{
     lines += `<div class="gl"><div class="top"><span style="color:#d9b452">Tiempo usado del plazo</span><span>—</span></div>${gradBar(0, GRAD_PEN)}<div class="note">Captura la fecha compromiso en el Sheet para medirlo.</div></div>`;
   }
-  const rk = rows.filter(x=>x.marca===o.marca), rkp=sum(rk,x=>x.cantidad), rkr=sum(rk,x=>x.retrabajadas);
-  lines += `<div class="gl"><div class="top"><span style="color:${HL}">Avance de ${esc(o.marca)} en el filtro</span><span>${fmtP(rkp?rkr/rkp:0)}</span></div>${gradBar(rkp?rkr/rkp:0, ["#354F52","#84A98C",HL])}<div class="note">${fmtN(rk.length)} órdenes de la misma marca con los filtros actuales.</div></div>`;
+  const rk = agr ? rows : rows.filter(x=>x.marca===o.marca), rkp=sum(rk,x=>x.cantidad), rkr=sum(rk,x=>x.retrabajadas);
+  lines += `<div class="gl"><div class="top"><span style="color:${HL}">${agr?"Órdenes al 100 %":`Avance de ${esc(o.marca)} en el filtro`}</span><span>${fmtP(rkp?rkr/rkp:0)}</span></div>${gradBar(agr?(o.n?rows.filter(x=>x.avance>=1).length/o.n:0):(rkp?rkr/rkp:0), ["#354F52","#84A98C",HL])}<div class="note">${agr?`${fmtN(rows.filter(x=>x.avance>=1).length)} de ${fmtN(o.n)} órdenes con todas sus piezas retrabajadas.`:`${fmtN(rk.length)} órdenes de la misma marca con los filtros actuales.`}</div></div>`;
   $("#c4Lines").innerHTML = lines;
 
   // 4. Área por día (órdenes filtradas)
@@ -2818,7 +3041,7 @@ function renderC4(){
   areaChart($("#c4Area"), tr.rows);
 
   // 5. Ecualizador: avance de cada orden (la elegida primero, luego las abiertas)
-  const eqRows = [o, ...rows.filter(x=>x!==o).sort((a,b)=>(b.abierta-a.abierta) || (a.avance-b.avance) || (b.cantidad-a.cantidad))].slice(0,9);
+  const eqRows = agr ? rows.slice().sort((a,b)=>(b.abierta-a.abierta) || (a.avance-b.avance) || (b.cantidad-a.cantidad)).slice(0,9) : [o, ...rows.filter(x=>x!==o).sort((a,b)=>(b.abierta-a.abierta) || (a.avance-b.avance) || (b.cantidad-a.cantidad))].slice(0,9);
   $("#c4Eq").innerHTML = eqRows.map(x=>{ const f=Math.round(x.avance*20);
     return `<div class="eq-row ${x===o?"sel":""}" data-fila="${esc(x.fila)}" data-tip="${esc(`<b>${x.marca} · ${x.modelo}</b><br>${fmtD(x.fecha)} · ${fmtN(x.retrabajadas)} de ${fmtN(x.cantidad)} piezas<br>${x.estatusCalc}`)}">
       <div class="nm">${esc(x.modelo)}<small>${esc(x.marca)} · ${fmtD(x.fecha)}</small></div>
@@ -2835,8 +3058,12 @@ function renderC4(){
   const selEl = $("#c4Tl .tl-item.sel"); if(selEl){ const box=$("#c4Tl"); box.scrollLeft = selEl.offsetLeft - box.clientWidth/2 + selEl.clientWidth/2; }
 
   // 7. Datos de la orden
-  $("#c4Evid").style.display = o.estatusCalc==="Terminado" ? "" : "none";
+  $("#c4Evid").style.display = !agr && o.estatusCalc==="Terminado" ? "" : "none";
   const cell = (k,v,cls) => `<div class="${cls||""}"><span>${k}</span><b>${esc(v||"—")}</b></div>`;
+  if(agr){ const top = k => { const m={}; rows.forEach(x=>{ if(x[k]) m[x[k]]=(m[x[k]]||0)+(+x.cantidad||0); }); return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([n,v])=>`${n} (${short(v)})`).join(" · "); };
+    $("#c4Info").innerHTML = cell("Órdenes",fmtN(o.n)) + cell("Abiertas / terminadas",`${fmtN(o.abiertas)} / ${fmtN(o.term)}`) + cell("Piezas",`${fmtN(o.retrabajadas)} de ${fmtN(o.cantidad)}`) + cell("Pendientes",fmtN(o.pendientes))
+      + cell("Marcas",top("marca")) + cell("Tipos de retrabajo",top("tipo")) + cell("Modelos con más piezas",top("modelo"),"w2") + cell("Clientes destino",top("cliente"),"w2");
+    return; }
   $("#c4Info").innerHTML = cell("Orden de trabajo",o.orden) + cell("Marca / modelo",`${o.marca} · ${o.modelo}`) + cell("Color",o.color) + cell("UPC",o.upc)
     + cell("Carrier",o.carrier) + cell("Tipo de retrabajo",o.tipo) + cell("Responsable",o.responsable) + cell("Cliente destino",o.cliente)
     + cell("Factura(s)",o.facturas,"w2") + cell("Observaciones",o.observaciones,"w2");
@@ -2905,10 +3132,10 @@ function prodLines(){
   PRODS.jornadas.forEach(j=>{
     const rs = byId[j.id+"#"+j.bloque] || [];
     const tot = sum(rs, r=>r.piezas);
-    if(!rs.length){ out.push({fecha:j.fecha,turno:j.turno,bloque:j.bloque,wh:j.wh,actividad:"Sin registro",tipo:"",marca:"",modelo:"",piezas:0,hh:j.hh,costo:j.costo,hc:j.headcount,id:j.id}); return; }
+    if(!rs.length){ out.push({fecha:j.fecha,turno:j.turno,bloque:j.bloque,wh:j.wh,actividad:"Sin registro",tipo:"",marca:"",modelo:"",piezas:0,hh:j.hh,costo:j.costo,hc:j.headcount,hcJ:j.headcount,id:j.id}); return; }
     rs.forEach(r=>{
       const share = tot ? r.piezas/tot : 1/rs.length;
-      out.push({fecha:r.fecha||j.fecha,turno:j.turno,bloque:j.bloque,wh:r.wh||j.wh,actividad:r.actividad||"Retrabajo",tipo:r.tipo||"",marca:r.marca||"",modelo:r.modelo||"",color:r.color||"",fila:r.fila,desc:r.desc||"",piezas:r.piezas,hh:j.hh*share,costo:j.costo*share,hc:j.headcount*share,id:j.id});
+      out.push({fecha:r.fecha||j.fecha,turno:j.turno,bloque:j.bloque,wh:r.wh||j.wh,actividad:r.actividad||"Retrabajo",tipo:r.tipo||"",marca:r.marca||"",modelo:r.modelo||"",color:r.color||"",fila:r.fila,desc:r.desc||"",piezas:r.piezas,hh:j.hh*share,costo:j.costo*share,hc:j.headcount*share,hcJ:j.headcount,id:j.id});
     });
   });
   return out;
@@ -2929,6 +3156,7 @@ function renderProd(){
   const w = $("#prWarn");
   const msg = prodError || (prodDemo ? "Modo demostración: estos indicadores usan datos de ejemplo armados con tus órdenes. Al conectar el Sheet se muestran tus reportes reales." : "");
   w.style.display = msg ? "block" : "none"; w.textContent = msg;
+  if(soloVista() && prView==="cap") prView="ind";
   $$("#prViews button").forEach(b=>b.classList.toggle("on", b.dataset.v===prView));
   $("#prInd").style.display = prView==="ind" ? "" : "none";
   $("#prCap").style.display = prView==="cap" ? "" : "none";
@@ -3042,11 +3270,16 @@ function renderProdInd(){
 
   // 3. mesas
   const mesasLs = ls;
-  $("#prMesas").innerHTML = `<div class="bcards">${MESAS.map(m=>{ const g=mesasLs.filter(l=>l.bloque===m), x=agg(g);
+  // personas asignadas: cada turno de la mesa se cuenta una vez (un turno puede tener varias órdenes)
+  const personasDe = g => { const porT={}, vistos=new Set(); g.forEach(l=>{ if(vistos.has(l.id)) return; vistos.add(l.id); porT[l.turno]=(porT[l.turno]||0)+(+l.hcJ||0); });
+    const tot=Object.values(porT).reduce((a,b)=>a+b,0), ts=Object.keys(porT);
+    return { tot, txt: ts.length>1 ? ts.map(t=>`${esc(t)} ${fmtN(porT[t])}`).join(" · ") : "" }; };
+  const personIc = n => `<span class="pp-ic">${Array.from({length:Math.min(n,12)},()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg>`).join("")}${n>12?`<small>+${n-12}</small>`:""}</span>`;
+  $("#prMesas").innerHTML = `<div class="bcards">${MESAS.map(m=>{ const g=mesasLs.filter(l=>l.bloque===m), x=agg(g), pp=personasDe(g);
     const ring = x.efic!=null ? x.efic : null;
     return `<div class="bcard" style="cursor:default" data-k="${m}">
       <div class="bc-top">${ring!=null?bRing(Math.min(ring,1)).replace(/>[\d.,]+%<\/text>/, `>${Math.round(ring*100)}%</text>`):`<svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" fill="none" stroke="var(--track)" stroke-width="13"/><text x="46" y="44" text-anchor="middle" font-size="17" font-weight="800" class="svgt">${x.phh.toFixed(1)}</text><text x="46" y="60" text-anchor="middle" font-size="10" class="svgm">pz/HH</text></svg>`}
-      <div><div class="bc-name">${m}</div><div class="bc-txt"><b>${fmtN(x.pz)}</b> piezas · <b>${fmtN(x.turnos)}</b> turnos<br><b>${x.phh.toFixed(1)}</b> piezas por hora-hombre<br>Costo por pieza <b>${fmtM(x.cpp,2)}</b></div></div></div>
+      <div><div class="bc-name">${m}</div><div class="bc-pp" title="Personas asignadas a la mesa">${personIc(pp.tot)}<span><b>${fmtN(pp.tot)}</b> ${pp.tot===1?"persona asignada":"personas asignadas"}${pp.txt?` <em>(${pp.txt})</em>`:""}</span></div><div class="bc-txt"><b>${fmtN(x.pz)}</b> piezas · <b>${fmtN(x.turnos)}</b> turnos<br><b>${x.phh.toFixed(1)}</b> piezas por hora-hombre<br>Costo por pieza <b>${fmtM(x.cpp,2)}</b></div></div></div>
       ${kbar("Horas-hombre en retrabajo", x.hhAll?x.hh/x.hhAll:0, `${fmtN(x.hh)} HH`, C_RET)}
       ${kbar("Participación en las piezas", a.pz?x.pz/sum(mesasLs.filter(isRw),l=>l.piezas):0, fmtP(sum(mesasLs.filter(isRw),l=>l.piezas)?x.pz/sum(mesasLs.filter(isRw),l=>l.piezas):0), "#52796F")}
     </div>`; }).join("")}</div>`;
@@ -3528,6 +3761,7 @@ function renderOrdenes(){
 let editing = null;
 const fa = $("#formAvance");
 function openAvance(fila){
+  if(soloVista()) return;
   editing = state.ordenes.find(o=>String(o.fila)===String(fila));
   if(!editing) return;
   const o=editing;
@@ -3597,6 +3831,7 @@ function renderAll(){
 
 /* ================= eventos ================= */
 $$("nav.tabs button").forEach(b=>b.onclick=()=>{
+  if(soloVista() && ["reg","ord"].includes(b.dataset.tab)) return;
   $$("nav.tabs button").forEach(x=>x.classList.toggle("active",x===b));
   $$(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+b.dataset.tab));
   if(b.dataset.tab==="dash") renderDash();
@@ -3649,10 +3884,11 @@ $$("#c4Quick button").forEach(b=>b.onclick=()=>{ $$("#c4Quick button").forEach(x
 $("#c4Limpiar").onclick=()=>{ G={desde:"",hasta:"",marca:"",tipo:"",modelo:"",est:"",q:""}; c4Sel=null; $$("#c4Quick button").forEach(x=>x.classList.toggle("on",x.dataset.q==="todo")); renderC4(); };
 $("#c4Sheet").onclick=()=>{ applySheetC4(false); renderC4(); };
 $("#c4Orden").onchange=e=>{ c4Sel=e.target.value; renderC4(); };
+$("#c4Lock").onchange=e=>{ setC4Lock(e.target.checked); renderC4(); };
 const c4Step = n => { const opts=[...$("#c4Orden").options]; const i=opts.findIndex(op=>op.value===String(c4Sel)); const j=i+n; if(j>=0&&j<opts.length){ c4Sel=opts[j].value; renderC4(); } };
 $("#c4Prev").onclick=()=>c4Step(-1); $("#c4Next").onclick=()=>c4Step(1);
-$("#c4Eq").onclick=e=>{ const r=e.target.closest(".eq-row"); if(r){ hideTip(); c4Sel=r.dataset.fila; renderC4(); } };
-$("#c4Tl").onclick=e=>{ const r=e.target.closest(".tl-item"); if(r){ hideTip(); c4Sel=r.dataset.fila; renderC4(); } };
+$("#c4Eq").onclick=e=>{ const r=e.target.closest(".eq-row"); if(r){ hideTip(); c4Sel=r.dataset.fila; setC4Lock(true); renderC4(); } };
+$("#c4Tl").onclick=e=>{ const r=e.target.closest(".tl-item"); if(r){ hideTip(); c4Sel=r.dataset.fila; setC4Lock(true); renderC4(); } };
 $("#c4Upd").onclick=()=>{ if(c4Sel!=null) openAvance(c4Sel); };
 
 const fo = $("#formOrden");
@@ -3720,13 +3956,15 @@ $("#btnRefresh").onclick=load;
 
 
 function drTemaSum(){ const st=$("#styleSeg button.on"), pal=$("#palList .pal.on b"); const el=$("#drTemaSum"); if(!el) return;
-  const fijo = ["aurora","frost","neo","vision","grafito","mono","celeste","glow","nocturno","lumio"].some(c=>document.body.classList.contains(c));
+  const fijo = ["aurora","frost","neo","vision","grafito","mono","celeste","glow","nocturno","lumio","nothing"].some(c=>document.body.classList.contains(c));
   el.textContent = `${document.body.classList.contains("light")?"Claro":"Oscuro"} · ${st?st.textContent:""}${fijo?"":" · "+(pal?pal.textContent.replace(" ✓",""):"")}`; }
 const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su propia paleta rojo-naranja; funciona en modo claro y oscuro"}, aurora:{pal:"blanco", theme:"dark", nota:"Cristal blanco usa solo blancos y modo oscuro"}, frost:{pal:"frost", theme:"light", nota:"Esmerilado azul usa su propia paleta azul y modo claro"},
   vcrema:{pal:"vcrema", theme:"dark", nota:"Vision crema usa vidrio humo con acento crema"}, vnaranja:{pal:"vnaranja", theme:"dark", nota:"Vision naranja usa vidrio oscuro con acento naranja"}, vazul:{pal:"vazul", theme:"dark", nota:"Vision azul usa vidrio gris con acento azul"},
   grafito:{pal:"grafito", theme:"dark", nota:"Grafito usa carbón mate con acento rojo-naranja"},
   celeste:{pal:"celeste", theme:"dark", nota:"Celeste usa gris carbón con acento azul cielo"},
   "glow-ocaso":{pal:"glow-ocaso", theme:"dark", nota:"Halo Ocaso: tarjetas con halo bronce y pizarra"}, "glow-obsidiana":{pal:"glow-obsidiana", theme:"dark", nota:"Halo Obsidiana: halo azul pizarra y alabastro"},
+  nothing:{pal:"nothingD", theme:"dark", nota:"Nothing: monocromo con rojo, matriz de puntos y tipografía de puntos"},
+  nothingl:{pal:"nothingL", theme:"light", nota:"Nothing claro: gris claro, negro y rojo con gráficas de puntos"},
   lumio:{pal:"lumio", theme:"light", nota:"Brisa: fondo azul difuminado, vidrio blanco y gráficas de puntos y segmentos"},
   nocturno:{pal:"nocturno", theme:"dark", nota:"Nocturno: azul eléctrico con brillos y tarjetas de marca con su logotipo difuminado"},
   "glow-azur":{pal:"glow-azur", theme:"dark", nota:"Halo Azur: halo azul oscuro y azul claro"}, "glow-brasa":{pal:"glow-brasa", theme:"dark", nota:"Halo Brasa: halo rojo y naranja"},
@@ -3734,9 +3972,11 @@ const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su pro
 const VISION = ["vcrema","vnaranja","vazul"];
 const GLOW = ["glow-ocaso","glow-obsidiana","glow-azur","glow-brasa"];
 function setEstilo(st){
-  st = ["glass","aurora","frost","neo","grafito","mono","celeste","nocturno","lumio",...VISION,...GLOW].includes(st) ? st : "std";
-  const prevFijo = ["aurora","frost","neo","grafito","mono","celeste","nocturno","lumio",...VISION,...GLOW].some(c=>document.body.classList.contains(c));
-  document.body.classList.toggle("glass", !["std","neo","grafito","mono","celeste","nocturno","lumio",...GLOW].includes(st));
+  st = ["glass","aurora","frost","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl",...VISION,...GLOW].includes(st) ? st : "std";
+  const prevFijo = ["aurora","frost","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl",...VISION,...GLOW].some(c=>document.body.classList.contains(c));
+  document.body.classList.toggle("glass", !["std","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl",...GLOW].includes(st));
+  document.body.classList.toggle("nothing", st==="nothing"||st==="nothingl");
+  document.body.classList.toggle("nl", st==="nothingl");
   document.body.classList.toggle("nocturno", st==="nocturno");
   document.body.classList.toggle("lumio", st==="lumio");
   $$(".logo-img,.dr-logo").forEach(i=>{ const src = st==="lumio" ? "assets/logo-vmc-azul.png" : "assets/logo-vmc.png"; if(!i.src.endsWith(src)) i.src = src; });
@@ -3756,7 +3996,7 @@ function setEstilo(st){
   const savedTheme = (()=>{ try{ return localStorage.getItem("trw_theme")||"dark"; }catch(e){ return "dark"; } })();
   const fijo = ESTILOS_FIJOS[st];
   if(fijo){ setPaleta(fijo.pal, false); setTheme(fijo.theme || savedTheme, false); }
-  else if(prevFijo || ["blanco","frost","neo","grafito","mono","celeste","nocturno","lumio",...VISION,...GLOW].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
+  else if(prevFijo || ["blanco","frost","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl",...VISION,...GLOW,"nothingD","nothingL"].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
   $("#palList").classList.toggle("locked", !!fijo);
   $("#themeSw").disabled = !!(fijo && fijo.theme);
   drTemaSum();
@@ -3822,6 +4062,8 @@ $("#decoSw").addEventListener("change", e=>setDeco(e.target.checked));
 $("#styleSeg").onclick=e=>{ const b=e.target.closest("button[data-st]"); if(!b) return; setEstilo(b.dataset.st); renderAll(); renderProd(); };
 $("#palList").onclick=e=>{ const b=e.target.closest(".pal"); if(!b || $("#palList").classList.contains("locked")) return; setPaleta(b.dataset.pal); renderAll(); renderProd(); drTemaSum(); };
 $("#themeSw").addEventListener("change", e=>{ setTheme(e.target.checked ? "light" : "dark"); renderAll(); renderProd(); drTemaSum(); });
+$("#vistaSw").onchange=e=>{ try{ localStorage.setItem("trw_vista", e.target.checked?"1":"0"); }catch(_){} aplicarVista(); renderDash(); renderC4(); };
+(()=>{ const q=new URLSearchParams(location.search).get("vista"); if(q!==null){ try{ localStorage.setItem("trw_vista", q==="0"?"0":"1"); }catch(e){} } aplicarVista(); })();
 $("#fab").onclick=()=>{ $$("nav.tabs button").find(b=>b.dataset.tab==="reg").click(); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>$("#formOrden").marca.focus(),300); };
 function setCal(open){ document.body.classList.toggle("cal-closed", !open); $("#btnCal").classList.toggle("on", open); store.set("trw_cal", open?"1":"0"); if(open && !$("#p-dash").classList.contains("active")) $$("nav.tabs button")[0].click(); renderDash(); }
 $("#btnCal").onclick=()=>setCal(document.body.classList.contains("cal-closed"));

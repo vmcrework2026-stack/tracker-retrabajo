@@ -294,8 +294,8 @@ const PROD = {
   metas: { name: 'PROD_METAS', head: ['Tipo de retrabajo','Meta piezas por hora-hombre','Nota'] }
 };
 const TURNOS_BASE = [
-  ['1RO', '06:00', '14:00', 8, '', ''],
-  ['2DO', '13:00', '21:00', 8, '', ''],
+  ['1RO', '06:00', '14:00', 8, 400, ''],
+  ['2DO', '13:00', '21:00', 8, 350, ''],
   ['3ER', '21:00', '06:00', 9, '', 'Horario por confirmar'],
   ['MIXTO', '09:30', '18:30', 9, '', '']
 ];

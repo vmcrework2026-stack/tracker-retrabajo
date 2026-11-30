@@ -827,6 +827,7 @@
           <div class="field"><label>Capturó</label><input id="rtCapturo" list="dlResp"></div>
         </div>
         <label class="chk"><input type="checkbox" id="rtSumar" checked> Sumar estas piezas al avance de las órdenes en el TRACKER (si lo desmarcas, la productividad se guarda sola y el avance se captura aparte)</label>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn light sm" id="rtCopiar">Copiar mesas y órdenes del último reporte</button><span class="rt-sub" style="margin:0">Trae las mismas órdenes y personas por mesa; solo capturas las piezas.</span></div>
         <div class="rt-note" id="rtNote"></div>
       </div>
       <div class="rt-grid" id="rtBloques"></div>
@@ -1733,7 +1734,7 @@ function renderC4(){
 /* ================= PRODUCTIVIDAD ================= */
 const BLOQUES = ["Mesa 1","Mesa 2","Mesa 3","Mesa 4","Mesa 5","Mesa 6","Almacén","Otra área"];
 const MESAS = BLOQUES.slice(0,6);
-const TURNOS_DEF = [{turno:"1RO",inicio:"06:00",fin:"14:00",horas:8,sueldo:0},{turno:"2DO",inicio:"13:00",fin:"21:00",horas:8,sueldo:0},{turno:"3ER",inicio:"21:00",fin:"06:00",horas:9,sueldo:0,nota:"Horario por confirmar"},{turno:"MIXTO",inicio:"09:30",fin:"18:30",horas:9,sueldo:0}];
+const TURNOS_DEF = [{turno:"1RO",inicio:"06:00",fin:"14:00",horas:8,sueldo:400},{turno:"2DO",inicio:"13:00",fin:"21:00",horas:8,sueldo:350},{turno:"3ER",inicio:"21:00",fin:"06:00",horas:9,sueldo:0,nota:"Horario por confirmar"},{turno:"MIXTO",inicio:"09:30",fin:"18:30",horas:9,sueldo:0}];
 const TURNO_COLOR = {"1RO":"#84A98C","2DO":"#d9b452","3ER":"#7d9bb3","MIXTO":"#CAD2C5"};
 let PRODS = { jornadas:[], registros:[], turnos:TURNOS_DEF, metas:[] }, prodDemo = true, prodError = "";
 let PF = { desde:"", hasta:"", wh:"", turno:"", bloque:"", tipo:"", marca:"" }, prView = "ind", prDirty = true;
@@ -1763,7 +1764,7 @@ function demoProd(){
     const ords = state.ordenes.filter(o=>o.fecha===f && o.tipo && !o.tipo.startsWith("("));
     if(!ords.length) return;
     ["1RO","2DO",rnd()<.3?"MIXTO":null].filter(Boolean).forEach(t=>{
-      const id=f+"|"+t, horas=t==="MIXTO"?9:8, sueldo=t==="2DO"?440:t==="MIXTO"?470:420;
+      const id=f+"|"+t, horas=t==="MIXTO"?9:8, sueldo=t==="2DO"?350:t==="MIXTO"?380:400;
       MESAS.forEach((m,i)=>{
         if(rnd()<.2) return;
         const hc = 3+Math.floor(rnd()*4), o = ords[(i+(t==="2DO"?2:0))%ords.length];
@@ -1779,7 +1780,7 @@ function demoProd(){
     });
   });
   jor.forEach(j=>{ j.hh=j.headcount*j.horas; j.costo=j.headcount*j.sueldo; });
-  return { jornadas:jor, registros:reg, turnos:TURNOS_DEF.map((t,i)=>({...t, sueldo:[420,440,450,470][i]})), metas:[] };
+  return { jornadas:jor, registros:reg, turnos:TURNOS_DEF.map(t=>({...t})), metas:[] };
 }
 
 const metaDe = tipo => { const m = PRODS.metas.find(x=>x.tipo===tipo); return m && m.meta!=="" ? Number(m.meta) : 0; };
@@ -1962,7 +1963,7 @@ function nuevoRT(fecha, turno){
   BLOQUES.forEach(b=>{ const j = jor.find(x=>x.bloque===b);
     bl[b] = { wh: j ? j.wh : (b==="Otra área"?"C4":"C4"), headcount: j ? j.headcount : "", obs: j ? j.obs||"" : "",
       lineas: reg.filter(r=>r.bloque===b).map(r=>r.fila ? {fila:String(r.fila), piezas:r.piezas} : {descripcion:r.desc||"", tipo:r.tipo||"", piezas:r.piezas||""}) }; });
-  return { fecha, turno, existe: jor.length>0, sueldo: jor[0] ? jor[0].sueldo : (ultimo ? ultimo.sueldo : (tInfo.sueldo||"")), capturo: jor[0] ? jor[0].capturo||"" : (RT ? RT.capturo : ""), bloques: bl };
+  return { fecha, turno, existe: jor.length>0, sueldo: jor[0] ? jor[0].sueldo : (Number(tInfo.sueldo)>0 ? tInfo.sueldo : (ultimo ? ultimo.sueldo : "")), capturo: jor[0] ? jor[0].capturo||"" : (RT ? RT.capturo : ""), bloques: bl };
 }
 function renderTurnoForm(){
   if(!RT){ const t = PRODS.turnos[0] ? PRODS.turnos[0].turno : "1RO"; RT = nuevoRT(todayISO(), t); }
@@ -1973,7 +1974,8 @@ function renderTurnoForm(){
   $("#rtSueldo").value = RT.sueldo; $("#rtCapturo").value = RT.capturo || "";
   $("#rtNote").textContent = RT.existe ? `Ya hay un reporte guardado para ${fmtDL(RT.fecha)} · ${RT.turno}. Lo que guardes lo reemplaza.` : "";
   const ords = ordenesParaTurno();
-  const optO = sel => `<option value="">Elige la orden…</option>` + ords.map(o=>`<option value="${esc(o.fila)}" ${String(o.fila)===String(sel)?"selected":""}>${esc(o.marca)} · ${esc(o.modelo)}${o.color?" "+esc(o.color):""} · ${fmtD(o.fecha)} · ${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)}</option>`).join("")
+  const marcasO = [...new Set(ords.map(o=>o.marca))];
+  const optO = sel => `<option value="">Elige la orden…</option>` + marcasO.map(m=>`<optgroup label="${esc(m)}">${ords.filter(o=>o.marca===m).map(o=>`<option value="${esc(o.fila)}" ${String(o.fila)===String(sel)?"selected":""}>${esc(o.marca)} · ${esc(o.modelo)}${o.color?" "+esc(o.color):""} · ${esc(o.tipo)} · ${fmtD(o.fecha)} · ${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)}${o.abierta?"":" · terminada"}</option>`).join("")}</optgroup>`).join("")
     + (sel && !ords.some(o=>String(o.fila)===String(sel)) ? (()=>{ const o=state.ordenes.find(x=>String(x.fila)===String(sel)); return o?`<option value="${esc(o.fila)}" selected>${esc(o.marca)} · ${esc(o.modelo)} · ${fmtD(o.fecha)}</option>`:""; })() : "");
   $("#rtBloques").innerHTML = BLOQUES.map(b=>{ const B=RT.bloques[b], mesa=b.startsWith("Mesa"), xi = B.lineas.some(l=>l.fila && /xiaomi/i.test((state.ordenes.find(o=>String(o.fila)===String(l.fila))||{}).marca||""));
     const used = Number(B.headcount)>0 || B.lineas.length>0;
@@ -1985,6 +1987,8 @@ function renderTurnoForm(){
         ? `<div class="rt-line" data-i="${i}"><select data-l="fila">${optO(l.fila)}</select><input type="number" min="0" step="1" placeholder="Piezas" data-l="piezas" value="${esc(l.piezas)}"><button type="button" class="x" data-del="${i}" title="Quitar">×</button></div>`
         : `<div class="rt-line free" data-i="${i}"><input placeholder="${mesa?"Trabajo sin orden (descripción)":"¿Qué hicieron?"}" data-l="descripcion" value="${esc(l.descripcion)}"><input placeholder="Tipo / área" data-l="tipo" value="${esc(l.tipo)}"><input type="number" min="0" step="1" placeholder="Piezas" data-l="piezas" value="${esc(l.piezas)}"><button type="button" class="x" data-del="${i}" title="Quitar">×</button></div>`).join("")}
       <div class="rt-add">${mesa?`<button type="button" class="btn light sm" data-add="orden">+ Orden de retrabajo</button>`:""}<button type="button" class="btn light sm" data-add="libre">+ ${mesa?"Trabajo sin orden":"Actividad"}</button></div>
+      ${mesa&&B.lineas.length?(()=>{ const ol=B.lineas.filter(l=>l.fila!==undefined&&l.fila), n=new Set(ol.map(l=>l.fila)).size, pz=sum(B.lineas,l=>Number(l.piezas)||0), dup=ol.length>n;
+        return `<div class="rt-sub"><b>${n}</b> orden(es) · <b>${fmtN(pz)}</b> piezas en la mesa${dup?' · <span style="color:var(--bad)">hay una orden repetida: se sumarán sus piezas</span>':""}</div>`; })():""}
       ${xi?'<div class="rt-sub">Tiene órdenes de Xiaomi: se registra en C5.</div>':""}
       ${mesa?"":'<div class="rt-sub">Las horas de este personal cuentan como tiempo fuera de retrabajo.</div>'}
     </div>`; }).join("");
@@ -2018,6 +2022,16 @@ function bindTurnoForm(){
   $("#rtSueldo").addEventListener("input", ()=>{ rtRead(); rtTotals(); });
   $("#rtLimpiar").onclick=()=>{ const f=RT.fecha,t=RT.turno; RT={...nuevoRT(f,t), existe:RT.existe}; BLOQUES.forEach(b=>RT.bloques[b]={wh:"C4",headcount:"",obs:"",lineas:[]}); renderTurnoForm(); };
   $("#rtGuardar").onclick=saveTurno;
+  $("#rtCopiar").onclick=()=>{
+    rtRead();
+    const ids=[...new Set(PRODS.jornadas.map(j=>j.id))].filter(id=>id!==RT.fecha+"|"+RT.turno).sort((a,b)=>{ const [fa,ta]=a.split("|"),[fb,tb]=b.split("|"); return fb.localeCompare(fa) || (tb===RT.turno)-(ta===RT.turno); });
+    const id = ids.find(x=>x.split("|")[1]===RT.turno && x.split("|")[0]<=RT.fecha) || ids.find(x=>x.split("|")[0]<=RT.fecha) || ids[0];
+    if(!id){ $("#rtMsg").className="msg err"; $("#rtMsg").textContent="No hay reportes anteriores para copiar."; return; }
+    const [f,t]=id.split("|");
+    BLOQUES.forEach(b=>{ const j=PRODS.jornadas.find(x=>x.id===id&&x.bloque===b); const rs=PRODS.registros.filter(r=>r.id===id&&r.bloque===b);
+      RT.bloques[b] = { wh: j?j.wh:"C4", headcount: j?j.headcount:"", obs:"", lineas: rs.map(r=>r.fila?{fila:String(r.fila),piezas:""}:{descripcion:r.desc||"",tipo:r.tipo||"",piezas:""}) }; });
+    renderTurnoForm(); $("#rtMsg").className="msg ok"; $("#rtMsg").textContent=`Copiado de ${fmtD(f)} · ${t}. Captura las piezas de cada orden.`;
+  };
 }
 async function saveTurno(){
   rtRead();

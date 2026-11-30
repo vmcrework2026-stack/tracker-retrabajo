@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tracker de Retrabajo · VMC</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<style>
+<style id="mainCss">
   :root{
     --p1:#CAD2C5; --p2:#84A98C; --p3:#52796F; --p4:#354F52; --p5:#2F3E46;
     --bg:#1c262b; --bg2:#222e34; --card:#27353b; --card2:#2d3d44; --line:#36474e; --soft:#2f4047; --track:#34464d;
@@ -522,6 +522,18 @@
   body.light .pt .dot{background:#354F52}
   body.light .pc-nav{color:#a77d22}
   @media (max-width:1100px){.pr-sel{grid-template-columns:1fr}.ptl{overflow-x:auto;justify-content:flex-start;gap:10px}.ptl::before{top:170px}}
+
+  /* ===== selector de paleta ===== */
+  .pal-list{display:flex;flex-direction:column;gap:8px;width:100%}
+  .pal{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:1px solid var(--line);color:var(--ink);padding:9px 12px;border-radius:12px;text-align:left}
+  .pal:hover{background:var(--soft)}
+  .pal.on{border-color:var(--p2);box-shadow:0 0 0 2px rgba(132,169,140,.3)}
+  .pal .sw{display:flex}
+  .pal .sw i{width:20px;height:20px;border-radius:50%;margin-left:-6px;border:2px solid var(--card)}
+  .pal .sw i:first-child{margin-left:0}
+  .pal b{font-size:13px;font-weight:600}
+  .pal.on b::after{content:" ✓";color:var(--p2)}
+  body.pal-embers .logo-img,body.pal-embers .dr-logo{filter:hue-rotate(185deg) saturate(1.35) drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 </style>
 </head>
 <body>
@@ -552,12 +564,17 @@
     <span id="modo" class="badge demo">Modo demostración</span>
   </div>
   <div class="dr-sec">
-    <div class="dr-lbl">Tema</div>
+    <div class="dr-lbl">Modo claro / oscuro</div>
       <label class="theme-sw" title="Cambiar entre tema claro y oscuro">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
       <input type="checkbox" id="themeSw" aria-label="Tema claro"><span class="track"><span class="knob"></span></span>
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
     </label>
+    <div class="dr-lbl" style="margin-top:6px">Paleta de colores</div>
+    <div class="pal-list" id="palList">
+      <button type="button" class="pal" data-pal="verde"><span class="sw"><i style="background:#2F3E46"></i><i style="background:#354F52"></i><i style="background:#52796F"></i><i style="background:#84A98C"></i><i style="background:#CAD2C5"></i></span><b>Verde VMC</b></button>
+      <button type="button" class="pal" data-pal="embers"><span class="sw"><i style="background:#41436A"></i><i style="background:#984063"></i><i style="background:#F64668"></i><i style="background:#FE9677"></i></span><b>Embers</b></button>
+    </div>
   </div>
   <div class="dr-sec">
     <div class="dr-lbl">Vista</div>
@@ -986,6 +1003,49 @@
 
 <!-- Datos de ejemplo opcionales (solo se usan sin conexión). Si el archivo no existe, la página usa un ejemplo mínimo. -->
 <script src="datos-demo.js"></script>
+<script>
+/* ================= paletas de color =================
+   La interfaz está escrita con la paleta "Verde VMC". Otra paleta se aplica traduciendo
+   cada color de la paleta verde a su equivalente (en los estilos y en lo que dibujan las gráficas). */
+const PALETAS = {
+  embers: {
+    "#2F3E46":"#2b3650","#354F52":"#41436A","#52796F":"#984063","#84A98C":"#F64668","#CAD2C5":"#FE9677",
+    "#D9B452":"#FFC46B","#A77D22":"#D9923A","#F0D78C":"#FFE0A3","#E9C96F":"#FFCF80","#F6E7B8":"#FFE9C7","#735700":"#7A4B00",
+    "#A9CDB1":"#FF9FB0","#A9D6B5":"#FFB3A1","#6F9A7B":"#C9456B","#A7C3A5":"#FE9677","#7D9BB3":"#8F92D8","#9AA8B1":"#9AA0B8","#9FBFA6":"#FFB08F",
+    "#EF7D6B":"#FF7A45","#B84A3A":"#D9480F","#14201C":"#2A1420",
+    "#1C262B":"#1F2638","#222E34":"#252E44","#27353B":"#2B3650","#2D3D44":"#313D59","#36474E":"#3E4A68","#2F4047":"#34405E","#34464D":"#3A4664",
+    "#1F2A2F":"#222A3E","#2A393F":"#2F3A55","#33474E":"#3A4766","#26363C":"#2D3854","#1F2D32":"#252F47","#2B4044":"#3A3C62","#263A3E":"#2F3150",
+    "#0F1619":"#151A28","#E7EDE5":"#EEF0F7","#9FB0AA":"#A7AEC4","#D3DDD0":"#E6E2EF","#BCC6CD":"#C6CADB","#DFE5DC":"#E3DFEA",
+    "#EEF1EC":"#F3F1F6","#F6F8F4":"#FAF8FB","#DBE2D8":"#E3DFEA","#EEF2EC":"#F1EDF4","#E3E9E1":"#E8E3EE","#F2F5F0":"#F6F3F8","#22302F":"#232842","#5D6E6A":"#6B6F86",
+    "#D7E6DC":"#FDE0E6","#2C5246":"#A3243F","#E3EEDF":"#FFE6DC","#3D6B4B":"#A54A2C","#F8FAF7":"#FBF9FC","#E8F0E6":"#F6E9F0","#E6EBE4":"#EBE6EF",
+    "rgba(132,169,140":"rgba(246,70,104","rgba(202,210,197":"rgba(254,150,119","rgba(217,180,82":"rgba(255,196,107","rgba(47,62,70":"rgba(43,54,80",
+    "rgba(82,121,111":"rgba(152,64,99","rgba(53,79,82":"rgba(65,67,106","rgba(28,38,43":"rgba(31,38,56","rgba(10,15,18":"rgba(12,14,24","rgba(220,110,95":"rgba(255,122,69"
+  }
+};
+let PALETA = "verde", PAL_RE = null;
+function palMap(str){
+  const m = PALETAS[PALETA]; if(!m || typeof str!=="string") return str;
+  return str.replace(PAL_RE, x => m[x.toUpperCase()] || m[x] || x);
+}
+function palHex(c){ const m=PALETAS[PALETA]; return m ? (m[String(c).toUpperCase()]||c) : c; }
+// Todo lo que la página dibuja pasa por innerHTML: ahí se traducen los colores de la paleta activa.
+(()=>{ const d = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+  Object.defineProperty(Element.prototype, "innerHTML", { configurable:true, get(){ return d.get.call(this); },
+    set(v){ d.set.call(this, PALETA!=="verde" ? palMap(v) : v); } }); })();
+let CSS_BASE = null;
+function setPaleta(name){
+  PALETA = PALETAS[name] ? name : "verde";
+  const m = PALETAS[PALETA];
+  PAL_RE = m ? new RegExp(Object.keys(m).map(k=>k.replace(/[()]/g,"\\$&")).join("|"), "gi") : null;
+  const st = document.getElementById("mainCss");
+  if(CSS_BASE===null) CSS_BASE = st.textContent;
+  st.textContent = PALETA==="verde" ? CSS_BASE : palMap(CSS_BASE);
+  document.querySelectorAll("[style]").forEach(el=>{ if(el.closest("#palList")) return; if(el.dataset.st0===undefined) el.dataset.st0 = el.getAttribute("style"); el.setAttribute("style", PALETA==="verde" ? el.dataset.st0 : palMap(el.dataset.st0)); });
+  document.body.classList.toggle("pal-embers", PALETA==="embers");
+  document.querySelectorAll("#palList .pal").forEach(b=>b.classList.toggle("on", b.dataset.pal===PALETA));
+  try{ localStorage.setItem("trw_pal", PALETA); }catch(e){}
+}
+</script>
 <script>
 /* ================= configuración ================= */
 const DEFAULT_URL = "";   // Si quieres que la URL venga puesta para todos, pégala aquí.
@@ -1612,6 +1672,7 @@ const c4Pass = (o, skip) => (!G.desde || (o.fecha && o.fecha>=G.desde)) && (!G.h
 // Mezcla de colores para los degradados segmentados.
 let GRAD = ["#52796F","#84A98C","#CAD2C5"], GRAD_PEN = ["#a77d22","#d9b452","#f0d78c"];
 function mix(stops, t){
+  stops = stops.map(palHex);
   t=Math.max(0,Math.min(1,t)); const seg=(stops.length-1)*t, i=Math.min(Math.floor(seg),stops.length-2), f=seg-i;
   const h=s=>[1,3,5].map(k=>parseInt(s.slice(k,k+2),16)), a=h(stops[i]), b=h(stops[i+1]);
   return "#"+a.map((v,k)=>Math.round(v+(b[k]-v)*f).toString(16).padStart(2,"0")).join("");
@@ -2307,7 +2368,7 @@ fa.addEventListener("submit", async e=>{
   finally{ btn.disabled=false; }
 });
 function flash(t){
-  let el=$("#flash"); if(!el){ el=document.createElement("div"); el.id="flash"; el.style.cssText="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2F3E46;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.2)"; document.body.appendChild(el); }
+  let el=$("#flash"); if(!el){ el=document.createElement("div"); el.id="flash"; el.style.cssText="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--p5);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.2)"; document.body.appendChild(el); }
   el.textContent=t; el.style.display="block"; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display="none",3500);
 }
 
@@ -2435,6 +2496,7 @@ $("#c4Chips").onclick=e=>{ const b=e.target.closest("button[data-k]"); if(!b) re
   else { G[k]=""; if(k==="marca") G.modelo=""; if(k==="q") $("#c4Q").value=""; }
   c4Sel=null; renderC4(); };
 $("#btnRefresh").onclick=load;
+$("#palList").onclick=e=>{ const b=e.target.closest(".pal"); if(!b) return; setPaleta(b.dataset.pal); renderAll(); renderProd(); };
 $("#themeSw").addEventListener("change", e=>{ setTheme(e.target.checked ? "light" : "dark"); renderAll(); renderProd(); });
 $("#fab").onclick=()=>{ $$("nav.tabs button").find(b=>b.dataset.tab==="reg").click(); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>$("#formOrden").marca.focus(),300); };
 function setCal(open){ document.body.classList.toggle("cal-closed", !open); $("#btnCal").classList.toggle("on", open); store.set("trw_cal", open?"1":"0"); if(open && !$("#p-dash").classList.contains("active")) $$("nav.tabs button")[0].click(); renderDash(); }
@@ -2460,6 +2522,7 @@ $("#dlgConfig").addEventListener("close",()=>{
 
 bindProd();
 fo.fecha.value = todayISO();
+setPaleta((()=>{ try{ return localStorage.getItem("trw_pal")||"verde"; }catch(e){ return "verde"; } })());
 setTheme(store.get("trw_theme") || "dark");
 load();
 </script>

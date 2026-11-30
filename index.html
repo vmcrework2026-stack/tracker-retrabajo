@@ -6,7 +6,7 @@
 <title>Tracker de Retrabajo · VMC</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style id="mainCss">
   :root{
     --p1:#CAD2C5; --p2:#84A98C; --p3:#52796F; --p4:#354F52; --p5:#2F3E46;
@@ -981,6 +981,76 @@
   body.grafito .dr-head{background:#26272B;border-bottom:2px solid #E8502A}
   body.grafito nav.tabs.dock button .lbl{background:#1E1F22;border:1px solid rgba(255,255,255,.06)}
   body.grafito .menu-btn .dot.live{background:#FF7A45}
+
+  /* ===== estilo Mono (bento editorial, monoespaciado) ===== */
+  .mono-colors{display:none;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  body.mono .mono-colors{display:flex}
+  .mono-colors label{display:flex;align-items:center;gap:6px}
+  .mono-colors input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer}
+  body.mono{
+    --bg:#121315; --card:#1D1E20; --bg2:#17181A; --soft:#26272A; --line:#2A2B2E; --track:#2A2B2E; --head:#121315;
+    --ink:#EDE9DD; --muted:#8F8E89; --radius:3px; --shadow:none; --acc:var(--p2); --sec:var(--c-pen);
+    font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:.2px;
+    background:#121315;-webkit-font-smoothing:antialiased;font-feature-settings:"zero" 0,"tnum" 1}
+  body.mono button,body.mono input,body.mono select,body.mono textarea{font-family:inherit}
+  body.mono h1,body.mono h2,body.mono h3,body.mono .lbl,body.mono label,body.mono thead th,body.mono nav.tabs button,body.mono .dr-lbl{text-transform:uppercase;letter-spacing:1.2px}
+  body.mono h1{font-weight:500;font-size:16px} body.mono h2{font-weight:400;font-size:18px}
+  body.mono header{background:#121315;border-bottom:1px solid #2A2B2E}
+  body.mono .logo-img,body.mono .dr-logo{filter:grayscale(1) brightness(1.15)}
+  body.mono main{max-width:1600px}
+  body.mono .charts,body.mono .gkpis,body.mono .kpis,body.mono .pr-sel{gap:8px}
+  body.mono .card,body.mono .table-wrap,body.mono .rt-b,body.mono .filt-btn,body.mono nav.tabs,body.mono .drawer,body.mono dialog,body.mono .menu-btn,
+  body.mono .calside,body.mono .kpi,body.mono .gk,body.mono .bcard,body.mono .showing,body.mono .cal-stats div,body.mono .ord-info div,body.mono .pal,body.mono .chip,body.mono .preview{
+    background:#1D1E20;border:0;border-radius:3px;box-shadow:none}
+  body.mono .bcard,body.mono .cal-stats div,body.mono .ord-info div{background:#232427}
+  body.mono .card h3{font-size:12.5px;font-weight:500;color:#EDE9DD;letter-spacing:1.4px}
+  body.mono .card .cap,body.mono .cap{font-size:11.5px}
+  /* números grandes */
+  body.mono .gk{min-height:150px;padding:18px 18px 0}
+  body.mono .gk .lbl{font-size:12px;font-weight:500;opacity:1;color:#EDE9DD}
+  body.mono .gk .val{font-size:42px;font-weight:400;letter-spacing:-1px;margin-top:auto;color:#EDE9DD}
+  body.mono .gk .ft{font-size:11px;color:#8F8E89;opacity:1;text-transform:uppercase;letter-spacing:.8px}
+  body.mono .g1{background:var(--acc)} body.mono .g1 .ft{color:rgba(237,233,221,.75)}
+  body.mono .g4{background:var(--sec)} body.mono .g4 .lbl,body.mono .g4 .val{color:#121315} body.mono .g4 .ft{color:rgba(18,19,21,.65)}
+  body.mono .gk svg path[stroke="#fff"]{stroke:#EDE9DD;stroke-width:1.4} body.mono .gk svg path[fill]{fill:rgba(237,233,221,.06)}
+  body.mono .g4 svg path[stroke="#fff"]{stroke:#121315} body.mono .g4 svg path[fill]{fill:rgba(18,19,21,.08)}
+  body.mono .progress-top .big,body.mono .big-pct .n,body.mono .kpi .val{font-weight:400;letter-spacing:-1px}
+  body.mono .big-pct .n{background:none;-webkit-text-fill-color:#EDE9DD;font-size:60px}
+  /* botones y controles planos */
+  body.mono .btn,body.mono button.btn{border-radius:3px}
+  body.mono .btn:not(.light):not(.ghost),body.mono nav.tabs button.active,body.mono .seg button.on,body.mono .tabsmini button.on,body.mono .quick button.on,
+  body.mono .btn.ghost.on,body.mono .dr-btn.on,body.mono .day.sel,body.mono .pc-d.sel{background:var(--acc);color:#EDE9DD;border:0;box-shadow:none}
+  body.mono .fab{background:#EDE9DD;color:#121315;border-radius:50%;box-shadow:none}
+  body.mono .fab.fab2{background:var(--sec);color:#121315}
+  body.mono .btn.light,body.mono .btn.ghost,body.mono .quick button,body.mono .seg,body.mono .tabsmini,body.mono .theme-sw{background:#232427;border:1px solid #2E2F33;color:#EDE9DD;border-radius:3px}
+  body.mono .seg button,body.mono .quick button{border-radius:2px}
+  body.mono .f input,body.mono .f select,body.mono .field input,body.mono .field select,body.mono .field textarea,body.mono .rt-line input,body.mono .rt-line select,body.mono .met-in{background:#17181A;border:1px solid #2E2F33;border-radius:3px}
+  body.mono nav.tabs.dock{border-radius:3px!important;background:#1D1E20}
+  body.mono nav.tabs.dock button{border-radius:3px!important}
+  body.mono nav.tabs.dock button .lbl{background:#EDE9DD;color:#121315;border-radius:2px}
+  /* barras y anillos */
+  body.mono .bigbar,body.mono .pbar,body.mono .kbar .kt,body.mono .gl .bar,body.mono .status-row .trk{border-radius:1px;background:#2A2B2E}
+  body.mono .bigbar{height:10px} body.mono .bigbar .lbl{display:none}
+  body.mono .bigbar .fill,body.mono .pbar span,body.mono .kbar .kf,body.mono .gl .bar span{border-radius:1px;box-shadow:none}
+  body.mono .bigbar .fill{background:var(--acc)}
+  body.mono .pbar span{background:var(--sec)} body.mono .pbar.full span{background:var(--acc)}
+  body.mono .pbar b{color:#EDE9DD;text-shadow:none}
+  body.mono .kbar .kk{display:none}
+  body.mono .eq i{border-radius:0}
+  body.mono .ticks{text-transform:uppercase}
+  /* tablas */
+  body.mono thead th{background:#17181A;color:#8F8E89;font-weight:500;border-bottom:1px solid #2A2B2E}
+  body.mono td{background:transparent!important;border-bottom:1px solid #26272A}
+  body.mono tbody tr.click:hover td{background:#232427!important}
+  body.mono td.stick{background:#1D1E20!important}
+  body.mono .pill{border-radius:2px;background:transparent!important;border:1px solid #3A3B3F;color:#EDE9DD!important;text-transform:uppercase;font-size:10.5px;letter-spacing:.8px}
+  body.mono .pill.s-Terminado{border-color:var(--acc)} body.mono .pill.s-Pendiente{border-color:var(--sec)}
+  body.mono .venc{border-radius:2px}
+  body.mono .calside{border:0}
+  body.mono .months .cur{color:#EDE9DD;font-weight:400}
+  body.mono .warn-box{background:#1D1E20;border:1px solid #2A2B2E;color:var(--sec)}
+  body.mono .dr-head{background:#121315;border-bottom:1px solid #2A2B2E}
+  body.mono .gauge-legend b,body.mono .tv b{font-weight:500}
 </style>
 </head>
 <body>
@@ -1020,7 +1090,8 @@
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
     </label>
     <div class="dr-lbl" style="margin-top:6px">Estilo de interfaz</div>
-    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="grafito">Grafito</button></span>
+    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button></span>
+    <div class="mono-colors" id="monoColors"><label>Color principal <input type="color" id="monoA"></label><label>Color secundario <input type="color" id="monoS"></label><button type="button" class="btn light sm" id="monoReset">Restablecer</button></div>
     <div class="cap sty-note" id="styleNote"></div>
     <div class="dr-lbl" style="margin-top:6px">Paleta de colores</div>
     <div class="pal-list" id="palList">
@@ -1579,6 +1650,21 @@ const PALETAS = {
   PALETAS.vcrema   = acc("#E9E3CF","#F3EFDF","#FFFFFF","#8E8A82","#6E6A62","#FF8A7A");
   PALETAS.vnaranja = acc("#F07B22","#F58B3A","#FFC48A","#D8D2CA","#9A948C","#FF5A5A");
   PALETAS.vazul    = acc("#3D8EF0","#4A9BF5","#BFD9FB","#D4D7DD","#9EA3AD","#FF6B6B");
+  // Mono: colores editables (principal y secundario)
+  const rgb = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const shade = (h,f) => "#"+rgb(h).map(v=>Math.max(0,Math.min(255,Math.round(f<0?v*(1+f):v+(255-v)*f))).toString(16).padStart(2,"0")).join("");
+  window.buildMono = (accHex, secHex) => {
+    const A=accHex.toUpperCase(), S=secHex.toUpperCase(), ra=rgb(A).join(","), rs=rgb(S).join(",");
+    PALETAS.mono = Object.assign({}, PALETAS.blanco, {
+      "#52796F":A,"#84A98C":A,"#6F9A7B":A,"#A9CDB1":shade(A,.35),"#A9D6B5":shade(A,.35),"#A7C3A5":S,"#CAD2C5":"#EDE9DD",
+      "#D9B452":S,"#A77D22":shade(S,-.25),"#F0D78C":shade(S,.25),"#E9C96F":shade(S,.15),"#9FBFA6":S,"#7D9BB3":shade(A,-.2),"#9AA8B1":"#8F8E89",
+      "#EF7D6B":"#E06C5A","#B84A3A":"#B5473A",
+      "#1C262B":"#121315","#222E34":"#17181A","#27353B":"#1D1E20","#2D3D44":"#222326","#36474E":"#2C2D30","#2F4047":"#202124","#34464D":"#2A2B2E",
+      "#1F2A2F":"#17181A","#2A393F":"#1F2022","#33474E":"#26272A","#26363C":"#1D1E20","#1F2D32":"#1B1C1E","#2B4044":"#1D1E20","#263A3E":"#1D1E20",
+      "#2F3E46":"#121315","#354F52":"#1D1E20","#0F1619":"#0C0D0E","#E7EDE5":"#EDE9DD","#9FB0AA":"#8F8E89","#D3DDD0":"#D9D6CC","#BCC6CD":"#B9B6AC",
+      "rgba(132,169,140":"rgba("+ra,"rgba(82,121,111":"rgba("+ra,"rgba(217,180,82":"rgba("+rs,"rgba(202,210,197":"rgba(237,233,221"});
+  };
+  buildMono((()=>{ try{ return localStorage.getItem("trw_mono_a")||"#546A8C"; }catch(e){ return "#546A8C"; } })(), (()=>{ try{ return localStorage.getItem("trw_mono_s")||"#B5B3A8"; }catch(e){ return "#B5B3A8"; } })());
   PALETAS.grafito = Object.assign(acc("#E8502A","#F2552C","#FF8A5C","#6B6E75","#4A4C52","#FF3B30"), {
     "#1C262B":"#26272B","#222E34":"#2A2B2F","#27353B":"#303236","#2D3D44":"#35373C","#36474E":"#3E4046","#2F4047":"#323439","#34464D":"#2F3135",
     "#1F2A2F":"#26272B","#2A393F":"#2E3034","#33474E":"#383A3F","#26363C":"#2C2D31","#1F2D32":"#28292D","#2B4044":"#323438","#263A3E":"#2A2B2F",
@@ -3262,16 +3348,18 @@ $("#btnRefresh").onclick=load;
 
 
 function drTemaSum(){ const st=$("#styleSeg button.on"), pal=$("#palList .pal.on b"); const el=$("#drTemaSum"); if(!el) return;
-  const fijo = ["aurora","frost","neo","vision","grafito"].some(c=>document.body.classList.contains(c));
+  const fijo = ["aurora","frost","neo","vision","grafito","mono"].some(c=>document.body.classList.contains(c));
   el.textContent = `${document.body.classList.contains("light")?"Claro":"Oscuro"} · ${st?st.textContent:""}${fijo?"":" · "+(pal?pal.textContent.replace(" ✓",""):"")}`; }
 const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su propia paleta rojo-naranja; funciona en modo claro y oscuro"}, aurora:{pal:"blanco", theme:"dark", nota:"Cristal blanco usa solo blancos y modo oscuro"}, frost:{pal:"frost", theme:"light", nota:"Esmerilado azul usa su propia paleta azul y modo claro"},
   vcrema:{pal:"vcrema", theme:"dark", nota:"Vision crema usa vidrio humo con acento crema"}, vnaranja:{pal:"vnaranja", theme:"dark", nota:"Vision naranja usa vidrio oscuro con acento naranja"}, vazul:{pal:"vazul", theme:"dark", nota:"Vision azul usa vidrio gris con acento azul"},
-  grafito:{pal:"grafito", theme:"dark", nota:"Grafito usa carbón mate con acento rojo-naranja"} };
+  grafito:{pal:"grafito", theme:"dark", nota:"Grafito usa carbón mate con acento rojo-naranja"},
+  mono:{pal:"mono", theme:"dark", nota:"Mono usa sus colores principal y secundario (puedes cambiarlos abajo)"} };
 const VISION = ["vcrema","vnaranja","vazul"];
 function setEstilo(st){
-  st = ["glass","aurora","frost","neo","grafito",...VISION].includes(st) ? st : "std";
-  const prevFijo = ["aurora","frost","neo","grafito",...VISION].some(c=>document.body.classList.contains(c));
-  document.body.classList.toggle("glass", !["std","neo","grafito"].includes(st));
+  st = ["glass","aurora","frost","neo","grafito","mono",...VISION].includes(st) ? st : "std";
+  const prevFijo = ["aurora","frost","neo","grafito","mono",...VISION].some(c=>document.body.classList.contains(c));
+  document.body.classList.toggle("glass", !["std","neo","grafito","mono"].includes(st));
+  document.body.classList.toggle("mono", st==="mono");
   document.body.classList.toggle("grafito", st==="grafito");
   document.body.classList.toggle("neo", st==="neo");
   document.body.classList.toggle("aurora", st==="aurora");
@@ -3284,7 +3372,7 @@ function setEstilo(st){
   const savedTheme = (()=>{ try{ return localStorage.getItem("trw_theme")||"dark"; }catch(e){ return "dark"; } })();
   const fijo = ESTILOS_FIJOS[st];
   if(fijo){ setPaleta(fijo.pal, false); setTheme(fijo.theme || savedTheme, false); }
-  else if(prevFijo || ["blanco","frost","neo","grafito",...VISION].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
+  else if(prevFijo || ["blanco","frost","neo","grafito","mono",...VISION].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
   $("#palList").classList.toggle("locked", !!fijo);
   $("#themeSw").disabled = !!(fijo && fijo.theme);
   drTemaSum();
@@ -3297,6 +3385,14 @@ function setEstilo(st){
   document.addEventListener("pointermove", e=>{ if(!document.body.classList.contains("glass")) return; last=e;
     if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; const el=last.target.closest && last.target.closest(".card,.bcard"); if(!el) return;
       const r=el.getBoundingClientRect(); el.style.setProperty("--mx",(last.clientX-r.left)+"px"); el.style.setProperty("--my",(last.clientY-r.top)+"px"); }); }, {passive:true});
+})();
+
+(()=>{ const get=(k,d)=>{ try{ return localStorage.getItem(k)||d; }catch(e){ return d; } };
+  const apply=()=>{ const a=$("#monoA").value, s2=$("#monoS").value; try{ localStorage.setItem("trw_mono_a",a); localStorage.setItem("trw_mono_s",s2); }catch(e){}
+    buildMono(a,s2); if(document.body.classList.contains("mono")){ setPaleta("mono",false); renderAll(); renderProd(); } };
+  $("#monoA").value=get("trw_mono_a","#546A8C"); $("#monoS").value=get("trw_mono_s","#B5B3A8");
+  let t; ["monoA","monoS"].forEach(id=>$("#"+id).addEventListener("input",()=>{ clearTimeout(t); t=setTimeout(apply,120); }));
+  $("#monoReset").onclick=()=>{ $("#monoA").value="#546A8C"; $("#monoS").value="#B5B3A8"; apply(); };
 })();
 $("#styleSeg").onclick=e=>{ const b=e.target.closest("button[data-st]"); if(!b) return; setEstilo(b.dataset.st); renderAll(); renderProd(); };
 $("#palList").onclick=e=>{ const b=e.target.closest(".pal"); if(!b || $("#palList").classList.contains("locked")) return; setPaleta(b.dataset.pal); renderAll(); renderProd(); drTemaSum(); };

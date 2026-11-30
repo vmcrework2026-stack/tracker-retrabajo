@@ -32,8 +32,10 @@ const FORMULA_COLS = [C.pendientes, C.avance, C.estatus];
 function doGet(e) {
   return handle_(() => {
     checkPin_(e.parameter.pin);
-    if ((e.parameter.action || 'data') !== 'data') throw new Error('Acción no válida');
-    return readAll_();
+    const action = e.parameter.action || 'data';
+    if (action === 'data') return readAll_();
+    if (action === 'prod') return readProd_();
+    throw new Error('Acción no válida');
   });
 }
 
@@ -43,6 +45,8 @@ function doPost(e) {
     checkPin_(body.pin);
     if (body.action === 'add') return addOrden_(body.datos || {});
     if (body.action === 'update') return updateOrden_(body.datos || {});
+    if (body.action === 'saveTurno') return saveTurno_(body.datos || {});
+    if (body.action === 'saveMetas') return saveMetas_(body.datos || {});
     throw new Error('Acción no válida');
   });
 }
@@ -270,4 +274,175 @@ function date_(s) {
 function clean_(v) {
   const s = v == null ? '' : String(v).trim();
   return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+
+/* =====================================================================
+ * PRODUCTIVIDAD
+ * Hojas nuevas, separadas del TRACKER (se crean solas la primera vez):
+ *   PROD_JORNADAS  una fila por fecha + turno + bloque (Mesa 1–6, Almacén, Otra área): personal y costo
+ *   PROD_REGISTROS una fila por orden o actividad trabajada en ese bloque: piezas
+ *   PROD_TURNOS    horario, horas y sueldo diario de referencia por turno (editable)
+ *   PROD_METAS     meta de piezas por hora-hombre por tipo de retrabajo (editable)
+ * El TRACKER solo se toca si en el reporte se marca "Sumar piezas al avance de las órdenes".
+ * ===================================================================== */
+
+const PROD = {
+  jornadas: { name: 'PROD_JORNADAS', head: ['ID turno','Fecha','Turno','Bloque','WH','Headcount','Horas turno','Horas-hombre','Sueldo diario por persona','Costo','Observaciones','Capturó','Registrado'] },
+  registros: { name: 'PROD_REGISTROS', head: ['ID turno','Fecha','Turno','Bloque','WH','Actividad','Fila orden','Marca','Modelo','Color','Tipo de retrabajo','Piezas','Descripción','Sumado al tracker','Registrado'] },
+  turnos: { name: 'PROD_TURNOS', head: ['Turno','Inicio','Fin','Horas','Sueldo diario por persona (referencia)','Nota'] },
+  metas: { name: 'PROD_METAS', head: ['Tipo de retrabajo','Meta piezas por hora-hombre','Nota'] }
+};
+const TURNOS_BASE = [
+  ['1RO', '06:00', '14:00', 8, '', ''],
+  ['2DO', '13:00', '21:00', 8, '', ''],
+  ['3ER', '21:00', '06:00', 9, '', 'Horario por confirmar'],
+  ['MIXTO', '09:30', '18:30', 9, '', '']
+];
+const BLOQUES = ['Mesa 1','Mesa 2','Mesa 3','Mesa 4','Mesa 5','Mesa 6','Almacén','Otra área'];
+
+function prodSheet_(key) {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const def = PROD[key];
+  let sh = ss.getSheetByName(def.name);
+  if (!sh) {
+    sh = ss.insertSheet(def.name);
+    sh.getRange(1, 1, 1, def.head.length).setValues([def.head]).setFontWeight('bold').setBackground('#354F52').setFontColor('#ffffff');
+    sh.setFrozenRows(1);
+    if (key === 'turnos') sh.getRange(2, 1, TURNOS_BASE.length, TURNOS_BASE[0].length).setValues(TURNOS_BASE);
+    if (key === 'metas') {
+      const tipos = readListas_(sheet_(), headerRow_(sheet_())).tipos;
+      if (tipos.length) sh.getRange(2, 1, tipos.length, 3).setValues(tipos.map(t => [t, '', '']));
+    }
+  }
+  return sh;
+}
+
+function rows_(sh, n) {
+  const last = sh.getLastRow();
+  return last < 2 ? [] : sh.getRange(2, 1, last - 1, n).getValues();
+}
+
+function readProd_() {
+  const jor = rows_(prodSheet_('jornadas'), PROD.jornadas.head.length).filter(r => r[0] !== '').map(r => ({
+    id: str_(r[0]), fecha: iso_(r[1]), turno: str_(r[2]), bloque: str_(r[3]), wh: str_(r[4]),
+    headcount: num_(r[5]), horas: num_(r[6]), hh: num_(r[7]), sueldo: num_(r[8]), costo: num_(r[9]), obs: str_(r[10]), capturo: str_(r[11])
+  }));
+  const reg = rows_(prodSheet_('registros'), PROD.registros.head.length).filter(r => r[0] !== '').map(r => ({
+    id: str_(r[0]), fecha: iso_(r[1]), turno: str_(r[2]), bloque: str_(r[3]), wh: str_(r[4]), actividad: str_(r[5]),
+    fila: r[6] === '' ? '' : num_(r[6]), marca: str_(r[7]), modelo: str_(r[8]), color: str_(r[9]), tipo: str_(r[10]),
+    piezas: num_(r[11]), desc: str_(r[12]), sumado: /^s/i.test(str_(r[13]))
+  }));
+  const turnos = rows_(prodSheet_('turnos'), PROD.turnos.head.length).filter(r => r[0] !== '').map(r => ({
+    turno: str_(r[0]), inicio: hora_(r[1]), fin: hora_(r[2]), horas: num_(r[3]), sueldo: num_(r[4]), nota: str_(r[5])
+  }));
+  const metas = rows_(prodSheet_('metas'), PROD.metas.head.length).filter(r => r[0] !== '').map(r => ({
+    tipo: str_(r[0]), meta: r[1] === '' ? '' : num_(r[1]), nota: str_(r[2])
+  }));
+  return { jornadas: jor, registros: reg, turnos: turnos, metas: metas };
+}
+
+function hora_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, TZ, 'HH:mm');
+  return str_(v);
+}
+
+// Guarda (o reemplaza) el reporte completo de un turno: fecha + turno.
+function saveTurno_(d) {
+  const fecha = String(d.fecha || ''), turno = String(d.turno || '').toUpperCase();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) throw new Error('Fecha no válida');
+  const shT = prodSheet_('turnos');
+  const tInfo = rows_(shT, PROD.turnos.head.length).find(r => str_(r[0]).toUpperCase() === turno);
+  if (!tInfo) throw new Error('Turno no válido: ' + turno);
+  const horas = num_(tInfo[3]);
+  const sueldo = Number(d.sueldo);
+  if (!(sueldo >= 0)) throw new Error('Captura el sueldo diario por persona');
+  const bloques = (d.bloques || []).filter(b => BLOQUES.indexOf(b.bloque) >= 0);
+  const id = fecha + '|' + turno;
+
+  const tr = sheet_();
+  const hr = headerRow_(tr);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const shJ = prodSheet_('jornadas'), shR = prodSheet_('registros');
+    // piezas que ya se habían sumado al tracker con este mismo reporte (para sumar solo la diferencia)
+    const prev = {};
+    rows_(shR, PROD.registros.head.length).forEach(r => {
+      if (str_(r[0]) === id && /^s/i.test(str_(r[13])) && r[6] !== '') prev[num_(r[6])] = (prev[num_(r[6])] || 0) + num_(r[11]);
+    });
+    const now = new Date(), f = date_(fecha);
+    const jRows = [], rRows = [], nuevo = {};
+    bloques.forEach(b => {
+      const hc = Number(b.headcount) || 0;
+      const lineas = (b.lineas || []).filter(l => (Number(l.piezas) || 0) > 0 || l.descripcion);
+      if (!hc && !lineas.length) return;
+      let wh = String(b.wh || '').toUpperCase();
+      lineas.forEach(l => {
+        let marca = '', modelo = '', color = '', tipo = '', fila = '';
+        if (l.fila) {
+          fila = Number(l.fila);
+          if (!(fila > hr)) throw new Error('Orden no válida en ' + b.bloque);
+          const o = tr.getRange(fila, 1, 1, NCOLS).getValues()[0];
+          marca = str_(o[C.marca - 1]); modelo = str_(o[C.modelo - 1]); color = str_(o[C.color - 1]); tipo = str_(o[C.tipo - 1]);
+          if (!marca) throw new Error('La orden de la fila ' + fila + ' ya no existe');
+          if (/xiaomi/i.test(marca)) {
+            if (wh && wh !== 'C5') throw new Error(b.bloque + ': Xiaomi solo se trabaja en C5');
+            wh = 'C5';
+          }
+        }
+        const pz = Number(l.piezas) || 0;
+        const act = l.fila ? 'Retrabajo' : (b.bloque === 'Almacén' ? 'Tareas de almacén' : b.bloque === 'Otra área' ? 'Apoyo a otra área' : 'Sin orden');
+        rRows.push([id, f, turno, b.bloque, wh, act, fila, marca, modelo, color, tipo || clean_(l.tipo), pz, clean_(l.descripcion), (d.sumarTracker && fila) ? 'Sí' : 'No', now]);
+        if (d.sumarTracker && fila) nuevo[fila] = (nuevo[fila] || 0) + pz;
+      });
+      jRows.push([id, f, turno, b.bloque, wh, hc, horas, hc * horas, sueldo, hc * sueldo, clean_(b.obs), clean_(d.capturo), now]);
+    });
+
+    // Avance del tracker: suma solo la diferencia contra lo ya sumado por este reporte.
+    const avisos = [];
+    if (d.sumarTracker) {
+      const filas = Object.keys(Object.assign({}, prev, nuevo));
+      filas.forEach(k => {
+        const fila = Number(k), delta = (nuevo[k] || 0) - (prev[k] || 0);
+        if (!delta) return;
+        const cell = tr.getRange(fila, C.retrabajadas);
+        const cant = num_(tr.getRange(fila, C.cantidad).getValue());
+        let v = num_(cell.getValue()) + delta;
+        if (v < 0) v = 0;
+        if (cant && v > cant) { avisos.push('Fila ' + fila + ': se topó en la cantidad total (' + cant + ')'); v = cant; }
+        cell.setValue(v);
+      });
+    }
+
+    deleteById_(shJ, id); deleteById_(shR, id);
+    if (jRows.length) shJ.getRange(shJ.getLastRow() + 1, 1, jRows.length, jRows[0].length).setValues(jRows);
+    if (rRows.length) shR.getRange(shR.getLastRow() + 1, 1, rRows.length, rRows[0].length).setValues(rRows);
+    return { id: id, jornadas: jRows.length, registros: rRows.length, avisos: avisos };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function deleteById_(sh, id) {
+  const last = sh.getLastRow();
+  if (last < 2) return;
+  const ids = sh.getRange(2, 1, last - 1, 1).getValues();
+  for (let i = ids.length - 1; i >= 0; i--) if (str_(ids[i][0]) === id) sh.deleteRow(i + 2);
+}
+
+// Guarda las metas de piezas por hora-hombre por tipo de retrabajo.
+function saveMetas_(d) {
+  const sh = prodSheet_('metas');
+  const cur = rows_(sh, 3);
+  (d.metas || []).forEach(m => {
+    const tipo = String(m.tipo || '').trim();
+    if (!tipo) return;
+    const v = m.meta === '' || m.meta == null ? '' : Number(m.meta);
+    if (v !== '' && !(v >= 0)) throw new Error('Meta no válida para ' + tipo);
+    const i = cur.findIndex(r => str_(r[0]) === tipo);
+    if (i >= 0) sh.getRange(i + 2, 2, 1, 2).setValues([[v, clean_(m.nota || cur[i][2])]]);
+    else { sh.appendRow([tipo, v, clean_(m.nota)]); cur.push([tipo, v, m.nota]); }
+  });
+  return { ok: true };
 }

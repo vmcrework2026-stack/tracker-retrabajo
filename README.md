@@ -15,6 +15,10 @@ Página web para el **TRACKER RW**: dashboard con gráficas que se filtran, regi
 - **Menú Opciones** (arriba a la derecha): panel lateral con el estado de la conexión, el tema claro / oscuro, mostrar u ocultar el calendario, Actualizar datos y Conexión con el Sheet. El punto del botón es verde si está conectado, ámbar en modo demostración y rojo si falla la conexión.
 - **Tema claro / oscuro:** interruptor dentro del menú Opciones (luna / sol). La página recuerda el tema elegido en cada navegador.
 - **Botón flotante +** (abajo a la derecha): lleva directo a Registrar orden.
+- **PRODUCTIVIDAD:** productividad por día, con tres vistas.
+  - **Reporte de turno:** una captura por fecha + turno (1RO 06:00–14:00, 2DO 13:00–21:00, 3ER, MIXTO 09:30–18:30). Por cada mesa (1 a 6): almacén (WH), personas y las órdenes trabajadas con sus piezas; también trabajo sin orden, **Tareas de almacén** y **Apoyo a otras áreas**. Sueldo diario por persona del turno. Lo de **Xiaomi se registra siempre en C5**. Volver a guardar la misma fecha y turno reemplaza el reporte. Opción para sumar las piezas al avance de las órdenes (solo suma la diferencia si el reporte se corrige).
+  - **Indicadores:** piezas, **piezas por hora-hombre** (KPI principal), costo por pieza, headcount por turno, eficiencia contra la meta, piezas por día y turno, uso de las horas-hombre, tarjetas por mesa, mapa mesa × turno, C4 vs C5 y tabla por tipo de retrabajo. Filtros por fecha, WH, turno, mesa, tipo y marca.
+  - **Estudio de metas:** mediana y percentil 75 de piezas por hora-hombre por tipo de retrabajo (solo turnos de mesa con un solo tipo) para fijar la meta inicial; se guarda en la hoja PROD_METAS.
 - **REGISTRAR ORDEN:** captura una orden nueva en la primera fila libre de la tabla (la columna A puede venir prellenada). Calcula pendientes, % de avance y estatus mientras escribes.
 - **ACTUALIZAR AVANCE:** todas las órdenes con búsqueda, filtro de marca/estatus y "Solo abiertas". Botón **Actualizar** al inicio de cada fila (o clic en cualquier fila de cualquier tabla) para cambiar cantidad, piezas retrabajadas (o sumar las hechas), estatus y observaciones.
 
@@ -42,6 +46,19 @@ Si cambias el script después: **Implementar > Administrar implementaciones > ed
 - Busca la fila de encabezados "Orden de trabajo" en la columna A y usa la primera fila con **Fecha** y **Marca** vacías.
 - Escribe las columnas A–J, M y O–S. **No toca** Piezas pendientes, % avance ni Estatus (K, L, N): si la fila no trae esas fórmulas, las copia de la fila de arriba.
 - Las listas de Marca, Carrier, Tipo de retrabajo y Estatus manual se leen de la sección **LISTAS** del mismo Sheet. Para agregar una opción, agrégala ahí y pulsa **Actualizar** en la página.
+
+## Productividad: hojas nuevas
+
+Al usar la pestaña PRODUCTIVIDAD por primera vez con el Code.gs nuevo, el script crea estas hojas en el mismo Sheet (no modifica TRACKER ni las demás):
+
+| Hoja | Contenido |
+|---|---|
+| PROD_JORNADAS | Una fila por fecha + turno + mesa/área: WH, personas, horas, horas-hombre, sueldo diario por persona y costo |
+| PROD_REGISTROS | Una fila por orden o actividad: piezas, marca, modelo, tipo de retrabajo y si se sumó al tracker |
+| PROD_TURNOS | Horario y horas de cada turno, y sueldo de referencia (se propone al capturar). **Confirma el horario del 3ER turno.** |
+| PROD_METAS | Meta de piezas por hora-hombre por tipo de retrabajo |
+
+Cálculos: horas-hombre = personas × horas del turno; costo = personas × sueldo diario; si una mesa trabajó varias órdenes en el turno, sus horas y costo se reparten según las piezas de cada orden. Eficiencia = (piezas ÷ meta) ÷ horas-hombre reales.
 
 ## Publicar en GitHub Pages
 

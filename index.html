@@ -6,7 +6,7 @@
 <title>Tracker de Retrabajo · VMC</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
 <style id="mainCss">
   :root{
     --p1:#CAD2C5; --p2:#84A98C; --p3:#52796F; --p4:#354F52; --p5:#2F3E46;
@@ -1051,6 +1051,77 @@
   body.mono .warn-box{background:#1D1E20;border:1px solid #2A2B2E;color:var(--sec)}
   body.mono .dr-head{background:#121315;border-bottom:1px solid #2A2B2E}
   body.mono .gauge-legend b,body.mono .tv b{font-weight:500}
+
+  /* ===== detalles decorativos ===== */
+  .gk{position:relative}
+  .deco-wm{position:absolute;right:-14px;bottom:-18px;width:118px;height:118px;background:currentColor;opacity:.10;pointer-events:none;
+    -webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transform:rotate(-8deg);z-index:0}
+  .gk > *:not(.deco){position:relative;z-index:1}
+  .deco-plus{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.22);color:#fff;pointer-events:none;z-index:1}
+  .chart-head > div.has-ic{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+  .chart-head > div.has-ic > :not(.deco-ic){grid-column:2}
+  .deco-ic{grid-row:1 / span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb, var(--p2) 22%, transparent);color:var(--p2)}
+  .gk .deco-plus svg{width:12px!important;height:12px!important;margin:0!important;display:block}
+  body.no-deco .deco{display:none!important}
+  body.no-deco .chart-head > div.has-ic{display:block}
+  body.light:not(.glass):not(.neo) .deco-plus{background:rgba(255,255,255,.3)}
+
+  /* ===== estilo Celeste (carbón con acento azul cielo) ===== */
+  body.celeste{
+    --bg:#151515; --card:#2A2A2C; --bg2:#1F1F21; --soft:#333336; --line:transparent; --track:#3A3A3D; --head:#151515;
+    --ink:#FFFFFF; --muted:#9A9AA0; --radius:30px; --shadow:none; --sky:var(--p2);
+    font-family:"Inter Tight","Inter","Segoe UI",system-ui,sans-serif; background:#151515;-webkit-font-smoothing:antialiased;letter-spacing:-.1px}
+  body.celeste button,body.celeste input,body.celeste select,body.celeste textarea{font-family:inherit}
+  body.celeste header{background:#151515;border-bottom:1px solid #222224}
+  body.celeste header h1{font-size:22px;font-weight:400;font-style:italic;letter-spacing:-.6px}
+  body.celeste .hello h2,body.celeste .pr-top h2,body.celeste .c4-top h2{font-size:34px!important;font-weight:400;font-style:italic;letter-spacing:-1.4px;line-height:1.05}
+  body.celeste .logo-img,body.celeste .dr-logo{filter:grayscale(1) brightness(1.3)}
+  body.celeste .card,body.celeste .table-wrap,body.celeste .rt-b,body.celeste .filt-btn,body.celeste .drawer,body.celeste dialog,body.celeste .menu-btn,
+  body.celeste .calside,body.celeste .kpi,body.celeste .gk,body.celeste .bcard,body.celeste nav.tabs{background:#2A2A2C;border:0;box-shadow:none;border-radius:30px}
+  body.celeste .bcard,body.celeste .cal-stats div,body.celeste .ord-info div,body.celeste .showing,body.celeste .preview{background:#333336;border:0;border-radius:20px}
+  body.celeste .table-wrap{border-radius:26px}
+  body.celeste .card h3{text-transform:none;font-size:17px;font-weight:600;letter-spacing:-.3px;color:#fff}
+  body.celeste .cap{color:#9A9AA0}
+  /* números grandes y negritas */
+  body.celeste .gk{min-height:160px;padding:20px 20px 0}
+  body.celeste .gk .lbl{text-transform:none;font-size:13px;font-weight:500;letter-spacing:0;color:#9A9AA0;opacity:1}
+  body.celeste .gk .val{font-size:46px;font-weight:700;letter-spacing:-2.4px;line-height:1;margin-top:10px;color:#fff}
+  body.celeste .gk .ft{font-size:14px;color:#E4E4E7;opacity:1;margin-top:6px;line-height:1.25}
+  body.celeste .gk svg path[stroke="#fff"]{stroke:var(--sky);stroke-width:2} body.celeste .gk svg path[fill]{fill:color-mix(in srgb, var(--sky) 22%, transparent)}
+  body.celeste .g1,body.celeste .g2,body.celeste .g3,body.celeste .g4{background:#2A2A2C}
+  body.celeste .deco-wm{color:#fff;opacity:.06;width:140px;height:140px}
+  body.celeste .deco-plus{background:var(--sky);color:#151515}
+  body.celeste .deco-ic{background:var(--sky);color:#151515}
+  body.celeste .progress-top .big,body.celeste .big-pct .n,body.celeste .kpi .val{font-weight:700;letter-spacing:-2px}
+  body.celeste .big-pct .n{background:none;-webkit-text-fill-color:#fff;font-size:64px}
+  /* botones tipo píldora */
+  body.celeste .btn,body.celeste button.btn{border-radius:999px}
+  body.celeste .btn:not(.light):not(.ghost),body.celeste .seg button.on,body.celeste .tabsmini button.on,body.celeste .quick button.on,body.celeste .btn.ghost.on,body.celeste .dr-btn.on{
+    background:#fff;color:#151515;border:0;box-shadow:none;font-weight:600}
+  body.celeste nav.tabs button.active,body.celeste .day.sel,body.celeste .pc-d.sel{background:#fff;color:#151515;box-shadow:none}
+  body.celeste .fab{background:#fff;color:#151515;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+  body.celeste .fab.fab2{background:var(--sky);color:#151515}
+  body.celeste .btn.light,body.celeste .btn.ghost,body.celeste .quick button,body.celeste .seg,body.celeste .tabsmini,body.celeste .chip,body.celeste .pal,body.celeste .theme-sw{
+    background:#333336;border:0;color:#fff;border-radius:999px}
+  body.celeste .f input,body.celeste .f select,body.celeste .field input,body.celeste .field select,body.celeste .field textarea,body.celeste .rt-line input,body.celeste .rt-line select,body.celeste .met-in{
+    background:#1F1F21;border:1px solid #333336;border-radius:14px}
+  body.celeste nav.tabs.dock{background:#2A2A2C}
+  body.celeste nav.tabs.dock button .lbl{background:#fff;color:#151515;border-radius:999px}
+  /* barras y anillos */
+  body.celeste .bigbar{height:14px;background:#1F1F21} body.celeste .bigbar .fill{background:var(--sky);box-shadow:none}
+  body.celeste .bigbar .lbl span{background:#151515;color:#fff}
+  body.celeste .pbar{background:#1F1F21} body.celeste .pbar span{background:#6A6A70} body.celeste .pbar.full span{background:var(--sky)}
+  body.celeste .pbar.full b{color:#151515}
+  body.celeste thead th{background:#222224;color:#9A9AA0;text-transform:none;font-weight:500;letter-spacing:0;font-size:12.5px;border:0}
+  body.celeste td{background:transparent!important;border-bottom:1px solid #333336}
+  body.celeste tbody tr.click:hover td{background:#303033!important}
+  body.celeste td.stick{background:#2A2A2C!important}
+  body.celeste .pill{background:#333336!important;color:#fff!important;border:0;border-radius:999px}
+  body.celeste .pill.s-Terminado{background:var(--sky)!important;color:#151515!important}
+  body.celeste .months .cur{color:#fff;font-style:italic;font-weight:400}
+  body.celeste .warn-box{background:#2A2A2C;border:0;color:var(--sky);border-radius:18px}
+  body.celeste .dr-head{background:#151515;border-bottom:1px solid #2A2A2C}
 </style>
 </head>
 <body>
@@ -1090,9 +1161,10 @@
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
     </label>
     <div class="dr-lbl" style="margin-top:6px">Estilo de interfaz</div>
-    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button></span>
+    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button><button type="button" data-st="celeste">Celeste</button></span>
     <div class="mono-colors" id="monoColors"><label>Color principal <input type="color" id="monoA"></label><label>Color secundario <input type="color" id="monoS"></label><button type="button" class="btn light sm" id="monoReset">Restablecer</button></div>
     <div class="cap sty-note" id="styleNote"></div>
+    <label class="chk" style="margin:4px 0 0"><input type="checkbox" id="decoSw" checked> Detalles decorativos en las tarjetas (íconos y dibujos)</label>
     <div class="dr-lbl" style="margin-top:6px">Paleta de colores</div>
     <div class="pal-list" id="palList">
       <button type="button" class="pal" data-pal="verde"><span class="sw"><i style="background:#2F3E46"></i><i style="background:#354F52"></i><i style="background:#52796F"></i><i style="background:#84A98C"></i><i style="background:#CAD2C5"></i></span><b>Verde VMC</b></button>
@@ -1665,6 +1737,10 @@ const PALETAS = {
       "rgba(132,169,140":"rgba("+ra,"rgba(82,121,111":"rgba("+ra,"rgba(217,180,82":"rgba("+rs,"rgba(202,210,197":"rgba(237,233,221"});
   };
   buildMono((()=>{ try{ return localStorage.getItem("trw_mono_a")||"#546A8C"; }catch(e){ return "#546A8C"; } })(), (()=>{ try{ return localStorage.getItem("trw_mono_s")||"#B5B3A8"; }catch(e){ return "#B5B3A8"; } })());
+  PALETAS.celeste = Object.assign(acc("#6FB2E8","#9CCEF4","#D4EBFC","#6A6A70","#4E4E54","#FF6B6B"), {
+    "#1C262B":"#151515","#222E34":"#1B1B1C","#27353B":"#2A2A2C","#2D3D44":"#303033","#36474E":"#3A3A3D","#2F4047":"#2A2A2C","#34464D":"#3A3A3D",
+    "#1F2A2F":"#1B1B1C","#2A393F":"#2A2A2C","#33474E":"#333336","#26363C":"#2A2A2C","#1F2D32":"#222224","#2B4044":"#2A2A2C","#263A3E":"#222224",
+    "#2F3E46":"#151515","#354F52":"#2A2A2C","#0F1619":"#0E0E0F","#E7EDE5":"#FFFFFF","#9FB0AA":"#9A9AA0","#D3DDD0":"#E4E4E7","#BCC6CD":"#C4C4C9" });
   PALETAS.grafito = Object.assign(acc("#E8502A","#F2552C","#FF8A5C","#6B6E75","#4A4C52","#FF3B30"), {
     "#1C262B":"#26272B","#222E34":"#2A2B2F","#27353B":"#303236","#2D3D44":"#35373C","#36474E":"#3E4046","#2F4047":"#323439","#34464D":"#2F3135",
     "#1F2A2F":"#26272B","#2A393F":"#2E3034","#33474E":"#383A3F","#26363C":"#2C2D31","#1F2D32":"#28292D","#2B4044":"#323438","#263A3E":"#2A2B2F",
@@ -3348,17 +3424,19 @@ $("#btnRefresh").onclick=load;
 
 
 function drTemaSum(){ const st=$("#styleSeg button.on"), pal=$("#palList .pal.on b"); const el=$("#drTemaSum"); if(!el) return;
-  const fijo = ["aurora","frost","neo","vision","grafito","mono"].some(c=>document.body.classList.contains(c));
+  const fijo = ["aurora","frost","neo","vision","grafito","mono","celeste"].some(c=>document.body.classList.contains(c));
   el.textContent = `${document.body.classList.contains("light")?"Claro":"Oscuro"} · ${st?st.textContent:""}${fijo?"":" · "+(pal?pal.textContent.replace(" ✓",""):"")}`; }
 const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su propia paleta rojo-naranja; funciona en modo claro y oscuro"}, aurora:{pal:"blanco", theme:"dark", nota:"Cristal blanco usa solo blancos y modo oscuro"}, frost:{pal:"frost", theme:"light", nota:"Esmerilado azul usa su propia paleta azul y modo claro"},
   vcrema:{pal:"vcrema", theme:"dark", nota:"Vision crema usa vidrio humo con acento crema"}, vnaranja:{pal:"vnaranja", theme:"dark", nota:"Vision naranja usa vidrio oscuro con acento naranja"}, vazul:{pal:"vazul", theme:"dark", nota:"Vision azul usa vidrio gris con acento azul"},
   grafito:{pal:"grafito", theme:"dark", nota:"Grafito usa carbón mate con acento rojo-naranja"},
+  celeste:{pal:"celeste", theme:"dark", nota:"Celeste usa gris carbón con acento azul cielo"},
   mono:{pal:"mono", theme:"dark", nota:"Mono usa sus colores principal y secundario (puedes cambiarlos abajo)"} };
 const VISION = ["vcrema","vnaranja","vazul"];
 function setEstilo(st){
-  st = ["glass","aurora","frost","neo","grafito","mono",...VISION].includes(st) ? st : "std";
-  const prevFijo = ["aurora","frost","neo","grafito","mono",...VISION].some(c=>document.body.classList.contains(c));
-  document.body.classList.toggle("glass", !["std","neo","grafito","mono"].includes(st));
+  st = ["glass","aurora","frost","neo","grafito","mono","celeste",...VISION].includes(st) ? st : "std";
+  const prevFijo = ["aurora","frost","neo","grafito","mono","celeste",...VISION].some(c=>document.body.classList.contains(c));
+  document.body.classList.toggle("glass", !["std","neo","grafito","mono","celeste"].includes(st));
+  document.body.classList.toggle("celeste", st==="celeste");
   document.body.classList.toggle("mono", st==="mono");
   document.body.classList.toggle("grafito", st==="grafito");
   document.body.classList.toggle("neo", st==="neo");
@@ -3372,7 +3450,7 @@ function setEstilo(st){
   const savedTheme = (()=>{ try{ return localStorage.getItem("trw_theme")||"dark"; }catch(e){ return "dark"; } })();
   const fijo = ESTILOS_FIJOS[st];
   if(fijo){ setPaleta(fijo.pal, false); setTheme(fijo.theme || savedTheme, false); }
-  else if(prevFijo || ["blanco","frost","neo","grafito","mono",...VISION].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
+  else if(prevFijo || ["blanco","frost","neo","grafito","mono","celeste",...VISION].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
   $("#palList").classList.toggle("locked", !!fijo);
   $("#themeSw").disabled = !!(fijo && fijo.theme);
   drTemaSum();
@@ -3394,6 +3472,38 @@ function setEstilo(st){
   let t; ["monoA","monoS"].forEach(id=>$("#"+id).addEventListener("input",()=>{ clearTimeout(t); t=setTimeout(apply,120); }));
   $("#monoReset").onclick=()=>{ $("#monoA").value="#546A8C"; $("#monoS").value="#B5B3A8"; apply(); };
 })();
+
+/* ===== detalles decorativos en tarjetas ===== */
+const DECO_WM = {
+  box:'<path d="M12 2l9 5v10l-9 5-9-5V7z"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  leaf:'<path d="M21 3C10 3 3 8.5 3 16c0 2 .6 3.4 1.2 4.6C5.4 15 9.6 10.8 15 9.4 10.4 11.6 7.4 15.4 6.4 21 16.6 21 21 13.6 21 3z"/>',
+  clock:'<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1 4v7.4l5.2 3.1 1-1.7-4.2-2.5V6z"/>',
+  doc:'<path fill-rule="evenodd" d="M5 2h10l5 5v15H5zm4 9v2h7v-2zm0 4v2h7v-2z"/>',
+  coin:'<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1 4v1.2c-1.8.4-3 1.6-3 3.2 0 2 1.6 2.8 3.6 3.3 1.5.4 2.2.7 2.2 1.4 0 .7-.8 1.1-1.9 1.1-1.2 0-2.1-.5-2.4-1.4l-1.9.6c.4 1.4 1.6 2.3 3.4 2.6V19h2v-1.1c1.9-.3 3.1-1.5 3.1-3.1 0-2.1-1.7-2.9-3.7-3.4-1.4-.3-2.1-.6-2.1-1.2 0-.6.7-1 1.6-1 1 0 1.7.4 2 1.2l1.9-.6c-.4-1.2-1.4-2-2.8-2.4V6z"/>',
+  people:'<path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 10c0-4 3-7 7-7s7 3 7 7zm14.5-10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 14c3 .3 5 3 5 7h-4c0-2.6-.6-4.8-1-7z"/>'
+};
+const DECO_IC = {
+  cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', pie:'M12 3a9 9 0 1 0 9 9h-9zM14 2.5V10h7.5A8 8 0 0 0 14 2.5z', layers:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
+  grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', clock:'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM12 7v5l3 2', list:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
+  box:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9', trend:'M3 17l6-6 4 4 8-8M15 7h6v6', doc:'M6 3h9l4 4v14H6zM9 12h7M9 16h7',
+  tag:'M3 12V4h8l10 10-8 8zM7.5 8.5h.01', ware:'M3 10l9-6 9 6v10H3zM7 20v-6h10v6', bolt:'M13 2L4 14h7l-1 8 9-12h-7z', wave:'M3 12h2l2-5 3 10 3-12 3 9 2-2h3'
+};
+const svgUrl = inner => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${inner}</svg>`)}")`;
+const icSvg = (k,sz) => `<svg viewBox="0 0 24 24" width="${sz||15}" height="${sz||15}" aria-hidden="true"><path d="${DECO_IC[k]}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function addDecos(){
+  const wmFor = t => /retrabaj/i.test(t)?"leaf": /pendient/i.test(t)?"clock": /total|piezas tr/i.test(t)?"box": /órdenes/i.test(t)?"doc": /hora-hombre/i.test(t)?"bolt": /costo/i.test(t)?"coin": /headcount|persona/i.test(t)?"people":"box";
+  const icFor = t => /turno|día|dia\b|calend/i.test(t)?(/uso/i.test(t)?"clock":"cal"): /estatus/i.test(t)?"pie": /mesa × turno|mapa/i.test(t)?"grid": /mesas?\b/i.test(t)?"grid": /almac/i.test(t)?"ware": /tipo/i.test(t)?"tag": /uso de las horas/i.test(t)?"clock": /registro|detalle|datos/i.test(t)?"list": /piezas de la orden/i.test(t)?"box": /seguimiento/i.test(t)?"trend": /marca|categor|orden/i.test(t)?"layers": /metas?/i.test(t)?"trend":"wave";
+  $$(".gk").forEach(g=>{ if(g.querySelector(".deco-wm")) return; const t=(g.querySelector(".lbl")||{}).textContent||"";
+    const wm=document.createElement("span"); wm.className="deco deco-wm"; wm.style.webkitMaskImage=wm.style.maskImage=svgUrl(DECO_WM[wmFor(t)]); g.prepend(wm);
+    const pl=document.createElement("span"); pl.className="deco deco-plus"; pl.innerHTML='<svg viewBox="0 0 24 24" width="12" height="12"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>'; g.appendChild(pl); });
+  $$(".card .chart-head > div:first-child").forEach(d=>{ const h=d.querySelector("h3"); if(!h || d.querySelector(".deco-ic")) return;
+    const ic=document.createElement("span"); ic.className="deco deco-ic"; ic.innerHTML=icSvg(icFor(h.textContent)); d.prepend(ic); d.classList.add("has-ic"); });
+}
+function setDeco(on){ document.body.classList.toggle("no-deco", !on); const sw=$("#decoSw"); if(sw) sw.checked=on; try{ localStorage.setItem("trw_deco", on?"1":"0"); }catch(e){} }
+addDecos();
+setDeco((()=>{ try{ return localStorage.getItem("trw_deco")!=="0"; }catch(e){ return true; } })());
+$("#decoSw").addEventListener("change", e=>setDeco(e.target.checked));
 $("#styleSeg").onclick=e=>{ const b=e.target.closest("button[data-st]"); if(!b) return; setEstilo(b.dataset.st); renderAll(); renderProd(); };
 $("#palList").onclick=e=>{ const b=e.target.closest(".pal"); if(!b || $("#palList").classList.contains("locked")) return; setPaleta(b.dataset.pal); renderAll(); renderProd(); drTemaSum(); };
 $("#themeSw").addEventListener("change", e=>{ setTheme(e.target.checked ? "light" : "dark"); renderAll(); renderProd(); drTemaSum(); });

@@ -533,6 +533,7 @@
   .pal .sw i:first-child{margin-left:0}
   .pal b{font-size:13px;font-weight:600}
   .pal.on b::after{content:" ✓";color:var(--p2)}
+  body.pal-coral .logo-img,body.pal-coral .dr-logo{filter:hue-rotate(15deg) saturate(1.45) drop-shadow(0 4px 10px rgba(0,0,0,.35))}
   body.pal-p260 .logo-img,body.pal-p260 .dr-logo{filter:hue-rotate(62deg) saturate(1.5) drop-shadow(0 4px 10px rgba(0,0,0,.35))}
   body.pal-embers .logo-img,body.pal-embers .dr-logo{filter:hue-rotate(185deg) saturate(1.35) drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 </style>
@@ -575,6 +576,7 @@
     <div class="pal-list" id="palList">
       <button type="button" class="pal" data-pal="verde"><span class="sw"><i style="background:#2F3E46"></i><i style="background:#354F52"></i><i style="background:#52796F"></i><i style="background:#84A98C"></i><i style="background:#CAD2C5"></i></span><b>Verde VMC</b></button>
       <button type="button" class="pal" data-pal="p260"><span class="sw"><i style="background:#3C3D5D"></i><i style="background:#3883D7"></i><i style="background:#F2EAE3"></i><i style="background:#FFB2AE"></i><i style="background:#AE5183"></i></span><b>260 · Azul y rosa</b></button>
+      <button type="button" class="pal" data-pal="coral"><span class="sw"><i style="background:#C14364"></i><i style="background:#FF916B"></i><i style="background:#EEE2D1"></i><i style="background:#2CA18C"></i></span><b>Coral y turquesa</b></button>
       <button type="button" class="pal" data-pal="embers"><span class="sw"><i style="background:#41436A"></i><i style="background:#984063"></i><i style="background:#F64668"></i><i style="background:#FE9677"></i></span><b>Embers</b></button>
     </div>
   </div>
@@ -1010,6 +1012,19 @@
    La interfaz está escrita con la paleta "Verde VMC". Otra paleta se aplica traduciendo
    cada color de la paleta verde a su equivalente (en los estilos y en lo que dibujan las gráficas). */
 const PALETAS = {
+  coral: {
+    "#2F3E46":"#2D2A2E","#354F52":"#3A3035","#52796F":"#23806F","#84A98C":"#2CA18C","#CAD2C5":"#EEE2D1",
+    "#D9B452":"#FF916B","#A77D22":"#D9673F","#F0D78C":"#FFC4AE","#E9C96F":"#FFB394","#F6E7B8":"#FFE2D6","#735700":"#8A3A1E",
+    "#A9CDB1":"#7FD3C2","#A9D6B5":"#7FD3C2","#6F9A7B":"#C14364","#A7C3A5":"#FF916B","#7D9BB3":"#C14364","#9AA8B1":"#A9A2A8","#9FBFA6":"#FFB89E",
+    "#EF7D6B":"#C14364","#B84A3A":"#A8304F","#14201C":"#0E2B26",
+    "#1C262B":"#1E1B1D","#222E34":"#252124","#27353B":"#2C272A","#2D3D44":"#332D31","#36474E":"#433B40","#2F4047":"#383136","#34464D":"#3E373B",
+    "#1F2A2F":"#221E21","#2A393F":"#302A2E","#33474E":"#3B3438","#26363C":"#2E282B","#1F2D32":"#262124","#2B4044":"#3D3338","#263A3E":"#2F282C",
+    "#0F1619":"#141113","#E7EDE5":"#F3ECE3","#9FB0AA":"#B3A9A6","#D3DDD0":"#E9E0D6","#BCC6CD":"#CFC6C2","#DFE5DC":"#E8DFD3",
+    "#EEF1EC":"#F5F3F0","#F6F8F4":"#FBF9F6","#DBE2D8":"#E6DDD1","#EEF2EC":"#F2ECE4","#E3E9E1":"#EAE2D7","#F2F5F0":"#F7F2EC","#22302F":"#2D2A2E","#5D6E6A":"#6E6569",
+    "#D7E6DC":"#D3EEE8","#2C5246":"#1B6E5F","#E3EEDF":"#F5EDE3","#3D6B4B":"#6B5A4F","#F8FAF7":"#FCFAF7","#E8F0E6":"#E7F4F1","#E6EBE4":"#EDE6DC",
+    "rgba(132,169,140":"rgba(44,161,140","rgba(202,210,197":"rgba(238,226,209","rgba(217,180,82":"rgba(255,145,107","rgba(47,62,70":"rgba(45,42,46",
+    "rgba(82,121,111":"rgba(35,128,111","rgba(53,79,82":"rgba(58,48,53","rgba(28,38,43":"rgba(30,27,29","rgba(10,15,18":"rgba(14,12,13","rgba(220,110,95":"rgba(193,67,100"
+  },
   p260: {
     "#2F3E46":"#2A2C45","#354F52":"#3C3D5D","#52796F":"#2E6DB4","#84A98C":"#3883D7","#CAD2C5":"#F2EAE3",
     "#D9B452":"#FFB2AE","#A77D22":"#D9807B","#F0D78C":"#FFD6D3","#E9C96F":"#FFC4C0","#F6E7B8":"#FFE3E1","#735700":"#8A3A37",

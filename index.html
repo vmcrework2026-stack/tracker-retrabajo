@@ -479,6 +479,49 @@
   body.light .dist .md{background:var(--p4)}
   body.light .heat td.sel{outline-color:var(--p4)}
   @media (max-width:1100px){.rt-grid{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.whc{grid-template-columns:1fr 1fr}}
+
+  /* ===== PRODUCTIVIDAD: calendario + línea de tiempo de turnos ===== */
+  .pr-sel{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:14px;margin-bottom:14px}
+  .pr-cal{padding:18px 20px}
+  .pc-head{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:12px}
+  .pc-head span{font-size:21px;letter-spacing:3px;font-weight:600;text-transform:capitalize;min-width:200px;text-align:center;white-space:nowrap}
+  .pc-nav{background:transparent;color:#d9b452;padding:2px 6px;font-size:18px}
+  .pc-nav:hover{color:#f0d78c}
+  .pc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+  .pc-grid .dw{font-size:12px;font-weight:700;color:var(--muted);padding:2px 0 6px}
+  .pc-grid .dw.sun{color:#d9b452}
+  .pc-d{position:relative;height:38px;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--ink);font-size:15px;padding:0;cursor:default;font-variant-numeric:tabular-nums}
+  .pc-d.sun{color:#d9b452}
+  .pc-d.out{visibility:hidden}
+  .pc-d.has{cursor:pointer;font-weight:600}
+  .pc-d.has:hover{background:var(--soft)}
+  .pc-d .ring{position:absolute;width:34px;height:34px;border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 13.5px,#000 14px);mask:radial-gradient(circle,transparent 13.5px,#000 14px)}
+  .pc-d .num{position:relative}
+  .pc-d.sel{background:var(--p3);color:#fff}
+  .pc-d.today .num{text-decoration:underline;text-underline-offset:3px}
+  .pc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .pc-key{font-size:11px;color:var(--muted)}
+  .pc-key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .pr-tlc{display:flex;flex-direction:column}
+  .ptl{position:relative;display:flex;justify-content:space-around;align-items:flex-start;flex:1;padding:10px 26px 6px}
+  .ptl::before{content:"";position:absolute;left:12px;right:12px;top:170px;height:4px;border-radius:999px;background:var(--track)}
+  .ptl .endpt{position:absolute;top:163px;width:18px;height:18px;border-radius:50%;background:var(--muted)}
+  .ptl .endpt.l{left:6px}.ptl .endpt.r{right:6px}
+  .pt{position:relative;display:flex;flex-direction:column;align-items:center;width:150px;cursor:pointer;border-radius:14px;padding:4px 0}
+  .pt.nil{cursor:default;opacity:.55}
+  .pt svg{width:118px;height:118px;transition:transform .15s}
+  .pt:not(.nil):hover svg{transform:scale(1.04)}
+  .pt .stem{width:6px;height:24px;border-radius:3px;background:var(--muted);margin:4px 0}
+  .pt .dot{width:20px;height:20px;border-radius:50%;background:#CAD2C5;border:3px solid var(--card);position:relative;z-index:1}
+  .pt.sel .dot{background:#84A98C;box-shadow:0 0 0 5px rgba(132,169,140,.3)}
+  .pt.sel svg{filter:drop-shadow(0 0 10px rgba(132,169,140,.45))}
+  .pt .tn{font-size:14px;font-weight:700;margin-top:10px}
+  .pt .th{font-size:11px;color:var(--muted)}
+  .pt .tv{font-size:12px;color:var(--ink);margin-top:4px;text-align:center;line-height:1.45}
+  .pr-hint{font-size:12px;color:var(--muted);margin:-4px 0 12px}
+  body.light .pt .dot{background:#354F52}
+  body.light .pc-nav{color:#a77d22}
+  @media (max-width:1100px){.pr-sel{grid-template-columns:1fr}.ptl{overflow-x:auto;justify-content:flex-start;gap:10px}.ptl::before{top:170px}}
 </style>
 </head>
 <body>
@@ -738,41 +781,24 @@
   <!-- ================= PRODUCTIVIDAD ================= -->
   <section class="panel" id="p-prod">
     <div class="pr-top">
-      <div><h2 style="margin:0;font-size:20px">Productividad por día</h2><div class="cap" style="color:var(--muted);font-size:13px;margin-top:3px" id="prSub">Piezas, horas-hombre y costo por mesa, turno y almacén.</div></div>
+      <div><h2 style="margin:0;font-size:20px">Productividad por día</h2><div class="cap" style="color:var(--muted);font-size:13px;margin-top:3px" id="prSub">Elige el día en el calendario y el turno en la línea de tiempo.</div></div>
       <span class="seg pr-views" id="prViews"><button data-v="ind" class="on">Indicadores</button><button data-v="cap">Reporte de turno</button><button data-v="met">Estudio de metas</button></span>
     </div>
     <div class="warn-box" id="prWarn"></div>
 
     <!-- ===== Indicadores ===== -->
     <div id="prInd">
-      <div class="fbar">
-        <button type="button" class="filt-btn" id="prBtnFiltros" aria-expanded="false" aria-controls="prPanel">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16l-6.2 7.4V18l-3.6 2v-7.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
-          Filtros <span class="cnt" id="prCount"></span><span class="fsum" id="prSum">Todo el periodo</span>
-          <svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-        <div class="chips" id="prChips"></div>
-        <span class="summary" id="prSummary"></span>
-      </div>
-      <div class="card fpanel" id="prPanel">
-        <div class="quick" id="prQuick">
-          <span class="hint-click">Periodo</span>
-          <button data-q="hoy">Hoy</button><button data-q="7">7 días</button><button data-q="30">30 días</button><button data-q="mes">Este mes</button><button data-q="todo" class="on">Todo</button>
+      <section class="pr-sel">
+        <div class="card pr-cal">
+          <div class="pc-head"><button type="button" class="pc-nav" id="pcPrev" aria-label="Mes anterior">◀</button><span id="pcMes"></span><button type="button" class="pc-nav" id="pcNext" aria-label="Mes siguiente">▶</button></div>
+          <div class="pc-grid" id="pcGrid"></div>
+          <div class="pc-foot"><span class="pc-key"><i style="background:#84A98C"></i>Con reporte · el anillo es el avance del día</span><button type="button" class="btn light sm" id="pcTodo">Ver todo el periodo</button></div>
         </div>
-        <div class="filters" style="margin:10px 0 0">
-          <div class="f"><label>Desde</label><input type="date" id="prDesde"></div>
-          <div class="f"><label>Hasta</label><input type="date" id="prHasta"></div>
-          <div class="f"><label>Almacén (WH)</label><select id="prWh"></select></div>
-          <div class="f"><label>Turno</label><select id="prTurno"></select></div>
-          <div class="f"><label>Mesa / área</label><select id="prBloque"></select></div>
-          <div class="f"><label>Tipo de retrabajo</label><select id="prTipo"></select></div>
-          <div class="f"><label>Marca</label><select id="prMarca"></select></div>
+        <div class="card pr-tlc">
+          <div class="chart-head"><div><h3 id="ptTitle">Turnos</h3><div class="cap" id="ptCap"></div></div><span class="summary" id="prSummary"></span></div>
+          <div class="ptl" id="ptl"></div>
         </div>
-        <div class="fp-foot">
-          <button class="btn light sm" id="prLimpiar">Limpiar filtros</button>
-          <button class="btn sm" id="prFiltrosOk">Listo</button>
-        </div>
-      </div>
+      </section>
 
       <section class="gkpis pr-kpis">
         <div class="gk g1"><div class="lbl">Piezas trabajadas</div><div class="val" id="pkPz">—</div><div class="ft" id="pkPzFt"></div><div id="psp1"></div></div>
@@ -785,7 +811,7 @@
 
       <section class="charts">
         <div class="card chart span8">
-          <div class="chart-head"><div><h3>Piezas por día y turno</h3><div class="cap">Clic en un día para filtrarlo</div></div><span class="legend" id="prLegTurno"></span></div>
+          <div class="chart-head"><div><h3>Piezas por día y turno</h3><div class="cap" id="prDiaCap">Mes del calendario · clic en un día para elegirlo</div></div><span class="legend" id="prLegTurno"></span></div>
           <div id="prDia"></div>
         </div>
         <div class="card chart span4">
@@ -793,15 +819,15 @@
           <div id="prUso"></div>
         </div>
         <div class="card chart span12">
-          <div class="chart-head"><div><h3>Mesas de trabajo</h3><div class="cap">Clic en una mesa para filtrarla · el anillo es la eficiencia contra la meta</div></div></div>
+          <div class="chart-head"><div><h3>Mesas de trabajo</h3><div class="cap">Del día y turno elegidos · el anillo es la eficiencia contra la meta</div></div></div>
           <div id="prMesas"></div>
         </div>
         <div class="card chart span7">
-          <div class="chart-head"><div><h3>Mapa mesa × turno</h3><div class="cap">Piezas por hora-hombre · más oscuro = más productivo · clic para filtrar</div></div></div>
+          <div class="chart-head"><div><h3>Mapa mesa × turno</h3><div class="cap">Piezas por hora-hombre · más oscuro = más productivo · clic en una columna para elegir el turno</div></div></div>
           <div id="prHeat"></div>
         </div>
         <div class="card chart span5">
-          <div class="chart-head"><div><h3>Almacén C4 vs C5</h3><div class="cap">Clic en un almacén para filtrarlo</div></div></div>
+          <div class="chart-head"><div><h3>Almacén C4 vs C5</h3><div class="cap">Del día y turno elegidos</div></div></div>
           <div id="prWhCmp"></div>
         </div>
         <div class="card chart span12">
@@ -1752,6 +1778,7 @@ async function loadProd(){
   }
   PRODS.jornadas.forEach(j=>{ j.fecha = normDate(j.fecha); });
   PRODS.registros.forEach(r=>{ r.fecha = normDate(r.fecha); });
+  if(!prInit){ const last=[...new Set(PRODS.jornadas.map(j=>j.fecha))].sort().pop(); if(last){ PF.desde=last; PF.hasta=last; prCalMonth=last.slice(0,7); prInit=true; } }
   renderProd();
 }
 
@@ -1801,10 +1828,7 @@ function prodLines(){
   });
   return out;
 }
-const prPass = (l, skip) => (!PF.desde || l.fecha>=PF.desde) && (!PF.hasta || l.fecha<=PF.hasta)
-  && (skip==="wh" || !PF.wh || l.wh===PF.wh) && (skip==="turno" || !PF.turno || l.turno===PF.turno)
-  && (skip==="bloque" || !PF.bloque || l.bloque===PF.bloque) && (skip==="tipo" || !PF.tipo || l.tipo===PF.tipo)
-  && (skip==="marca" || !PF.marca || l.marca===PF.marca);
+const prPass = (l, skip) => (skip==="fecha" || ((!PF.desde || l.fecha>=PF.desde) && (!PF.hasta || l.fecha<=PF.hasta))) && (skip==="turno" || !PF.turno || l.turno===PF.turno);
 const isRw = l => l.actividad==="Retrabajo";
 function agg(ls){
   const rw = ls.filter(isRw);
@@ -1829,32 +1853,84 @@ function renderProd(){
   if(prView==="met") renderMetas();
 }
 
+
+/* ===== calendario y línea de tiempo de turnos (filtro por día y turno) ===== */
+let prCalMonth = "", prInit = false;
+const TURNO_ORDEN = ["1RO","MIXTO","2DO","3ER"];
+function prDayStats(all){
+  const m = {};
+  all.forEach(l=>{ const g=m[l.fecha]||(m[l.fecha]=[]); g.push(l); });
+  return m;
+}
+function renderPrCal(all){
+  if(!prCalMonth){ const last=[...new Set(all.map(l=>l.fecha))].sort().pop(); prCalMonth=(last||todayISO()).slice(0,7); }
+  const [y,m] = prCalMonth.split("-").map(Number);
+  $("#pcMes").innerHTML = `${MESES[m-1]} <small style="font-size:12px;letter-spacing:1px;color:var(--muted)">${y}</small>`;
+  const byDay = prDayStats(all.filter(l=>prPass(l,"fecha")));
+  const first = new Date(y,m-1,1), start = first.getDay(), days = new Date(y,m,0).getDate();
+  const sel = PF.desde && PF.desde===PF.hasta ? PF.desde : "", t = todayISO();
+  const maxPz = Math.max(1, ...Object.keys(byDay).filter(k=>k.startsWith(prCalMonth)).map(k=>sum(byDay[k].filter(isRw),l=>l.piezas)));
+  let g = ["D","L","M","M","J","V","S"].map((d,i)=>`<div class="dw ${i===0?"sun":""}">${d}</div>`).join("");
+  for(let i=0;i<start;i++) g += `<div class="pc-d out"></div>`;
+  for(let d=1; d<=days; d++){
+    const iso = `${prCalMonth}-${pad(d)}`, ls = byDay[iso], dow=(start+d-1)%7;
+    let ring="", tip="";
+    if(ls){ const a=agg(ls), p = a.efic!=null ? Math.min(a.efic,1) : a.pz/maxPz, col = a.efic!=null ? (a.efic>=1?"#84A98C":"#d9b452") : "#84A98C";
+      ring = `<span class="ring" style="background:conic-gradient(${col} ${p*360}deg, var(--track) 0)"></span>`;
+      tip = `<b>${fmtD(iso)}</b><br>${fmtN(a.pz)} piezas · ${a.phh.toFixed(1)} pz/HH<br>${fmtN(a.turnos)} turno(s)${a.efic!=null?` · eficiencia ${fmtP(a.efic)}`:""}`; }
+    g += `<button type="button" class="pc-d ${dow===0?"sun":""} ${ls?"has":""} ${iso===sel?"sel":""} ${iso===t?"today":""}" data-d="${iso}" ${tip?`data-tip="${esc(tip)}"`:""}>${ring}<span class="num">${d}</span></button>`;
+  }
+  $("#pcGrid").innerHTML = g;
+  bindTips($("#pcGrid"));
+  $("#pcTodo").style.visibility = (PF.desde||PF.hasta||PF.turno) ? "visible" : "hidden";
+}
+function ptRing(p, txt, sub, stops, nil){
+  const R=48, C=2*Math.PI*R, v=Math.max(0,Math.min(1,p)), id="pg"+Math.random().toString(36).slice(2,8);
+  return `<svg viewBox="0 0 118 118" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${stops[0]}"/><stop offset="1" stop-color="${stops[1]}"/></linearGradient></defs>
+    <circle cx="59" cy="59" r="${R}" fill="none" stroke="var(--track)" stroke-width="8"/>
+    ${!nil&&v>0?`<circle cx="59" cy="59" r="${R}" fill="none" stroke="url(#${id})" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*v} ${C}" transform="rotate(-90 59 59)"/>`:""}
+    <text x="59" y="${sub?62:66}" text-anchor="middle" font-size="${String(txt).length>4?22:26}" font-weight="600" class="svgt">${esc(txt)}</text>
+    ${sub?`<text x="59" y="80" text-anchor="middle" font-size="10" class="svgm">${esc(sub)}</text>`:""}</svg>`;
+}
+const TURNO_GRAD = {"1RO":["#d9b452","#84A98C"],"MIXTO":["#CAD2C5","#52796F"],"2DO":["#84A98C","#d9b452"],"3ER":["#7d9bb3","#84A98C"]};
+function renderPrTl(all){
+  const lsDay = all.filter(l=>prPass(l,"turno"));
+  const dayTxt = PF.desde && PF.desde===PF.hasta ? new Date(PF.desde+"T12:00").toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"}) : (PF.desde||PF.hasta) ? `${fmtD(PF.desde)} – ${fmtD(PF.hasta)}` : "todo el periodo";
+  $("#ptTitle").textContent = `Turnos · ${dayTxt}`;
+  const totPz = sum(lsDay.filter(isRw), l=>l.piezas), conMeta = PRODS.metas.some(m=>m.meta!==""&&Number(m.meta)>0);
+  $("#ptCap").textContent = (conMeta ? "El anillo es la eficiencia contra la meta" : "El anillo es la parte de las piezas del día que hizo cada turno") + " · clic en un turno para verlo solo";
+  const turnos = TURNO_ORDEN.filter(t=>PRODS.turnos.some(x=>x.turno===t) || lsDay.some(l=>l.turno===t));
+  $("#ptl").innerHTML = `<span class="endpt l"></span><span class="endpt r"></span>` + turnos.map(t=>{
+    const g = lsDay.filter(l=>l.turno===t), a = agg(g), ti = PRODS.turnos.find(x=>x.turno===t) || {};
+    const nil = !g.length, eff = a.efic;
+    const p = nil ? 0 : (eff!=null ? eff : (totPz ? a.pz/totPz : 0));
+    const txt = nil ? "—" : `${Math.round(p*100)}%`;
+    const hc = new Set(g.map(l=>l.id)).size ? sum(g,l=>l.hc)/new Set(g.map(l=>l.id)).size : 0;
+    return `<div class="pt ${nil?"nil":""} ${PF.turno===t?"sel":""}" data-t="${t}" ${nil?"":`data-tip="${esc(`<b>Turno ${t}</b><br>${fmtN(a.pz)} piezas · ${fmtN(a.hh)} HH<br>${a.phh.toFixed(1)} pz/HH · ${fmtM(a.cpp,2)} por pieza${eff!=null?`<br>Eficiencia ${fmtP(eff)}`:""}`)}"`}>
+      ${ptRing(p, txt, nil?"sin reporte":(eff!=null?"eficiencia":"de las piezas"), TURNO_GRAD[t]||GRAD, nil)}
+      <span class="stem"></span><span class="dot"></span>
+      <div class="tn">${t}</div><div class="th">${ti.inicio?`${ti.inicio} – ${ti.fin}`:""}</div>
+      ${nil?"":`<div class="tv"><b>${fmtN(a.pz)}</b> pzs · <b>${a.phh.toFixed(1)}</b> pz/HH<br>${fmt1(hc)} personas · ${fmtM(a.costoAll)}</div>`}
+    </div>`; }).join("");
+  bindTips($("#ptl"));
+}
 function renderProdInd(){
   const all = prodLines();
-  // opciones de filtros
-  const opt = (sel, key, label, order) => { const vals=[...new Set(all.filter(l=>prPass(l,key)).map(l=>l[key]).filter(Boolean))]; vals.sort((a,b)=>order?((order.indexOf(a)+1||99)-(order.indexOf(b)+1||99)):a.localeCompare(b,"es")); fillSelect(sel, vals, label, PF[key]); };
-  opt($("#prWh"),"wh","Todos",["C4","C5"]); opt($("#prTurno"),"turno","Todos",["1RO","2DO","3ER","MIXTO"]); opt($("#prBloque"),"bloque","Todas",BLOQUES);
-  opt($("#prTipo"),"tipo","Todos",state.listas.tipos); opt($("#prMarca"),"marca","Todas",state.listas.marcas);
-  $("#prDesde").value=PF.desde; $("#prHasta").value=PF.hasta;
   const ls = all.filter(l=>prPass(l)), a = agg(ls);
-  // chips
-  const ch=[]; if(PF.desde||PF.hasta) ch.push({k:"fecha",t:`Fechas: ${PF.desde?fmtD(PF.desde):"inicio"} – ${PF.hasta?fmtD(PF.hasta):"hoy"}`});
-  [["wh","WH"],["turno","Turno"],["bloque","Mesa"],["tipo","Tipo"],["marca","Marca"]].forEach(([k,t])=>{ if(PF[k]) ch.push({k,t:`${t}: ${PF[k]}`}); });
-  $("#prChips").innerHTML = ch.map(c=>`<span class="chip">${esc(c.t)}<button data-k="${c.k}" title="Quitar">×</button></span>`).join("");
-  $("#prCount").textContent=ch.length; $("#prCount").classList.toggle("on",ch.length>0); $("#prBtnFiltros").classList.toggle("active",ch.length>0);
-  const qOn=$("#prQuick button.on"); $("#prSum").textContent=(PF.desde||PF.hasta)?(qOn&&qOn.dataset.q!=="todo"?qOn.textContent:`${PF.desde?fmtD(PF.desde):"inicio"} – ${PF.hasta?fmtD(PF.hasta):"hoy"}`):"Todo el periodo";
+  renderPrCal(all); renderPrTl(all);
   $("#prSummary").textContent = `${fmtN(a.turnos)} reportes de turno · ${fmtN(new Set(ls.map(l=>l.fecha)).size)} días`;
 
   // KPIs con tendencia diaria
-  const dias = [...new Set(ls.map(l=>l.fecha))].sort().slice(-15);
-  const porDia = dias.map(d=>agg(ls.filter(l=>l.fecha===d)));
+  const lsMes = all.filter(l=>prPass(l,"fecha") && l.fecha.startsWith(prCalMonth||""));
+  const dias = [...new Set(lsMes.map(l=>l.fecha))].sort();
+  const porDia = dias.map(d=>agg(lsMes.filter(l=>l.fecha===d)));
   const hcTurno = (() => { const m={}; PRODS.jornadas.filter(j=>(!PF.desde||j.fecha>=PF.desde)&&(!PF.hasta||j.fecha<=PF.hasta)&&(!PF.wh||j.wh===PF.wh)&&(!PF.turno||j.turno===PF.turno)&&(!PF.bloque||j.bloque===PF.bloque)).forEach(j=>{ m[j.id]=(m[j.id]||0)+j.headcount; }); const v=Object.values(m); return v.length?sum(v,x=>x)/v.length:0; })();
   $("#pkPz").textContent=fmtN(a.pz); $("#pkPzFt").textContent=`${fmt1(a.turnos?a.pz/a.turnos:0)} piezas por reporte de turno`;
   $("#pkPhh").innerHTML=`${a.phh.toFixed(1)} <small>pz/HH</small>`; $("#pkPhhFt").textContent=`${fmtN(a.hh)} horas-hombre en retrabajo`;
   $("#pkCpp").textContent=fmtM(a.cpp,2); $("#pkCppFt").textContent=`Costo de retrabajo ${fmtM(a.costo)}`;
   $("#pkHc").textContent=(PF.marca||PF.tipo)?"—":fmt1(hcTurno); $("#pkHcFt").textContent=(PF.marca||PF.tipo)?"No aplica con filtro de marca o tipo":`Costo total del personal ${fmtM(a.costoAll)}`;
   $("#psp1").innerHTML=sparkline(porDia.map(x=>x.pz)); $("#psp2").innerHTML=sparkline(porDia.map(x=>x.phh));
-  $("#psp3").innerHTML=sparkline(porDia.map(x=>x.cpp)); $("#psp4").innerHTML=sparkline(dias.map(d=>{ const ids=new Set(ls.filter(l=>l.fecha===d).map(l=>l.id)); return ids.size?sum(ls.filter(l=>l.fecha===d),l=>l.hc)/ids.size:0; }));
+  $("#psp3").innerHTML=sparkline(porDia.map(x=>x.cpp)); $("#psp4").innerHTML=sparkline(dias.map(d=>{ const g=lsMes.filter(l=>l.fecha===d), ids=new Set(g.map(l=>l.id)); return ids.size?sum(g,l=>l.hc)/ids.size:0; }));
 
   // eficiencia contra meta (barra grande)
   const ef = a.efic;
@@ -1869,10 +1945,10 @@ function renderProdInd(){
   // 1. piezas por día por turno
   const tset = ["1RO","2DO","3ER","MIXTO"];
   $("#prLegTurno").innerHTML = tset.map(t=>`<span><i style="background:${TURNO_COLOR[t]}"></i>${t}</span>`).join("");
-  const diasAll = [...new Set(ls.map(l=>l.fecha))].sort().slice(-31);
-  stackCols($("#prDia"), diasAll.map(d=>{ const g=ls.filter(l=>l.fecha===d&&isRw(l)); const parts=tset.map(t=>sum(g.filter(l=>l.turno===t),l=>l.piezas)); const x=agg(ls.filter(l=>l.fecha===d));
+  const diasAll = dias;
+  stackCols($("#prDia"), diasAll.map(d=>{ const g=lsMes.filter(l=>l.fecha===d&&isRw(l)); const parts=tset.map(t=>sum(g.filter(l=>l.turno===t),l=>l.piezas)); const x=agg(lsMes.filter(l=>l.fecha===d));
     return {k:d,label:fmtDShort(d),parts,tip:`<b>${fmtD(d)}</b><br>${tset.map((t,i)=>parts[i]?`${t}: ${fmtN(parts[i])} pzs`:"").filter(Boolean).join("<br>")}<br>${x.phh.toFixed(1)} pz/HH · ${fmtM(x.cpp,2)} por pieza`}; }), tset.map(t=>TURNO_COLOR[t]),
-    k=>{ if(PF.desde===k&&PF.hasta===k){PF.desde="";PF.hasta="";} else {PF.desde=k;PF.hasta=k;} $$("#prQuick button").forEach(b=>b.classList.remove("on")); renderProdInd(); });
+    k=>{ if(PF.desde===k&&PF.hasta===k){PF.desde="";PF.hasta="";} else {PF.desde=k;PF.hasta=k;} renderProdInd(); }, PF.desde&&PF.desde===PF.hasta?PF.desde:"");
 
   // 2. uso de horas-hombre
   const usos = ["Retrabajo","Tareas de almacén","Apoyo a otra área","Sin orden","Sin registro"].map(u=>({u, hh:sum(ls.filter(l=>l.actividad===u),l=>l.hh)})).filter(x=>x.hh>0);
@@ -1880,44 +1956,41 @@ function renderProdInd(){
   $("#prUso").innerHTML = usos.length ? `<div class="gauge-wrap">${donut(a.hh, a.hhAll, 140).replace("avance","en retrabajo")}</div>` + usos.map(x=>kbar(x.u, x.hh/hhT, `${fmtN(x.hh)} HH · ${fmtP(x.hh/hhT)}`, x.u==="Retrabajo"?C_RET:x.u==="Sin registro"?"#ef7d6b":C_PEN)).join("") : '<div class="empty">Sin datos.</div>';
 
   // 3. mesas
-  const mesasLs = all.filter(l=>prPass(l,"bloque"));
+  const mesasLs = ls;
   $("#prMesas").innerHTML = `<div class="bcards">${MESAS.map(m=>{ const g=mesasLs.filter(l=>l.bloque===m), x=agg(g);
     const ring = x.efic!=null ? x.efic : null;
-    return `<div class="bcard ${PF.bloque===m?"sel":PF.bloque?"faded":""}" data-k="${m}">
+    return `<div class="bcard" style="cursor:default" data-k="${m}">
       <div class="bc-top">${ring!=null?bRing(Math.min(ring,1)).replace(/>[\d.,]+%<\/text>/, `>${Math.round(ring*100)}%</text>`):`<svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" fill="none" stroke="var(--track)" stroke-width="13"/><text x="46" y="44" text-anchor="middle" font-size="17" font-weight="800" class="svgt">${x.phh.toFixed(1)}</text><text x="46" y="60" text-anchor="middle" font-size="10" class="svgm">pz/HH</text></svg>`}
       <div><div class="bc-name">${m}</div><div class="bc-txt"><b>${fmtN(x.pz)}</b> piezas · <b>${fmtN(x.turnos)}</b> turnos<br><b>${x.phh.toFixed(1)}</b> piezas por hora-hombre<br>Costo por pieza <b>${fmtM(x.cpp,2)}</b></div></div></div>
       ${kbar("Horas-hombre en retrabajo", x.hhAll?x.hh/x.hhAll:0, `${fmtN(x.hh)} HH`, C_RET)}
       ${kbar("Participación en las piezas", a.pz?x.pz/sum(mesasLs.filter(isRw),l=>l.piezas):0, fmtP(sum(mesasLs.filter(isRw),l=>l.piezas)?x.pz/sum(mesasLs.filter(isRw),l=>l.piezas):0), "#52796F")}
     </div>`; }).join("")}</div>`;
-  $$("#prMesas .bcard").forEach(c=>c.onclick=()=>{ PF.bloque = PF.bloque===c.dataset.k?"":c.dataset.k; renderProdInd(); });
 
   // 4. mapa mesa × turno
-  const hl = all.filter(l=>prPass(l,"bloque")&&prPass(l,"turno")&&(!PF.bloque||l.bloque===PF.bloque||true));
+  const hl = all.filter(l=>prPass(l,"turno"));
   const cells = MESAS.map(m=>tset.map(t=>agg(hl.filter(l=>l.bloque===m&&l.turno===t))));
   const maxP = Math.max(...cells.flat().map(c=>c.phh), 0.0001);
   $("#prHeat").innerHTML = `<table class="heat"><thead><tr><th></th>${tset.map(t=>`<th>${t}</th>`).join("")}</tr></thead><tbody>${MESAS.map((m,i)=>`<tr><th class="rowh">${m}</th>${tset.map((t,k)=>{ const c=cells[i][k];
       if(!c.hh) return `<td class="nil">—</td>`;
       const al = .12 + .78*c.phh/maxP, dark = al>.55;
-      return `<td data-m="${m}" data-t="${t}" class="${PF.bloque===m&&PF.turno===t?"sel":""}" style="background:rgba(82,121,111,${al.toFixed(2)});color:${dark?"#fff":"var(--ink)"}" data-tip="${esc(`<b>${m} · ${t}</b><br>${fmtN(c.pz)} piezas · ${fmtN(c.hh)} HH<br>${c.phh.toFixed(1)} pz/HH · ${fmtM(c.cpp,2)} por pieza`)}">${c.phh.toFixed(1)}<small>${short(c.pz)} pzs</small></td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
-  $$("#prHeat td[data-m]").forEach(td=>td.onclick=()=>{ hideTip(); const same=PF.bloque===td.dataset.m&&PF.turno===td.dataset.t; PF.bloque=same?"":td.dataset.m; PF.turno=same?"":td.dataset.t; renderProdInd(); });
+      return `<td data-m="${m}" data-t="${t}" class="${PF.turno===t?"sel":""}" style="background:rgba(82,121,111,${al.toFixed(2)});color:${dark?"#fff":"var(--ink)"}" data-tip="${esc(`<b>${m} · ${t}</b><br>${fmtN(c.pz)} piezas · ${fmtN(c.hh)} HH<br>${c.phh.toFixed(1)} pz/HH · ${fmtM(c.cpp,2)} por pieza`)}">${c.phh.toFixed(1)}<small>${short(c.pz)} pzs</small></td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
+  $$("#prHeat td[data-m]").forEach(td=>td.onclick=()=>{ hideTip(); PF.turno = PF.turno===td.dataset.t?"":td.dataset.t; renderProdInd(); });
   bindTips($("#prHeat"));
 
   // 5. C4 vs C5
-  const wl = all.filter(l=>prPass(l,"wh")), whs = ["C4","C5"].map(w=>({w, x:agg(wl.filter(l=>l.wh===w))}));
+  const wl = ls, whs = ["C4","C5"].map(w=>({w, x:agg(wl.filter(l=>l.wh===w))}));
   const mx = k => Math.max(...whs.map(o=>o.x[k]), 0.0001);
-  $("#prWhCmp").innerHTML = `<div class="whc">${whs.map(o=>`<div class="bcard ${PF.wh===o.w?"sel":PF.wh?"faded":""}" data-k="${o.w}"><div class="bc-name">Almacén ${o.w}</div>
+  $("#prWhCmp").innerHTML = `<div class="whc">${whs.map(o=>`<div class="bcard" style="cursor:default" data-k="${o.w}"><div class="bc-name">Almacén ${o.w}</div>
      <div class="big">${fmtN(o.x.pz)} <span class="bc-txt">piezas</span></div>
      ${kbar("Piezas por hora-hombre", o.x.phh/mx("phh"), o.x.phh.toFixed(1), C_RET)}
      ${kbar("Costo por pieza", o.x.cpp/mx("cpp"), fmtM(o.x.cpp,2), C_PEN)}
      ${kbar("Horas-hombre", o.x.hhAll/mx("hhAll"), fmtN(o.x.hhAll), "#52796F")}
      ${o.w==="C5"?'<div class="rt-sub">Todo lo de Xiaomi se trabaja aquí.</div>':""}</div>`).join("")}</div>`;
-  $$("#prWhCmp .bcard").forEach(c=>c.onclick=()=>{ PF.wh = PF.wh===c.dataset.k?"":c.dataset.k; renderProdInd(); });
 
   // 6. por tipo de retrabajo
-  const tl = all.filter(l=>prPass(l,"tipo")&&isRw(l));
+  const tl = ls.filter(isRw);
   const tipos = [...new Set(tl.map(l=>l.tipo).filter(Boolean))].map(t=>({t, x:agg(tl.filter(l=>l.tipo===t)), meta:metaDe(t)})).sort((p,q)=>q.x.pz-p.x.pz);
-  $("#prTipos").innerHTML = tipos.length ? `<div class="table-wrap" style="box-shadow:none"><table class="mid" style="min-width:860px"><thead><tr><th>Tipo de retrabajo</th><th>Piezas</th><th>Horas-hombre</th><th>Piezas / HH</th><th>Meta</th><th>Eficiencia</th><th>Costo por pieza</th></tr></thead><tbody>${tipos.map(o=>`<tr class="${PF.tipo===o.t?"":""}" style="cursor:pointer" data-k="${esc(o.t)}"><td><b>${esc(o.t)}</b></td><td class="num">${fmtN(o.x.pz)}</td><td class="num">${fmtN(o.x.hh)}</td><td class="num">${o.x.phh.toFixed(1)}</td><td class="num">${o.meta?o.meta.toFixed(1):"—"}</td><td>${o.meta?`<div class="tt-eff">${pbar(Math.min(o.x.efic,1))}<span>${fmtP(o.x.efic)}</span></div>`:'<span class="cap">Sin meta</span>'}</td><td class="num">${fmtM(o.x.cpp,2)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">Sin datos.</div>';
-  $$("#prTipos tbody tr").forEach(r=>r.onclick=()=>{ PF.tipo = PF.tipo===r.dataset.k?"":r.dataset.k; renderProdInd(); });
+  $("#prTipos").innerHTML = tipos.length ? `<div class="table-wrap" style="box-shadow:none"><table class="mid" style="min-width:860px"><thead><tr><th>Tipo de retrabajo</th><th>Piezas</th><th>Horas-hombre</th><th>Piezas / HH</th><th>Meta</th><th>Eficiencia</th><th>Costo por pieza</th></tr></thead><tbody>${tipos.map(o=>`<tr class="${PF.tipo===o.t?"":""}" data-k="${esc(o.t)}"><td><b>${esc(o.t)}</b></td><td class="num">${fmtN(o.x.pz)}</td><td class="num">${fmtN(o.x.hh)}</td><td class="num">${o.x.phh.toFixed(1)}</td><td class="num">${o.meta?o.meta.toFixed(1):"—"}</td><td>${o.meta?`<div class="tt-eff">${pbar(Math.min(o.x.efic,1))}<span>${fmtP(o.x.efic)}</span></div>`:'<span class="cap">Sin meta</span>'}</td><td class="num">${fmtM(o.x.cpp,2)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">Sin datos.</div>';
 
   // tabla de registros
   const cols = [["fecha","Fecha"],["turno","Turno"],["bloque","Mesa / área"],["wh","WH"],["actividad","Actividad"],["orden","Orden / descripción"],["tipo","Tipo"],["piezas","Piezas"],["hh","HH"],["phh","Pz/HH"],["costo","Costo"]];
@@ -1929,7 +2002,7 @@ function renderProdInd(){
 }
 
 // Columnas apiladas con N partes (turnos).
-function stackCols(el, rows, colors, onClick){
+function stackCols(el, rows, colors, onClick, sel){
   if(!rows.length || !rows.some(r=>sum(r.parts,x=>x)>0)){ el.innerHTML='<div class="empty">Sin datos con estos filtros.</div>'; return; }
   const W=Math.max(el.clientWidth||700,300), H=260, L=46, R=8, T=14, B=34, ph=H-T-B;
   const max = niceMax(Math.max(...rows.map(r=>sum(r.parts,x=>x))));
@@ -1939,7 +2012,7 @@ function stackCols(el, rows, colors, onClick){
   for(let i=0;i<=4;i++){ const y=T+ph*(1-i/4); s+=`<text x="${L-6}" y="${y+4}" text-anchor="end">${short(max*i/4)}</text>`; }
   const every=Math.ceil(rows.length/12); rows.forEach((r,i)=>{ if(i%every===0) s+=`<text x="${L+cw*i+cw/2}" y="${H-B+16}" text-anchor="middle">${esc(r.label)}</text>`; }); s+=`</g>`;
   rows.forEach((r,i)=>{ const x=L+cw*i+(cw-bw)/2; let y=H-B; const tot=sum(r.parts,v=>v);
-    s+=`<g class="bar-row" data-k="${r.k}" data-tip="${esc(r.tip)}"><rect class="bar-hit" x="${L+cw*i}" y="${T}" width="${cw}" height="${ph}" fill="transparent"/>`;
+    s+=`<g class="bar-row" data-k="${r.k}" data-tip="${esc(r.tip)}" ${sel&&r.k!==sel?'opacity=".35"':""}><rect class="bar-hit" x="${L+cw*i}" y="${T}" width="${cw}" height="${ph}" fill="transparent"/>`;
     const last = r.parts.map((v,k)=>v>0?k:-1).filter(k=>k>=0).pop();
     r.parts.forEach((v,k)=>{ if(!v) return; const h=ph*v/max; y-=h; s+= k===last ? `<path d="${roundedTop(x,y,bw,h,Math.min(4,bw/2))}" fill="${colors[k]}"/>` : `<rect x="${x}" y="${y+1}" width="${bw}" height="${Math.max(h-1,1)}" fill="${colors[k]}"/>`; });
     s+=`</g>`; });
@@ -2115,15 +2188,11 @@ function bindMetas(){
 
 function bindProd(){
   $("#prViews").onclick=e=>{ const b=e.target.closest("button[data-v]"); if(!b) return; prView=b.dataset.v; renderProd(); };
-  const setP = open => { $("#prPanel").classList.toggle("open",open); $("#prBtnFiltros").setAttribute("aria-expanded",open?"true":"false"); };
-  $("#prBtnFiltros").onclick=()=>setP(!$("#prPanel").classList.contains("open"));
-  $("#prFiltrosOk").onclick=()=>setP(false);
-  $$("#prQuick button").forEach(b=>b.onclick=()=>{ $$("#prQuick button").forEach(x=>x.classList.toggle("on",x===b)); [PF.desde,PF.hasta]=quickRange(b.dataset.q); renderProdInd(); });
-  $("#prDesde").onchange=e=>{ PF.desde=e.target.value; $$("#prQuick button").forEach(x=>x.classList.remove("on")); renderProdInd(); };
-  $("#prHasta").onchange=e=>{ PF.hasta=e.target.value; $$("#prQuick button").forEach(x=>x.classList.remove("on")); renderProdInd(); };
-  [["prWh","wh"],["prTurno","turno"],["prBloque","bloque"],["prTipo","tipo"],["prMarca","marca"]].forEach(([id,k])=>$("#"+id).onchange=e=>{ PF[k]=e.target.value; renderProdInd(); });
-  $("#prLimpiar").onclick=()=>{ PF={desde:"",hasta:"",wh:"",turno:"",bloque:"",tipo:"",marca:""}; $$("#prQuick button").forEach(x=>x.classList.toggle("on",x.dataset.q==="todo")); renderProdInd(); };
-  $("#prChips").onclick=e=>{ const b=e.target.closest("button[data-k]"); if(!b) return; const k=b.dataset.k; if(k==="fecha"){PF.desde="";PF.hasta="";$$("#prQuick button").forEach(x=>x.classList.toggle("on",x.dataset.q==="todo"));} else PF[k]=""; renderProdInd(); };
+  $("#pcPrev").onclick=()=>{ prCalMonth=shiftMonth(prCalMonth,-1); renderProdInd(); };
+  $("#pcNext").onclick=()=>{ prCalMonth=shiftMonth(prCalMonth,1); renderProdInd(); };
+  $("#pcTodo").onclick=()=>{ PF.desde=""; PF.hasta=""; PF.turno=""; renderProdInd(); };
+  $("#pcGrid").onclick=e=>{ const d=e.target.closest(".pc-d.has"); if(!d) return; hideTip(); const k=d.dataset.d; if(PF.desde===k&&PF.hasta===k){PF.desde="";PF.hasta="";} else {PF.desde=k;PF.hasta=k;} renderProdInd(); };
+  $("#ptl").onclick=e=>{ const t=e.target.closest(".pt:not(.nil)"); if(!t) return; hideTip(); PF.turno = PF.turno===t.dataset.t?"":t.dataset.t; renderProdInd(); };
   $("#prCsv").onclick=()=>{
     const head=["Fecha","Turno","Mesa/área","WH","Actividad","Marca","Modelo","Color","Descripción","Tipo","Piezas","Horas-hombre","Piezas por HH","Costo"];
     const q=v=>{ const s=String(v??""); return /[",\n;]/.test(s)?`"${s.replace(/"/g,'""')}"`:s; };

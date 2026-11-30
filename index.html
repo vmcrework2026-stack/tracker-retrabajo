@@ -425,6 +425,7 @@
   .filt-btn .fsum{font-weight:500;color:var(--muted);font-size:12.5px;padding-left:8px;border-left:1px solid var(--line)}
   .filt-btn .chev{transition:transform .2s}
   .filt-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .c4-top{margin:2px 0 12px}
   .fpanel{display:none;margin-bottom:14px;padding:14px 16px;animation:fdrop .18s ease}
   .fpanel.open{display:block}
   .fp-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
@@ -604,26 +605,38 @@
 
   <!-- ================= DASHBOARD C4 ================= -->
   <section class="panel" id="p-c4">
-    <div class="card" style="margin-bottom:14px">
-      <div class="chart-head" style="margin-bottom:8px">
-        <div><h2 style="margin:0">Estatus por orden de retrabajo</h2><div class="cap">Filtra y elige una orden para ver su avance individual.</div></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn light sm" id="c4Sheet" title="Usar los filtros que tiene la hoja DASHBOARD C4 del Sheet">Usar filtros del Sheet</button>
-          <button class="btn light sm" id="c4Limpiar">Limpiar filtros</button>
-        </div>
-      </div>
+    <div class="c4-top">
+      <div><h2 style="margin:0;font-size:20px">Estatus por orden de retrabajo</h2><div class="cap" style="color:var(--muted);font-size:13px;margin-top:3px">Filtra y elige una orden para ver su avance individual.</div></div>
+    </div>
+    <div class="fbar">
+      <button type="button" class="filt-btn" id="c4BtnFiltros" aria-expanded="false" aria-controls="c4Panel">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16l-6.2 7.4V18l-3.6 2v-7.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        Filtros <span class="cnt" id="c4Count"></span><span class="fsum" id="c4Sum">Todo el periodo</span>
+        <svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="chips" id="c4Chips"></div>
+    </div>
+    <div class="card fpanel" id="c4Panel">
       <div class="quick" id="c4Quick">
-        <button data-q="hoy">Hoy</button><button data-q="7">7 días</button><button data-q="15">15 días</button><button data-q="mes">Este mes</button><button data-q="todo">Todo</button>
+        <span class="hint-click">Periodo</span>
+        <button data-q="hoy">Hoy</button><button data-q="7">7 días</button><button data-q="15">15 días</button><button data-q="mes">Este mes</button><button data-q="todo" class="on">Todo</button>
       </div>
-      <div class="filters" style="margin-bottom:6px">
-        <div class="f y"><label>Fecha desde</label><input type="date" id="c4Desde"></div>
-        <div class="f y"><label>Fecha hasta</label><input type="date" id="c4Hasta"></div>
-        <div class="f y"><label>Marca</label><select id="c4Marca"></select></div>
-        <div class="f y"><label>Tipo de retrabajo</label><select id="c4Tipo"></select></div>
-        <div class="f y"><label>Modelo</label><select id="c4Modelo"></select></div>
-        <div class="f y"><label>Estatus</label><select id="c4Est"></select></div>
-        <div class="f y grow"><label>Buscar</label><input type="search" id="c4Q" placeholder="UPC, factura, cliente, color…"></div>
+      <div class="filters" style="margin:10px 0 0">
+        <div class="f"><label>Fecha desde</label><input type="date" id="c4Desde"></div>
+        <div class="f"><label>Fecha hasta</label><input type="date" id="c4Hasta"></div>
+        <div class="f"><label>Marca</label><select id="c4Marca"></select></div>
+        <div class="f"><label>Tipo de retrabajo</label><select id="c4Tipo"></select></div>
+        <div class="f"><label>Modelo</label><select id="c4Modelo"></select></div>
+        <div class="f"><label>Estatus</label><select id="c4Est"></select></div>
+        <div class="f grow"><label>Buscar</label><input type="search" id="c4Q" placeholder="UPC, factura, cliente, color…"></div>
       </div>
+      <div class="fp-foot">
+        <button class="btn light sm" id="c4Sheet" title="Usar los filtros que tiene la hoja DASHBOARD C4 del Sheet" style="margin-right:auto">Usar filtros del Sheet</button>
+        <button class="btn light sm" id="c4Limpiar">Limpiar filtros</button>
+        <button class="btn sm" id="c4FiltrosOk">Listo</button>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:14px;padding:12px 16px">
       <div class="filters" style="margin:0;align-items:center">
         <div class="f grow" style="min-width:280px"><label>Orden de retrabajo</label><select id="c4Orden"></select></div>
         <div style="display:flex;gap:6px;align-self:flex-end">
@@ -916,7 +929,7 @@ async function load(){
       setData(window.DATOS_DEMO || DEMO_MIN);
     }
   }
-  if(firstLoad){ firstLoad=false; applySheetC4(true); }
+  if(firstLoad){ firstLoad=false; }
   renderAll();
 }
 
@@ -1473,7 +1486,17 @@ function renderC4(){
   const idx = rows.findIndex(o=>String(o.fila)===String(c4Sel));
   $("#c4Prev").disabled = idx<=0; $("#c4Next").disabled = idx<0 || idx>=rows.length-1;
   const pz=sum(rows,o=>o.cantidad), ret=sum(rows,o=>o.retrabajadas);
-  $("#c4Showing").innerHTML = `Filtro: <b>${G.desde?fmtDL(G.desde):"inicio"}</b> a <b>${G.hasta?fmtDL(G.hasta):"hoy"}</b> · Marca <b>${esc(G.marca||"Todas")}</b> · Tipo <b>${esc(G.tipo||"Todos")}</b> · Modelo <b>${esc(G.modelo||"Todos")}</b> · Estatus <b>${esc(G.est||"Todos")}</b> &nbsp;|&nbsp; <b>${fmtN(rows.length)}</b> órdenes · ${fmtN(ret)} de ${fmtN(pz)} piezas (${fmtP(pz?ret/pz:0)})${idx>=0?` &nbsp;|&nbsp; viendo la orden <b>${idx+1}</b> de ${rows.length}`:""}`;
+  $("#c4Showing").innerHTML = `Filtro: ${(G.desde||G.hasta)?`<b>${G.desde?fmtDL(G.desde):"inicio"}</b> a <b>${G.hasta?fmtDL(G.hasta):"hoy"}</b>`:"<b>Todas las fechas</b>"} · Marca <b>${esc(G.marca||"Todas")}</b> · Tipo <b>${esc(G.tipo||"Todos")}</b> · Modelo <b>${esc(G.modelo||"Todos")}</b> · Estatus <b>${esc(G.est||"Todos")}</b> &nbsp;|&nbsp; <b>${fmtN(rows.length)}</b> órdenes · ${fmtN(ret)} de ${fmtN(pz)} piezas (${fmtP(pz?ret/pz:0)})${idx>=0?` &nbsp;|&nbsp; viendo la orden <b>${idx+1}</b> de ${rows.length}`:""}`;
+  const c4c = [];
+  if(G.desde||G.hasta) c4c.push({k:"fecha", t:`Fechas: ${G.desde?fmtD(G.desde):"inicio"} – ${G.hasta?fmtD(G.hasta):"hoy"}`});
+  if(G.marca) c4c.push({k:"marca",t:`Marca: ${G.marca}`}); if(G.tipo) c4c.push({k:"tipo",t:`Tipo: ${G.tipo}`});
+  if(G.modelo) c4c.push({k:"modelo",t:`Modelo: ${G.modelo}`}); if(G.est) c4c.push({k:"est",t:`Estatus: ${G.est}`});
+  if(G.q) c4c.push({k:"q",t:`Búsqueda: “${G.q}”`});
+  $("#c4Chips").innerHTML = c4c.map(c=>`<span class="chip">${esc(c.t)}<button data-k="${c.k}" title="Quitar">×</button></span>`).join("");
+  $("#c4Count").textContent = c4c.length; $("#c4Count").classList.toggle("on", c4c.length>0);
+  $("#c4BtnFiltros").classList.toggle("active", c4c.length>0);
+  const c4q = $("#c4Quick button.on");
+  $("#c4Sum").textContent = (G.desde||G.hasta) ? (c4q && c4q.dataset.q!=="todo" ? c4q.textContent : `${G.desde?fmtD(G.desde):"inicio"} – ${G.hasta?fmtD(G.hasta):"hoy"}`) : "Todo el periodo";
   $("#c4Empty").style.display = rows.length ? "none" : "block";
   $("#c4Body").style.display = rows.length ? "" : "none";
   if(!rows.length) return;
@@ -1759,6 +1782,14 @@ new MutationObserver(()=>{ const m=$("#modo"), t=m.textContent; $("#menuDot").cl
 const setFiltros = open => { $("#fPanel").classList.toggle("open", open); $("#btnFiltros").setAttribute("aria-expanded", open?"true":"false"); };
 $("#btnFiltros").onclick=()=>setFiltros(!$("#fPanel").classList.contains("open"));
 $("#btnFiltrosOk").onclick=()=>setFiltros(false);
+
+const setC4Filtros = open => { $("#c4Panel").classList.toggle("open", open); $("#c4BtnFiltros").setAttribute("aria-expanded", open?"true":"false"); };
+$("#c4BtnFiltros").onclick=()=>setC4Filtros(!$("#c4Panel").classList.contains("open"));
+$("#c4FiltrosOk").onclick=()=>setC4Filtros(false);
+$("#c4Chips").onclick=e=>{ const b=e.target.closest("button[data-k]"); if(!b) return; const k=b.dataset.k;
+  if(k==="fecha"){ G.desde=""; G.hasta=""; $$("#c4Quick button").forEach(x=>x.classList.toggle("on",x.dataset.q==="todo")); }
+  else { G[k]=""; if(k==="marca") G.modelo=""; if(k==="q") $("#c4Q").value=""; }
+  c4Sel=null; renderC4(); };
 $("#btnRefresh").onclick=load;
 $("#themeSw").addEventListener("change", e=>{ setTheme(e.target.checked ? "light" : "dark"); renderAll(); });
 $("#fab").onclick=()=>{ $$("nav.tabs button").find(b=>b.dataset.tab==="reg").click(); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>$("#formOrden").marca.focus(),300); };

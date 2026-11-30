@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tracker de Retrabajo · VMC</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style id="mainCss">
   :root{
     --p1:#CAD2C5; --p2:#84A98C; --p3:#52796F; --p4:#354F52; --p5:#2F3E46;
@@ -916,6 +918,69 @@
     nav.tabs.dock button .lbl{display:none}
     main{padding-left:12px!important;padding-bottom:96px!important}
   }
+
+  /* ===== estilo Grafito: carbón mate con relieve y acento rojo-naranja ===== */
+  body.grafito{
+    --bg:#26272B; --card:#2F3135; --bg2:#2A2B2F; --soft:#35373C; --line:rgba(255,255,255,.05); --track:#1E1F22; --head:#26272B;
+    --ink:#F2F2F3; --muted:#8E9096; --radius:22px;
+    --gr-card:linear-gradient(145deg,#37393E 0%,#2C2D31 100%);
+    --gr-raise:12px 14px 28px rgba(0,0,0,.42),-6px -6px 16px rgba(255,255,255,.022),inset 0 1px 0 rgba(255,255,255,.055);
+    --gr-small:6px 8px 16px rgba(0,0,0,.38),-3px -3px 8px rgba(255,255,255,.02),inset 0 1px 0 rgba(255,255,255,.05);
+    --gr-in:inset 3px 4px 8px rgba(0,0,0,.45),inset -2px -2px 5px rgba(255,255,255,.03);
+    --acc:linear-gradient(135deg,#E8502A,#FF7A45); --shadow:var(--gr-raise);
+    font-family:Montserrat,"Segoe UI",system-ui,sans-serif; background:radial-gradient(1200px 800px at 30% 0%,#2E3034,#232427 70%) #232427 fixed;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"tnum" 1;
+  }
+  body.grafito button,body.grafito input,body.grafito select,body.grafito textarea{font-family:inherit}
+  body.grafito header{background:#26272B;border-bottom:1px solid rgba(255,255,255,.04);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+  body.grafito header h1{font-weight:700;letter-spacing:.3px;position:relative}
+  body.grafito header h1::before{content:"";position:absolute;left:0;top:-7px;width:26px;height:3px;border-radius:2px;background:var(--acc)}
+  body.grafito .logo-img,body.grafito .dr-logo{filter:grayscale(1) brightness(1.25) contrast(1.05) drop-shadow(6px 8px 14px rgba(0,0,0,.5))}
+  body.grafito .card,body.grafito .table-wrap,body.grafito .rt-b,body.grafito .filt-btn,body.grafito nav.tabs,body.grafito .drawer,body.grafito dialog,
+  body.grafito .menu-btn,body.grafito .calside,body.grafito .kpi{background:var(--gr-card);border:1px solid rgba(255,255,255,.04);box-shadow:var(--gr-raise)}
+  body.grafito .bcard,body.grafito .cal-stats div,body.grafito .ord-info div,body.grafito .showing,body.grafito .pal,body.grafito .chip,body.grafito .heat td,body.grafito .eq-row.sel{
+    background:linear-gradient(145deg,#393B40,#2E3034);border:1px solid rgba(255,255,255,.04);box-shadow:var(--gr-small)}
+  body.grafito .f input,body.grafito .f select,body.grafito .field input,body.grafito .field select,body.grafito .field textarea,body.grafito .rt-line input,body.grafito .rt-line select,
+  body.grafito .met-in,body.grafito .seg,body.grafito .tabsmini,body.grafito .bigbar,body.grafito .pbar,body.grafito .kbar .kt,body.grafito .preview,body.grafito .status-row .trk,body.grafito .gl .bar,body.grafito .dist{
+    background:#25262A;border:1px solid rgba(0,0,0,.25);box-shadow:var(--gr-in)}
+  body.grafito .btn.light,body.grafito .btn.ghost,body.grafito .quick button,body.grafito .theme-sw{background:linear-gradient(145deg,#393B40,#2E3034);border:1px solid rgba(255,255,255,.05);color:#E6E6E8;box-shadow:var(--gr-small)}
+  body.grafito .btn:not(.light):not(.ghost),body.grafito nav.tabs button.active,body.grafito .seg button.on,body.grafito .tabsmini button.on,body.grafito .quick button.on,
+  body.grafito .btn.ghost.on,body.grafito .dr-btn.on,body.grafito .fab,body.grafito .day.sel,body.grafito .pc-d.sel{
+    background:var(--acc);color:#fff;border:1px solid rgba(255,140,100,.35);box-shadow:0 10px 22px rgba(232,80,42,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+  body.grafito button:active{transform:translateY(1px);box-shadow:var(--gr-in)!important}
+  body.grafito button,body.grafito .bcard{transition:transform .18s ease,box-shadow .18s ease,background .2s}
+  body.grafito .bcard:hover{transform:translateY(-2px)}
+  /* tipografía y detalles */
+  body.grafito h2{font-weight:600;letter-spacing:.2px}
+  body.grafito .card h3{text-transform:none;font-size:14.5px;font-weight:600;letter-spacing:.2px;color:#F2F2F3;position:relative;padding-bottom:9px;margin-bottom:4px}
+  body.grafito .card h3+.cap{margin-top:4px}
+  body.grafito td.stick{white-space:nowrap}
+  body.grafito td.stick .btn{box-shadow:none}
+  body.grafito .card h3::after{content:"";position:absolute;left:0;bottom:0;width:22px;height:2px;border-radius:2px;background:var(--acc)}
+  body.grafito .gk{background:var(--gr-card);border:1px solid rgba(255,255,255,.04);box-shadow:var(--gr-raise);color:#fff}
+  body.grafito .gk .lbl{font-weight:500;letter-spacing:.6px;opacity:.7}
+  body.grafito .gk .val{font-weight:300;font-size:32px;letter-spacing:.5px;padding-left:12px;position:relative}
+  body.grafito .gk .val::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--acc)}
+  body.grafito .g1{background:linear-gradient(145deg,#F2552C,#C93C1C)} body.grafito .g1 .val::before{background:#fff}
+  body.grafito .gk svg path[stroke="#fff"]{stroke:#F2552C} body.grafito .g1 svg path[stroke="#fff"]{stroke:#fff}
+  body.grafito .gk svg path[fill]{fill:rgba(242,85,44,.12)} body.grafito .g1 svg path[fill]{fill:rgba(255,255,255,.18)}
+  body.grafito .progress-top .big,body.grafito .big-pct .n,body.grafito .kpi .val{font-weight:300;letter-spacing:.5px}
+  body.grafito .big-pct .n{background:none;-webkit-text-fill-color:#fff;color:#fff}
+  body.grafito .bigbar .fill{background:var(--acc);box-shadow:0 0 16px rgba(242,85,44,.45)}
+  body.grafito .bigbar .lbl span{background:rgba(20,21,24,.85);color:#fff}
+  body.grafito .pbar span{background:#6B6E75} body.grafito .pbar.full span{background:var(--acc)}
+  body.grafito thead th{background:#2B2C30;color:#8E9096;font-weight:600;letter-spacing:.6px;border-bottom:1px solid rgba(255,255,255,.05)}
+  body.grafito td{background:transparent!important;border-bottom:1px solid rgba(255,255,255,.045)}
+  body.grafito tbody tr.click:hover td{background:rgba(255,255,255,.03)!important}
+  body.grafito td.stick{background:#2F3135!important}
+  body.grafito .pill{background:#393B40!important;color:#E6E6E8!important;border:1px solid rgba(255,255,255,.05);box-shadow:var(--gr-small)}
+  body.grafito .pill.s-Terminado{color:#FF8A5C!important}
+  body.grafito .venc{background:#FF3B30}
+  body.grafito .months .cur{color:#fff;font-weight:600}
+  body.grafito .warn-box{background:#2A2B2F;color:#FF8A5C;border:1px solid rgba(242,85,44,.25)}
+  body.grafito .dr-head{background:#26272B;border-bottom:2px solid #E8502A}
+  body.grafito nav.tabs.dock button .lbl{background:#1E1F22;border:1px solid rgba(255,255,255,.06)}
+  body.grafito .menu-btn .dot.live{background:#FF7A45}
 </style>
 </head>
 <body>
@@ -955,7 +1020,7 @@
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
     </label>
     <div class="dr-lbl" style="margin-top:6px">Estilo de interfaz</div>
-    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button></span>
+    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="grafito">Grafito</button></span>
     <div class="cap sty-note" id="styleNote"></div>
     <div class="dr-lbl" style="margin-top:6px">Paleta de colores</div>
     <div class="pal-list" id="palList">
@@ -1514,6 +1579,10 @@ const PALETAS = {
   PALETAS.vcrema   = acc("#E9E3CF","#F3EFDF","#FFFFFF","#8E8A82","#6E6A62","#FF8A7A");
   PALETAS.vnaranja = acc("#F07B22","#F58B3A","#FFC48A","#D8D2CA","#9A948C","#FF5A5A");
   PALETAS.vazul    = acc("#3D8EF0","#4A9BF5","#BFD9FB","#D4D7DD","#9EA3AD","#FF6B6B");
+  PALETAS.grafito = Object.assign(acc("#E8502A","#F2552C","#FF8A5C","#6B6E75","#4A4C52","#FF3B30"), {
+    "#1C262B":"#26272B","#222E34":"#2A2B2F","#27353B":"#303236","#2D3D44":"#35373C","#36474E":"#3E4046","#2F4047":"#323439","#34464D":"#2F3135",
+    "#1F2A2F":"#26272B","#2A393F":"#2E3034","#33474E":"#383A3F","#26363C":"#2C2D31","#1F2D32":"#28292D","#2B4044":"#323438","#263A3E":"#2A2B2F",
+    "#2F3E46":"#26272B","#354F52":"#303236","#0F1619":"#1C1D20","#E7EDE5":"#F2F2F3","#9FB0AA":"#8E9096","#D3DDD0":"#D8D9DC","#BCC6CD":"#B4B6BB" });
 })();
 let PALETA = "verde", PAL_RE = null;
 function palMap(str){
@@ -3193,15 +3262,17 @@ $("#btnRefresh").onclick=load;
 
 
 function drTemaSum(){ const st=$("#styleSeg button.on"), pal=$("#palList .pal.on b"); const el=$("#drTemaSum"); if(!el) return;
-  const fijo = ["aurora","frost","neo","vision"].some(c=>document.body.classList.contains(c));
+  const fijo = ["aurora","frost","neo","vision","grafito"].some(c=>document.body.classList.contains(c));
   el.textContent = `${document.body.classList.contains("light")?"Claro":"Oscuro"} · ${st?st.textContent:""}${fijo?"":" · "+(pal?pal.textContent.replace(" ✓",""):"")}`; }
 const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su propia paleta rojo-naranja; funciona en modo claro y oscuro"}, aurora:{pal:"blanco", theme:"dark", nota:"Cristal blanco usa solo blancos y modo oscuro"}, frost:{pal:"frost", theme:"light", nota:"Esmerilado azul usa su propia paleta azul y modo claro"},
-  vcrema:{pal:"vcrema", theme:"dark", nota:"Vision crema usa vidrio humo con acento crema"}, vnaranja:{pal:"vnaranja", theme:"dark", nota:"Vision naranja usa vidrio oscuro con acento naranja"}, vazul:{pal:"vazul", theme:"dark", nota:"Vision azul usa vidrio gris con acento azul"} };
+  vcrema:{pal:"vcrema", theme:"dark", nota:"Vision crema usa vidrio humo con acento crema"}, vnaranja:{pal:"vnaranja", theme:"dark", nota:"Vision naranja usa vidrio oscuro con acento naranja"}, vazul:{pal:"vazul", theme:"dark", nota:"Vision azul usa vidrio gris con acento azul"},
+  grafito:{pal:"grafito", theme:"dark", nota:"Grafito usa carbón mate con acento rojo-naranja"} };
 const VISION = ["vcrema","vnaranja","vazul"];
 function setEstilo(st){
-  st = ["glass","aurora","frost","neo",...VISION].includes(st) ? st : "std";
-  const prevFijo = ["aurora","frost","neo",...VISION].some(c=>document.body.classList.contains(c));
-  document.body.classList.toggle("glass", st!=="std" && st!=="neo");
+  st = ["glass","aurora","frost","neo","grafito",...VISION].includes(st) ? st : "std";
+  const prevFijo = ["aurora","frost","neo","grafito",...VISION].some(c=>document.body.classList.contains(c));
+  document.body.classList.toggle("glass", !["std","neo","grafito"].includes(st));
+  document.body.classList.toggle("grafito", st==="grafito");
   document.body.classList.toggle("neo", st==="neo");
   document.body.classList.toggle("aurora", st==="aurora");
   document.body.classList.toggle("frost", st==="frost");
@@ -3213,7 +3284,7 @@ function setEstilo(st){
   const savedTheme = (()=>{ try{ return localStorage.getItem("trw_theme")||"dark"; }catch(e){ return "dark"; } })();
   const fijo = ESTILOS_FIJOS[st];
   if(fijo){ setPaleta(fijo.pal, false); setTheme(fijo.theme || savedTheme, false); }
-  else if(prevFijo || ["blanco","frost","neo",...VISION].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
+  else if(prevFijo || ["blanco","frost","neo","grafito",...VISION].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
   $("#palList").classList.toggle("locked", !!fijo);
   $("#themeSw").disabled = !!(fijo && fijo.theme);
   drTemaSum();

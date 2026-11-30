@@ -6,7 +6,7 @@
 <title>Tracker de Retrabajo · VMC</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Doto:wght@500;700;900&family=Space+Mono:wght@400;700&family=Manrope:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500&family=Unbounded:wght@400;500;600&family=Sora:wght@300;400;500;600&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<!-- Las fuentes de Google se cargan solo para el estilo elegido (ver cargarFuentes en el script). -->
 <style id="mainCss">
   :root{
     --p1:#CAD2C5; --p2:#84A98C; --p3:#52796F; --p4:#354F52; --p5:#2F3E46;
@@ -182,6 +182,7 @@
   .s-En-pausa{background:var(--st-pausa-bg);color:var(--st-pausa-fg)}
   .s-Cancelado{background:var(--st-canc-bg);color:var(--st-canc-fg)}
   .venc{display:inline-block;margin-left:4px;font-size:10px;font-weight:700;color:#fff;background:#b84a3a;border-radius:4px;padding:1px 5px}
+  .venc.revisar{background:#A77D22;cursor:help}
   .pbar{position:relative;height:16px;background:var(--track);border-radius:999px;overflow:hidden;min-width:90px}
   .pbar span{position:absolute;inset:0 auto 0 0;background:var(--c-pen);border-radius:999px}
   .pbar.full span{background:var(--p2)}
@@ -2205,9 +2206,9 @@ const LISTAS_BASE = {
   estatus:["En pausa","Cancelado","Finalizado"]
 };
 const DEMO_MIN = {listas:LISTAS_BASE, ordenes:[
-  {fila:1,orden:ORDEN_DEFAULT,fecha:"2026-11-20",marca:"Oppo",modelo:"A6 T",color:"BLANCO",upc:"",carrier:"Telcel",tipo:"Cambio de carrier",cantidad:1000,retrabajadas:1000,estatusManual:"",responsable:"DANIEL",compromiso:"2026-11-21",cliente:"TELCEL",facturas:"",observaciones:"Ejemplo"},
-  {fila:2,orden:ORDEN_DEFAULT,fecha:"2026-11-24",marca:"Xiaomi",modelo:"NOTE 17",color:"NEGRO",upc:"",carrier:"Otro",tipo:"Armado de bundle",cantidad:600,retrabajadas:250,estatusManual:"",responsable:"MIRIAM",compromiso:"2026-11-25",cliente:"ATT",facturas:"",observaciones:"Ejemplo"},
-  {fila:3,orden:ORDEN_DEFAULT,fecha:"2026-11-26",marca:"DJI",modelo:"OSMO POCKET 4",color:"",upc:"",carrier:"Otro",tipo:"Encelofanado",cantidad:120,retrabajadas:0,estatusManual:"",responsable:"FRANCISCO",compromiso:"2026-11-30",cliente:"COSTCO",facturas:"",observaciones:"Ejemplo"}
+  {fila:1,orden:ORDEN_DEFAULT,fecha:"2026-11-20",marca:"Oppo",modelo:"MODELO O1",color:"BLANCO",upc:"",carrier:"Telcel",tipo:"Cambio de carrier",cantidad:1000,retrabajadas:1000,estatusManual:"",responsable:"OPERADOR 1",compromiso:"2026-11-21",cliente:"CLIENTE A",facturas:"",observaciones:"Ejemplo"},
+  {fila:2,orden:ORDEN_DEFAULT,fecha:"2026-11-24",marca:"Xiaomi",modelo:"MODELO X1",color:"NEGRO",upc:"",carrier:"Otro",tipo:"Armado de bundle",cantidad:600,retrabajadas:250,estatusManual:"",responsable:"OPERADOR 2",compromiso:"2026-11-25",cliente:"CLIENTE B",facturas:"",observaciones:"Ejemplo"},
+  {fila:3,orden:ORDEN_DEFAULT,fecha:"2026-11-26",marca:"DJI",modelo:"CAMARA D2",color:"",upc:"",carrier:"Otro",tipo:"Encelofanado",cantidad:120,retrabajadas:0,estatusManual:"",responsable:"OPERADOR 3",compromiso:"2026-11-30",cliente:"CLIENTE C",facturas:"",observaciones:"Ejemplo"}
 ]};
 
 /* ================= tema claro / oscuro ================= */
@@ -2259,6 +2260,7 @@ const store = {
 };
 const stClass = s => "s-" + String(s).replace(/\s+/g,"-");
 const pill = (s, venc) => `<span class="pill ${stClass(s)}">${esc(s)}</span>${venc?'<span class="venc" title="Fecha compromiso vencida">VENCIDA</span>':""}`;
+const revBadge = o => (o.revisar && o.revisar.length) ? `<span class="venc revisar" title="${esc(o.revisar.join(" · "))}">REVISAR</span>` : "";
 const pbar = p => { const v=Math.max(0,Math.min(1,p||0)); return `<div class="pbar ${v>=1?"full":""}"><span style="width:${v*100}%"></span><b>${fmtP(v)}</b></div>`; };
 const sum = (arr, f) => arr.reduce((a,o)=>a+f(o),0);
 $$(".lg-stack,.lg-stack2").forEach(el=>el.innerHTML=`<span><i style="background:${C_RET}"></i>Retrabajadas</span><span><i style="background:${C_PEN}"></i>Pendientes</span>`);
@@ -2283,8 +2285,8 @@ async function api(method, action, payload){
   if(method==="POST" && soloVista()) throw new Error("Modo solo vista: no se pueden hacer cambios.");
   let r;
   try{
-    if(method==="POST") r = await fetch(cfg.url,{method:"POST",body:JSON.stringify({pin:cfg.pin,action,...payload})});
-    else r = await fetch(`${cfg.url}?action=${action}&pin=${encodeURIComponent(cfg.pin)}`);
+    // Siempre POST: así el PIN va en el cuerpo y no queda escrito en la URL (historial, registros).
+    r = await fetch(cfg.url,{method:"POST",body:JSON.stringify({pin:cfg.pin,action,...payload})});
   }catch(e){ throw new Error("No hubo respuesta del Apps Script. Revisa tu conexión a internet y la URL."); }
   let j;
   try{ j = await r.json(); }catch(e){ throw new Error("El Apps Script no respondió con datos. Revisa que la implementación tenga acceso para \"Cualquier persona\"."); }
@@ -2299,7 +2301,10 @@ let canonMarca = {};
 const upperTrim = s => String(s ?? "").replace(/\s+/g," ").trim().toUpperCase();
 function canon(o){
   const marcaKey = String(o.marca||"").trim().toLowerCase();
-  const cant = Number(o.cantidad)||0, ret = Number(o.retrabajadas)||0;
+  const cant = Number(o.cantidad)||0, retCap = Number(o.retrabajadas)||0;
+  // Lo retrabajado nunca cuenta más que la cantidad de la orden; así los totales y "faltan" cuadran
+  // aunque en el Sheet haya una fila mal capturada. La fila se marca con "REVISAR".
+  const ret = Math.max(0, Math.min(retCap, cant));
   const pend = Math.max(cant - ret, 0);
   const man = String(o.estatusManual||"").trim();
   let st;
@@ -2311,13 +2316,17 @@ function canon(o){
   else st="Pendiente";
   const fecha = normDate(o.fecha), compromiso = normDate(o.compromiso);
   const abierta = st==="Pendiente"||st==="En proceso"||st==="En pausa";
-  return {...o, raw: o.raw || {...o},
+  const revisar = [];
+  if(!(cant>0)) revisar.push("No tiene cantidad total");
+  if(cant>0 && retCap>cant) revisar.push(`Retrabajadas (${fmtN(retCap)}) mayores que la cantidad (${fmtN(cant)})`);
+  if(fecha && compromiso && compromiso<fecha) revisar.push("La fecha compromiso es anterior a la fecha de la orden");
+  return {...o, raw: o.raw || {...o}, revisar,
     fecha, compromiso,
     marca: canonMarca[marcaKey] || String(o.marca||"").trim(),
     modelo: upperTrim(o.modelo), color: upperTrim(o.color), cliente: upperTrim(o.cliente) || "(sin cliente)",
     responsable: upperTrim(o.responsable) || "(sin responsable)",
     carrier: String(o.carrier||"").trim() || "(sin carrier)", tipo: String(o.tipo||"").trim() || "(sin tipo)",
-    cantidad: cant, retrabajadas: ret, pendientes: pend, avance: cant ? Math.min(ret/cant,1) : (ret?1:0),
+    cantidad: cant, retrabajadas: ret, pendientes: pend, avance: cant ? ret/cant : 0,
     estatusCalc: st, abierta, vencida: abierta && !!compromiso && compromiso < todayISO()
   };
 }
@@ -2515,13 +2524,13 @@ const COLS = [
   {k:"marca",t:"Marca"},{k:"modelo",t:"Modelo"},{k:"color",t:"Color"},{k:"carrier",t:"Carrier"},{k:"tipo",t:"Tipo"},
   {k:"cantidad",t:"Cantidad",f:o=>fmtN(o.cantidad),c:"num"},{k:"retrabajadas",t:"Retrab.",f:o=>fmtN(o.retrabajadas),c:"num"},
   {k:"pendientes",t:"Pend.",f:o=>fmtN(o.pendientes),c:"num"},{k:"avance",t:"% avance",f:o=>pbar(o.avance),raw:true},
-  {k:"estatusCalc",t:"Estatus",f:o=>pill(o.estatusCalc,o.vencida),raw:true,c:"c"},
+  {k:"estatusCalc",t:"Estatus",f:o=>pill(o.estatusCalc,o.vencida)+revBadge(o),raw:true,c:"c"},
   {k:"responsable",t:"Responsable"},{k:"compromiso",t:"Compromiso",f:o=>fmtD(o.compromiso),c:"c"},
   {k:"cliente",t:"Cliente destino"},{k:"facturas",t:"Factura(s)",c:"wrap"}
 ];
 const C4COLS = [
   {k:"fecha",t:"Fecha de orden",f:o=>fmtDL(o.fecha),c:"c"},{k:"marca",t:"Marca"},{k:"modelo",t:"Modelo"},{k:"tipo",t:"Tipo de retrabajo"},
-  {k:"carrier",t:"Carrier"},{k:"estatusCalc",t:"Estatus",f:o=>pill(o.estatusCalc,o.vencida),raw:true,c:"c"},
+  {k:"carrier",t:"Carrier"},{k:"estatusCalc",t:"Estatus",f:o=>pill(o.estatusCalc,o.vencida)+revBadge(o),raw:true,c:"c"},
   {k:"cantidad",t:"Cantidad",f:o=>fmtN(o.cantidad),c:"num"},{k:"retrabajadas",t:"Retrabajadas",f:o=>fmtN(o.retrabajadas),c:"num"},
   {k:"pendientes",t:"Pendientes",f:o=>fmtN(o.pendientes),c:"num"},{k:"avance",t:"% avance",f:o=>pbar(o.avance),raw:true},
   {k:"compromiso",t:"Fecha compromiso",f:o=>fmtDL(o.compromiso),c:"c"},{k:"cliente",t:"Cliente destino"}
@@ -2712,7 +2721,8 @@ function statusChart(el, arr){
   const rows = ESTATUS.map(st=>{ const g=arr.filter(o=>o.estatusCalc===st); return {st, v:sum(g,val), n:g.length, pz:sum(g,o=>o.cantidad)}; });
   const nTerm = arr.filter(o=>o.estatusCalc==="Terminado").length;
   let s = `<div class="gauge-wrap">${donut(ret,pz,150)}
-    <div class="gauge-legend"><span><b>${fmtN(nTerm)}</b>terminadas</span><span><b>${fmtN(arr.length-nTerm)}</b>sin terminar</span></div></div><div class="status-list">`;
+    <div class="gauge-legend"><span><b>${fmtN(nTerm)}</b>órdenes terminadas</span><span><b>${fmtN(arr.length-nTerm)}</b>sin terminar</span></div></div><div class="status-list">
+    <div class="cap" style="margin-bottom:4px">${metric==="piezas" ? "Piezas por estatus" : "Órdenes por estatus"}</div>`;
   rows.forEach(r=>{
     s += `<div class="status-row ${sel===r.st?"sel":""}" data-k="${r.st}" data-tip="${esc(`<b>${r.st}</b><br>${fmtN(r.n)} órdenes · ${fmtN(r.pz)} piezas`)}">
       <span>${pill(r.st)}</span><div class="trk"><span style="width:${r.v/total*100}%;background:${ESTATUS_COLOR[r.st]}"></span></div><span class="n">${fmtN(r.v)}</span></div>`;
@@ -4002,6 +4012,26 @@ function setEstilo(st){
   drTemaSum();
   $("#styleNote").textContent = fijo ? fijo.nota+"; tu paleta y modo se conservan para cuando cambies de estilo." : "";
   try{ localStorage.setItem("trw_style", st); }catch(e){}
+  cargarFuentes(st);
+}
+
+// Carga de Google Fonts solo las familias que usa el estilo elegido (antes se bajaban las 9 siempre).
+const FUENTES = {
+  grafito: ["Montserrat:wght@300;400;500;600;700"],
+  mono: ["JetBrains+Mono:wght@300;400;500;600"],
+  celeste: ["Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400"],
+  nocturno: ["Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400"],
+  lumio: ["Manrope:wght@300;400;500;600;700", "Outfit:wght@200;300;400;500"],
+  nothing: ["Doto:wght@500;700;900", "Space+Mono:wght@400;700", "Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400"],
+  glow: ["Unbounded:wght@400;500;600", "Sora:wght@300;400;500;600"]
+};
+function cargarFuentes(st){
+  const key = GLOW.includes(st) ? "glow" : st==="nothingl" ? "nothing" : st;
+  const fams = FUENTES[key]; if(!fams) return;
+  const href = "https://fonts.googleapis.com/css2?" + fams.map(f=>"family="+f).join("&") + "&display=swap";
+  if([...document.querySelectorAll('link[data-fuente]')].some(l=>l.href===href)) return;
+  const l = document.createElement("link"); l.rel="stylesheet"; l.href=href; l.dataset.fuente=key;
+  document.head.appendChild(l);
 }
 
 // Brillo que sigue al puntero en las tarjetas (solo en los estilos de vidrio).

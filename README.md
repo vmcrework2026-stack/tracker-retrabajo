@@ -78,3 +78,10 @@ Cuatro estilos oscuros en **Opciones → Apariencia**: tarjetas con centro negro
 ### Estilo Nocturno y logotipos de marca
 Estilo oscuro azul eléctrico con brillos (gráficas con resplandor, barras en degradado azul) en **Opciones → Apariencia**. Las tarjetas por marca muestran un degradado de color propio de cada marca, la cifra de piezas grande y el logotipo de la marca difuminado como tarjeta de fondo.
 Para los logotipos: **Opciones → Apariencia → Logotipos de marcas** (se guardan en ese navegador) o súbelos al repositorio en `assets/marcas/<marca>.png` para que los vean todos. Sin logotipo se usa la inicial de la marca.
+
+### Estilo Brisa
+Estilo claro inspirado en paneles financieros modernos (**Opciones → Apariencia → Brisa**):
+- Fondo azul profundo arriba que se difumina a blanco azulado, tarjetas de vidrio blanco y tarjetas de acento con difuminado azul (primer indicador, panel del calendario y tarjetas por marca con su logotipo).
+- Dock arriba al centro como pastillas de vidrio con ícono y nombre.
+- Gráficas propias: matriz de puntos para series por día, barras redondeadas con trama diagonal en la mayor, barras segmentadas para avances y líneas con punto final.
+- Tipografías Manrope (texto) y Outfit (títulos y cifras); logotipo VMC en tonos azules y blancos (`assets/logo-vmc-azul.png`).

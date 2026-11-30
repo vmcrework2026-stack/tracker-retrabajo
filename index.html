@@ -6,7 +6,7 @@
 <title>Tracker de Retrabajo · VMC</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Unbounded:wght@400;500;600&family=Sora:wght@300;400;500;600&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
 <style id="mainCss">
   :root{
     --p1:#CAD2C5; --p2:#84A98C; --p3:#52796F; --p4:#354F52; --p5:#2F3E46;
@@ -1122,6 +1122,68 @@
   body.celeste .months .cur{color:#fff;font-style:italic;font-weight:400}
   body.celeste .warn-box{background:#2A2A2C;border:0;color:var(--sky);border-radius:18px}
   body.celeste .dr-head{background:#151515;border-bottom:1px solid #2A2A2C}
+
+  /* ===== estilos Halo: tarjetas con halo de color y centro oscuro ===== */
+  .deco-glow{display:none}
+  body.glow{--ink:var(--hink);--muted:var(--hmut);--line:rgba(255,255,255,.07);--track:rgba(255,255,255,.08);--radius:34px;--shadow:0 30px 60px rgba(0,0,0,.55);
+    font-family:Sora,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+    background:linear-gradient(118deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 22%, transparent 40%) fixed, var(--hbg) fixed;}
+  body.glow-ocaso{--h1:#B58863;--h2:#3D4D55;--hacc:#B58863;--hbg:linear-gradient(180deg,#141414 0%,#121212 60%,#0D232A 130%);--hink:#EFE6DF;--hmut:#A79E9C}
+  body.glow-obsidiana{--h1:#536878;--h2:#9AA3AA;--hacc:#7D93A5;--hbg:linear-gradient(180deg,#0A0A0A,#0E1114);--hink:#E5E4E2;--hmut:#8E9AA4}
+  body.glow-azur{--h1:#00638E;--h2:#8CB9CC;--hacc:#2B8FBF;--hbg:linear-gradient(180deg,#0B0B0B,#0A1218);--hink:#FFFFFF;--hmut:#8CB9CC}
+  body.glow-brasa{--h1:#C10801;--h2:#E85002;--hacc:#F16001;--hbg:linear-gradient(180deg,#0A0A0A,#120606);--hink:#F9F9F9;--hmut:#A7A7A7}
+  body.glow button,body.glow input,body.glow select,body.glow textarea{font-family:inherit}
+  body.glow header{background:rgba(10,10,10,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+  body.glow h1,body.glow .hello h2,body.glow .pr-top h2,body.glow .c4-top h2{font-family:Unbounded,Sora,sans-serif;font-weight:500;letter-spacing:-.3px}
+  body.glow .hello h2,body.glow .pr-top h2,body.glow .c4-top h2{font-size:26px!important}
+  body.glow .logo-img,body.glow .dr-logo{filter:grayscale(1) brightness(1.3) drop-shadow(0 0 18px color-mix(in srgb, var(--h1) 50%, transparent))}
+  /* la tarjeta con halo */
+  body.glow .card,body.glow .table-wrap,body.glow .rt-b,body.glow .calside,body.glow .gk,body.glow dialog,body.glow .drawer{
+    --gc:var(--h1);
+    background:radial-gradient(130% 110% at 50% 42%, #050505 38%, color-mix(in srgb, var(--gc) 42%, #050505) 78%, var(--gc) 118%);
+    border:1px solid color-mix(in srgb, var(--gc) 45%, transparent);border-radius:34px;
+    box-shadow:0 30px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.03), inset 0 1px 0 color-mix(in srgb, var(--gc) 60%, transparent)}
+  body.glow .card,body.glow .table-wrap{background:radial-gradient(150% 140% at 50% 30%, #050505 52%, color-mix(in srgb, var(--gc) 32%, #050505) 85%, color-mix(in srgb, var(--gc) 80%, #050505) 125%)}
+  body.glow .gk:nth-child(even),body.glow .charts > .card:nth-child(even),body.glow .bcard:nth-child(even){--gc:var(--h2)}
+  body.glow .calside{--gc:var(--h2)}
+  body.glow .bcard{--gc:var(--h1);background:radial-gradient(120% 110% at 50% 45%, #070707 40%, color-mix(in srgb, var(--gc) 45%, #070707) 100%);border:1px solid color-mix(in srgb, var(--gc) 40%, transparent);border-radius:26px;box-shadow:none}
+  body.glow .cal-stats div,body.glow .ord-info div,body.glow .showing,body.glow .preview{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px}
+  /* indicadores: número grande, sin sparkline, con trazos punteados */
+  body.glow .gk{min-height:190px;padding:20px 22px 40px;color:var(--hink)}
+  body.glow .gk [id^="sp"],body.glow .gk [id^="psp"]{display:none}
+  body.glow .gk .lbl{text-transform:none;letter-spacing:0;font-size:15px;font-weight:500;opacity:1;color:var(--hink)}
+  body.glow .gk .val{font-family:Unbounded,Sora,sans-serif;font-weight:500;font-size:44px;letter-spacing:-2px;margin-top:14px;line-height:1}
+  body.glow .gk .ft{font-size:14px;opacity:.85;margin-top:6px}
+  body.glow .deco-wm,body.glow .deco-plus{display:none}
+  body.glow .deco-glow{display:block;position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;background:color-mix(in srgb, var(--gc) 100%, #fff 25%);
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%;opacity:.9;z-index:0}
+  body.glow .deco-orbit{-webkit-mask-image:var(--orbit);mask-image:var(--orbit)}
+  body.glow .deco-line{height:14%;bottom:10px;-webkit-mask-image:var(--dline);mask-image:var(--dline)}
+  body.glow .progress-top .big,body.glow .big-pct .n,body.glow .kpi .val{font-family:Unbounded,Sora,sans-serif;font-weight:500;letter-spacing:-1px}
+  body.glow .big-pct .n{background:none;-webkit-text-fill-color:var(--hink)}
+  body.glow .card h3{text-transform:none;letter-spacing:0;font-size:15.5px;font-weight:500}
+  body.glow .deco-ic{background:color-mix(in srgb, var(--gc) 30%, transparent);color:var(--hink)}
+  /* controles */
+  body.glow .btn,body.glow button.btn,body.glow .quick button,body.glow .seg,body.glow .tabsmini,body.glow .chip,body.glow .pal,body.glow .filt-btn,body.glow .menu-btn{border-radius:999px}
+  body.glow .btn:not(.light):not(.ghost),body.glow nav.tabs button.active,body.glow .seg button.on,body.glow .tabsmini button.on,body.glow .quick button.on,
+  body.glow .btn.ghost.on,body.glow .dr-btn.on,body.glow .day.sel,body.glow .pc-d.sel{background:var(--hacc);color:#fff;border:0;box-shadow:0 0 24px color-mix(in srgb, var(--hacc) 55%, transparent)}
+  body.glow .fab{background:var(--hacc);color:#fff;box-shadow:0 0 30px color-mix(in srgb, var(--hacc) 60%, transparent),0 12px 24px rgba(0,0,0,.5)}
+  body.glow .btn.light,body.glow .btn.ghost,body.glow .quick button,body.glow .filt-btn,body.glow .menu-btn,body.glow .chip,body.glow .pal,body.glow .seg,body.glow .tabsmini,body.glow .theme-sw{
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:var(--hink);box-shadow:none}
+  body.glow nav.tabs.dock{background:rgba(10,10,10,.7);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08)}
+  body.glow nav.tabs.dock button .lbl{background:var(--hacc);color:#fff}
+  body.glow .f input,body.glow .f select,body.glow .field input,body.glow .field select,body.glow .field textarea,body.glow .rt-line input,body.glow .rt-line select,body.glow .met-in{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px}
+  body.glow .bigbar .fill{background:linear-gradient(90deg,var(--h1),var(--hacc));box-shadow:0 0 18px color-mix(in srgb, var(--hacc) 50%, transparent)}
+  body.glow .bigbar .lbl span{background:rgba(0,0,0,.7);color:#fff}
+  body.glow thead th{background:rgba(5,5,5,.85);color:var(--hmut);border-bottom:1px solid rgba(255,255,255,.06)}
+  body.glow td{background:transparent!important;border-bottom:1px solid rgba(255,255,255,.05)}
+  body.glow tbody tr.click:hover td{background:rgba(255,255,255,.04)!important}
+  body.glow td.stick{background:#080808!important}
+  body.glow .pill{background:rgba(255,255,255,.06)!important;color:var(--hink)!important;border:1px solid rgba(255,255,255,.12)}
+  body.glow .pill.s-Terminado{border-color:var(--hacc);color:#fff!important;background:color-mix(in srgb, var(--hacc) 30%, transparent)!important}
+  body.glow .months .cur{color:var(--hink);font-family:Unbounded,Sora,sans-serif;font-weight:500}
+  body.glow .warn-box{background:rgba(255,255,255,.04);border:1px solid color-mix(in srgb, var(--hacc) 40%, transparent);color:var(--hink);border-radius:16px}
+  body.glow .dr-head{background:rgba(0,0,0,.5);border-bottom:1px solid color-mix(in srgb, var(--h1) 50%, transparent)}
 </style>
 </head>
 <body>
@@ -1161,7 +1223,7 @@
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
     </label>
     <div class="dr-lbl" style="margin-top:6px">Estilo de interfaz</div>
-    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button><button type="button" data-st="celeste">Celeste</button></span>
+    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button><button type="button" data-st="celeste">Celeste</button><button type="button" data-st="glow-ocaso">Halo Ocaso</button><button type="button" data-st="glow-obsidiana">Halo Obsidiana</button><button type="button" data-st="glow-azur">Halo Azur</button><button type="button" data-st="glow-brasa">Halo Brasa</button></span>
     <div class="mono-colors" id="monoColors"><label>Color principal <input type="color" id="monoA"></label><label>Color secundario <input type="color" id="monoS"></label><button type="button" class="btn light sm" id="monoReset">Restablecer</button></div>
     <div class="cap sty-note" id="styleNote"></div>
     <label class="chk" style="margin:4px 0 0"><input type="checkbox" id="decoSw" checked> Detalles decorativos en las tarjetas (íconos y dibujos)</label>
@@ -1741,6 +1803,14 @@ const PALETAS = {
     "#1C262B":"#151515","#222E34":"#1B1B1C","#27353B":"#2A2A2C","#2D3D44":"#303033","#36474E":"#3A3A3D","#2F4047":"#2A2A2C","#34464D":"#3A3A3D",
     "#1F2A2F":"#1B1B1C","#2A393F":"#2A2A2C","#33474E":"#333336","#26363C":"#2A2A2C","#1F2D32":"#222224","#2B4044":"#2A2A2C","#263A3E":"#222224",
     "#2F3E46":"#151515","#354F52":"#2A2A2C","#0F1619":"#0E0E0F","#E7EDE5":"#FFFFFF","#9FB0AA":"#9A9AA0","#D3DDD0":"#E4E4E7","#BCC6CD":"#C4C4C9" });
+  const glowPal = (A,L,S,SD,base,card,ink,muted) => Object.assign(acc(A,A,L,S,SD,"#FF5A4F"), {
+    "#1C262B":base,"#222E34":base,"#27353B":card,"#2D3D44":card,"#36474E":"#2E2E30","#2F4047":card,"#34464D":"#262628",
+    "#1F2A2F":base,"#2A393F":card,"#33474E":"#2A2A2C","#26363C":card,"#1F2D32":base,"#2B4044":card,"#263A3E":card,
+    "#2F3E46":base,"#354F52":card,"#0F1619":"#050505","#E7EDE5":ink,"#9FB0AA":muted,"#D3DDD0":ink,"#BCC6CD":muted });
+  PALETAS["glow-ocaso"]     = glowPal("#B58863","#D3C3B9","#A79E9C","#3D4D55","#121212","#161616","#EFE6DF","#A79E9C");
+  PALETAS["glow-obsidiana"] = glowPal("#7D93A5","#E5E4E2","#536878","#3A4A56","#0A0A0A","#121212","#E5E4E2","#8E9AA4");
+  PALETAS["glow-azur"]      = glowPal("#2B8FBF","#BFD8E3","#8CB9CC","#004A6B","#0B0B0B","#141414","#FFFFFF","#8CB9CC");
+  PALETAS["glow-brasa"]     = glowPal("#F16001","#F9A66C","#D9C3AB","#A7A7A7","#0A0A0A","#141414","#F9F9F9","#A7A7A7");
   PALETAS.grafito = Object.assign(acc("#E8502A","#F2552C","#FF8A5C","#6B6E75","#4A4C52","#FF3B30"), {
     "#1C262B":"#26272B","#222E34":"#2A2B2F","#27353B":"#303236","#2D3D44":"#35373C","#36474E":"#3E4046","#2F4047":"#323439","#34464D":"#2F3135",
     "#1F2A2F":"#26272B","#2A393F":"#2E3034","#33474E":"#383A3F","#26363C":"#2C2D31","#1F2D32":"#28292D","#2B4044":"#323438","#263A3E":"#2A2B2F",
@@ -3424,19 +3494,24 @@ $("#btnRefresh").onclick=load;
 
 
 function drTemaSum(){ const st=$("#styleSeg button.on"), pal=$("#palList .pal.on b"); const el=$("#drTemaSum"); if(!el) return;
-  const fijo = ["aurora","frost","neo","vision","grafito","mono","celeste"].some(c=>document.body.classList.contains(c));
+  const fijo = ["aurora","frost","neo","vision","grafito","mono","celeste","glow"].some(c=>document.body.classList.contains(c));
   el.textContent = `${document.body.classList.contains("light")?"Claro":"Oscuro"} · ${st?st.textContent:""}${fijo?"":" · "+(pal?pal.textContent.replace(" ✓",""):"")}`; }
 const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su propia paleta rojo-naranja; funciona en modo claro y oscuro"}, aurora:{pal:"blanco", theme:"dark", nota:"Cristal blanco usa solo blancos y modo oscuro"}, frost:{pal:"frost", theme:"light", nota:"Esmerilado azul usa su propia paleta azul y modo claro"},
   vcrema:{pal:"vcrema", theme:"dark", nota:"Vision crema usa vidrio humo con acento crema"}, vnaranja:{pal:"vnaranja", theme:"dark", nota:"Vision naranja usa vidrio oscuro con acento naranja"}, vazul:{pal:"vazul", theme:"dark", nota:"Vision azul usa vidrio gris con acento azul"},
   grafito:{pal:"grafito", theme:"dark", nota:"Grafito usa carbón mate con acento rojo-naranja"},
   celeste:{pal:"celeste", theme:"dark", nota:"Celeste usa gris carbón con acento azul cielo"},
+  "glow-ocaso":{pal:"glow-ocaso", theme:"dark", nota:"Halo Ocaso: tarjetas con halo bronce y pizarra"}, "glow-obsidiana":{pal:"glow-obsidiana", theme:"dark", nota:"Halo Obsidiana: halo azul pizarra y alabastro"},
+  "glow-azur":{pal:"glow-azur", theme:"dark", nota:"Halo Azur: halo azul oscuro y azul claro"}, "glow-brasa":{pal:"glow-brasa", theme:"dark", nota:"Halo Brasa: halo rojo y naranja"},
   mono:{pal:"mono", theme:"dark", nota:"Mono usa sus colores principal y secundario (puedes cambiarlos abajo)"} };
 const VISION = ["vcrema","vnaranja","vazul"];
+const GLOW = ["glow-ocaso","glow-obsidiana","glow-azur","glow-brasa"];
 function setEstilo(st){
-  st = ["glass","aurora","frost","neo","grafito","mono","celeste",...VISION].includes(st) ? st : "std";
-  const prevFijo = ["aurora","frost","neo","grafito","mono","celeste",...VISION].some(c=>document.body.classList.contains(c));
-  document.body.classList.toggle("glass", !["std","neo","grafito","mono","celeste"].includes(st));
+  st = ["glass","aurora","frost","neo","grafito","mono","celeste",...VISION,...GLOW].includes(st) ? st : "std";
+  const prevFijo = ["aurora","frost","neo","grafito","mono","celeste",...VISION,...GLOW].some(c=>document.body.classList.contains(c));
+  document.body.classList.toggle("glass", !["std","neo","grafito","mono","celeste",...GLOW].includes(st));
   document.body.classList.toggle("celeste", st==="celeste");
+  document.body.classList.toggle("glow", GLOW.includes(st));
+  GLOW.forEach(g=>document.body.classList.toggle(g, st===g));
   document.body.classList.toggle("mono", st==="mono");
   document.body.classList.toggle("grafito", st==="grafito");
   document.body.classList.toggle("neo", st==="neo");
@@ -3450,7 +3525,7 @@ function setEstilo(st){
   const savedTheme = (()=>{ try{ return localStorage.getItem("trw_theme")||"dark"; }catch(e){ return "dark"; } })();
   const fijo = ESTILOS_FIJOS[st];
   if(fijo){ setPaleta(fijo.pal, false); setTheme(fijo.theme || savedTheme, false); }
-  else if(prevFijo || ["blanco","frost","neo","grafito","mono","celeste",...VISION].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
+  else if(prevFijo || ["blanco","frost","neo","grafito","mono","celeste",...VISION,...GLOW].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
   $("#palList").classList.toggle("locked", !!fijo);
   $("#themeSw").disabled = !!(fijo && fijo.theme);
   drTemaSum();
@@ -3496,11 +3571,20 @@ function addDecos(){
   const icFor = t => /turno|día|dia\b|calend/i.test(t)?(/uso/i.test(t)?"clock":"cal"): /estatus/i.test(t)?"pie": /mesa × turno|mapa/i.test(t)?"grid": /mesas?\b/i.test(t)?"grid": /almac/i.test(t)?"ware": /tipo/i.test(t)?"tag": /uso de las horas/i.test(t)?"clock": /registro|detalle|datos/i.test(t)?"list": /piezas de la orden/i.test(t)?"box": /seguimiento/i.test(t)?"trend": /marca|categor|orden/i.test(t)?"layers": /metas?/i.test(t)?"trend":"wave";
   $$(".gk").forEach(g=>{ if(g.querySelector(".deco-wm")) return; const t=(g.querySelector(".lbl")||{}).textContent||"";
     const wm=document.createElement("span"); wm.className="deco deco-wm"; wm.style.webkitMaskImage=wm.style.maskImage=svgUrl(DECO_WM[wmFor(t)]); g.prepend(wm);
+    const ob=document.createElement("span"); const idx=[...g.parentNode.children].indexOf(g); ob.className="deco deco-glow "+(idx%2?"deco-line":"deco-orbit"); g.appendChild(ob);
     const pl=document.createElement("span"); pl.className="deco deco-plus"; pl.innerHTML='<svg viewBox="0 0 24 24" width="12" height="12"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>'; g.appendChild(pl); });
   $$(".card .chart-head > div:first-child").forEach(d=>{ const h=d.querySelector("h3"); if(!h || d.querySelector(".deco-ic")) return;
     const ic=document.createElement("span"); ic.className="deco deco-ic"; ic.innerHTML=icSvg(icFor(h.textContent)); d.prepend(ic); d.classList.add("has-ic"); });
 }
 function setDeco(on){ document.body.classList.toggle("no-deco", !on); const sw=$("#decoSw"); if(sw) sw.checked=on; try{ localStorage.setItem("trw_deco", on?"1":"0"); }catch(e){} }
+
+(()=>{ const orbit = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" preserveAspectRatio="none"><g fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 7">
+  <circle cx="50" cy="130" r="80"/><circle cx="150" cy="130" r="80"/><circle cx="250" cy="130" r="80"/></g>
+  <g fill="#000"><circle cx="66" cy="52" r="3.4"/><circle cx="150" cy="50" r="3.4"/><circle cx="234" cy="52" r="3.4"/><circle cx="100" cy="100" r="3"/><circle cx="200" cy="100" r="3"/></g></svg>`;
+  const dline = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 40" preserveAspectRatio="xMidYMid meet"><line x1="20" y1="20" x2="280" y2="20" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 14"/>
+  <g fill="#000"><circle cx="62" cy="20" r="3"/><circle cx="104" cy="20" r="3"/><circle cx="196" cy="20" r="3"/><circle cx="238" cy="20" r="3"/><circle cx="150" cy="20" r="8"/></g></svg>`;
+  const u = x => `url("data:image/svg+xml,${encodeURIComponent(x)}")`;
+  document.documentElement.style.setProperty("--orbit", u(orbit)); document.documentElement.style.setProperty("--dline", u(dline)); })();
 addDecos();
 setDeco((()=>{ try{ return localStorage.getItem("trw_deco")!=="0"; }catch(e){ return true; } })());
 $("#decoSw").addEventListener("change", e=>setDeco(e.target.checked));

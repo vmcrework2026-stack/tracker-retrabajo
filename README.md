@@ -70,3 +70,7 @@ Cálculos: horas-hombre = personas × horas del turno; costo = personas × sueld
 1. Crea un repositorio (por ejemplo `tracker-retrabajo`) y sube `index.html`, `README.md` y la carpeta `apps-script`.
 2. **Settings > Pages > Build and deployment:** Source **Deploy from a branch**, rama `main`, carpeta `/ (root)`.
 3. En un minuto queda en `https://<tu-usuario>.github.io/tracker-retrabajo/`.
+
+
+### Estilos Halo (Ocaso, Obsidiana, Azur, Brasa)
+Cuatro estilos oscuros en **Opciones → Apariencia**: tarjetas con centro negro y halo de color en el borde, números grandes en tipografía Unbounded, arcos y líneas punteadas decorativas y un haz de luz diagonal en el fondo. Cada uno fija su propia paleta (Ocaso: bronce/pizarra; Obsidiana: azul pizarra/alabastro; Azur: azul oscuro/azul claro; Brasa: rojo/naranja).

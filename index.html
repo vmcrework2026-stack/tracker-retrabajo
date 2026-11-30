@@ -533,6 +533,7 @@
   .pal .sw i:first-child{margin-left:0}
   .pal b{font-size:13px;font-weight:600}
   .pal.on b::after{content:" ✓";color:var(--p2)}
+  body.pal-p260 .logo-img,body.pal-p260 .dr-logo{filter:hue-rotate(62deg) saturate(1.5) drop-shadow(0 4px 10px rgba(0,0,0,.35))}
   body.pal-embers .logo-img,body.pal-embers .dr-logo{filter:hue-rotate(185deg) saturate(1.35) drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 </style>
 </head>
@@ -573,6 +574,7 @@
     <div class="dr-lbl" style="margin-top:6px">Paleta de colores</div>
     <div class="pal-list" id="palList">
       <button type="button" class="pal" data-pal="verde"><span class="sw"><i style="background:#2F3E46"></i><i style="background:#354F52"></i><i style="background:#52796F"></i><i style="background:#84A98C"></i><i style="background:#CAD2C5"></i></span><b>Verde VMC</b></button>
+      <button type="button" class="pal" data-pal="p260"><span class="sw"><i style="background:#3C3D5D"></i><i style="background:#3883D7"></i><i style="background:#F2EAE3"></i><i style="background:#FFB2AE"></i><i style="background:#AE5183"></i></span><b>260 · Azul y rosa</b></button>
       <button type="button" class="pal" data-pal="embers"><span class="sw"><i style="background:#41436A"></i><i style="background:#984063"></i><i style="background:#F64668"></i><i style="background:#FE9677"></i></span><b>Embers</b></button>
     </div>
   </div>
@@ -1008,6 +1010,19 @@
    La interfaz está escrita con la paleta "Verde VMC". Otra paleta se aplica traduciendo
    cada color de la paleta verde a su equivalente (en los estilos y en lo que dibujan las gráficas). */
 const PALETAS = {
+  p260: {
+    "#2F3E46":"#2A2C45","#354F52":"#3C3D5D","#52796F":"#2E6DB4","#84A98C":"#3883D7","#CAD2C5":"#F2EAE3",
+    "#D9B452":"#FFB2AE","#A77D22":"#D9807B","#F0D78C":"#FFD6D3","#E9C96F":"#FFC4C0","#F6E7B8":"#FFE3E1","#735700":"#8A3A37",
+    "#A9CDB1":"#9CC4F2","#A9D6B5":"#9CC4F2","#6F9A7B":"#AE5183","#A7C3A5":"#FFB2AE","#7D9BB3":"#AE5183","#9AA8B1":"#A3A3BD","#9FBFA6":"#FFC9C6",
+    "#EF7D6B":"#E5484D","#B84A3A":"#C4373C","#14201C":"#14233A",
+    "#1C262B":"#1F2033","#222E34":"#25273C","#27353B":"#2C2E48","#2D3D44":"#33354F","#36474E":"#41435F","#2F4047":"#363853","#34464D":"#3C3E5B",
+    "#1F2A2F":"#222338","#2A393F":"#303250","#33474E":"#3A3C5C","#26363C":"#2E3050","#1F2D32":"#262840","#2B4044":"#36375A","#263A3E":"#2A2B46",
+    "#0F1619":"#16172A","#E7EDE5":"#F2EAE3","#9FB0AA":"#A9A9C2","#D3DDD0":"#E2E0EC","#BCC6CD":"#C5C5D8","#DFE5DC":"#E4E2EC",
+    "#EEF1EC":"#F6F2EE","#F6F8F4":"#FBF8F5","#DBE2D8":"#E6DFD8","#EEF2EC":"#F3EEE9","#E3E9E1":"#EBE4DE","#F2F5F0":"#F7F3EF","#22302F":"#2A2C45","#5D6E6A":"#6B6B85",
+    "#D7E6DC":"#DBE9F8","#2C5246":"#1F5AA0","#E3EEDF":"#F4EDE6","#3D6B4B":"#5B5B7A","#F8FAF7":"#FCFAF8","#E8F0E6":"#E9F1FB","#E6EBE4":"#ECE6E0",
+    "rgba(132,169,140":"rgba(56,131,215","rgba(202,210,197":"rgba(242,234,227","rgba(217,180,82":"rgba(255,178,174","rgba(47,62,70":"rgba(42,44,69",
+    "rgba(82,121,111":"rgba(46,109,180","rgba(53,79,82":"rgba(60,61,93","rgba(28,38,43":"rgba(31,32,51","rgba(10,15,18":"rgba(14,14,26","rgba(220,110,95":"rgba(229,72,77"
+  },
   embers: {
     "#2F3E46":"#2b3650","#354F52":"#41436A","#52796F":"#984063","#84A98C":"#F64668","#CAD2C5":"#FE9677",
     "#D9B452":"#FFC46B","#A77D22":"#D9923A","#F0D78C":"#FFE0A3","#E9C96F":"#FFCF80","#F6E7B8":"#FFE9C7","#735700":"#7A4B00",
@@ -1041,7 +1056,8 @@ function setPaleta(name){
   if(CSS_BASE===null) CSS_BASE = st.textContent;
   st.textContent = PALETA==="verde" ? CSS_BASE : palMap(CSS_BASE);
   document.querySelectorAll("[style]").forEach(el=>{ if(el.closest("#palList")) return; if(el.dataset.st0===undefined) el.dataset.st0 = el.getAttribute("style"); el.setAttribute("style", PALETA==="verde" ? el.dataset.st0 : palMap(el.dataset.st0)); });
-  document.body.classList.toggle("pal-embers", PALETA==="embers");
+  [...document.body.classList].filter(c=>c.startsWith("pal-")).forEach(c=>document.body.classList.remove(c));
+  if(PALETA!=="verde") document.body.classList.add("pal-"+PALETA);
   document.querySelectorAll("#palList .pal").forEach(b=>b.classList.toggle("on", b.dataset.pal===PALETA));
   try{ localStorage.setItem("trw_pal", PALETA); }catch(e){}
 }

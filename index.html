@@ -384,6 +384,36 @@
   .drawer .badge{font-size:12px;padding:6px 12px;white-space:normal;line-height:1.4}
   .drawer .theme-sw{color:var(--ink);border-color:var(--line);padding:6px 12px}
   @media (max-width:600px){.menu-btn .menu-txt{display:none}}
+
+  /* ===== tarjetas de avance por marca ===== */
+  .bcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+  .bcard{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;transition:transform .15s ease,opacity .2s,border-color .2s}
+  .bcard:hover{transform:translateY(-2px);border-color:var(--p3)}
+  .bcard.sel{border-color:var(--p2);box-shadow:0 0 0 2px rgba(132,169,140,.35)}
+  .bcard.faded{opacity:.45}
+  .bc-top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+  .bc-top svg{width:92px;height:92px;flex:none}
+  .bc-name{font-size:16px;font-weight:700;margin-bottom:4px}
+  .bc-txt{font-size:12.5px;color:var(--muted);line-height:1.55}
+  .bc-txt b{color:var(--ink)}
+  .kbar{margin-top:9px}
+  .kbar .kl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px}
+  .kbar .kl b{color:var(--ink);font-weight:600}
+  .kbar .kt{position:relative;height:12px;border-radius:999px;background:var(--track)}
+  .kbar .kf{position:absolute;inset:0 auto 0 0;border-radius:999px}
+  .kbar .kk{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+  .bdetail{margin-top:16px;border-top:1px solid var(--line);padding-top:16px;display:none}
+  .bdetail.show{display:block}
+  .bd-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .bd-head h4{margin:0;font-size:15px}
+  .bd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .bd-col h5{margin:0 0 6px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .bd-col .kbar{cursor:pointer;padding:4px 6px;border-radius:8px;margin-top:4px}
+  .bd-col .kbar:hover{background:var(--soft)}
+  .bd-ord{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;font-size:12.5px;border-bottom:1px solid var(--line);cursor:pointer}
+  .bd-ord:hover{background:var(--soft)}
+  .bd-ord small{display:block;color:var(--muted);font-size:11px}
+  @media (max-width:1100px){.bd-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -520,6 +550,7 @@
               </div></div>
           </div>
           <div id="chCat"></div>
+          <div class="bdetail" id="bDetail"></div>
         </div>
       </section>
 
@@ -1173,8 +1204,11 @@ function renderDash(){
 
   // 3. Una sola gráfica por categoría, con pestañas
   $("#tCat").textContent = `${metric==="piezas"?"Avance":"Órdenes"} por ${CAT_LABEL[catDim]}`;
+  $("#tCat").nextElementSibling.textContent = catDim==="marca" ? "Clic en una marca para ver su desglose · cambia la vista con las pestañas" : "Clic en una barra para filtrar · cambia la vista con las pestañas";
   $$("#catTabs button").forEach(b=>b.classList.toggle("on", b.dataset.d===catDim));
-  hbar($("#chCat"), group(state.ordenes.filter(o=>passes(o,catDim)), catDim, 10, metric), {mode, sel:F.sel[catDim], onClick:k=>setSel(catDim,k)});
+  $("#p-dash .chart.span12 .lg-stack").style.display = (catDim==="marca") ? "none" : (mode==="stack" ? "" : "none");
+  if(catDim==="marca"){ brandCards($("#chCat"), state.ordenes.filter(o=>passes(o,"marca"))); }
+  else { $("#bDetail").classList.remove("show"); hbar($("#chCat"), group(state.ordenes.filter(o=>passes(o,catDim)), catDim, 10, metric), {mode, sel:F.sel[catDim], onClick:k=>setSel(catDim,k)}); }
 
   renderDetail();
   renderCal();
@@ -1197,6 +1231,60 @@ function statusChart(el, arr){
   bindTips(el);
 }
 
+
+/* ===== avance por marca en tarjetas (anillo + barras) ===== */
+function bRing(p){
+  const R=38, C=2*Math.PI*R, v=Math.max(0,Math.min(1,p)), col = v>=1 ? C_RET : C_PEN;
+  return `<svg viewBox="0 0 92 92" aria-hidden="true">
+    <circle cx="46" cy="46" r="${R}" fill="none" stroke="var(--track)" stroke-width="13"/>
+    ${v>0?`<circle cx="46" cy="46" r="${R}" fill="none" stroke="${col}" stroke-width="13" stroke-dasharray="${C*v} ${C}" transform="rotate(-90 46 46)"/>`:""}
+    <circle cx="46" cy="46" r="27" fill="var(--card)"/>
+    <text x="46" y="51" text-anchor="middle" font-size="${v<1&&v>0.995?14:16}" font-weight="800" class="svgt">${v<1 ? (Math.floor(v*1000)/10).toLocaleString("es-MX")+"%" : "100%"}</text></svg>`;
+}
+function kbar(label, p, txt, color, attrs){
+  const v=Math.max(0,Math.min(1,p||0));
+  return `<div class="kbar" ${attrs||""}><div class="kl"><span>${esc(label)}</span><b>${txt}</b></div>
+    <div class="kt"><div class="kf" style="width:${v*100}%;background:${color}"></div><span class="kk" style="left:${Math.min(Math.max(v*100,3),97)}%"></span></div></div>`;
+}
+function brandCards(el, pool){
+  const sel = F.sel.marca;
+  const rows = group(pool, "marca", 0, "piezas");
+  if(!rows.length){ el.innerHTML='<div class="empty">Sin datos con estos filtros.</div>'; $("#bDetail").classList.remove("show"); return; }
+  el.innerHTML = `<div class="bcards">${rows.map(r=>{
+    const g = pool.filter(o=>o.marca===r.k), term=g.filter(o=>o.estatusCalc==="Terminado").length, ab=g.filter(o=>o.abierta).length, ven=g.filter(o=>o.vencida).length;
+    const pav = r.pz ? r.ret/r.pz : 0;
+    return `<div class="bcard ${sel===r.k?"sel":sel?"faded":""}" data-k="${esc(r.k)}" title="Clic para ver el desglose de ${esc(r.k)}">
+      <div class="bc-top">${bRing(pav)}<div><div class="bc-name">${esc(r.k)}</div>
+        <div class="bc-txt"><b>${fmtN(r.n)}</b> órdenes · <b>${fmtN(r.pz)}</b> piezas<br><b>${fmtN(ab)}</b> abiertas${ven?` · <b style="color:var(--bad)">${ven} vencida(s)</b>`:""}<br>Faltan <b>${fmtN(r.pen)}</b> piezas</div></div></div>
+      ${kbar("Piezas retrabajadas", pav, `${short(r.ret)} / ${short(r.pz)}`, C_RET)}
+      ${kbar("Órdenes terminadas", r.n?term/r.n:0, `${fmtN(term)} / ${fmtN(r.n)}`, "#52796F")}
+      ${kbar("Piezas pendientes", r.pz?r.pen/r.pz:0, fmtN(r.pen), C_PEN)}
+    </div>`; }).join("")}</div>`;
+  el.querySelectorAll(".bcard").forEach(c=>c.addEventListener("click",()=>{ const k=c.dataset.k, opening = F.sel.marca!==k; setSel("marca", k);
+    if(opening) setTimeout(()=>$("#bDetail").scrollIntoView({behavior:"smooth",block:"start"}),60); }));
+  brandDetail(sel ? state.ordenes.filter(o=>passes(o)) : null, sel);
+}
+// Desglose de la marca elegida: por modelo, por tipo y órdenes abiertas.
+function brandDetail(rows, marca){
+  const box = $("#bDetail");
+  if(!marca || !rows){ box.classList.remove("show"); box.innerHTML=""; return; }
+  const col = (title, dim, top) => {
+    const g = group(rows, dim, top, "piezas");
+    return `<div class="bd-col"><h5>${title}</h5>${g.map(r=>kbar(r.k, r.pz?r.ret/r.pz:0, `${fmtP(r.pz?r.ret/r.pz:0)} · ${short(r.pz)} pzs`, r.pz&&r.ret>=r.pz?C_RET:C_PEN, r.other?"":`data-dim="${dim}" data-k="${esc(r.k)}" title="Filtrar por ${esc(r.k)}"`)).join("") || '<div class="cap">Sin datos</div>'}</div>`;
+  };
+  const abiertas = rows.filter(o=>o.abierta).sort((a,b)=>a.avance-b.avance);
+  const ult = abiertas.length ? abiertas : [...rows].sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")).slice(0,8);
+  box.innerHTML = `<div class="bd-head"><h4>Desglose de ${esc(marca)} · ${fmtN(rows.length)} órdenes con los filtros</h4>
+      <button class="btn light sm" id="bdClose">Cerrar desglose y quitar filtros</button></div>
+    <div class="bd-grid">${col("Por modelo","modelo",10)}${col("Por tipo de retrabajo","tipo",8)}
+      <div class="bd-col"><h5>${abiertas.length?`Órdenes abiertas (${abiertas.length})`:"Últimas órdenes (todas terminadas)"}</h5>
+        ${ult.map(o=>`<div class="bd-ord" data-fila="${esc(o.fila)}" title="Actualizar avance"><span>${esc(o.modelo)} ${esc(o.color)}<small>${fmtD(o.fecha)} · ${esc(o.tipo)} · ${esc(o.cliente)}</small></span><span>${pill(o.estatusCalc,o.vencida)}<small style="text-align:right">${fmtN(o.retrabajadas)} / ${fmtN(o.cantidad)}</small></span></div>`).join("")}
+      </div></div>`;
+  box.classList.add("show");
+  $("#bdClose").onclick=()=>{ delete F.sel.modelo; delete F.sel.tipo; setSel("marca", marca); };
+  box.querySelectorAll(".kbar[data-dim]").forEach(k=>k.addEventListener("click",()=>setSel(k.dataset.dim, k.dataset.k)));
+  box.querySelectorAll(".bd-ord").forEach(r=>r.addEventListener("click",()=>openAvance(r.dataset.fila)));
+}
 /* ================= calendario lateral ================= */
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 let calMonth = null, calSel = null;   // calMonth "yyyy-mm", calSel "yyyy-mm-dd"

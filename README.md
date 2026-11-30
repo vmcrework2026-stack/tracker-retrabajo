@@ -74,3 +74,7 @@ Cálculos: horas-hombre = personas × horas del turno; costo = personas × sueld
 
 ### Estilos Halo (Ocaso, Obsidiana, Azur, Brasa)
 Cuatro estilos oscuros en **Opciones → Apariencia**: tarjetas con centro negro y halo de color en el borde, números grandes en tipografía Unbounded, arcos y líneas punteadas decorativas y un haz de luz diagonal en el fondo. Cada uno fija su propia paleta (Ocaso: bronce/pizarra; Obsidiana: azul pizarra/alabastro; Azur: azul oscuro/azul claro; Brasa: rojo/naranja).
+
+### Estilo Nocturno y logotipos de marca
+Estilo oscuro azul eléctrico con brillos (gráficas con resplandor, barras en degradado azul) en **Opciones → Apariencia**. Las tarjetas por marca muestran un degradado de color propio de cada marca, la cifra de piezas grande y el logotipo de la marca difuminado como tarjeta de fondo.
+Para los logotipos: **Opciones → Apariencia → Logotipos de marcas** (se guardan en ese navegador) o súbelos al repositorio en `assets/marcas/<marca>.png` para que los vean todos. Sin logotipo se usa la inicial de la marca.

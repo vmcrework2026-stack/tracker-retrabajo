@@ -722,6 +722,10 @@
   .ev-prev img{display:block;width:100%;height:auto}
   .ev-btn{margin-left:6px}
   .pr-top .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+  .fab.fab2{bottom:104px;width:54px;height:54px;right:32px}
+  .fab.fab2:hover{transform:translateY(-2px)}
+  body.glass .fab.fab2:hover{transform:translateY(-3px) scale(1.04)}
 </style>
 </head>
 <body>
@@ -993,7 +997,6 @@
   <section class="panel" id="p-prod">
     <div class="pr-top">
       <div><h2 style="margin:0;font-size:20px">Productividad por día</h2><div class="cap" style="color:var(--muted);font-size:13px;margin-top:3px" id="prSub">Elige el día en el calendario y el turno en la línea de tiempo.</div></div>
-      <span class="tools"><button type="button" class="btn" id="prReporte">Reporte del día (imagen)</button></span>
       <span class="seg pr-views" id="prViews"><button data-v="ind" class="on">Indicadores</button><button data-v="cap">Reporte de turno</button><button data-v="met">Estudio de metas</button></span>
     </div>
     <div class="warn-box" id="prWarn"></div>
@@ -1162,6 +1165,7 @@
 
 <datalist id="dlModelo"></datalist><datalist id="dlColor"></datalist><datalist id="dlResp"></datalist><datalist id="dlCliente"></datalist>
 <div id="tip"></div>
+<button type="button" class="fab fab2 hide" id="prReporte" title="Descargar reporte del día (imagen)" aria-label="Descargar reporte del día"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button type="button" class="fab" id="fab" title="Registrar nueva orden" aria-label="Registrar nueva orden"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
 
 <dialog id="dlgConfig">
@@ -2843,6 +2847,7 @@ $$("nav.tabs button").forEach(b=>b.onclick=()=>{
   if(b.dataset.tab==="c4") renderC4();
   if(b.dataset.tab==="prod") renderProd();
   $("#fab").classList.toggle("hide", b.dataset.tab==="reg");
+  $("#prReporte").classList.toggle("hide", b.dataset.tab!=="prod");
 });
 $("#dFilters").addEventListener("change", e=>{
   const t=e.target;

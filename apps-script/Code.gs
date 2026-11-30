@@ -333,8 +333,10 @@ function readProd_() {
     fila: r[6] === '' ? '' : num_(r[6]), marca: str_(r[7]), modelo: str_(r[8]), color: str_(r[9]), tipo: str_(r[10]),
     piezas: num_(r[11]), desc: str_(r[12]), sumado: /^s/i.test(str_(r[13]))
   }));
-  const turnos = rows_(prodSheet_('turnos'), PROD.turnos.head.length).filter(r => r[0] !== '').map(r => ({
-    turno: str_(r[0]), inicio: hora_(r[1]), fin: hora_(r[2]), horas: num_(r[3]), sueldo: num_(r[4]), nota: str_(r[5])
+  const shT = prodSheet_('turnos');
+  const disp = shT.getLastRow() < 2 ? [] : shT.getRange(2, 2, shT.getLastRow() - 1, 2).getDisplayValues();
+  const turnos = rows_(shT, PROD.turnos.head.length).map((r, i) => [r, disp[i] || ['', '']]).filter(x => x[0][0] !== '').map(([r, d]) => ({
+    turno: str_(r[0]), inicio: String(d[0]).trim(), fin: String(d[1]).trim(), horas: num_(r[3]), sueldo: num_(r[4]), nota: str_(r[5])
   }));
   const metas = rows_(prodSheet_('metas'), PROD.metas.head.length).filter(r => r[0] !== '').map(r => ({
     tipo: str_(r[0]), meta: r[1] === '' ? '' : num_(r[1]), nota: str_(r[2])

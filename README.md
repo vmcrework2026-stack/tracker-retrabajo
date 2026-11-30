@@ -21,7 +21,7 @@ Página web para el **TRACKER RW**: dashboard con gráficas que se filtran, regi
   - **Estudio de metas:** mediana y percentil 75 de piezas por hora-hombre por tipo de retrabajo (solo turnos de mesa con un solo tipo) para fijar la meta inicial; se guarda en la hoja PROD_METAS.
 - **Evidencias para WhatsApp (imágenes PNG, no se guardan):**
   - **Evidencia de OT concluida:** al guardar una orden al 100 % (en Actualizar avance o en el Reporte de turno) se abre sola la tarjeta con los datos del tracker de esa orden. También con el botón **Evidencia** junto a cada orden terminada, en el cuadro de avance y en CONSULTA. Si en un reporte de turno se concluyen varias, se muestran una tras otra (**Siguiente OT**).
-  - **Reporte del día:** botón **Reporte del día (imagen)** en PRODUCTIVIDAD, del día elegido en el calendario: indicadores, por turno, por mesa, órdenes trabajadas y uso de horas, con costos.
+  - **Reporte del día:** botón flotante de **descarga** (arriba del +) en PRODUCTIVIDAD, del día elegido en el calendario: indicadores, por turno, por mesa, órdenes trabajadas y uso de horas, con costos.
   - Opciones: **Compartir** (celular, abre WhatsApp), **Descargar imagen**, **Copiar imagen** (para pegar en WhatsApp Web) y **Copiar texto**.
 - **REGISTRAR ORDEN:** captura una orden nueva en la primera fila libre de la tabla (la columna A puede venir prellenada). Calcula pendientes, % de avance y estatus mientras escribes.
 - **ACTUALIZAR AVANCE:** todas las órdenes con búsqueda, filtro de marca/estatus y "Solo abiertas". Botón **Actualizar** al inicio de cada fila (o clic en cualquier fila de cualquier tabla) para cambiar cantidad, piezas retrabajadas (o sumar las hechas), estatus y observaciones.

@@ -715,6 +715,13 @@
   @media (prefers-reduced-motion:reduce){
     body.glass *,body.glass *::before,body.glass *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   }
+
+  /* ===== evidencias ===== */
+  dialog.ev-dlg{max-width:760px}
+  .ev-prev{max-height:62vh;overflow:auto;border-radius:14px;border:1px solid var(--line);background:#0b0f12;text-align:center}
+  .ev-prev img{display:block;width:100%;height:auto}
+  .ev-btn{margin-left:6px}
+  .pr-top .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -975,7 +982,7 @@
         </div>
 
         <div class="card neon span12">
-          <div class="chart-head"><div><h3>Datos de la orden</h3><div class="cap">Lo que está capturado en el Sheet</div></div><button class="btn" id="c4Upd">Actualizar avance de esta orden</button></div>
+          <div class="chart-head"><div><h3>Datos de la orden</h3><div class="cap">Lo que está capturado en el Sheet</div></div><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn light" id="c4Evid" style="display:none">Evidencia de cierre</button><button class="btn" id="c4Upd">Actualizar avance de esta orden</button></span></div>
           <div class="ord-info" id="c4Info"></div>
         </div>
       </section>
@@ -986,6 +993,7 @@
   <section class="panel" id="p-prod">
     <div class="pr-top">
       <div><h2 style="margin:0;font-size:20px">Productividad por día</h2><div class="cap" style="color:var(--muted);font-size:13px;margin-top:3px" id="prSub">Elige el día en el calendario y el turno en la línea de tiempo.</div></div>
+      <span class="tools"><button type="button" class="btn" id="prReporte">Reporte del día (imagen)</button></span>
       <span class="seg pr-views" id="prViews"><button data-v="ind" class="on">Indicadores</button><button data-v="cap">Reporte de turno</button><button data-v="met">Estudio de metas</button></span>
     </div>
     <div class="warn-box" id="prWarn"></div>
@@ -1166,6 +1174,21 @@
   </form>
 </dialog>
 
+<dialog id="dlgEvid" class="ev-dlg">
+  <div class="dh" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span id="evTitle">Evidencia</span><span id="evCount" class="cap" style="color:var(--p1)"></span></div>
+  <div class="db">
+    <div class="ev-prev"><img id="evImg" alt="Vista previa de la evidencia"></div>
+    <div class="actions" style="margin-top:12px">
+      <button type="button" class="btn" id="evShare">Compartir (WhatsApp)</button>
+      <button type="button" class="btn" id="evDown">Descargar imagen</button>
+      <button type="button" class="btn light" id="evCopyImg">Copiar imagen</button>
+      <button type="button" class="btn light" id="evCopy">Copiar texto</button>
+      <button type="button" class="btn light" id="evNext" style="display:none">Siguiente OT ›</button>
+      <button type="button" class="btn light" id="evClose">Cerrar</button>
+    </div>
+    <div class="msg" id="evMsg" style="margin-top:8px"></div>
+  </div>
+</dialog>
 <dialog id="dlgAvance">
   <div class="dh">Actualizar avance de la orden</div>
   <form class="db" id="formAvance" novalidate>
@@ -1184,7 +1207,7 @@
       <div class="field full"><label>Observaciones</label><textarea name="observaciones"></textarea></div>
     </div>
     <div class="preview" id="avPreview"></div>
-    <div class="actions"><button type="submit" class="btn" id="btnAvGuardar">Guardar avance</button><button type="button" class="btn light" id="btnAvCancelar">Cancelar</button><span class="msg" id="avMsg"></span></div>
+    <div class="actions"><button type="submit" class="btn" id="btnAvGuardar">Guardar avance</button><button type="button" class="btn light" id="btnAvCancelar">Cancelar</button><button type="button" class="btn light" id="btnAvEvid" style="display:none">Evidencia de cierre</button><span class="msg" id="avMsg"></span></div>
   </form>
 </dialog>
 
@@ -1585,7 +1608,7 @@ const C4COLS = [
   {k:"pendientes",t:"Pendientes",f:o=>fmtN(o.pendientes),c:"num"},{k:"avance",t:"% avance",f:o=>pbar(o.avance),raw:true},
   {k:"compromiso",t:"Fecha compromiso",f:o=>fmtDL(o.compromiso),c:"c"},{k:"cliente",t:"Cliente destino"}
 ];
-const BTN_COL = {k:"_btn",t:"",nosort:true,c:"c stick",raw:true,f:o=>`<button type="button" class="btn sm" data-fila="${esc(o.fila)}">Actualizar</button>`};
+const BTN_COL = {k:"_btn",t:"",nosort:true,c:"c stick",raw:true,f:o=>`<button type="button" class="btn sm" data-fila="${esc(o.fila)}">Actualizar</button>${o.estatusCalc==="Terminado"?`<button type="button" class="btn light sm ev-btn" data-ev="${esc(o.fila)}" title="Evidencia de OT concluida">Evidencia</button>`:""}`};
 function tableHTML(rows, cols){
   return rows.map(o=>`<tr class="click" data-fila="${esc(o.fila)}">${cols.map(c=>`<td class="${c.c||""}">${c.raw?c.f(o):esc(c.f?c.f(o):o[c.k])}</td>`).join("")}</tr>`).join("");
 }
@@ -1599,6 +1622,8 @@ function headHTML(cols, sort){
 const nextSort = (cur,k) => ({k, dir: cur.k===k ? -cur.dir : (["fecha","compromiso","cantidad","retrabajadas","pendientes","avance"].includes(k) ? -1 : 1)});
 // Cualquier fila de cualquier tabla abre el diálogo de avance.
 document.addEventListener("click", e=>{
+  const ev = e.target.closest("[data-ev]");
+  if(ev && !e.target.closest("dialog")){ evidenciaOT(ev.dataset.ev, false); return; }
   const t = e.target.closest("tbody tr.click, button[data-fila]");
   if(!t || e.target.closest("dialog")) return;
   openAvance(t.dataset.fila);
@@ -2050,6 +2075,7 @@ function renderC4(){
   const selEl = $("#c4Tl .tl-item.sel"); if(selEl){ const box=$("#c4Tl"); box.scrollLeft = selEl.offsetLeft - box.clientWidth/2 + selEl.clientWidth/2; }
 
   // 7. Datos de la orden
+  $("#c4Evid").style.display = o.estatusCalc==="Terminado" ? "" : "none";
   const cell = (k,v,cls) => `<div class="${cls||""}"><span>${k}</span><b>${esc(v||"—")}</b></div>`;
   $("#c4Info").innerHTML = cell("Orden de trabajo",o.orden) + cell("Marca / modelo",`${o.marca} · ${o.modelo}`) + cell("Color",o.color) + cell("UPC",o.upc)
     + cell("Carrier",o.carrier) + cell("Tipo de retrabajo",o.tipo) + cell("Responsable",o.responsable) + cell("Cliente destino",o.cliente)
@@ -2427,7 +2453,10 @@ async function saveTurno(){
     if(live() && !prodDemo){
       const r = await api("POST","saveTurno",{datos});
       msg.className="msg ok"; msg.textContent=`Reporte guardado: ${r.jornadas} mesas/áreas, ${r.registros} registros.${r.avisos&&r.avisos.length?" "+r.avisos.join(" · "):""}`;
+      const antesT = {}; bloques.forEach(b=>b.lineas.forEach(l=>{ if(l.fila){ const o=state.ordenes.find(x=>String(x.fila)===String(l.fila)); if(o) antesT[l.fila]=o.estatusCalc; } }));
       if(datos.sumarTracker) await load(); else await loadProd();
+      const nuevas = Object.keys(antesT).filter(f=>antesT[f]!=="Terminado" && (state.ordenes.find(x=>String(x.fila)===String(f))||{}).estatusCalc==="Terminado");
+      if(nuevas.length) evQueue(nuevas);
     }else if(live() && prodDemo){
       throw new Error(prodError || "La productividad no está conectada.");
     }else{
@@ -2501,6 +2530,193 @@ function bindProd(){
   bindTurnoForm(); bindMetas();
 }
 
+/* ================= evidencias en imagen (OT concluida y reporte del día) ================= */
+const LOGO_IMG = new Image(); LOGO_IMG.src = "assets/logo-vmc.png";
+const EV = { W: 1080 };
+function evColors(){
+  const c = k => palHex(k);
+  return { bg:c("#1C262B"), card:c("#27353B"), head:c("#2F3E46"), line:c("#36474E"), ink:"#FFFFFF", muted:c("#9FB0AA"),
+    p1:c("#CAD2C5"), p2:c("#84A98C"), p3:c("#52796F"), p4:c("#354F52"), pen:c("#D9B452"), bad:c("#EF7D6B"), track:c("#34464D") };
+}
+function rr(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+const EVF = (w,s) => `${w} ${s}px "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif`;
+function fitText(ctx, t, maxW){ t=String(t??""); if(ctx.measureText(t).width<=maxW) return t; while(t.length>1 && ctx.measureText(t+"…").width>maxW) t=t.slice(0,-1); return t+"…"; }
+function wrapLines(ctx, t, maxW, maxLines){ const words=String(t||"").split(/\s+/); const out=[]; let cur="";
+  words.forEach(w=>{ const tr=cur?cur+" "+w:w; if(ctx.measureText(tr).width>maxW && cur){ out.push(cur); cur=w; } else cur=tr; }); if(cur) out.push(cur);
+  if(maxLines && out.length>maxLines){ const k=out.slice(0,maxLines); k[maxLines-1]=fitText(ctx,k[maxLines-1]+" …",maxW); return k; } return out; }
+function cropCanvas(cv, h){ const o=document.createElement("canvas"); o.width=cv.width; o.height=Math.ceil(h); o.getContext("2d").drawImage(cv,0,0); return o; }
+function evHeader(ctx, C, title, sub){
+  const W=EV.W; const g=ctx.createLinearGradient(0,0,W,0); g.addColorStop(0,C.head); g.addColorStop(1,C.p4);
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,150); ctx.fillStyle=C.p3; ctx.fillRect(0,150,W,6);
+  if(LOGO_IMG.complete && LOGO_IMG.naturalWidth){ const h=104, w=LOGO_IMG.naturalWidth*h/LOGO_IMG.naturalHeight; ctx.drawImage(LOGO_IMG,40,23,w,h); }
+  ctx.fillStyle="#fff"; ctx.font=EVF(700,40); ctx.fillText(title,170,72);
+  ctx.fillStyle=C.p1; ctx.font=EVF(400,24); ctx.fillText(sub,170,110);
+}
+function evFooter(ctx, C, y){
+  ctx.fillStyle=C.muted; ctx.font=EVF(400,20);
+  ctx.fillText(`Tracker de Retrabajo · VMC Project Management · generado ${new Date().toLocaleString("es-MX",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}`,40,y);
+}
+function evBar(ctx, C, x,y,w,h,p,col){ rr(ctx,x,y,w,h,h/2); ctx.fillStyle=C.track; ctx.fill(); const v=Math.max(0,Math.min(1,p)); if(v>0){ rr(ctx,x,y,Math.max(w*v,h),h,h/2); ctx.fillStyle=col||C.p2; ctx.fill(); } }
+function evPill(ctx, C, x,y,txt,bg,fg){ ctx.font=EVF(700,22); const w=ctx.measureText(txt).width+36; rr(ctx,x,y,w,40,20); ctx.fillStyle=bg; ctx.fill(); ctx.fillStyle=fg; ctx.fillText(txt,x+18,y+28); return w; }
+
+/* ---- 1. Evidencia de OT concluida ---- */
+function drawOT(o, cierre){
+  const C=evColors(), W=EV.W, H=1700, cv=document.createElement("canvas"); cv.width=W; cv.height=H; const ctx=cv.getContext("2d");
+  ctx.fillStyle=C.bg; ctx.fillRect(0,0,W,H);
+  evHeader(ctx,C,"Orden de retrabajo concluida", `${o.marca} · ${o.tipo}`);
+  // bloque principal
+  let y=196; rr(ctx,40,y,W-80,300,28); ctx.fillStyle=C.card; ctx.fill();
+  ctx.fillStyle=C.p2; ctx.font=EVF(700,26); ctx.fillText("✔  OT CONCLUIDA AL 100 %",80,y+58);
+  ctx.fillStyle="#fff"; ctx.font=EVF(800,64); ctx.fillText(fitText(ctx,`${fmtN(o.cantidad)} pz`,W-160),80,y+142);
+  ctx.font=EVF(700,40); ctx.fillText(fitText(ctx,`${o.modelo}${o.color?" "+o.color:""}`,W-160),80,y+198);
+  ctx.fillStyle=C.p1; ctx.font=EVF(400,28); ctx.fillText(fitText(ctx,`${o.carrier} · ${o.cliente}`,W-160),80,y+244);
+  evBar(ctx,C,80,y+266,W-160,14,o.avance,C.p2);
+  // datos del tracker
+  y=530; ctx.fillStyle=C.muted; ctx.font=EVF(700,20); ctx.fillText("DATOS DEL TRACKER",44,y);
+  const campos = [
+    ["Orden de trabajo", o.orden], ["Fecha de orden", fmtDL(o.fecha)], ["Marca", o.marca], ["Modelo", o.modelo],
+    ["Color", o.color], ["UPC", o.upc], ["Carrier", o.carrier], ["Tipo de retrabajo", o.tipo],
+    ["Cantidad total", fmtN(o.cantidad)], ["Piezas retrabajadas", fmtN(o.retrabajadas)], ["Tienda / cliente destino", o.cliente], ["Responsable", o.responsable],
+    ["Fecha compromiso", fmtDL(o.compromiso)], [cierre?"Fecha de cierre":"Fecha de la evidencia", fmtDL(todayISO())],
+  ];
+  const colW=(W-80-20)/2, rowH=82; y+=18;
+  campos.forEach((c,i)=>{ const cx=40+(i%2)*(colW+20), cy=y+Math.floor(i/2)*(rowH+12);
+    rr(ctx,cx,cy,colW,rowH,18); ctx.fillStyle=C.card; ctx.fill();
+    ctx.fillStyle=C.muted; ctx.font=EVF(600,18); ctx.fillText(c[0].toUpperCase(),cx+22,cy+30);
+    ctx.fillStyle="#fff"; ctx.font=EVF(600,27); ctx.fillText(fitText(ctx,c[1]||"—",colW-44),cx+22,cy+64); });
+  y += Math.ceil(campos.length/2)*(rowH+12);
+  // facturas + días
+  const dias = o.fecha ? Math.max(daysBetween(o.fecha, todayISO()),0) : null;
+  rr(ctx,40,y,W-80,120,18); ctx.fillStyle=C.card; ctx.fill();
+  ctx.fillStyle=C.muted; ctx.font=EVF(600,18); ctx.fillText("FACTURA(S)",62,y+32);
+  ctx.fillStyle="#fff"; ctx.font=EVF(600,24); wrapLines(ctx,o.facturas||"—",W-380,2).forEach((l,i)=>ctx.fillText(l,62,y+66+i*32));
+  ctx.textAlign="right"; ctx.fillStyle=C.muted; ctx.font=EVF(600,18); ctx.fillText("DÍAS DE PROCESO",W-62,y+32);
+  ctx.fillStyle=C.p2; ctx.font=EVF(800,48); ctx.fillText(dias==null?"—":String(dias),W-62,y+92); ctx.textAlign="left";
+  y+=140;
+  if(o.observaciones){ ctx.fillStyle=C.muted; ctx.font=EVF(600,18); ctx.fillText("OBSERVACIONES",44,y+10); ctx.fillStyle=C.p1; ctx.font=EVF(400,22); const ls=wrapLines(ctx,o.observaciones,W-88,3); ls.forEach((l,i)=>ctx.fillText(l,44,y+42+i*30)); y+=50+ls.length*30; }
+  evFooter(ctx,C,y+30);
+  return cropCanvas(cv, y+60);
+}
+function textOT(o, cierre){
+  return [`✅ *OT CONCLUIDA* — ${o.marca} ${o.modelo}${o.color?" "+o.color:""}`,
+    `*${fmtN(o.cantidad)} pz* · ${o.tipo} · ${o.carrier}`,
+    `Cliente: ${o.cliente}`, o.facturas?`Factura(s): ${o.facturas}`:"",
+    `Orden: ${fmtDL(o.fecha)} · Compromiso: ${fmtDL(o.compromiso)||"—"} · ${cierre?"Cierre":"Evidencia"}: ${fmtDL(todayISO())}`,
+    `Responsable: ${o.responsable}`].filter(Boolean).join("\n");
+}
+
+/* ---- 2. Reporte de productividad del día ---- */
+function prodDia(fecha){
+  const ls = prodLines().filter(l=>l.fecha===fecha);
+  const turnos = TURNO_ORDEN.filter(t=>ls.some(l=>l.turno===t)).map(t=>{ const g=ls.filter(l=>l.turno===t), a=agg(g), ids=new Set(g.map(l=>l.id));
+    const ti=PRODS.turnos.find(x=>x.turno===t)||{}; return {t, a, hc: sum(PRODS.jornadas.filter(j=>j.fecha===fecha&&j.turno===t),j=>j.headcount), ti}; });
+  const mesas = BLOQUES.map(m=>{ const g=ls.filter(l=>l.bloque===m); if(!g.length) return null; const a=agg(g);
+    return {m, a, hc:sum(PRODS.jornadas.filter(j=>j.fecha===fecha&&j.bloque===m),j=>j.headcount), wh:[...new Set(g.map(l=>l.wh))].join("/"), turnos:[...new Set(g.map(l=>l.turno))].join(", ")}; }).filter(Boolean);
+  const byOrd = {}; ls.filter(l=>l.fila).forEach(l=>{ const k=String(l.fila); (byOrd[k]=byOrd[k]||{pz:0,turnos:new Set()}).pz+=l.piezas; byOrd[k].turnos.add(l.turno); });
+  const ords = Object.keys(byOrd).map(k=>({o: state.ordenes.find(x=>String(x.fila)===k), pz:byOrd[k].pz, turnos:[...byOrd[k].turnos].join(", "), lin: ls.find(l=>String(l.fila)===k)}))
+    .map(x=>x.o ? x : {...x, o:{marca:x.lin.marca, modelo:x.lin.modelo, color:x.lin.color||"", tipo:x.lin.tipo, avance:0, cantidad:0, retrabajadas:0, estatusCalc:"—"}})
+    .sort((a,b)=>b.pz-a.pz);
+  const usos = ["Retrabajo","Tareas de almacén","Apoyo a otra área","Sin orden","Sin registro"].map(u=>({u, hh:sum(ls.filter(l=>l.actividad===u),l=>l.hh)})).filter(x=>x.hh>0);
+  return { ls, a:agg(ls), hc:sum(PRODS.jornadas.filter(j=>j.fecha===fecha),j=>j.headcount), turnos, mesas, ords, usos };
+}
+function drawDia(fecha){
+  const D = prodDia(fecha), C=evColors(), W=EV.W;
+  const H = 160 + 40 + 250 + 70 + 70 + D.turnos.length*64 + 70 + 70 + D.mesas.length*58 + 70 + 70 + Math.max(D.ords.length,1)*92 + 70 + 70 + D.usos.length*52 + 120;
+  const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const ctx=cv.getContext("2d");
+  ctx.fillStyle=C.bg; ctx.fillRect(0,0,W,H);
+  evHeader(ctx,C,"Productividad del día", new Date(fecha+"T12:00").toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"}));
+  // KPIs
+  let y=196; const k=[["Piezas trabajadas",fmtN(D.a.pz)],["Piezas por hora-hombre",D.a.phh.toFixed(1)],["Costo por pieza",fmtM(D.a.cpp,2)],
+    ["Personas",fmtN(D.hc)],["Costo total del personal",fmtM(D.a.costoAll)],[D.a.efic!=null?"Eficiencia vs meta":"Horas-hombre retrabajo", D.a.efic!=null?fmtP(D.a.efic):fmtN(D.a.hh)]];
+  const kw=(W-80-2*16)/3;
+  k.forEach((x,i)=>{ const cx=40+(i%3)*(kw+16), cy=y+Math.floor(i/3)*118; rr(ctx,cx,cy,kw,104,20); ctx.fillStyle=i<3?C.p4:C.card; ctx.fill();
+    ctx.fillStyle=C.p1; ctx.font=EVF(600,18); ctx.fillText(x[0].toUpperCase(),cx+22,cy+34); ctx.fillStyle="#fff"; ctx.font=EVF(800,38); ctx.fillText(fitText(ctx,x[1],kw-44),cx+22,cy+82); });
+  y+=250;
+  const section = t => { ctx.fillStyle=C.p2; ctx.font=EVF(700,24); ctx.fillText(t,40,y+40); y+=70; };
+  const tableHead = (cols) => { rr(ctx,40,y,W-80,50,14); ctx.fillStyle=C.head; ctx.fill(); ctx.fillStyle=C.p1; ctx.font=EVF(700,18);
+    cols.forEach(c=>{ ctx.textAlign=c.r?"right":"left"; ctx.fillText(c.t, c.r?c.x+c.w:c.x, y+32); }); ctx.textAlign="left"; y+=56; };
+  const row = (cols, vals, h, alt) => { if(alt){ rr(ctx,40,y,W-80,h-6,12); ctx.fillStyle=C.card; ctx.fill(); } ctx.fillStyle="#fff"; ctx.font=EVF(500,22);
+    cols.forEach((c,i)=>{ ctx.textAlign=c.r?"right":"left"; ctx.fillText(fitText(ctx,vals[i],c.w), c.r?c.x+c.w:c.x, y+(h-6)/2+8); }); ctx.textAlign="left"; y+=h; };
+  // por turno
+  section("POR TURNO");
+  const tc=[{t:"TURNO",x:60,w:200},{t:"PERSONAS",x:270,w:120,r:1},{t:"HH",x:400,w:100,r:1},{t:"PIEZAS",x:510,w:140,r:1},{t:"PZ/HH",x:660,w:110,r:1},{t:"COSTO",x:780,w:130,r:1},{t:"$/PZA",x:920,w:100,r:1}];
+  tableHead(tc);
+  D.turnos.forEach((t,i)=>row(tc,[`${t.t} ${t.ti.inicio?`(${t.ti.inicio}–${t.ti.fin})`:""}`,fmtN(t.hc),fmtN(t.a.hhAll),fmtN(t.a.pz),t.a.phh.toFixed(1),fmtM(t.a.costoAll),fmtM(t.a.cpp,2)],64,i%2===0));
+  if(!D.turnos.length) row(tc,["Sin reportes este día","","","","","",""],64,true);
+  // por mesa
+  section("POR MESA / ÁREA");
+  const mc=[{t:"MESA / ÁREA",x:60,w:220},{t:"WH",x:290,w:80},{t:"TURNO(S)",x:380,w:170},{t:"PERSONAS",x:560,w:120,r:1},{t:"PIEZAS",x:690,w:140,r:1},{t:"PZ/HH",x:840,w:80,r:1},{t:"$/PZA",x:930,w:90,r:1}];
+  tableHead(mc);
+  D.mesas.forEach((m,i)=>row(mc,[m.m,m.wh,m.turnos,fmtN(m.hc),fmtN(m.a.pz),m.a.hh?m.a.phh.toFixed(1):"—",m.a.pz?fmtM(m.a.cpp,2):"—"],58,i%2===0));
+  // órdenes
+  section("ÓRDENES TRABAJADAS");
+  if(!D.ords.length){ ctx.fillStyle=C.muted; ctx.font=EVF(400,22); ctx.fillText("Sin órdenes registradas.",60,y+30); y+=92; }
+  D.ords.forEach((x,i)=>{ const o=x.o; rr(ctx,40,y,W-80,80,16); ctx.fillStyle=C.card; ctx.fill();
+    ctx.fillStyle="#fff"; ctx.font=EVF(700,23); ctx.fillText(fitText(ctx,`${o.marca} · ${o.modelo}${o.color?" "+o.color:""}`,560),62,y+34);
+    ctx.fillStyle=C.muted; ctx.font=EVF(400,19); ctx.fillText(fitText(ctx,`${o.tipo} · turno ${x.turnos} · hoy ${fmtN(x.pz)} pz`,560),62,y+62);
+    const done=o.estatusCalc==="Terminado";
+    evBar(ctx,C,640,y+24,230,14,o.avance,done?C.p2:C.pen);
+    ctx.fillStyle=C.muted; ctx.font=EVF(400,18); ctx.fillText(o.cantidad?`${fmtN(o.retrabajadas)} / ${fmtN(o.cantidad)}`:"",640,y+64);
+    ctx.textAlign="right"; ctx.fillStyle=done?C.p2:C.pen; ctx.font=EVF(800,26); ctx.fillText(done?"✔ 100%":fmtP(o.avance),W-62,y+48); ctx.textAlign="left";
+    y+=92; });
+  // uso de horas
+  section("USO DE LAS HORAS-HOMBRE");
+  const hhT=sum(D.usos,x=>x.hh)||1;
+  D.usos.forEach(x=>{ ctx.fillStyle="#fff"; ctx.font=EVF(500,21); ctx.fillText(x.u,60,y+24); ctx.textAlign="right"; ctx.fillStyle=C.p1; ctx.fillText(`${fmtN(x.hh)} HH · ${fmtP(x.hh/hhT)}`,W-60,y+24); ctx.textAlign="left";
+    evBar(ctx,C,60,y+34,W-120,10,x.hh/hhT,x.u==="Retrabajo"?C.p2:C.pen); y+=52; });
+  evFooter(ctx,C,y+50);
+  return cropCanvas(cv, y+80);
+}
+function textDia(fecha){
+  const D=prodDia(fecha);
+  const L=[`📊 *PRODUCTIVIDAD DEL DÍA* — ${new Date(fecha+"T12:00").toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"})}`,
+    `Piezas: *${fmtN(D.a.pz)}* · ${D.a.phh.toFixed(1)} pz/HH · ${fmtM(D.a.cpp,2)} por pieza`,
+    `Personas: ${fmtN(D.hc)} · Costo total: ${fmtM(D.a.costoAll)}${D.a.efic!=null?` · Eficiencia: ${fmtP(D.a.efic)}`:""}`, ""];
+  D.turnos.forEach(t=>L.push(`*${t.t}*: ${fmtN(t.a.pz)} pz · ${fmtN(t.hc)} personas · ${t.a.phh.toFixed(1)} pz/HH · ${fmtM(t.a.costoAll)}`));
+  if(D.ords.length){ L.push("", "*Órdenes trabajadas*"); D.ords.forEach(x=>L.push(`• ${x.o.marca} ${x.o.modelo}${x.o.color?" "+x.o.color:""} (${x.o.tipo}): hoy ${fmtN(x.pz)} pz — ${x.o.estatusCalc==="Terminado"?"✅ 100%":fmtP(x.o.avance)}`)); }
+  return L.join("\n");
+}
+
+/* ---- vista previa y compartir ---- */
+let EVCUR = null;
+function showEvid(title, canvas, text, filename){
+  EVCUR = {canvas, text, filename};
+  $("#evTitle").textContent = title;
+  $("#evImg").src = canvas.toDataURL("image/png");
+  $("#evMsg").textContent = ""; $("#evMsg").className = "msg";
+  const canShare = !!(navigator.canShare && navigator.share);
+  $("#evShare").style.display = canShare ? "" : "none";
+  $("#dlgEvid").showModal();
+}
+async function evBlob(){ return await new Promise(r=>EVCUR.canvas.toBlob(r,"image/png")); }
+async function evDownload(){ const b=await evBlob(); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=EVCUR.filename; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1500); }
+async function evCopyText(){ try{ await navigator.clipboard.writeText(EVCUR.text); return true; }catch(e){ const t=document.createElement("textarea"); t.value=EVCUR.text; document.body.appendChild(t); t.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(_){} t.remove(); return ok; } }
+
+let EVQ = [];
+function evQueue(filas){ EVQ = filas.slice(1); evidenciaOT(filas[0], true, true); evQueueUi(filas.length); }
+function evQueueUi(total){ const n=EVQ.length; $("#evNext").style.display = n ? "" : "none"; $("#evCount").textContent = total>1 ? `${total-n} de ${total} OT concluidas` : ""; evQueueUi.total = total; }
+function bindEvid(){
+  $("#evNext").onclick=()=>{ const f=EVQ.shift(); if(f!=null){ evidenciaOT(f, true, true); evQueueUi(evQueueUi.total||1); } };
+  $("#evClose").onclick=()=>$("#dlgEvid").close();
+  $("#evDown").onclick=async()=>{ await evDownload(); $("#evMsg").className="msg ok"; $("#evMsg").textContent="Imagen descargada. Adjúntala en el grupo de WhatsApp."; };
+  $("#evCopy").onclick=async()=>{ const ok=await evCopyText(); $("#evMsg").className=ok?"msg ok":"msg err"; $("#evMsg").textContent=ok?"Texto copiado. Pégalo en WhatsApp junto con la imagen.":"No se pudo copiar el texto."; };
+  $("#evCopyImg").onclick=async()=>{ try{ const b=await evBlob(); await navigator.clipboard.write([new ClipboardItem({"image/png":b})]); $("#evMsg").className="msg ok"; $("#evMsg").textContent="Imagen copiada. Pégala (Ctrl+V) en WhatsApp Web o Desktop."; }catch(e){ $("#evMsg").className="msg err"; $("#evMsg").textContent="Este navegador no permite copiar imágenes; usa Descargar."; } };
+  $("#evShare").onclick=async()=>{ try{ const b=await evBlob(); const file=new File([b],EVCUR.filename,{type:"image/png"});
+      if(navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file], text:EVCUR.text});
+      else await navigator.share({text:EVCUR.text}); }catch(e){ if(e && e.name!=="AbortError"){ $("#evMsg").className="msg err"; $("#evMsg").textContent="No se pudo compartir; usa Descargar."; } } };
+}
+const slug = s => String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
+function evidenciaOT(fila, cierre, enCola){
+  if(!enCola){ EVQ=[]; $("#evNext").style.display="none"; $("#evCount").textContent=""; }
+  const o = state.ordenes.find(x=>String(x.fila)===String(fila)); if(!o) return;
+  const go = () => showEvid(`Evidencia · ${o.marca} ${o.modelo}`, drawOT(o, cierre), textOT(o, cierre), `OT_${slug(o.marca)}_${slug(o.modelo)}_${fmtN(o.cantidad).replace(/,/g,"")}pz_${todayISO()}.png`);
+  LOGO_IMG.complete ? go() : LOGO_IMG.onload = go;
+}
+function reporteDia(fecha){
+  if(!fecha){ flash("Elige un día con reportes en el calendario."); return; }
+  const go = () => showEvid(`Productividad · ${fmtDL(fecha)}`, drawDia(fecha), textDia(fecha), `Productividad_${fecha}.png`);
+  LOGO_IMG.complete ? go() : LOGO_IMG.onload = go;
+}
 /* ================= registrar ================= */
 function fillFormLists(){
   const f = $("#formOrden");
@@ -2562,6 +2778,7 @@ function openAvance(fila){
   fa.estatusManual.value = state.listas.estatus.includes(o.estatusManual) ? o.estatusManual : "";
   fa.observaciones.value = o.observaciones||"";
   $("#avMsg").textContent=""; $("#avMsg").className="msg";
+  $("#btnAvEvid").style.display = o.estatusCalc==="Terminado" ? "" : "none";
   avPreview();
   $("#dlgAvance").showModal();
   setTimeout(()=>fa.sumar.focus(), 50);
@@ -2583,6 +2800,7 @@ $("#btnAvCancelar").onclick=()=>$("#dlgAvance").close();
 fa.addEventListener("submit", async e=>{
   e.preventDefault();
   const o=editing, msg=$("#avMsg"); if(!o) return;
+  const antes = o.estatusCalc;
   const {cant, ret} = avValues();
   if(!(cant>0)){ msg.className="msg err"; msg.textContent="La cantidad total debe ser mayor que 0."; return; }
   if(ret<0 || !Number.isFinite(ret)){ msg.className="msg err"; msg.textContent="Revisa las piezas retrabajadas."; return; }
@@ -2597,10 +2815,12 @@ fa.addEventListener("submit", async e=>{
       // Refleja el cambio enseguida y luego vuelve a leer el Sheet.
       Object.assign(o, canon({...o.raw, cantidad:cant, retrabajadas:ret, estatusManual:datos.estatusManual, observaciones:datos.observaciones, raw:{...o.raw, cantidad:cant, retrabajadas:ret, estatusManual:datos.estatusManual, observaciones:datos.observaciones}}));
       $("#dlgAvance").close(); renderAll(); flash(`Avance guardado en la fila ${o.fila} del Sheet.`);
+      if(antes!=="Terminado" && o.estatusCalc==="Terminado") evidenciaOT(o.fila, true);
       load();
     }else{
       Object.assign(o, canon({...o.raw, cantidad:cant, retrabajadas:ret, estatusManual:datos.estatusManual, observaciones:datos.observaciones, raw:{...o.raw, cantidad:cant, retrabajadas:ret, estatusManual:datos.estatusManual, observaciones:datos.observaciones}}));
       $("#dlgAvance").close(); renderAll(); flash("Avance actualizado en esta vista (modo demostración, no se guarda).");
+      if(antes!=="Terminado" && o.estatusCalc==="Terminado") evidenciaOT(o.fila, true);
     }
   }catch(err){ msg.className="msg err"; msg.textContent="No se guardó: "+err.message; }
   finally{ btn.disabled=false; }
@@ -2783,6 +3003,10 @@ $("#dlgConfig").addEventListener("close",()=>{
   load();
 });
 
+bindEvid();
+$("#btnAvEvid").onclick=()=>{ if(editing){ $("#dlgAvance").close(); evidenciaOT(editing.fila, false); } };
+$("#c4Evid").onclick=()=>{ if(c4Sel!=null) evidenciaOT(c4Sel, false); };
+$("#prReporte").onclick=()=>{ const f = (PF.desde && PF.desde===PF.hasta) ? PF.desde : [...new Set(PRODS.jornadas.map(j=>j.fecha))].sort().pop(); reporteDia(f); };
 bindProd();
 fo.fecha.value = todayISO();
 setPaleta((()=>{ try{ return localStorage.getItem("trw_pal")||"verde"; }catch(e){ return "verde"; } })());

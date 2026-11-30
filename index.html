@@ -537,6 +537,88 @@
   body.pal-atardecer .logo-img,body.pal-atardecer .dr-logo{filter:hue-rotate(205deg) saturate(1.7) drop-shadow(0 4px 10px rgba(0,0,0,.35))}
   body.pal-p260 .logo-img,body.pal-p260 .dr-logo{filter:hue-rotate(62deg) saturate(1.5) drop-shadow(0 4px 10px rgba(0,0,0,.35))}
   body.pal-embers .logo-img,body.pal-embers .dr-logo{filter:hue-rotate(185deg) saturate(1.35) drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+
+  /* ===== estilo Liquid Glass (se combina con cualquier paleta y con modo claro / oscuro) ===== */
+  .sty-seg{width:100%}
+  .sty-seg button{flex:1;padding:8px 10px;font-size:12.5px}
+  body.glass{
+    --card:rgba(255,255,255,.075); --card2:rgba(255,255,255,.11); --bg2:rgba(255,255,255,.06); --soft:rgba(255,255,255,.12);
+    --line:rgba(255,255,255,.16); --track:rgba(255,255,255,.13); --head:rgba(16,20,26,.38);
+    --radius:22px; --shadow:0 10px 34px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.22);
+    font-family:-apple-system,"SF Pro Display","SF Pro Text","Segoe UI",system-ui,Roboto,Arial,sans-serif;
+    background:var(--bg) radial-gradient(1200px 800px at 8% -10%, color-mix(in srgb, var(--p3) 55%, transparent), transparent 60%),
+      radial-gradient(900px 700px at 100% 10%, color-mix(in srgb, var(--c-pen) 35%, transparent), transparent 60%),
+      radial-gradient(1000px 900px at 50% 110%, color-mix(in srgb, var(--p2) 40%, transparent), transparent 60%);
+    background-attachment:fixed; min-height:100vh;
+  }
+  body.glass::before,body.glass::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+  body.glass::before{width:520px;height:520px;left:-120px;top:30%;background:var(--p2);animation:glassA 22s ease-in-out infinite alternate}
+  body.glass::after{width:460px;height:460px;right:-100px;top:5%;background:var(--c-pen);animation:glassB 26s ease-in-out infinite alternate}
+  @keyframes glassA{to{transform:translate(160px,-120px) scale(1.15)}}
+  @keyframes glassB{to{transform:translate(-180px,160px) scale(.9)}}
+  @media (prefers-reduced-motion:reduce){body.glass::before,body.glass::after{animation:none}}
+  body.glass .card,body.glass .kpi,body.glass .table-wrap,body.glass .filt-btn,body.glass .rt-b,body.glass nav.tabs,body.glass .bcard,
+  body.glass .drawer,body.glass dialog,body.glass .chip,body.glass .quick button,body.glass .seg,body.glass .tabsmini,body.glass .btn.light,body.glass .btn.ghost,
+  body.glass .menu-btn,body.glass .theme-sw,body.glass .pal,body.glass .showing,body.glass .warn-box,body.glass .preview,body.glass .cal-stats div{
+    background:var(--card);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+    border:1px solid var(--line);box-shadow:var(--shadow)}
+  body.glass .bcard,body.glass .chip,body.glass .quick button,body.glass .cal-stats div,body.glass .pal,body.glass .btn.light,body.glass .btn.ghost{box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+  body.glass .card,body.glass .table-wrap,body.glass .rt-b{border-radius:24px}
+  body.glass .card{position:relative}
+  body.glass .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.10),transparent 38%)}
+  body.glass header{background:var(--head);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line)}
+  body.glass nav.tabs{border-radius:999px;padding:5px}
+  body.glass nav.tabs button{border-radius:999px}
+  body.glass nav.tabs button.active,body.glass .seg button.on,body.glass .tabsmini button.on,body.glass .quick button.on{box-shadow:0 4px 16px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.35)}
+  body.glass .btn,body.glass button.btn{border-radius:999px}
+  body.glass .btn:not(.light):not(.ghost){background:color-mix(in srgb, var(--p3) 82%, transparent);box-shadow:0 6px 18px color-mix(in srgb, var(--p3) 40%, transparent), inset 0 1px 0 rgba(255,255,255,.35)}
+  body.glass .f input,body.glass .f select,body.glass .field input,body.glass .field select,body.glass .field textarea,body.glass .rt-line select,body.glass .rt-line input,body.glass .met-in{
+    background:rgba(255,255,255,.07);border-color:var(--line);border-radius:12px}
+  body.glass td{background:transparent!important}
+  body.glass tbody tr:nth-child(even) td{background:rgba(255,255,255,.035)!important}
+  body.glass tbody tr.click:hover td{background:rgba(255,255,255,.08)!important}
+  body.glass thead th{background:rgba(16,20,26,.45);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+  body.glass td.stick{background:rgba(30,34,42,.55)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+  body.glass .gk{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.25);border-radius:24px;opacity:.94}
+  body.glass .gk::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(170deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%)}
+  body.glass .calside{background:color-mix(in srgb, var(--p4) 55%, transparent);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,.2);border-radius:28px}
+  body.glass .card.neon{background:var(--card)}
+  body.glass .fab{background:color-mix(in srgb, var(--p3) 75%, transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35)}
+  body.glass .drawer{border-radius:26px 0 0 26px}
+  body.glass dialog{border-radius:26px;background:rgba(30,36,44,.72)}
+  body.glass .drawer-bg,body.glass dialog::backdrop{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  body.glass #tip{background:rgba(15,18,24,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  body.glass .bigbar{box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+  /* claro + glass */
+  body.glass.light{
+    --card:rgba(255,255,255,.58); --card2:rgba(255,255,255,.7); --bg2:rgba(255,255,255,.55); --soft:rgba(255,255,255,.75);
+    --line:rgba(255,255,255,.75); --track:rgba(47,62,70,.10); --head:rgba(255,255,255,.55);
+    --shadow:0 10px 30px rgba(47,62,70,.12), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  body.glass.light header{color:var(--ink);border-bottom:1px solid rgba(255,255,255,.7)}
+  body.glass.light header h1{color:var(--ink)}
+  body.glass.light header .sub{color:var(--muted)}
+  body.glass.light .menu-btn{color:var(--ink);border-color:rgba(47,62,70,.15)}
+  body.glass.light .card,body.glass.light .table-wrap,body.glass.light .rt-b,body.glass.light .filt-btn,body.glass.light nav.tabs,body.glass.light .bcard{border-color:rgba(255,255,255,.8)}
+  body.glass.light thead th{background:rgba(255,255,255,.6);color:var(--ink)}
+  body.glass.light thead th.sort:hover{background:rgba(255,255,255,.8);color:var(--ink)}
+  body.glass.light tbody tr:nth-child(even) td{background:rgba(255,255,255,.35)!important}
+  body.glass.light tbody tr.click:hover td{background:rgba(255,255,255,.7)!important}
+  body.glass.light td.stick{background:rgba(255,255,255,.7)!important}
+  body.glass.light .f input,body.glass.light .f select,body.glass.light .field input,body.glass.light .field select,body.glass.light .field textarea,body.glass.light .rt-line select,body.glass.light .rt-line input,body.glass.light .met-in{background:rgba(255,255,255,.65);border-color:rgba(47,62,70,.12)}
+  body.glass.light dialog{background:rgba(255,255,255,.78)}
+  body.glass.light #tip{background:rgba(47,62,70,.82)}
+  body.glass.light .dr-head{background:rgba(255,255,255,.45);color:var(--ink)}
+  body.glass.light .dr-head span{color:var(--muted)}
+  body.glass.light .dr-close{color:var(--ink);border-color:rgba(47,62,70,.2)}
+  body.glass.light .drawer .theme-sw .track{background:rgba(47,62,70,.15)}
+  body.glass.light{background:var(--bg) radial-gradient(1200px 800px at 8% -10%, color-mix(in srgb, var(--p2) 45%, transparent), transparent 60%),
+      radial-gradient(900px 700px at 100% 10%, color-mix(in srgb, var(--c-pen) 35%, transparent), transparent 60%),
+      radial-gradient(1000px 900px at 50% 110%, color-mix(in srgb, var(--p1) 70%, transparent), transparent 60%);background-attachment:fixed}
+  body.glass.light::before,body.glass.light::after{opacity:.45}
+  body.glass .btn.ghost.on,body.glass .dr-btn.on{background:color-mix(in srgb, var(--p3) 82%, transparent);color:#fff;border-color:transparent}
+  body.glass.light .calside{background:color-mix(in srgb, var(--p4) 86%, transparent)}
+  body.glass.light .cal-stats div{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 </style>
 </head>
 <body>
@@ -573,6 +655,8 @@
       <input type="checkbox" id="themeSw" aria-label="Tema claro"><span class="track"><span class="knob"></span></span>
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
     </label>
+    <div class="dr-lbl" style="margin-top:6px">Estilo de interfaz</div>
+    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button></span>
     <div class="dr-lbl" style="margin-top:6px">Paleta de colores</div>
     <div class="pal-list" id="palList">
       <button type="button" class="pal" data-pal="verde"><span class="sw"><i style="background:#2F3E46"></i><i style="background:#354F52"></i><i style="background:#52796F"></i><i style="background:#84A98C"></i><i style="background:#CAD2C5"></i></span><b>Verde VMC</b></button>
@@ -2542,6 +2626,14 @@ $("#c4Chips").onclick=e=>{ const b=e.target.closest("button[data-k]"); if(!b) re
   else { G[k]=""; if(k==="marca") G.modelo=""; if(k==="q") $("#c4Q").value=""; }
   c4Sel=null; renderC4(); };
 $("#btnRefresh").onclick=load;
+
+function setEstilo(st){
+  const g = st==="glass";
+  document.body.classList.toggle("glass", g);
+  $$("#styleSeg button").forEach(b=>b.classList.toggle("on", (b.dataset.st==="glass")===g));
+  try{ localStorage.setItem("trw_style", g?"glass":"std"); }catch(e){}
+}
+$("#styleSeg").onclick=e=>{ const b=e.target.closest("button[data-st]"); if(!b) return; setEstilo(b.dataset.st); renderAll(); renderProd(); };
 $("#palList").onclick=e=>{ const b=e.target.closest(".pal"); if(!b) return; setPaleta(b.dataset.pal); renderAll(); renderProd(); };
 $("#themeSw").addEventListener("change", e=>{ setTheme(e.target.checked ? "light" : "dark"); renderAll(); renderProd(); });
 $("#fab").onclick=()=>{ $$("nav.tabs button").find(b=>b.dataset.tab==="reg").click(); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>$("#formOrden").marca.focus(),300); };
@@ -2569,6 +2661,7 @@ $("#dlgConfig").addEventListener("close",()=>{
 bindProd();
 fo.fecha.value = todayISO();
 setPaleta((()=>{ try{ return localStorage.getItem("trw_pal")||"verde"; }catch(e){ return "verde"; } })());
+setEstilo((()=>{ try{ return localStorage.getItem("trw_style")||"std"; }catch(e){ return "std"; } })());
 setTheme(store.get("trw_theme") || "dark");
 load();
 </script>

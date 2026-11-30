@@ -539,7 +539,7 @@
   body.pal-embers .logo-img,body.pal-embers .dr-logo{filter:hue-rotate(185deg) saturate(1.35) drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 
   /* ===== estilo Liquid Glass (se combina con cualquier paleta y con modo claro / oscuro) ===== */
-  .sty-seg{width:100%}
+  .sty-seg{width:100%;display:grid!important;grid-template-columns:1fr 1fr}
   .sty-seg button{flex:1;padding:8px 10px;font-size:12.5px}
   body.glass{
     --card:rgba(255,255,255,.075); --card2:rgba(255,255,255,.11); --bg2:rgba(255,255,255,.06); --soft:rgba(255,255,255,.12);
@@ -726,6 +726,60 @@
   .fab.fab2{bottom:104px;width:54px;height:54px;right:32px}
   .fab.fab2:hover{transform:translateY(-2px)}
   body.glass .fab.fab2:hover{transform:translateY(-3px) scale(1.04)}
+
+  /* ===== estilo Esmerilado azul: tarjetas de vidrio blanco sobre fondo azul ===== */
+  body.glass.frost.light{
+    --card:rgba(255,255,255,.80); --card2:rgba(255,255,255,.9); --bg2:rgba(255,255,255,.72); --soft:rgba(232,238,253,.9);
+    --line:rgba(255,255,255,.95); --track:rgba(74,108,247,.12); --head:rgba(255,255,255,.16);
+    --shadow:0 22px 44px rgba(18,28,96,.28), 0 4px 10px rgba(18,28,96,.12), inset 0 1px 0 #fff, inset 0 -2px 0 rgba(74,108,247,.06);
+    --radius:24px;
+    background:linear-gradient(165deg,#7D97EC 0%,#5670DD 35%,#3F55C9 70%,#3446B8 100%) fixed; color:#232E6B;
+  }
+  body.glass.frost.light::before{width:700px;height:700px;left:30%;top:20%;opacity:.35;filter:blur(110px);background:radial-gradient(circle,#9fd8ff,transparent 65%);animation:glassA 30s ease-in-out infinite alternate}
+  body.glass.frost.light::after{width:500px;height:500px;right:-80px;top:-60px;opacity:.35;filter:blur(90px);background:radial-gradient(circle,#c9c0ff,transparent 65%)}
+  body.glass.frost.light .card,body.glass.frost.light .table-wrap,body.glass.frost.light .rt-b,body.glass.frost.light .filt-btn,body.glass.frost.light nav.tabs,body.glass.frost.light .bcard,body.glass.frost.light .drawer,body.glass.frost.light dialog,body.glass.frost.light .kpi{
+    background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(240,244,255,.74));border:1px solid rgba(255,255,255,.95);box-shadow:var(--shadow);
+    -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
+  body.glass.frost.light .bcard{background:linear-gradient(160deg,#fff,rgba(236,241,255,.9))}
+  body.glass.frost.light .card::after{background:linear-gradient(160deg,rgba(255,255,255,.55),transparent 35%)}
+  /* texto que queda directo sobre el fondo azul */
+  body.glass.frost.light header,body.glass.frost.light header h1{color:#fff}
+  body.glass.frost.light header{background:rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.35)}
+  body.glass.frost.light header .sub,body.glass.frost.light .hello .cap,body.glass.frost.light .pr-top .cap,body.glass.frost.light .c4-top .cap{color:rgba(255,255,255,.85)!important}
+  body.glass.frost.light .card .summary{color:#5E6A9A!important}
+  body.glass.frost.light .hello h2,body.glass.frost.light .pr-top h2,body.glass.frost.light .c4-top h2{color:#fff}
+  body.glass.frost.light .fbar>.summary,body.glass.frost.light .hello .summary{color:rgba(255,255,255,.85)}
+  body.glass.frost.light .menu-btn{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.5)}
+  body.glass.frost.light .chip{background:rgba(255,255,255,.85);color:#232E6B;border-color:#fff}
+  /* tarjetas de indicadores tipo ícono 3D */
+  body.glass.frost.light .gk{border:1px solid rgba(255,255,255,.7);box-shadow:0 18px 36px rgba(18,28,96,.32), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -3px 8px rgba(0,0,0,.08)}
+  body.glass.frost.light .g1{background:linear-gradient(145deg,#6FD3FF,#4A6CF7)}
+  body.glass.frost.light .g2{background:linear-gradient(145deg,#ffffff,#E4EAFB);color:#232E6B}
+  body.glass.frost.light .g3{background:linear-gradient(145deg,#8FB5FF,#5B6FE8)}
+  body.glass.frost.light .g4{background:linear-gradient(145deg,#ffffff,#E9E6FD);color:#232E6B}
+  body.glass.frost.light .g2 .ft,body.glass.frost.light .g4 .ft,body.glass.frost.light .g2 .lbl,body.glass.frost.light .g4 .lbl{color:#5E6A9A;opacity:1}
+  body.glass.frost.light .g2 svg path[stroke="#fff"],body.glass.frost.light .g4 svg path[stroke="#fff"]{stroke:#4A6CF7}
+  body.glass.frost.light .g2 svg path[fill],body.glass.frost.light .g4 svg path[fill]{fill:rgba(74,108,247,.14)}
+  /* botones y selección: degradado azul con relieve */
+  body.glass.frost.light .btn:not(.light):not(.ghost),body.glass.frost.light nav.tabs button.active,body.glass.frost.light .seg button.on,body.glass.frost.light .tabsmini button.on,body.glass.frost.light .quick button.on,body.glass.frost.light .btn.ghost.on,body.glass.frost.light .dr-btn.on{
+    background:linear-gradient(145deg,#6FD3FF,#4A6CF7);color:#fff;border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 18px rgba(74,108,247,.35), inset 0 1px 0 rgba(255,255,255,.6)}
+  body.glass.frost.light .btn.light,body.glass.frost.light .btn.ghost,body.glass.frost.light .quick button,body.glass.frost.light .pal{background:#fff;color:#232E6B;border:1px solid #E1E7F8;box-shadow:0 4px 10px rgba(18,28,96,.08)}
+  body.glass.frost.light .fab{background:linear-gradient(145deg,#ffffff,#E4EAFB);color:#4A6CF7;border:1px solid #fff;box-shadow:0 14px 30px rgba(18,28,96,.35), inset 0 1px 0 #fff}
+  body.glass.frost.light .fab.fab2{background:linear-gradient(145deg,#6FD3FF,#4A6CF7);color:#fff}
+  body.glass.frost.light .calside{background:linear-gradient(165deg,rgba(255,255,255,.28),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.6);box-shadow:0 22px 44px rgba(18,28,96,.3), inset 0 1px 0 rgba(255,255,255,.7)}
+  body.glass.frost.light .calside .cal-stats div{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4)}
+  body.glass.frost.light .months .cur{color:#fff}
+  body.glass.frost.light .day.sel{background:#fff;color:#3949AB}
+  body.glass.frost.light thead th{background:linear-gradient(145deg,#5B7CF0,#3F55C9);color:#fff}
+  body.glass.frost.light td.stick{background:rgba(245,247,254,.95)!important}
+  body.glass.frost.light tbody tr:nth-child(even) td{background:rgba(233,238,251,.55)!important}
+  body.glass.frost.light .bigbar .fill{background:linear-gradient(90deg,#4A6CF7,#3FA9F5 60%,#8FD8FF);box-shadow:0 0 18px rgba(63,169,245,.5)}
+  body.glass.frost.light .logo-img,body.glass.frost.light .dr-logo{filter:hue-rotate(80deg) saturate(1.4) brightness(1.1) drop-shadow(0 6px 14px rgba(18,28,96,.35))}
+  body.glass.frost.light .dr-head{background:linear-gradient(145deg,#5B7CF0,#3F55C9);color:#fff}
+  body.glass.frost.light .dr-head span{color:rgba(255,255,255,.8)}
+  body.glass.frost.light .dr-close{color:#fff;border-color:rgba(255,255,255,.5)}
+  body.glass.frost.light .warn-box{background:rgba(255,255,255,.85);color:#4B3BB0;border-color:#fff}
+  body.glass.frost.light #tip{background:rgba(35,46,107,.92)}
 </style>
 </head>
 <body>
@@ -763,7 +817,7 @@
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
     </label>
     <div class="dr-lbl" style="margin-top:6px">Estilo de interfaz</div>
-    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button></span>
+    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button></span>
     <div class="cap sty-note" id="styleNote"></div>
     <div class="dr-lbl" style="margin-top:6px">Paleta de colores</div>
     <div class="pal-list" id="palList">
@@ -1222,6 +1276,19 @@
    La interfaz está escrita con la paleta "Verde VMC". Otra paleta se aplica traduciendo
    cada color de la paleta verde a su equivalente (en los estilos y en lo que dibujan las gráficas). */
 const PALETAS = {
+  frost: {
+    "#2F3E46":"#2C3A8F","#354F52":"#3949AB","#52796F":"#4A6CF7","#84A98C":"#3FA9F5","#CAD2C5":"#BFD9FB",
+    "#D9B452":"#9C8CF5","#A77D22":"#7563E6","#F0D78C":"#C9C0FA","#E9C96F":"#B3A8F7","#F6E7B8":"#ECE8FE","#735700":"#4B3BB0",
+    "#A9CDB1":"#8FD0FA","#A9D6B5":"#8FD0FA","#6F9A7B":"#5B7CF0","#A7C3A5":"#7FC3F7","#7D9BB3":"#7A8CE8","#9AA8B1":"#9AA3C2","#9FBFA6":"#BBB2F8",
+    "#EF7D6B":"#F2607A","#B84A3A":"#D8435E","#14201C":"#0F1A4A",
+    "#1C262B":"#3D52C4","#222E34":"#3448B5","#27353B":"#4258C8","#2D3D44":"#4A60CF","#36474E":"#5A6FD6","#2F4047":"#4459C8","#34464D":"#4C61CD",
+    "#1F2A2F":"#33459F","#2A393F":"#40549F","#33474E":"#4B5FB0","#26363C":"#3D51B8","#1F2D32":"#3A4DB8","#2B4044":"#4E66D8","#263A3E":"#3F55C9",
+    "#0F1619":"#1A2468","#E7EDE5":"#FFFFFF","#9FB0AA":"#C7D0F2","#D3DDD0":"#E6ECFB","#BCC6CD":"#CBD3EE","#DFE5DC":"#E6EBF8",
+    "#EEF1EC":"#E9EEFB","#F6F8F4":"#F5F7FE","#DBE2D8":"#DCE3F5","#EEF2EC":"#EDF1FC","#E3E9E1":"#E2E8F8","#F2F5F0":"#F3F6FE","#22302F":"#232E6B","#5D6E6A":"#5E6A9A",
+    "#D7E6DC":"#DCEBFD","#2C5246":"#1F5FBF","#E3EEDF":"#E8E6FD","#3D6B4B":"#4B3BB0","#F8FAF7":"#F8FAFF","#E8F0E6":"#E6EEFD","#E6EBE4":"#E4E9F7",
+    "rgba(132,169,140":"rgba(63,169,245","rgba(202,210,197":"rgba(191,217,251","rgba(217,180,82":"rgba(156,140,245","rgba(47,62,70":"rgba(35,46,107",
+    "rgba(82,121,111":"rgba(74,108,247","rgba(53,79,82":"rgba(57,73,171","rgba(28,38,43":"rgba(26,36,104","rgba(10,15,18":"rgba(12,18,60","rgba(220,110,95":"rgba(242,96,122"
+  },
   blanco: {
     "#2F3E46":"#0B0B12","#354F52":"#1A1A24","#52796F":"#CFCFD8","#84A98C":"#FFFFFF","#CAD2C5":"#E8E8F0",
     "#D9B452":"#8D8D9C","#A77D22":"#6E6E7C","#F0D78C":"#C9C9D3","#E9C96F":"#BDBDC8","#F6E7B8":"#E4E4EC","#735700":"#333340",
@@ -2960,20 +3027,23 @@ $("#c4Chips").onclick=e=>{ const b=e.target.closest("button[data-k]"); if(!b) re
   c4Sel=null; renderC4(); };
 $("#btnRefresh").onclick=load;
 
+const ESTILOS_FIJOS = { aurora:{pal:"blanco", theme:"dark", nota:"Cristal blanco usa solo blancos y modo oscuro"}, frost:{pal:"frost", theme:"light", nota:"Esmerilado azul usa su propia paleta azul y modo claro"} };
 function setEstilo(st){
-  st = ["glass","aurora"].includes(st) ? st : "std";
-  const prev = document.body.classList.contains("aurora");
+  st = ["glass","aurora","frost"].includes(st) ? st : "std";
+  const prevFijo = ["aurora","frost"].some(c=>document.body.classList.contains(c));
   document.body.classList.toggle("glass", st!=="std");
   document.body.classList.toggle("aurora", st==="aurora");
+  document.body.classList.toggle("frost", st==="frost");
   $$("#styleSeg button").forEach(b=>b.classList.toggle("on", b.dataset.st===st));
-  // Cristal blanco: solo blancos sobre fondo cósmico, siempre oscuro; la paleta y el modo elegidos se guardan para cuando se regrese.
+  // Estilos con colores propios: la paleta y el modo elegidos se guardan para cuando se regrese.
   const savedPal = (()=>{ try{ return localStorage.getItem("trw_pal")||"verde"; }catch(e){ return "verde"; } })();
   const savedTheme = (()=>{ try{ return localStorage.getItem("trw_theme")||"dark"; }catch(e){ return "dark"; } })();
-  if(st==="aurora"){ setPaleta("blanco", false); setTheme("dark", false); }
-  else if(prev || PALETA==="blanco"){ setPaleta(savedPal); setTheme(savedTheme); }
-  $("#palList").classList.toggle("locked", st==="aurora");
-  $("#themeSw").disabled = st==="aurora";
-  $("#styleNote").textContent = st==="aurora" ? "Cristal blanco usa solo blancos y modo oscuro; tu paleta y modo se conservan para cuando cambies de estilo." : "";
+  const fijo = ESTILOS_FIJOS[st];
+  if(fijo){ setPaleta(fijo.pal, false); setTheme(fijo.theme, false); }
+  else if(prevFijo || PALETA==="blanco" || PALETA==="frost"){ setPaleta(savedPal); setTheme(savedTheme); }
+  $("#palList").classList.toggle("locked", !!fijo);
+  $("#themeSw").disabled = !!fijo;
+  $("#styleNote").textContent = fijo ? fijo.nota+"; tu paleta y modo se conservan para cuando cambies de estilo." : "";
   try{ localStorage.setItem("trw_style", st); }catch(e){}
 }
 

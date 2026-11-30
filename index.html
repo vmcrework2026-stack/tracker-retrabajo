@@ -534,6 +534,7 @@
   .pal b{font-size:13px;font-weight:600}
   .pal.on b::after{content:" ✓";color:var(--p2)}
   body.pal-coral .logo-img,body.pal-coral .dr-logo{filter:hue-rotate(15deg) saturate(1.45) drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+  body.pal-atardecer .logo-img,body.pal-atardecer .dr-logo{filter:hue-rotate(205deg) saturate(1.7) drop-shadow(0 4px 10px rgba(0,0,0,.35))}
   body.pal-p260 .logo-img,body.pal-p260 .dr-logo{filter:hue-rotate(62deg) saturate(1.5) drop-shadow(0 4px 10px rgba(0,0,0,.35))}
   body.pal-embers .logo-img,body.pal-embers .dr-logo{filter:hue-rotate(185deg) saturate(1.35) drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 </style>
@@ -577,6 +578,7 @@
       <button type="button" class="pal" data-pal="verde"><span class="sw"><i style="background:#2F3E46"></i><i style="background:#354F52"></i><i style="background:#52796F"></i><i style="background:#84A98C"></i><i style="background:#CAD2C5"></i></span><b>Verde VMC</b></button>
       <button type="button" class="pal" data-pal="p260"><span class="sw"><i style="background:#3C3D5D"></i><i style="background:#3883D7"></i><i style="background:#F2EAE3"></i><i style="background:#FFB2AE"></i><i style="background:#AE5183"></i></span><b>260 · Azul y rosa</b></button>
       <button type="button" class="pal" data-pal="coral"><span class="sw"><i style="background:#C14364"></i><i style="background:#FF916B"></i><i style="background:#EEE2D1"></i><i style="background:#2CA18C"></i></span><b>Coral y turquesa</b></button>
+      <button type="button" class="pal" data-pal="atardecer"><span class="sw"><i style="background:#581845"></i><i style="background:#900C3F"></i><i style="background:#C70039"></i><i style="background:#FF5733"></i><i style="background:#FFC300"></i></span><b>Atardecer</b></button>
       <button type="button" class="pal" data-pal="embers"><span class="sw"><i style="background:#41436A"></i><i style="background:#984063"></i><i style="background:#F64668"></i><i style="background:#FE9677"></i></span><b>Embers</b></button>
     </div>
   </div>
@@ -1012,6 +1014,19 @@
    La interfaz está escrita con la paleta "Verde VMC". Otra paleta se aplica traduciendo
    cada color de la paleta verde a su equivalente (en los estilos y en lo que dibujan las gráficas). */
 const PALETAS = {
+  atardecer: {
+    "#2F3E46":"#3A1030","#354F52":"#581845","#52796F":"#C70039","#84A98C":"#FF5733","#CAD2C5":"#FFE3A3",
+    "#D9B452":"#FFC300","#A77D22":"#D49A00","#F0D78C":"#FFE08A","#E9C96F":"#FFD24D","#F6E7B8":"#FFF0C2","#735700":"#7A5600",
+    "#A9CDB1":"#FFB199","#A9D6B5":"#FFB199","#6F9A7B":"#900C3F","#A7C3A5":"#C70039","#7D9BB3":"#E0457B","#9AA8B1":"#B39AA8","#9FBFA6":"#FFD780",
+    "#EF7D6B":"#FF3B3B","#B84A3A":"#B3262A","#14201C":"#2B0A1E",
+    "#1C262B":"#1E1019","#222E34":"#26141F","#27353B":"#2E1826","#2D3D44":"#361D2D","#36474E":"#4A2A3D","#2F4047":"#3B2131","#34464D":"#422738",
+    "#1F2A2F":"#21111B","#2A393F":"#331B2A","#33474E":"#402435","#26363C":"#311A28","#1F2D32":"#28131F","#2B4044":"#4A1D3B","#263A3E":"#36142C",
+    "#0F1619":"#140A11","#E7EDE5":"#FBEFF2","#9FB0AA":"#C4A9B7","#D3DDD0":"#F0DDE5","#BCC6CD":"#D9C3CE","#DFE5DC":"#F0E2E7",
+    "#EEF1EC":"#F8F1F2","#F6F8F4":"#FCF8F8","#DBE2D8":"#EBDDE1","#EEF2EC":"#F5ECEE","#E3E9E1":"#EFE3E6","#F2F5F0":"#F9F2F3","#22302F":"#2E1826","#5D6E6A":"#7A5A6A",
+    "#D7E6DC":"#FFE2D9","#2C5246":"#B33A1C","#E3EEDF":"#FFF3D6","#3D6B4B":"#8A6500","#F8FAF7":"#FDF9F9","#E8F0E6":"#FBE8EC","#E6EBE4":"#F0E4E7",
+    "rgba(132,169,140":"rgba(255,87,51","rgba(202,210,197":"rgba(255,227,163","rgba(217,180,82":"rgba(255,195,0","rgba(47,62,70":"rgba(58,16,48",
+    "rgba(82,121,111":"rgba(199,0,57","rgba(53,79,82":"rgba(88,24,69","rgba(28,38,43":"rgba(30,16,25","rgba(10,15,18":"rgba(14,6,11","rgba(220,110,95":"rgba(255,59,59"
+  },
   coral: {
     "#2F3E46":"#2D2A2E","#354F52":"#3A3035","#52796F":"#23806F","#84A98C":"#2CA18C","#CAD2C5":"#EEE2D1",
     "#D9B452":"#FF916B","#A77D22":"#D9673F","#F0D78C":"#FFC4AE","#E9C96F":"#FFB394","#F6E7B8":"#FFE2D6","#735700":"#8A3A1E",

@@ -780,6 +780,61 @@
   body.glass.frost.light .dr-close{color:#fff;border-color:rgba(255,255,255,.5)}
   body.glass.frost.light .warn-box{background:rgba(255,255,255,.85);color:#4B3BB0;border-color:#fff}
   body.glass.frost.light #tip{background:rgba(35,46,107,.92)}
+
+  /* ===== sección desplegable Apariencia ===== */
+  .dr-fold{display:block;padding:0}
+  .dr-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:16px 18px}
+  .dr-fold>summary::-webkit-details-marker{display:none}
+  .dr-fold>summary:hover{background:var(--soft)}
+  .dr-fold .fold-sum{flex:1;text-align:right;font-size:12px;color:var(--ink);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dr-fold .chev{transition:transform .25s;color:var(--muted);flex:none}
+  .dr-fold[open] .chev{transform:rotate(180deg)}
+  .dr-fold .fold-body{padding:0 18px 16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+  .dr-fold[open] .fold-body{animation:fdrop .22s ease}
+
+  /* ===== estilo Neumórfico (gradiente rojo-naranja, relieve suave) ===== */
+  body.neo{--bg:#1F2235;--card:#1F2235;--bg2:#1F2235;--soft:#262A40;--line:transparent;--track:#181A2B;--head:#1F2235;--radius:22px;
+    --nu-d:#15172A;--nu-l:#2A2E48;--nu:8px 8px 18px var(--nu-d),-6px -6px 14px var(--nu-l);--nu-in:inset 5px 5px 10px var(--nu-d),inset -4px -4px 9px var(--nu-l);
+    --grad:linear-gradient(135deg,#FF3D3D,#FF8A3D);--shadow:var(--nu);background:var(--bg)}
+  body.neo.light{--bg:#E6E7ED;--card:#E6E7ED;--bg2:#E6E7ED;--soft:#DCDDE5;--track:#D3D5DE;--head:#E6E7ED;--ink:#2A2E45;--muted:#7A7F96;
+    --nu-d:#BEC0CC;--nu-l:#FFFFFF;--nu:8px 8px 18px var(--nu-d),-8px -8px 18px var(--nu-l);--nu-in:inset 5px 5px 10px var(--nu-d),inset -5px -5px 10px var(--nu-l)}
+  body.neo header{background:var(--bg);border-bottom:0;box-shadow:0 6px 16px var(--nu-d)}
+  body.neo.light header h1{color:var(--ink)} body.neo.light header .sub{color:var(--muted)}
+  body.neo.light .menu-btn{color:var(--ink)}
+  body.neo .card,body.neo .kpi,body.neo .table-wrap,body.neo .rt-b,body.neo .filt-btn,body.neo .bcard,body.neo nav.tabs,body.neo .drawer,body.neo dialog,
+  body.neo .menu-btn,body.neo .showing{background:var(--card);border:0;box-shadow:var(--nu)}
+  body.neo .bcard,body.neo .chip,body.neo .pal{box-shadow:6px 6px 12px var(--nu-d),-5px -5px 10px var(--nu-l);border:0}
+  body.neo .f input,body.neo .f select,body.neo .field input,body.neo .field select,body.neo .field textarea,body.neo .rt-line input,body.neo .rt-line select,body.neo .met-in,
+  body.neo .seg,body.neo .tabsmini,body.neo .track,body.neo .bigbar,body.neo .pbar,body.neo .kbar .kt,body.neo .preview{background:var(--bg);border:0;box-shadow:var(--nu-in)}
+  body.neo .btn.light,body.neo .btn.ghost,body.neo .quick button,body.neo nav.tabs button,body.neo .theme-sw{background:var(--bg);border:0;box-shadow:5px 5px 10px var(--nu-d),-4px -4px 9px var(--nu-l);color:var(--ink)}
+  body.neo nav.tabs{padding:8px;gap:8px}
+  body.neo nav.tabs button{border-radius:12px}
+  body.neo .btn:not(.light):not(.ghost),body.neo nav.tabs button.active,body.neo .seg button.on,body.neo .tabsmini button.on,body.neo .quick button.on,body.neo .btn.ghost.on,body.neo .dr-btn.on,body.neo .fab{
+    background:var(--grad);color:#fff;border:0;box-shadow:0 8px 18px rgba(255,74,61,.38),-3px -3px 8px var(--nu-l)}
+  body.neo button:active,body.neo .quick button:active,body.neo .bcard:active{box-shadow:var(--nu-in)!important;transform:scale(.98)}
+  body.neo button,body.neo .bcard{transition:box-shadow .2s ease,transform .2s ease}
+  body.neo .bcard:hover{transform:translateY(-2px)}
+  body.neo .gk{border:0;box-shadow:var(--nu)}
+  body.neo .g1{background:linear-gradient(135deg,#FF3D3D,#FF8A3D)}
+  body.neo .g2{background:linear-gradient(135deg,#2E3250,#1C1F31)}
+  body.neo .g3{background:linear-gradient(135deg,#FF6A3D,#FFB36B)}
+  body.neo .g4{background:linear-gradient(135deg,#3C4160,#262A40)}
+  body.neo .bigbar .fill{background:var(--grad);box-shadow:0 0 14px rgba(255,90,61,.45)}
+  body.neo .bigbar .lbl span{background:rgba(31,34,53,.8);color:#fff}
+  body.neo .pbar span{background:#A9AEC0} body.neo .pbar.full span{background:var(--grad)}
+  body.neo thead th{background:#2A2E45;color:#fff;border:0}
+  body.neo.light thead th{background:#2A2E45}
+  body.neo td{border-bottom:1px solid rgba(127,132,155,.15);background:var(--card)!important}
+  body.neo tbody tr:nth-child(even) td{background:var(--soft)!important}
+  body.neo .calside{background:linear-gradient(170deg,#2A2E45,#1C1F31);border:0;box-shadow:var(--nu)}
+  body.neo .months .cur{color:#FF8A3D}
+  body.neo .day.sel,body.neo .pc-d.sel{background:var(--grad);color:#fff}
+  body.neo .pill{border:0;box-shadow:3px 3px 6px var(--nu-d),-2px -2px 5px var(--nu-l)}
+  body.neo .logo-img,body.neo .dr-logo{filter:hue-rotate(175deg) saturate(1.8) drop-shadow(4px 4px 8px rgba(0,0,0,.35))}
+  body.neo .dr-head{background:linear-gradient(135deg,#2A2E45,#1C1F31);border-bottom:3px solid #FF5A3D}
+  body.neo .dr-sec{border-bottom:1px solid rgba(127,132,155,.18)}
+  body.neo .warn-box{background:var(--bg);border:0;box-shadow:var(--nu-in);color:#FF6A3D}
+  body.neo .heat td{box-shadow:3px 3px 6px var(--nu-d),-2px -2px 5px var(--nu-l)}
 </style>
 </head>
 <body>
@@ -809,7 +864,9 @@
     <div class="dr-lbl">Estado</div>
     <span id="modo" class="badge demo">Modo demostración</span>
   </div>
-  <div class="dr-sec">
+  <details class="dr-sec dr-fold" id="drTemas">
+    <summary><span class="dr-lbl" style="margin:0">Apariencia</span><span class="fold-sum" id="drTemaSum"></span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+    <div class="fold-body">
     <div class="dr-lbl">Modo claro / oscuro</div>
       <label class="theme-sw" title="Cambiar entre tema claro y oscuro">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
@@ -817,7 +874,7 @@
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
     </label>
     <div class="dr-lbl" style="margin-top:6px">Estilo de interfaz</div>
-    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button></span>
+    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button></span>
     <div class="cap sty-note" id="styleNote"></div>
     <div class="dr-lbl" style="margin-top:6px">Paleta de colores</div>
     <div class="pal-list" id="palList">
@@ -827,7 +884,8 @@
       <button type="button" class="pal" data-pal="atardecer"><span class="sw"><i style="background:#581845"></i><i style="background:#900C3F"></i><i style="background:#C70039"></i><i style="background:#FF5733"></i><i style="background:#FFC300"></i></span><b>Atardecer</b></button>
       <button type="button" class="pal" data-pal="embers"><span class="sw"><i style="background:#41436A"></i><i style="background:#984063"></i><i style="background:#F64668"></i><i style="background:#FE9677"></i></span><b>Embers</b></button>
     </div>
-  </div>
+    </div>
+  </details>
   <div class="dr-sec">
     <div class="dr-lbl">Vista</div>
     <button class="btn ghost on dr-btn" id="btnCal" title="Mostrar u ocultar el calendario de progreso">
@@ -1276,6 +1334,19 @@
    La interfaz está escrita con la paleta "Verde VMC". Otra paleta se aplica traduciendo
    cada color de la paleta verde a su equivalente (en los estilos y en lo que dibujan las gráficas). */
 const PALETAS = {
+  neo: {
+    "#2F3E46":"#232639","#354F52":"#2A2E45","#52796F":"#FF3D3D","#84A98C":"#FF6A3D","#CAD2C5":"#FFB36B",
+    "#D9B452":"#A9AEC0","#A77D22":"#7E8399","#F0D78C":"#D3D6E0","#E9C96F":"#C4C8D4","#F6E7B8":"#E4E6EC","#735700":"#4A4F66",
+    "#A9CDB1":"#FF9A6B","#A9D6B5":"#FF9A6B","#6F9A7B":"#FF5A3D","#A7C3A5":"#FFA06B","#7D9BB3":"#8C90A8","#9AA8B1":"#9AA0B4","#9FBFA6":"#C4C8D4",
+    "#EF7D6B":"#FF2E55","#B84A3A":"#D9223F","#14201C":"#2A1010",
+    "#1C262B":"#1F2235","#222E34":"#1F2235","#27353B":"#1F2235","#2D3D44":"#262A40","#36474E":"#2E3350","#2F4047":"#262A40","#34464D":"#2A2E47",
+    "#1F2A2F":"#1F2235","#2A393F":"#23273B","#33474E":"#2A2E45","#26363C":"#23273B","#1F2D32":"#1C1F31","#2B4044":"#2A2E45","#263A3E":"#23263A",
+    "#0F1619":"#121424","#E7EDE5":"#ECEDF3","#9FB0AA":"#8E93AB","#D3DDD0":"#E1E3EA","#BCC6CD":"#C4C8D4","#DFE5DC":"#E1E3EA",
+    "#EEF1EC":"#E6E7ED","#F6F8F4":"#E6E7ED","#DBE2D8":"#D5D7E0","#EEF2EC":"#E6E7ED","#E3E9E1":"#D9DBE3","#F2F5F0":"#E9EAF0","#22302F":"#2A2E45","#5D6E6A":"#7A7F96",
+    "#D7E6DC":"#FFE1D6","#2C5246":"#D9301F","#E3EEDF":"#ECEDF3","#3D6B4B":"#5A5F78","#F8FAF7":"#EBECF2","#E8F0E6":"#F2E6E3","#E6EBE4":"#DEE0E8",
+    "rgba(132,169,140":"rgba(255,106,61","rgba(202,210,197":"rgba(255,179,107","rgba(217,180,82":"rgba(169,174,192","rgba(47,62,70":"rgba(35,38,57",
+    "rgba(82,121,111":"rgba(255,61,61","rgba(53,79,82":"rgba(42,46,69","rgba(28,38,43":"rgba(31,34,53","rgba(10,15,18":"rgba(14,15,26","rgba(220,110,95":"rgba(255,46,85"
+  },
   frost: {
     "#2F3E46":"#2C3A8F","#354F52":"#3949AB","#52796F":"#4A6CF7","#84A98C":"#3FA9F5","#CAD2C5":"#BFD9FB",
     "#D9B452":"#9C8CF5","#A77D22":"#7563E6","#F0D78C":"#C9C0FA","#E9C96F":"#B3A8F7","#F6E7B8":"#ECE8FE","#735700":"#4B3BB0",
@@ -3027,11 +3098,16 @@ $("#c4Chips").onclick=e=>{ const b=e.target.closest("button[data-k]"); if(!b) re
   c4Sel=null; renderC4(); };
 $("#btnRefresh").onclick=load;
 
-const ESTILOS_FIJOS = { aurora:{pal:"blanco", theme:"dark", nota:"Cristal blanco usa solo blancos y modo oscuro"}, frost:{pal:"frost", theme:"light", nota:"Esmerilado azul usa su propia paleta azul y modo claro"} };
+
+function drTemaSum(){ const st=$("#styleSeg button.on"), pal=$("#palList .pal.on b"); const el=$("#drTemaSum"); if(!el) return;
+  const fijo = ["aurora","frost","neo"].some(c=>document.body.classList.contains(c));
+  el.textContent = `${document.body.classList.contains("light")?"Claro":"Oscuro"} · ${st?st.textContent:""}${fijo?"":" · "+(pal?pal.textContent.replace(" ✓",""):"")}`; }
+const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su propia paleta rojo-naranja; funciona en modo claro y oscuro"}, aurora:{pal:"blanco", theme:"dark", nota:"Cristal blanco usa solo blancos y modo oscuro"}, frost:{pal:"frost", theme:"light", nota:"Esmerilado azul usa su propia paleta azul y modo claro"} };
 function setEstilo(st){
-  st = ["glass","aurora","frost"].includes(st) ? st : "std";
-  const prevFijo = ["aurora","frost"].some(c=>document.body.classList.contains(c));
-  document.body.classList.toggle("glass", st!=="std");
+  st = ["glass","aurora","frost","neo"].includes(st) ? st : "std";
+  const prevFijo = ["aurora","frost","neo"].some(c=>document.body.classList.contains(c));
+  document.body.classList.toggle("glass", st!=="std" && st!=="neo");
+  document.body.classList.toggle("neo", st==="neo");
   document.body.classList.toggle("aurora", st==="aurora");
   document.body.classList.toggle("frost", st==="frost");
   $$("#styleSeg button").forEach(b=>b.classList.toggle("on", b.dataset.st===st));
@@ -3039,10 +3115,11 @@ function setEstilo(st){
   const savedPal = (()=>{ try{ return localStorage.getItem("trw_pal")||"verde"; }catch(e){ return "verde"; } })();
   const savedTheme = (()=>{ try{ return localStorage.getItem("trw_theme")||"dark"; }catch(e){ return "dark"; } })();
   const fijo = ESTILOS_FIJOS[st];
-  if(fijo){ setPaleta(fijo.pal, false); setTheme(fijo.theme, false); }
-  else if(prevFijo || PALETA==="blanco" || PALETA==="frost"){ setPaleta(savedPal); setTheme(savedTheme); }
+  if(fijo){ setPaleta(fijo.pal, false); setTheme(fijo.theme || savedTheme, false); }
+  else if(prevFijo || ["blanco","frost","neo"].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
   $("#palList").classList.toggle("locked", !!fijo);
-  $("#themeSw").disabled = !!fijo;
+  $("#themeSw").disabled = !!(fijo && fijo.theme);
+  drTemaSum();
   $("#styleNote").textContent = fijo ? fijo.nota+"; tu paleta y modo se conservan para cuando cambies de estilo." : "";
   try{ localStorage.setItem("trw_style", st); }catch(e){}
 }
@@ -3054,8 +3131,8 @@ function setEstilo(st){
       const r=el.getBoundingClientRect(); el.style.setProperty("--mx",(last.clientX-r.left)+"px"); el.style.setProperty("--my",(last.clientY-r.top)+"px"); }); }, {passive:true});
 })();
 $("#styleSeg").onclick=e=>{ const b=e.target.closest("button[data-st]"); if(!b) return; setEstilo(b.dataset.st); renderAll(); renderProd(); };
-$("#palList").onclick=e=>{ const b=e.target.closest(".pal"); if(!b || document.body.classList.contains("aurora")) return; setPaleta(b.dataset.pal); renderAll(); renderProd(); };
-$("#themeSw").addEventListener("change", e=>{ setTheme(e.target.checked ? "light" : "dark"); renderAll(); renderProd(); });
+$("#palList").onclick=e=>{ const b=e.target.closest(".pal"); if(!b || $("#palList").classList.contains("locked")) return; setPaleta(b.dataset.pal); renderAll(); renderProd(); drTemaSum(); };
+$("#themeSw").addEventListener("change", e=>{ setTheme(e.target.checked ? "light" : "dark"); renderAll(); renderProd(); drTemaSum(); });
 $("#fab").onclick=()=>{ $$("nav.tabs button").find(b=>b.dataset.tab==="reg").click(); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>$("#formOrden").marca.focus(),300); };
 function setCal(open){ document.body.classList.toggle("cal-closed", !open); $("#btnCal").classList.toggle("on", open); store.set("trw_cal", open?"1":"0"); if(open && !$("#p-dash").classList.contains("active")) $$("nav.tabs button")[0].click(); renderDash(); }
 $("#btnCal").onclick=()=>setCal(document.body.classList.contains("cal-closed"));

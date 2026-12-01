@@ -443,6 +443,11 @@
   .chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:12px;color:var(--ink)}
   .chk input{margin-top:3px}
   .rt-note{font-size:12.5px;margin-top:8px;color:var(--p2)}
+  .rt-tarifa{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);font-weight:600;font-variant-numeric:tabular-nums}
+  .rt-whbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .rt-whbar .seg button{padding:7px 16px;font-weight:600}
+  .rt-line.has-prev{grid-template-columns:minmax(0,1fr) 84px 84px 30px}
+  .rt-line .prev{font-size:11px;color:var(--muted);text-align:center;line-height:1.2}
   .rt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
   .rt-b{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
   .rt-b.used{border-color:var(--p3)}
@@ -1856,9 +1861,10 @@
         <div class="grid4">
           <div class="field"><label>Fecha <span class="req">*</span></label><input type="date" id="rtFecha"></div>
           <div class="field"><label>Turno <span class="req">*</span></label><select id="rtTurno"></select><div class="hint" id="rtHorario"></div></div>
-          <div class="field"><label>Sueldo diario por persona <span class="req">*</span></label><input type="number" id="rtSueldo" min="0" step="0.01" placeholder="$"></div>
+          <div class="field"><label>Costo por hora por persona</label><div class="rt-tarifa" id="rtTarifa"></div><div class="hint">$50 por hora · domingo $62 por hora</div></div>
           <div class="field"><label>Capturó</label><input id="rtCapturo" list="dlResp"></div>
         </div>
+        <div class="rt-whbar"><span class="seg" id="rtWh"><button type="button" data-w="C4" class="on">Almacén C4</button><button type="button" data-w="C5">Almacén C5</button></span><span class="rt-sub" id="rtWhNote" style="margin:0"></span></div>
         <label class="chk"><input type="checkbox" id="rtSumar" checked> Sumar estas piezas al avance de las órdenes en el TRACKER (si lo desmarcas, la productividad se guarda sola y el avance se captura aparte)</label>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn light sm" id="rtCopiar">Copiar mesas y órdenes del último reporte</button><span class="rt-sub" style="margin:0">Trae las mismas órdenes y personas por mesa; solo capturas las piezas.</span></div>
         <div class="rt-note" id="rtNote"></div>
@@ -3113,34 +3119,45 @@ function demoProd(){
     const ords = state.ordenes.filter(o=>o.fecha===f && o.tipo && !o.tipo.startsWith("("));
     if(!ords.length) return;
     ["1RO","2DO",rnd()<.3?"MIXTO":null].filter(Boolean).forEach(t=>{
-      const id=f+"|"+t, horas=t==="MIXTO"?9:8, sueldo=t==="2DO"?350:t==="MIXTO"?380:400;
-      MESAS.forEach((m,i)=>{
-        if(rnd()<.2) return;
-        const hc = 3+Math.floor(rnd()*4), o = ords[(i+(t==="2DO"?2:0))%ords.length];
-        const base = o.tipo==="Encelofanado"?22:o.tipo==="Cambio de carrier"?11:o.tipo==="Armado de bundle"?7:o.tipo==="Escaneo series"?30:14;
-        const wh = /xiaomi/i.test(o.marca) ? "C5" : (i<3?"C4":"C5");
-        const pz = Math.round(base*hc*horas*(.7+rnd()*.6));
-        jor.push({id,fecha:f,turno:t,bloque:m,wh,headcount:hc,horas,hh:hc*horas,sueldo,costo:hc*sueldo,obs:"",capturo:""});
-        reg.push({id,fecha:f,turno:t,bloque:m,wh,actividad:"Retrabajo",fila:o.fila,marca:o.marca,modelo:o.modelo,color:o.color,tipo:o.tipo,piezas:pz,desc:"",sumado:false});
-        if(rnd()<.25){ const o2=ords[(i+1)%ords.length]; reg.push({id,fecha:f,turno:t,bloque:m,wh:/xiaomi/i.test(o2.marca)?"C5":wh,actividad:"Retrabajo",fila:o2.fila,marca:o2.marca,modelo:o2.modelo,color:o2.color,tipo:o2.tipo,piezas:Math.round(pz*.4),desc:"",sumado:false}); }
+      const id=f+"|"+t, horas=t==="MIXTO"?9:8, sueldo=tarifaDe(f);
+      const xi = ords.filter(o=>/xiaomi/i.test(o.marca)), otras = ords.filter(o=>!/xiaomi/i.test(o.marca));
+      // C4: órdenes que no son de Xiaomi · C5: solo Xiaomi
+      [["C4",otras],["C5",xi]].forEach(([wh,pool])=>{ if(!pool.length) return;
+        MESAS.forEach((m,i)=>{
+          if(rnd()<(wh==="C5"?.5:.3)) return;
+          const hc = 3+Math.floor(rnd()*4), o = pool[(i+(t==="2DO"?2:0))%pool.length];
+          const base = o.tipo==="Encelofanado"?22:o.tipo==="Cambio de carrier"?11:o.tipo==="Armado de bundle"?7:o.tipo==="Escaneo series"?30:14;
+          const pz = Math.round(base*hc*horas*(.7+rnd()*.6));
+          jor.push({id,fecha:f,turno:t,bloque:m,wh,headcount:hc,horas,obs:"",capturo:""});
+          reg.push({id,fecha:f,turno:t,bloque:m,wh,actividad:"Retrabajo",fila:o.fila,marca:o.marca,modelo:o.modelo,color:o.color,tipo:o.tipo,piezas:pz,desc:"",sumado:false});
+          if(rnd()<.25){ const o2=pool[(i+1)%pool.length]; reg.push({id,fecha:f,turno:t,bloque:m,wh,actividad:"Retrabajo",fila:o2.fila,marca:o2.marca,modelo:o2.modelo,color:o2.color,tipo:o2.tipo,piezas:Math.round(pz*.4),desc:"",sumado:false}); }
+        });
       });
-      if(rnd()<.6){ jor.push({id,fecha:f,turno:t,bloque:"Almacén",wh:"C4",headcount:1+Math.floor(rnd()*2),horas,hh:0,sueldo,costo:0}); reg.push({id,fecha:f,turno:t,bloque:"Almacén",wh:"C4",actividad:"Tareas de almacén",fila:"",marca:"",modelo:"",color:"",tipo:"",piezas:0,desc:"Acomodo de material"}); }
-      if(rnd()<.25){ jor.push({id,fecha:f,turno:t,bloque:"Otra área",wh:"C5",headcount:1,horas,hh:0,sueldo,costo:0}); reg.push({id,fecha:f,turno:t,bloque:"Otra área",wh:"C5",actividad:"Apoyo a otra área",fila:"",marca:"",modelo:"",color:"",tipo:"",piezas:0,desc:"Apoyo a embarques"}); }
+      if(rnd()<.6){ jor.push({id,fecha:f,turno:t,bloque:"Almacén",wh:"C4",headcount:1+Math.floor(rnd()*2),horas}); reg.push({id,fecha:f,turno:t,bloque:"Almacén",wh:"C4",actividad:"Tareas de almacén",fila:"",marca:"",modelo:"",color:"",tipo:"",piezas:0,desc:"Acomodo de material"}); }
+      if(rnd()<.25){ jor.push({id,fecha:f,turno:t,bloque:"Otra área",wh:"C4",headcount:1,horas}); reg.push({id,fecha:f,turno:t,bloque:"Otra área",wh:"C4",actividad:"Apoyo a otra área",fila:"",marca:"",modelo:"",color:"",tipo:"",piezas:0,desc:"Apoyo a embarques"}); }
     });
   });
-  jor.forEach(j=>{ j.hh=j.headcount*j.horas; j.costo=j.headcount*j.sueldo; });
+  jor.forEach(j=>{ j.sueldo=tarifaDe(j.fecha); j.hh=j.headcount*j.horas; j.costo=j.hh*j.sueldo; });
   return { jornadas:jor, registros:reg, turnos:TURNOS_DEF.map(t=>({...t})), metas:[] };
 }
 
 const metaDe = tipo => { const m = PRODS.metas.find(x=>x.tipo===tipo); return m && m.meta!=="" ? Number(m.meta) : 0; };
 
+/* Registros de cada mesa-turno. C4 y C5 tienen sus propias mesas (Mesa 1 de C4 ≠ Mesa 1 de C5),
+   así que se agrupan por turno + almacén + mesa. Si un dato viejo no coincide en almacén, se usa turno + mesa. */
+function regsPorJornada(){
+  const kW = x => x.id+"#"+whDe(x)+"#"+x.bloque, kB = x => x.id+"#"+x.bloque;
+  const byW = {}, byB = {}, nJ = {};
+  PRODS.registros.forEach(r=>{ (byW[kW(r)]=byW[kW(r)]||[]).push(r); (byB[kB(r)]=byB[kB(r)]||[]).push(r); });
+  PRODS.jornadas.forEach(j=>{ nJ[kB(j)]=(nJ[kB(j)]||0)+1; });
+  return j => byW[kW(j)] || (nJ[kB(j)]===1 ? byB[kB(j)] : null) || [];
+}
 /* Reparte horas-hombre y costo de cada mesa-turno entre sus registros según las piezas. */
 function prodLines(){
-  const byId = {};
-  PRODS.registros.forEach(r=>{ const k=r.id+"#"+r.bloque; (byId[k]=byId[k]||[]).push(r); });
+  const byId = regsPorJornada();
   const out = [];
   PRODS.jornadas.forEach(j=>{
-    const rs = byId[j.id+"#"+j.bloque] || [];
+    const rs = byId(j);
     const tot = sum(rs, r=>r.piezas);
     if(!rs.length){ out.push({fecha:j.fecha,turno:j.turno,bloque:j.bloque,wh:j.wh,actividad:"Sin registro",tipo:"",marca:"",modelo:"",piezas:0,hh:j.hh,costo:j.costo,hc:j.headcount,hcJ:j.headcount,id:j.id}); return; }
     rs.forEach(r=>{
@@ -3285,20 +3302,23 @@ function renderProdInd(){
     const tot=Object.values(porT).reduce((a,b)=>a+b,0), ts=Object.keys(porT);
     return { tot, txt: ts.length>1 ? ts.map(t=>`${esc(t)} ${fmtN(porT[t])}`).join(" · ") : "" }; };
   const personIc = n => `<span class="pp-ic">${Array.from({length:Math.min(n,12)},()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg>`).join("")}${n>12?`<small>+${n-12}</small>`:""}</span>`;
-  $("#prMesas").innerHTML = `<div class="bcards">${MESAS.map(m=>{ const g=mesasLs.filter(l=>l.bloque===m), x=agg(g), pp=personasDe(g);
+  // C4 y C5 tienen sus propias mesas: una tarjeta por almacén + mesa que tenga datos.
+  const mesasWh = WHS.flatMap(w=>MESAS.map(m=>({w, m, g: mesasLs.filter(l=>l.bloque===m && whDe(l)===w)}))).filter(x=>x.g.length);
+  $("#prMesas").innerHTML = mesasWh.length ? `<div class="bcards">${mesasWh.map(({w,m:mb,g})=>{ const m=`${w} · ${mb}`, x=agg(g), pp=personasDe(g);
     const ring = x.efic!=null ? x.efic : null;
     return `<div class="bcard" style="cursor:default" data-k="${m}">
       <div class="bc-top">${ring!=null?bRing(Math.min(ring,1)).replace(/>[\d.,]+%<\/text>/, `>${Math.round(ring*100)}%</text>`):`<svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" fill="none" stroke="var(--track)" stroke-width="13"/><text x="46" y="44" text-anchor="middle" font-size="17" font-weight="800" class="svgt">${x.phh.toFixed(1)}</text><text x="46" y="60" text-anchor="middle" font-size="10" class="svgm">pz/HH</text></svg>`}
       <div><div class="bc-name">${m}</div><div class="bc-pp" title="Personas asignadas a la mesa">${personIc(pp.tot)}<span><b>${fmtN(pp.tot)}</b> ${pp.tot===1?"persona asignada":"personas asignadas"}${pp.txt?` <em>(${pp.txt})</em>`:""}</span></div><div class="bc-txt"><b>${fmtN(x.pz)}</b> piezas · <b>${fmtN(x.turnos)}</b> turnos<br><b>${x.phh.toFixed(1)}</b> piezas por hora-hombre<br>Costo por pieza <b>${fmtM(x.cpp,2)}</b></div></div></div>
       ${kbar("Horas-hombre en retrabajo", x.hhAll?x.hh/x.hhAll:0, `${fmtN(x.hh)} HH`, C_RET)}
       ${kbar("Participación en las piezas", a.pz?x.pz/sum(mesasLs.filter(isRw),l=>l.piezas):0, fmtP(sum(mesasLs.filter(isRw),l=>l.piezas)?x.pz/sum(mesasLs.filter(isRw),l=>l.piezas):0), "#52796F")}
-    </div>`; }).join("")}</div>`;
+    </div>`; }).join("")}</div>` : '<div class="empty">Sin datos.</div>';
 
-  // 4. mapa mesa × turno
+  // 4. mapa mesa × turno (filas por almacén + mesa)
   const hl = all.filter(l=>prPass(l,"turno"));
-  const cells = MESAS.map(m=>tset.map(t=>agg(hl.filter(l=>l.bloque===m&&l.turno===t))));
+  const filasH = WHS.flatMap(w=>MESAS.map(mb=>({w, mb, m:`${w} · ${mb}`}))).filter(r=>hl.some(l=>l.bloque===r.mb && whDe(l)===r.w));
+  const cells = filasH.map(r=>tset.map(t=>agg(hl.filter(l=>l.bloque===r.mb&&whDe(l)===r.w&&l.turno===t))));
   const maxP = Math.max(...cells.flat().map(c=>c.phh), 0.0001);
-  $("#prHeat").innerHTML = `<table class="heat"><thead><tr><th></th>${tset.map(t=>`<th>${t}</th>`).join("")}</tr></thead><tbody>${MESAS.map((m,i)=>`<tr><th class="rowh">${m}</th>${tset.map((t,k)=>{ const c=cells[i][k];
+  $("#prHeat").innerHTML = `<table class="heat"><thead><tr><th></th>${tset.map(t=>`<th>${t}</th>`).join("")}</tr></thead><tbody>${filasH.map(r=>r.m).map((m,i)=>`<tr><th class="rowh">${m}</th>${tset.map((t,k)=>{ const c=cells[i][k];
       if(!c.hh) return `<td class="nil">—</td>`;
       const al = .12 + .78*c.phh/maxP, dark = al>.55;
       return `<td data-m="${m}" data-t="${t}" class="${PF.turno===t?"sel":""}" style="background:rgba(82,121,111,${al.toFixed(2)});color:${dark?"#fff":"var(--ink)"}" data-tip="${esc(`<b>${m} · ${t}</b><br>${fmtN(c.pz)} piezas · ${fmtN(c.hh)} HH<br>${c.phh.toFixed(1)} pz/HH · ${fmtM(c.cpp,2)} por pieza`)}">${c.phh.toFixed(1)}<small>${short(c.pz)} pzs</small></td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
@@ -3351,127 +3371,158 @@ function stackCols(el, rows, colors, onClick, sel){
 }
 
 /* ===== Reporte de turno ===== */
-let RT = null; // borrador: {fecha, turno, sueldo, capturo, bloques:{Mesa 1:{wh,headcount,obs,lineas:[{fila,piezas}|{descripcion,tipo,piezas}]}}}
+// Cada almacén (C4 / C5) se captura y se guarda por separado. C5 solo trabaja órdenes de Xiaomi.
+// Costo: personas × horas del turno × tarifa por hora ($50; domingo $62).
+const WHS = ["C4","C5"];
+const TARIFA_HORA = 50, TARIFA_DOMINGO = 62;
+const esDomingo = iso => !!iso && new Date(+iso.slice(0,4), +iso.slice(5,7)-1, +iso.slice(8,10)).getDay()===0;
+const tarifaDe = iso => esDomingo(iso) ? TARIFA_DOMINGO : TARIFA_HORA;
+const bloquesDe = wh => wh==="C5" ? MESAS : BLOQUES;
+const whDe = x => String((x && x.wh) || "C4").toUpperCase();
+const esXiaomi = o => /xiaomi/i.test((o && o.marca) || "");
+const ordDeFila = f => state.ordenes.find(o=>String(o.fila)===String(f));
+const bkey = (w,b) => w+"|"+b;
+const lineaPz = l => (Number(l.piezas)||0) + (Number(l.mas)||0);
+const nombreBloque = b => b==="Almacén" ? "Tareas de almacén" : b==="Otra área" ? "Apoyo a otras áreas" : b;
+
+let RT = null; // borrador: {fecha, turno, wh, capturo, existe:{C4,C5}, bloques:{"C4|Mesa 1":{headcount,obs,lineas:[{fila,piezas,mas,guardada}|{descripcion,tipo,piezas}]}}}
 function ordenesParaTurno(){
   const lim = addDays(todayISO(), -15);
   return state.ordenes.filter(o=>o.abierta || (o.fecha && o.fecha>=lim)).sort((a,b)=>(b.abierta-a.abierta)||(b.fecha||"").localeCompare(a.fecha||""));
 }
+function bloqueVacio(){ return {headcount:"", obs:"", lineas:[]}; }
 function nuevoRT(fecha, turno){
   const id = fecha+"|"+turno, jor = PRODS.jornadas.filter(j=>j.id===id), reg = PRODS.registros.filter(r=>r.id===id);
-  const tInfo = PRODS.turnos.find(t=>t.turno===turno) || {};
-  const ultimo = [...PRODS.jornadas].filter(j=>j.turno===turno && j.sueldo).sort((a,b)=>b.fecha.localeCompare(a.fecha))[0];
   const bl = {};
-  BLOQUES.forEach(b=>{ const j = jor.find(x=>x.bloque===b);
-    bl[b] = { wh: j ? j.wh : (b==="Otra área"?"C4":"C4"), headcount: j ? j.headcount : "", obs: j ? j.obs||"" : "",
-      lineas: reg.filter(r=>r.bloque===b).map(r=>r.fila ? {fila:String(r.fila), piezas:r.piezas} : {descripcion:r.desc||"", tipo:r.tipo||"", piezas:r.piezas||""}) }; });
-  return { fecha, turno, existe: jor.length>0, sueldo: jor[0] ? jor[0].sueldo : (Number(tInfo.sueldo)>0 ? tInfo.sueldo : (ultimo ? ultimo.sueldo : "")), capturo: jor[0] ? jor[0].capturo||"" : (RT ? RT.capturo : ""), bloques: bl };
+  WHS.forEach(w=>bloquesDe(w).forEach(b=>{
+    const j = jor.find(x=>whDe(x)===w && x.bloque===b);
+    bl[bkey(w,b)] = { headcount: j ? j.headcount : "", obs: j ? j.obs||"" : "",
+      lineas: reg.filter(r=>whDe(r)===w && r.bloque===b).map(r=>r.fila
+        ? {fila:String(r.fila), piezas:r.piezas, mas:"", guardada:true}
+        : {descripcion:r.desc||"", tipo:r.tipo||"", piezas:r.piezas||""}) };
+  }));
+  return { fecha, turno, wh: RT ? RT.wh : "C4",
+    existe: {C4: jor.some(j=>whDe(j)==="C4"), C5: jor.some(j=>whDe(j)==="C5")},
+    capturo: jor[0] ? jor[0].capturo||"" : (RT ? RT.capturo : ""), bloques: bl };
 }
 function renderTurnoForm(){
   if(!RT){ const t = PRODS.turnos[0] ? PRODS.turnos[0].turno : "1RO"; RT = nuevoRT(todayISO(), t); }
+  const W = RT.wh;
   $("#rtFecha").value = RT.fecha;
   $("#rtTurno").innerHTML = PRODS.turnos.map(t=>`<option ${t.turno===RT.turno?"selected":""}>${esc(t.turno)}</option>`).join("");
   const ti = PRODS.turnos.find(t=>t.turno===RT.turno) || {};
   $("#rtHorario").textContent = ti.inicio ? `${ti.inicio} a ${ti.fin} · ${ti.horas} h${ti.nota?" · "+ti.nota:""}` : "";
-  $("#rtSueldo").value = RT.sueldo; $("#rtCapturo").value = RT.capturo || "";
-  $("#rtNote").textContent = RT.existe ? `Ya hay un reporte guardado para ${fmtDL(RT.fecha)} · ${RT.turno}. Lo que guardes lo reemplaza.` : "";
-  const ords = ordenesParaTurno();
+  $("#rtTarifa").textContent = `${fmtM(tarifaDe(RT.fecha))} por hora${esDomingo(RT.fecha)?" · domingo":""}`;
+  $("#rtCapturo").value = RT.capturo || "";
+  $$("#rtWh button").forEach(b=>b.classList.toggle("on", b.dataset.w===W));
+  $("#rtWhNote").textContent = (W==="C5" ? "Solo órdenes de Xiaomi." : "Las órdenes de Xiaomi se capturan en C5.") + " Cada almacén se guarda por separado.";
+  $("#rtNote").textContent = RT.existe[W] ? `Ya hay un reporte de ${W} guardado para ${fmtDL(RT.fecha)} · ${RT.turno}. Puedes seguir capturando: en cada orden ves las piezas que llevan y agregas las nuevas.` : "";
+  $("#rtGuardar").textContent = `Guardar reporte ${W}`;
+  const ords = ordenesParaTurno().filter(o=> W==="C5" ? esXiaomi(o) : !esXiaomi(o));
   const marcasO = [...new Set(ords.map(o=>o.marca))];
   const optO = sel => `<option value="">Elige la orden…</option>` + marcasO.map(m=>`<optgroup label="${esc(m)}">${ords.filter(o=>o.marca===m).map(o=>`<option value="${esc(o.fila)}" ${String(o.fila)===String(sel)?"selected":""}>${esc(o.marca)} · ${esc(o.modelo)}${o.color?" "+esc(o.color):""} · ${esc(o.tipo)} · ${fmtD(o.fecha)} · ${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)}${o.abierta?"":" · terminada"}</option>`).join("")}</optgroup>`).join("")
-    + (sel && !ords.some(o=>String(o.fila)===String(sel)) ? (()=>{ const o=state.ordenes.find(x=>String(x.fila)===String(sel)); return o?`<option value="${esc(o.fila)}" selected>${esc(o.marca)} · ${esc(o.modelo)} · ${fmtD(o.fecha)}</option>`:""; })() : "");
-  $("#rtBloques").innerHTML = BLOQUES.map(b=>{ const B=RT.bloques[b], mesa=b.startsWith("Mesa"), xi = B.lineas.some(l=>l.fila && /xiaomi/i.test((state.ordenes.find(o=>String(o.fila)===String(l.fila))||{}).marca||""));
-    const used = Number(B.headcount)>0 || B.lineas.length>0;
-    return `<div class="rt-b ${used?"used":""}" data-b="${b}">
-      <div class="rt-bh"><h4>${b==="Almacén"?"Tareas de almacén":b==="Otra área"?"Apoyo a otras áreas":b}</h4>
-        <div class="f"><label>WH</label><select data-f="wh"><option ${B.wh==="C4"?"selected":""} ${xi?"disabled":""}>C4</option><option ${B.wh==="C5"||xi?"selected":""}>C5</option></select></div>
+    + (sel && !ords.some(o=>String(o.fila)===String(sel)) ? (()=>{ const o=ordDeFila(sel); return o?`<option value="${esc(o.fila)}" selected>${esc(o.marca)} · ${esc(o.modelo)} · ${fmtD(o.fecha)}</option>`:""; })() : "");
+  $("#rtBloques").innerHTML = bloquesDe(W).map(b=>{ const B=RT.bloques[bkey(W,b)], mesa=b.startsWith("Mesa");
+    const used = Number(B.headcount)>0 || B.lineas.length>0, conPrev = B.lineas.some(l=>l.guardada);
+    return `<div class="rt-b ${used?"used":""}" data-b="${esc(b)}">
+      <div class="rt-bh"><h4>${esc(nombreBloque(b))} <small style="color:var(--muted);font-weight:500">· ${W}</small></h4>
         <div class="f"><label>Personas</label><input type="number" min="0" step="1" data-f="headcount" value="${esc(B.headcount)}"></div></div>
+      ${conPrev?'<div class="rt-line has-prev" style="margin-bottom:2px"><span class="prev" style="text-align:left">Orden</span><span class="prev">Llevan</span><span class="prev">Agregar</span><span></span></div>':""}
       ${B.lineas.map((l,i)=> l.fila!==undefined
-        ? `<div class="rt-line" data-i="${i}"><select data-l="fila">${optO(l.fila)}</select><input type="number" min="0" step="1" placeholder="Piezas" data-l="piezas" value="${esc(l.piezas)}"><button type="button" class="x" data-del="${i}" title="Quitar">×</button></div>`
+        ? (l.guardada
+          ? `<div class="rt-line has-prev" data-i="${i}"><select data-l="fila">${optO(l.fila)}</select><input type="number" min="0" step="1" title="Piezas que ya llevan en este turno (puedes corregirlas)" data-l="piezas" value="${esc(l.piezas)}"><input type="number" min="0" step="1" placeholder="+ piezas" title="Piezas nuevas: se suman a las que llevan" data-l="mas" value="${esc(l.mas)}"><button type="button" class="x" data-del="${i}" title="Quitar">×</button></div>`
+          : `<div class="rt-line" data-i="${i}"><select data-l="fila">${optO(l.fila)}</select><input type="number" min="0" step="1" placeholder="Piezas" data-l="piezas" value="${esc(l.piezas)}"><button type="button" class="x" data-del="${i}" title="Quitar">×</button></div>`)
         : `<div class="rt-line free" data-i="${i}"><input placeholder="${mesa?"Trabajo sin orden (descripción)":"¿Qué hicieron?"}" data-l="descripcion" value="${esc(l.descripcion)}"><input placeholder="Tipo / área" data-l="tipo" value="${esc(l.tipo)}"><input type="number" min="0" step="1" placeholder="Piezas" data-l="piezas" value="${esc(l.piezas)}"><button type="button" class="x" data-del="${i}" title="Quitar">×</button></div>`).join("")}
-      <div class="rt-add">${mesa?`<button type="button" class="btn light sm" data-add="orden">+ Orden de retrabajo</button>`:""}<button type="button" class="btn light sm" data-add="libre">+ ${mesa?"Trabajo sin orden":"Actividad"}</button></div>
-      ${mesa&&B.lineas.length?(()=>{ const ol=B.lineas.filter(l=>l.fila!==undefined&&l.fila), n=new Set(ol.map(l=>l.fila)).size, pz=sum(B.lineas,l=>Number(l.piezas)||0), dup=ol.length>n;
+      <div class="rt-add">${mesa?`<button type="button" class="btn light sm" data-add="orden">+ Orden de retrabajo</button>`:""}${W==="C5"?"":`<button type="button" class="btn light sm" data-add="libre">+ ${mesa?"Trabajo sin orden":"Actividad"}</button>`}</div>
+      ${mesa&&B.lineas.length?(()=>{ const ol=B.lineas.filter(l=>l.fila!==undefined&&l.fila), n=new Set(ol.map(l=>l.fila)).size, pz=sum(B.lineas,lineaPz), dup=ol.length>n;
         return `<div class="rt-sub"><b>${n}</b> orden(es) · <b>${fmtN(pz)}</b> piezas en la mesa${dup?' · <span style="color:var(--bad)">hay una orden repetida: se sumarán sus piezas</span>':""}</div>`; })():""}
-      ${xi?'<div class="rt-sub">Tiene órdenes de Xiaomi: se registra en C5.</div>':""}
+      ${W==="C5"&&B.lineas.some(l=>l.fila===undefined)?'<div class="rt-sub" style="color:var(--bad)">C5 solo admite órdenes de Xiaomi: quita el trabajo sin orden.</div>':""}
       ${mesa?"":'<div class="rt-sub">Las horas de este personal cuentan como tiempo fuera de retrabajo.</div>'}
     </div>`; }).join("");
   rtTotals();
 }
 function rtTotals(){
-  const ti = PRODS.turnos.find(t=>t.turno===RT.turno) || {horas:0};
-  const hc = sum(BLOQUES, b=>Number(RT.bloques[b].headcount)||0), hcM = sum(MESAS, b=>Number(RT.bloques[b].headcount)||0);
-  const pz = sum(MESAS, b=>sum(RT.bloques[b].lineas.filter(l=>l.fila), l=>Number(l.piezas)||0));
-  const s = Number(RT.sueldo)||0, hh = hcM*ti.horas;
-  $("#rtTot").innerHTML = `<div class="tt"><span><b>${fmtN(hc)}</b>personas en el turno</span><span><b>${fmtN(hh)}</b>HH en mesas</span><span><b>${fmtN(pz)}</b>piezas de órdenes</span><span><b>${hh?(pz/hh).toFixed(1):"—"}</b>pz/HH</span><span><b>${fmtM(hc*s)}</b>costo del turno</span><span><b>${pz?fmtM(hcM*s/pz,2):"—"}</b>costo por pieza</span></div>`;
+  const W = RT.wh, ti = PRODS.turnos.find(t=>t.turno===RT.turno) || {horas:0}, tar = tarifaDe(RT.fecha);
+  const B = b => RT.bloques[bkey(W,b)];
+  const hc = sum(bloquesDe(W), b=>Number(B(b).headcount)||0), hcM = sum(MESAS, b=>Number(B(b).headcount)||0);
+  const pz = sum(MESAS, b=>sum(B(b).lineas.filter(l=>l.fila), lineaPz));
+  const hh = hcM*ti.horas, costo = hc*ti.horas*tar, costoM = hh*tar;
+  $("#rtTot").innerHTML = `<div class="tt"><span><b>${fmtN(hc)}</b>personas en ${W}</span><span><b>${fmtN(hh)}</b>HH en mesas</span><span><b>${fmtN(pz)}</b>piezas de órdenes</span><span><b>${hh?(pz/hh).toFixed(1):"—"}</b>pz/HH</span><span><b>${fmtM(costo)}</b>costo ${W} (${ti.horas} h × ${fmtM(tar)})</span><span><b>${pz?fmtM(costoM/pz,2):"—"}</b>costo por pieza</span></div>`;
 }
 function rtRead(){
-  RT.fecha=$("#rtFecha").value; RT.turno=$("#rtTurno").value; RT.sueldo=$("#rtSueldo").value; RT.capturo=$("#rtCapturo").value;
-  $$("#rtBloques .rt-b").forEach(el=>{ const B=RT.bloques[el.dataset.b];
-    B.wh=el.querySelector('[data-f="wh"]').value; B.headcount=el.querySelector('[data-f="headcount"]').value;
-    el.querySelectorAll(".rt-line").forEach(ln=>{ const l=B.lineas[+ln.dataset.i]; ln.querySelectorAll("[data-l]").forEach(inp=>{ l[inp.dataset.l]=inp.value; }); }); });
+  RT.fecha=$("#rtFecha").value; RT.turno=$("#rtTurno").value; RT.capturo=$("#rtCapturo").value;
+  $$("#rtBloques .rt-b").forEach(el=>{ const B=RT.bloques[bkey(RT.wh, el.dataset.b)];
+    B.headcount=el.querySelector('[data-f="headcount"]').value;
+    el.querySelectorAll(".rt-line[data-i]").forEach(ln=>{ const l=B.lineas[+ln.dataset.i]; ln.querySelectorAll("[data-l]").forEach(inp=>{ l[inp.dataset.l]=inp.value; }); }); });
 }
 function bindTurnoForm(){
   $("#rtBloques").addEventListener("input", e=>{ rtRead(); if(e.target.dataset.l==="fila") renderTurnoForm(); else rtTotals(); });
   $("#rtBloques").addEventListener("change", e=>{ if(e.target.dataset.l==="fila"){ rtRead(); renderTurnoForm(); } });
   $("#rtBloques").addEventListener("click", e=>{
     const add=e.target.closest("[data-add]"), del=e.target.closest("[data-del]"); if(!add&&!del) return;
-    rtRead(); const B=RT.bloques[e.target.closest(".rt-b").dataset.b];
+    rtRead(); const B=RT.bloques[bkey(RT.wh, e.target.closest(".rt-b").dataset.b)];
     if(add) B.lineas.push(add.dataset.add==="orden"?{fila:"",piezas:""}:{descripcion:"",tipo:"",piezas:""});
     if(del) B.lineas.splice(+del.dataset.del,1);
     renderTurnoForm();
   });
+  $("#rtWh").addEventListener("click", e=>{ const b=e.target.closest("[data-w]"); if(!b || b.dataset.w===RT.wh) return; rtRead(); RT.wh=b.dataset.w; $("#rtMsg").textContent=""; renderTurnoForm(); });
   const reload = () => { const f=$("#rtFecha").value, t=$("#rtTurno").value; if(!f||!t) return; const cap=$("#rtCapturo").value; RT=nuevoRT(f,t); if(!RT.capturo) RT.capturo=cap; renderTurnoForm(); $("#rtMsg").textContent=""; };
   $("#rtFecha").addEventListener("change", reload); $("#rtTurno").addEventListener("change", reload);
-  $("#rtSueldo").addEventListener("input", ()=>{ rtRead(); rtTotals(); });
-  $("#rtLimpiar").onclick=()=>{ const f=RT.fecha,t=RT.turno; RT={...nuevoRT(f,t), existe:RT.existe}; BLOQUES.forEach(b=>RT.bloques[b]={wh:"C4",headcount:"",obs:"",lineas:[]}); renderTurnoForm(); };
+  $("#rtLimpiar").onclick=()=>{ rtRead(); bloquesDe(RT.wh).forEach(b=>RT.bloques[bkey(RT.wh,b)]=bloqueVacio()); renderTurnoForm(); };
   $("#rtGuardar").onclick=saveTurno;
   $("#rtCopiar").onclick=()=>{
-    rtRead();
-    const ids=[...new Set(PRODS.jornadas.map(j=>j.id))].filter(id=>id!==RT.fecha+"|"+RT.turno).sort((a,b)=>{ const [fa,ta]=a.split("|"),[fb,tb]=b.split("|"); return fb.localeCompare(fa) || (tb===RT.turno)-(ta===RT.turno); });
+    rtRead(); const W=RT.wh;
+    const ids=[...new Set(PRODS.jornadas.filter(j=>whDe(j)===W).map(j=>j.id))].filter(id=>id!==RT.fecha+"|"+RT.turno).sort((a,b)=>{ const [fa,ta]=a.split("|"),[fb,tb]=b.split("|"); return fb.localeCompare(fa) || (tb===RT.turno)-(ta===RT.turno); });
     const id = ids.find(x=>x.split("|")[1]===RT.turno && x.split("|")[0]<=RT.fecha) || ids.find(x=>x.split("|")[0]<=RT.fecha) || ids[0];
-    if(!id){ $("#rtMsg").className="msg err"; $("#rtMsg").textContent="No hay reportes anteriores para copiar."; return; }
+    if(!id){ $("#rtMsg").className="msg err"; $("#rtMsg").textContent=`No hay reportes anteriores de ${W} para copiar.`; return; }
     const [f,t]=id.split("|");
-    BLOQUES.forEach(b=>{ const j=PRODS.jornadas.find(x=>x.id===id&&x.bloque===b); const rs=PRODS.registros.filter(r=>r.id===id&&r.bloque===b);
-      RT.bloques[b] = { wh: j?j.wh:"C4", headcount: j?j.headcount:"", obs:"", lineas: rs.map(r=>r.fila?{fila:String(r.fila),piezas:""}:{descripcion:r.desc||"",tipo:r.tipo||"",piezas:""}) }; });
-    renderTurnoForm(); $("#rtMsg").className="msg ok"; $("#rtMsg").textContent=`Copiado de ${fmtD(f)} · ${t}. Captura las piezas de cada orden.`;
+    bloquesDe(W).forEach(b=>{ const j=PRODS.jornadas.find(x=>x.id===id&&whDe(x)===W&&x.bloque===b); const rs=PRODS.registros.filter(r=>r.id===id&&whDe(r)===W&&r.bloque===b);
+      RT.bloques[bkey(W,b)] = { headcount: j?j.headcount:"", obs:"", lineas: rs.map(r=>r.fila?{fila:String(r.fila),piezas:""}:{descripcion:r.desc||"",tipo:r.tipo||"",piezas:""}) }; });
+    renderTurnoForm(); $("#rtMsg").className="msg ok"; $("#rtMsg").textContent=`Copiado de ${fmtD(f)} · ${t} (${W}). Captura las piezas de cada orden.`;
   };
 }
 async function saveTurno(){
   rtRead();
-  const msg=$("#rtMsg"); msg.className="msg err";
+  const W = RT.wh, msg=$("#rtMsg"); msg.className="msg err";
   if(!RT.fecha||!RT.turno){ msg.textContent="Elige fecha y turno."; return; }
-  if(RT.sueldo===""||!(Number(RT.sueldo)>=0)){ msg.textContent="Captura el sueldo diario por persona."; return; }
   const bloques=[];
-  for(const b of BLOQUES){ const B=RT.bloques[b];
+  for(const b of bloquesDe(W)){ const B=RT.bloques[bkey(W,b)];
     const lineas = B.lineas.filter(l=>(l.fila!==undefined ? l.fila : (l.descripcion||Number(l.piezas))));
-    if(B.lineas.some(l=>l.fila!==undefined && !l.fila && Number(l.piezas))){ msg.textContent=`${b}: elige la orden de cada renglón con piezas.`; return; }
+    if(B.lineas.some(l=>l.fila!==undefined && !l.fila && lineaPz(l))){ msg.textContent=`${b}: elige la orden de cada renglón con piezas.`; return; }
     const hc=Number(B.headcount)||0;
     if(!hc && !lineas.length) continue;
-    if(!hc){ msg.textContent=`${b}: captura cuántas personas trabajaron.`; return; }
-    const xi = lineas.some(l=>l.fila && /xiaomi/i.test((state.ordenes.find(o=>String(o.fila)===String(l.fila))||{}).marca||""));
-    bloques.push({bloque:b, wh: xi?"C5":B.wh, headcount:hc, obs:B.obs||"", lineas: lineas.map(l=>l.fila!==undefined ? {fila:Number(l.fila), piezas:Number(l.piezas)||0} : {descripcion:l.descripcion||"", tipo:l.tipo||"", piezas:Number(l.piezas)||0})});
+    if(!hc){ msg.textContent=`${W} · ${b}: captura cuántas personas trabajaron.`; return; }
+    for(const l of lineas){
+      if(W==="C5" && l.fila===undefined){ msg.textContent=`C5 · ${b}: en C5 solo se capturan órdenes de Xiaomi; quita el trabajo sin orden.`; return; }
+      if(l.fila){ const o=ordDeFila(l.fila);
+        if(W==="C5" && o && !esXiaomi(o)){ msg.textContent=`C5 · ${b}: ${o.marca} ${o.modelo} no es de Xiaomi. En C5 solo se trabajan órdenes de Xiaomi.`; return; }
+        if(W==="C4" && esXiaomi(o)){ msg.textContent=`C4 · ${b}: las órdenes de Xiaomi se capturan en C5.`; return; } }
+    }
+    bloques.push({bloque:b, wh:W, headcount:hc, obs:B.obs||"", lineas: lineas.map(l=>l.fila!==undefined ? {fila:Number(l.fila), piezas:lineaPz(l)} : {descripcion:l.descripcion||"", tipo:l.tipo||"", piezas:Number(l.piezas)||0})});
   }
-  if(!bloques.length){ msg.textContent="El reporte está vacío."; return; }
-  const datos = {fecha:RT.fecha, turno:RT.turno, sueldo:Number(RT.sueldo), capturo:RT.capturo, sumarTracker:$("#rtSumar").checked, bloques};
+  if(!bloques.length && !RT.existe[W]){ msg.textContent=`El reporte de ${W} está vacío.`; return; }
+  const datos = {fecha:RT.fecha, turno:RT.turno, wh:W, whs:[W], capturo:RT.capturo, sumarTracker:$("#rtSumar").checked, bloques};
   const btn=$("#rtGuardar"); btn.disabled=true; msg.className="msg"; msg.textContent="Guardando…";
   try{
     if(live() && !prodDemo){
       const r = await api("POST","saveTurno",{datos});
-      msg.className="msg ok"; msg.textContent=`Reporte guardado: ${r.jornadas} mesas/áreas, ${r.registros} registros.${r.avisos&&r.avisos.length?" "+r.avisos.join(" · "):""}`;
-      const antesT = {}; bloques.forEach(b=>b.lineas.forEach(l=>{ if(l.fila){ const o=state.ordenes.find(x=>String(x.fila)===String(l.fila)); if(o) antesT[l.fila]=o.estatusCalc; } }));
+      msg.className="msg ok"; msg.textContent=`Reporte ${W} guardado: ${r.jornadas} mesas/áreas, ${r.registros} registros.${r.avisos&&r.avisos.length?" "+r.avisos.join(" · "):""}`;
+      const antesT = {}; bloques.forEach(b=>b.lineas.forEach(l=>{ if(l.fila){ const o=ordDeFila(l.fila); if(o) antesT[l.fila]=o.estatusCalc; } }));
       if(datos.sumarTracker) await load(); else await loadProd();
-      const nuevas = Object.keys(antesT).filter(f=>antesT[f]!=="Terminado" && (state.ordenes.find(x=>String(x.fila)===String(f))||{}).estatusCalc==="Terminado");
+      const nuevas = Object.keys(antesT).filter(f=>antesT[f]!=="Terminado" && (ordDeFila(f)||{}).estatusCalc==="Terminado");
       if(nuevas.length) evQueue(nuevas);
     }else if(live() && prodDemo){
       throw new Error(prodError || "La productividad no está conectada.");
     }else{
       // modo demostración: se guarda solo en esta vista
-      const id=datos.fecha+"|"+datos.turno, ti=PRODS.turnos.find(t=>t.turno===datos.turno)||{horas:8};
-      PRODS.jornadas=PRODS.jornadas.filter(j=>j.id!==id); PRODS.registros=PRODS.registros.filter(r=>r.id!==id);
-      bloques.forEach(b=>{ PRODS.jornadas.push({id,fecha:datos.fecha,turno:datos.turno,bloque:b.bloque,wh:b.wh,headcount:b.headcount,horas:ti.horas,hh:b.headcount*ti.horas,sueldo:datos.sueldo,costo:b.headcount*datos.sueldo,capturo:datos.capturo});
-        b.lineas.forEach(l=>{ const o=l.fila?state.ordenes.find(x=>String(x.fila)===String(l.fila)):null;
-          PRODS.registros.push({id,fecha:datos.fecha,turno:datos.turno,bloque:b.bloque,wh:b.wh,actividad:o?"Retrabajo":(b.bloque==="Almacén"?"Tareas de almacén":b.bloque==="Otra área"?"Apoyo a otra área":"Sin orden"),fila:o?o.fila:"",marca:o?o.marca:"",modelo:o?o.modelo:"",color:o?o.color:"",tipo:o?o.tipo:l.tipo,piezas:l.piezas,desc:l.descripcion||""}); }); });
-      msg.className="msg ok"; msg.textContent="Guardado solo en esta vista (modo demostración).";
+      const id=datos.fecha+"|"+datos.turno, ti=PRODS.turnos.find(t=>t.turno===datos.turno)||{horas:8}, tar=tarifaDe(datos.fecha);
+      PRODS.jornadas=PRODS.jornadas.filter(j=>!(j.id===id && whDe(j)===W)); PRODS.registros=PRODS.registros.filter(r=>!(r.id===id && whDe(r)===W));
+      bloques.forEach(b=>{ PRODS.jornadas.push({id,fecha:datos.fecha,turno:datos.turno,bloque:b.bloque,wh:W,headcount:b.headcount,horas:ti.horas,hh:b.headcount*ti.horas,sueldo:tar,costo:b.headcount*ti.horas*tar,capturo:datos.capturo});
+        b.lineas.forEach(l=>{ const o=l.fila?ordDeFila(l.fila):null;
+          PRODS.registros.push({id,fecha:datos.fecha,turno:datos.turno,bloque:b.bloque,wh:W,actividad:o?"Retrabajo":(b.bloque==="Almacén"?"Tareas de almacén":b.bloque==="Otra área"?"Apoyo a otra área":"Sin orden"),fila:o?o.fila:"",marca:o?o.marca:"",modelo:o?o.modelo:"",color:o?o.color:"",tipo:o?o.tipo:l.tipo,piezas:l.piezas,desc:l.descripcion||""}); }); });
+      msg.className="msg ok"; msg.textContent=`Reporte ${W} guardado solo en esta vista (modo demostración).`;
     }
-    RT = nuevoRT(datos.fecha, datos.turno); renderTurnoForm(); $("#rtMsg").className="msg ok"; $("#rtMsg").textContent = msg.textContent;
+    const txt = msg.textContent; RT = nuevoRT(datos.fecha, datos.turno); renderTurnoForm(); $("#rtMsg").className="msg ok"; $("#rtMsg").textContent = txt;
   }catch(err){ msg.className="msg err"; msg.textContent="No se guardó: "+err.message; }
   finally{ btn.disabled=false; }
 }
@@ -3480,10 +3531,9 @@ async function saveTurno(){
 let metDraft = {};
 function metaSamples(){
   // turnos de mesa "puros": un solo tipo de retrabajo en la mesa ese turno
-  const byK = {};
-  PRODS.registros.forEach(r=>{ if(!MESAS.includes(r.bloque)) return; const k=r.id+"#"+r.bloque; (byK[k]=byK[k]||[]).push(r); });
+  const byK = regsPorJornada();
   const out = {};
-  PRODS.jornadas.forEach(j=>{ const rs=byK[j.id+"#"+j.bloque]; if(!rs||!j.hh) return;
+  PRODS.jornadas.forEach(j=>{ if(!MESAS.includes(j.bloque)) return; const rs=byK(j); if(!rs.length||!j.hh) return;
     const tipos=[...new Set(rs.map(r=>r.actividad==="Retrabajo"?r.tipo:"__"))];
     if(tipos.length!==1 || tipos[0]==="__" || !tipos[0]) return;
     const pz=sum(rs,r=>r.piezas); if(!pz) return;
@@ -3613,8 +3663,8 @@ function prodDia(fecha){
   const ls = prodLines().filter(l=>l.fecha===fecha);
   const turnos = TURNO_ORDEN.filter(t=>ls.some(l=>l.turno===t)).map(t=>{ const g=ls.filter(l=>l.turno===t), a=agg(g), ids=new Set(g.map(l=>l.id));
     const ti=PRODS.turnos.find(x=>x.turno===t)||{}; return {t, a, hc: sum(PRODS.jornadas.filter(j=>j.fecha===fecha&&j.turno===t),j=>j.headcount), ti}; });
-  const mesas = BLOQUES.map(m=>{ const g=ls.filter(l=>l.bloque===m); if(!g.length) return null; const a=agg(g);
-    return {m, a, hc:sum(PRODS.jornadas.filter(j=>j.fecha===fecha&&j.bloque===m),j=>j.headcount), wh:[...new Set(g.map(l=>l.wh))].join("/"), turnos:[...new Set(g.map(l=>l.turno))].join(", ")}; }).filter(Boolean);
+  const mesas = WHS.flatMap(w=>BLOQUES.map(m=>{ const g=ls.filter(l=>l.bloque===m&&whDe(l)===w); if(!g.length) return null; const a=agg(g);
+    return {m, a, hc:sum(PRODS.jornadas.filter(j=>j.fecha===fecha&&j.bloque===m&&whDe(j)===w),j=>j.headcount), wh:w, turnos:[...new Set(g.map(l=>l.turno))].join(", ")}; })).filter(Boolean);
   const byOrd = {}; ls.filter(l=>l.fila).forEach(l=>{ const k=String(l.fila); (byOrd[k]=byOrd[k]||{pz:0,turnos:new Set()}).pz+=l.piezas; byOrd[k].turnos.add(l.turno); });
   const ords = Object.keys(byOrd).map(k=>({o: state.ordenes.find(x=>String(x.fila)===k), pz:byOrd[k].pz, turnos:[...byOrd[k].turnos].join(", "), lin: ls.find(l=>String(l.fila)===k)}))
     .map(x=>x.o ? x : {...x, o:{marca:x.lin.marca, modelo:x.lin.modelo, color:x.lin.color||"", tipo:x.lin.tipo, avance:0, cantidad:0, retrabajadas:0, estatusCalc:"—"}})

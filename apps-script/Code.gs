@@ -306,7 +306,7 @@ function clean_(v) {
  * ===================================================================== */
 
 const PROD = {
-  jornadas: { name: 'PROD_JORNADAS', head: ['ID turno','Fecha','Turno','Bloque','WH','Headcount','Horas turno','Horas-hombre','Tarifa por hora','Costo','Observaciones','Capturó','Registrado'] },
+  jornadas: { name: 'PROD_JORNADAS', head: ['ID turno','Fecha','Turno','Bloque','WH','Headcount','Horas turno','Horas-hombre','Costo por hora por persona','Costo','Observaciones','Capturó','Registrado'] },
   registros: { name: 'PROD_REGISTROS', head: ['ID turno','Fecha','Turno','Bloque','WH','Actividad','Fila orden','Marca','Modelo','Color','Tipo de retrabajo','Piezas','Descripción','Sumado al tracker','Registrado'] },
   turnos: { name: 'PROD_TURNOS', head: ['Turno','Inicio','Fin','Horas','Sueldo diario por persona (referencia)','Nota'] },
   metas: { name: 'PROD_METAS', head: ['Tipo de retrabajo','Meta piezas por hora-hombre','Nota'] }

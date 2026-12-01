@@ -1510,9 +1510,8 @@
   .side-col{display:flex;flex-direction:column;gap:16px;min-width:0}
   .side-col .calside{position:static;max-height:none}
   body.cal-closed .side-col{display:none}
-  .anal{--an-bg1:#3A4580;--an-bg2:#283160;--an-trk:rgba(255,255,255,.12);--an-row:rgba(16,20,48,.45);--an-pill:#C9B3F0;--an-pillt:#2A2357;--an-ink:#fff;
-    position:relative;overflow:hidden;border-radius:26px;padding:18px 18px 0;color:var(--an-ink);
-    background:linear-gradient(170deg,var(--an-bg1),var(--an-bg2));border:1px solid rgba(255,255,255,.08);box-shadow:0 22px 40px rgba(20,22,60,.35)}
+  .anal{--an-trk:var(--track);--an-row:rgba(127,127,127,.1);--an-pill:var(--track);--an-pillt:var(--ink);--an-ink:var(--ink);position:relative;overflow:hidden;color:var(--an-ink)}
+  .side-col .anal.card{padding:18px 18px 0;margin:0}
   .anal2{padding-bottom:18px}
   .an-t{fill:currentColor}.an-m{fill:currentColor;opacity:.7}
   .an-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -1557,17 +1556,24 @@
   .an-row b{display:block;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase}
   .an-row small{display:block;font-size:10.5px;opacity:.6}
   .an-row strong{font-size:22px;font-weight:700}
-  /* en estilos con paleta fija el panel toma sus colores */
-  .anal:not(.propio){--an-bg1:var(--card,#2d3d44);--an-bg2:var(--card,#1f2a2f);--an-trk:var(--track);--an-row:rgba(127,127,127,.1);--an-ink:var(--ink);--an-pill:var(--track);--an-pillt:var(--ink)}
-  body.lumio .anal{background:linear-gradient(165deg,rgba(255,255,255,.86),rgba(255,255,255,.66));border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 18px 40px rgba(10,50,65,.08)}
-  body.nothing .anal{background:linear-gradient(170deg,var(--ncard),var(--ncard2));border:1px solid var(--nline)}
-  body.nothing .an-pct b,body.nothing .an-big b,body.nothing .an-row strong,body.nothing .an-head2 b{font-family:Doto,"Space Mono",monospace;font-weight:900}
-  body.nothing .an-tabs button,body.nothing .an-row b{font-family:"Space Mono",monospace}
-  body.nocturno .anal,body.glow .anal{background:linear-gradient(160deg, rgba(22,32,58,.72), rgba(10,15,28,.78));border:1px solid rgba(148,170,230,.14)}
-  body.light .anal:not(.propio) .an-big{color:var(--ink);text-shadow:none}
-  body.light .anal:not(.propio) .an-tabs{border-bottom-color:var(--line)}
-  .anal:not(.propio) .an-bars .ab-t{background:var(--track)}
-  body.light .anal.propio{box-shadow:0 18px 36px rgba(40,49,96,.25)}
+  /* detalles por estilo (la tarjeta base la pone cada estilo con .card) */
+  .anal .an-big{color:var(--an-ink);text-shadow:none}
+  .anal .an-tabs{border-bottom-color:var(--line)}
+  .anal .an-bars .ab-t{background:var(--track)}
+  body:not(.light) .anal .an-row{background:rgba(255,255,255,.05)}
+  body.light .anal .an-row{background:rgba(0,0,0,.035)}
+  body.nothing .an-pct b,body.nothing .an-big b,body.nothing .an-row strong,body.nothing .an-head2 b,body.nothing .an-rings b{font-family:Doto,"Space Mono",monospace;font-weight:900}
+  body.nothing .an-tabs button,body.nothing .an-row b,body.nothing .an-rings em,body.nothing .an-per{font-family:"Space Mono",monospace;letter-spacing:.6px}
+  body.nothing .an-rings em{background:transparent;border:1px solid var(--nline);color:var(--nink)}
+  body.nothing .an-bars .ab-t{border-radius:0;background:radial-gradient(circle,var(--ngh) 3px,transparent 3.5px) 50% 0/100% 9px repeat-y}
+  body.nothing .an-bars .ab-t i{border-radius:0;-webkit-mask:radial-gradient(circle,#000 3px,transparent 3.5px) 50% 100%/100% 9px repeat-y;mask:radial-gradient(circle,#000 3px,transparent 3.5px) 50% 100%/100% 9px repeat-y}
+  body.nothing .an-wave path:last-child{stroke-dasharray:.1 6;stroke-linecap:round;stroke-width:3}
+  body.lumio .an-rings em{background:rgba(15,84,104,.1);color:#0F4659}
+  body.lumio .an-pct b,body.lumio .an-big b,body.lumio .an-head2 b{font-family:Outfit,Manrope,sans-serif;font-weight:400}
+  body.glow .an-pct b,body.glow .an-big b,body.glow .an-head2 b{font-family:Unbounded,Sora,sans-serif;font-weight:500}
+  body.glow .an-rings em{background:color-mix(in srgb, var(--hacc) 30%, transparent);color:#fff}
+  body.nocturno .an-rings em{background:rgba(59,130,246,.22);color:#DCE8FF}
+  body.mono .an-pct b,body.mono .an-big b{font-family:"JetBrains Mono",monospace}
 </style>
 </head>
 <body>
@@ -1765,8 +1771,8 @@
       <div class="cal-key"><span><i style="background:#84A98C"></i>100 %</span><span><i style="background:#d9b452"></i>En avance</span><span><i style="background:#ef7d6b"></i>Vencida</span></div>
       <div class="cal-day" id="calDay"></div>
     </aside>
-    <aside class="anal" id="calAnal" aria-label="Análisis del periodo"></aside>
-    <aside class="anal anal2" id="calAnal2" aria-label="Desglose del periodo"></aside>
+    <aside class="anal card" id="calAnal" aria-label="Análisis del periodo"></aside>
+    <aside class="anal anal2 card" id="calAnal2" aria-label="Desglose del periodo"></aside>
     </div>
    </div>
   </section>
@@ -2889,13 +2895,14 @@ let analTab = "marca";
 const ANAL_FIJO = /\b(lumio|nothing|nocturno|glow|neo|vision|frost|aurora|grafito|mono|celeste)\b/;
 function renderAnal(pool){
   const el=$("#calAnal"), el2=$("#calAnal2"); if(!el) return;
-  const propio = !ANAL_FIJO.test(document.body.className);       // estilo propio de la referencia (índigo, turquesa y rosa)
-  const A = propio ? "#3FC5D1" : C_RET, B = propio ? "#E57BB3" : C_PEN;
+  // El panel toma la tarjeta y los dos colores principales del estilo y la paleta elegidos.
+  const propio = false, A = C_RET, B = C_PEN;
   const [y,m]=calMonth.split("-").map(Number), dim=new Date(y,m,0).getDate(), hoy=todayISO();
   const enP = o => o.fecha && (calSel ? o.fecha===calSel : o.fecha.startsWith(calMonth));
   const rows = pool.filter(enP), pz=sum(rows,o=>o.cantidad), ret=sum(rows,o=>o.retrabajadas), pen=Math.max(pz-ret,0);
   const term=rows.filter(o=>o.estatusCalc==="Terminado").length;
   const ring=(p,val,unit,col)=>{ const R=42,C=2*Math.PI*R,v=Math.max(0,Math.min(1,p));
+    if(NT()) return `<svg viewBox="0 0 100 100">${dotRing(50,50,43,v,40,2)}<text x="50" y="53" text-anchor="middle" font-size="19" class="an-t nd">${val}</text><text x="50" y="67" text-anchor="middle" font-size="7.5" class="an-m">${unit.toUpperCase()}</text></svg>`;
     return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--an-trk)" stroke-width="4.5"/>${v>0?`<circle cx="50" cy="50" r="${R}" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${C*v} ${C}" transform="rotate(-90 50 50)"/>`:""}
       <text x="50" y="53" text-anchor="middle" font-size="20" font-weight="500" class="an-t">${val}</text><text x="50" y="67" text-anchor="middle" font-size="8" class="an-m">${unit}</text></svg>`; };
   // onda del mes: piezas que entraron por día
@@ -2918,11 +2925,11 @@ function renderAnal(pool){
   const per = calSel ? new Date(calSel+"T12:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"}) : `${MESES[m-1]} ${y}`;
   const capi = t => t.charAt(0).toUpperCase()+t.slice(1);
   el.classList.toggle("propio", propio); el2.classList.toggle("propio", propio);
-  el.innerHTML = `<div class="an-top"><span class="an-dots3"><i></i><i></i><i></i></span><span class="an-per">${esc(capi(per))}</span></div>
+  el.innerHTML = `<div class="an-top"><span class="an-dots3"><i style="background:${A}"></i><i style="background:${B}"></i><i style="background:var(--muted)"></i></span><span class="an-per">${esc(capi(per))}</span></div>
     <div class="an-rings">
       <div>${ring(term/Math.max(rows.length,1), short(pz), "piezas", A)}<em>Órdenes</em><b>${fmtN(rows.length)}</b></div>
       <div>${ring(pz?ret/pz:0, short(ret), "retrabajadas", B)}<em>Terminadas</em><b>${fmtN(term)}</b></div></div>
-    <div class="an-pct"><span class="lines" style="color:${B}"><i></i><i></i><i></i></span><b style="color:${B}">${fmtP(pz?ret/pz:0)}</b><small>avance ${calSel?"del día":"del mes"}</small></div>
+    <div class="an-pct"><span class="lines" style="color:${B}"><i></i><i></i><i></i></span><b style="color:${A}">${fmtP(pz?ret/pz:0)}</b><small>avance ${calSel?"del día":"del mes"}</small></div>
     <div class="an-foot">${onda}<div class="an-big"><small>piezas pendientes</small><b>${fmtN(pen)}</b></div></div>`;
   // tarjeta 2: barras por pestaña + compromisos
   let grupos=[];

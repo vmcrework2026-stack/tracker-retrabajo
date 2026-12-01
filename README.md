@@ -104,4 +104,4 @@ Dos tarjetas debajo de "Progreso del mes" que siguen el mes o el día elegido en
 - **Resumen:** anillos de piezas que entraron y retrabajadas (con órdenes y terminadas), avance del periodo, onda de piezas que entraron por día y piezas pendientes.
 - **Desglose:** barras por marca, tipo de retrabajo o turno (retrabajadas y pendientes) y compromisos: vencidas, vencen en 7 días y a tiempo.
 
-En los estilos Estándar y Liquid Glass usa el diseño índigo con turquesa y rosa; en los estilos con paleta propia (Brisa, Nothing, Nocturno, Halo…) toma los colores del tema.
+El panel toma la tarjeta y los dos colores principales de cada estilo y paleta (en Nothing con anillos y barras de puntos).

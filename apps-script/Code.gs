@@ -45,6 +45,11 @@ function doGet(e) {
 function doPost(e) {
   return handle_(() => {
     const body = JSON.parse(e.postData.contents || '{}');
+    // Lecturas por POST (la página ya no manda el PIN en la URL): aceptan PIN de edición o de solo vista.
+    if (body.action === 'data' || body.action === 'prod') {
+      const rol = rolDe_(body.pin);
+      return Object.assign(body.action === 'data' ? readAll_() : readProd_(), { rol: rol });
+    }
     checkPin_(body.pin);
     if (body.action === 'add') return addOrden_(body.datos || {});
     if (body.action === 'update') return updateOrden_(body.datos || {});
@@ -301,7 +306,7 @@ function clean_(v) {
  * ===================================================================== */
 
 const PROD = {
-  jornadas: { name: 'PROD_JORNADAS', head: ['ID turno','Fecha','Turno','Bloque','WH','Headcount','Horas turno','Horas-hombre','Sueldo diario por persona','Costo','Observaciones','Capturó','Registrado'] },
+  jornadas: { name: 'PROD_JORNADAS', head: ['ID turno','Fecha','Turno','Bloque','WH','Headcount','Horas turno','Horas-hombre','Tarifa por hora','Costo','Observaciones','Capturó','Registrado'] },
   registros: { name: 'PROD_REGISTROS', head: ['ID turno','Fecha','Turno','Bloque','WH','Actividad','Fila orden','Marca','Modelo','Color','Tipo de retrabajo','Piezas','Descripción','Sumado al tracker','Registrado'] },
   turnos: { name: 'PROD_TURNOS', head: ['Turno','Inicio','Fin','Horas','Sueldo diario por persona (referencia)','Nota'] },
   metas: { name: 'PROD_METAS', head: ['Tipo de retrabajo','Meta piezas por hora-hombre','Nota'] }
@@ -362,7 +367,24 @@ function hora_(v) {
   return str_(v);
 }
 
-// Guarda (o reemplaza) el reporte completo de un turno: fecha + turno.
+// Costo de personal: personas × horas del turno × tarifa por hora ($50; domingo $62).
+const TARIFA_HORA = 50, TARIFA_DOMINGO = 62;
+function tarifaDe_(fecha) {
+  const p = String(fecha).split('-').map(Number);
+  return new Date(p[0], p[1] - 1, p[2]).getDay() === 0 ? TARIFA_DOMINGO : TARIFA_HORA;
+}
+
+// Borra las filas de un turno, solo de los almacenes indicados (cada almacén se guarda por separado).
+function deleteByIdWh_(sh, id, whs) {
+  const last = sh.getLastRow();
+  if (last < 2) return;
+  const v = sh.getRange(2, 1, last - 1, 5).getValues();
+  for (let i = v.length - 1; i >= 0; i--) {
+    if (str_(v[i][0]) === id && whs.indexOf((str_(v[i][4]) || 'C4').toUpperCase()) >= 0) sh.deleteRow(i + 2);
+  }
+}
+
+// Guarda (o reemplaza) el reporte de un turno: fecha + turno + almacén (C4 o C5).
 function saveTurno_(d) {
   const fecha = String(d.fecha || ''), turno = String(d.turno || '').toUpperCase();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) throw new Error('Fecha no válida');
@@ -370,8 +392,9 @@ function saveTurno_(d) {
   const tInfo = rows_(shT, PROD.turnos.head.length).find(r => str_(r[0]).toUpperCase() === turno);
   if (!tInfo) throw new Error('Turno no válido: ' + turno);
   const horas = num_(tInfo[3]);
-  const sueldo = Number(d.sueldo);
-  if (!(sueldo >= 0)) throw new Error('Captura el sueldo diario por persona');
+  const tarifa = tarifaDe_(fecha);
+  const whDef = String(d.wh || 'C4').toUpperCase();
+  const whs = (d.whs && d.whs.length ? d.whs : [whDef]).map(w => String(w).toUpperCase());
   const bloques = (d.bloques || []).filter(b => BLOQUES.indexOf(b.bloque) >= 0);
   const id = fecha + '|' + turno;
 
@@ -384,7 +407,7 @@ function saveTurno_(d) {
     // piezas que ya se habían sumado al tracker con este mismo reporte (para sumar solo la diferencia)
     const prev = {};
     rows_(shR, PROD.registros.head.length).forEach(r => {
-      if (str_(r[0]) === id && /^s/i.test(str_(r[13])) && r[6] !== '') prev[num_(r[6])] = (prev[num_(r[6])] || 0) + num_(r[11]);
+      if (str_(r[0]) === id && whs.indexOf((str_(r[4]) || 'C4').toUpperCase()) >= 0 && /^s/i.test(str_(r[13])) && r[6] !== '') prev[num_(r[6])] = (prev[num_(r[6])] || 0) + num_(r[11]);
     });
     const now = new Date(), f = date_(fecha);
     const jRows = [], rRows = [], nuevo = {};
@@ -392,7 +415,7 @@ function saveTurno_(d) {
       const hc = Number(b.headcount) || 0;
       const lineas = (b.lineas || []).filter(l => (Number(l.piezas) || 0) > 0 || l.descripcion);
       if (!hc && !lineas.length) return;
-      let wh = String(b.wh || '').toUpperCase();
+      let wh = String(b.wh || whDef).toUpperCase();
       lineas.forEach(l => {
         let marca = '', modelo = '', color = '', tipo = '', fila = '';
         if (l.fila) {
@@ -401,17 +424,15 @@ function saveTurno_(d) {
           const o = tr.getRange(fila, 1, 1, NCOLS).getValues()[0];
           marca = str_(o[C.marca - 1]); modelo = str_(o[C.modelo - 1]); color = str_(o[C.color - 1]); tipo = str_(o[C.tipo - 1]);
           if (!marca) throw new Error('La orden de la fila ' + fila + ' ya no existe');
-          if (/xiaomi/i.test(marca)) {
-            if (wh && wh !== 'C5') throw new Error(b.bloque + ': Xiaomi solo se trabaja en C5');
-            wh = 'C5';
-          }
+          if (/xiaomi/i.test(marca) && wh !== 'C5') throw new Error(b.bloque + ': Xiaomi solo se trabaja en C5');
+          if (!/xiaomi/i.test(marca) && wh === 'C5') throw new Error(b.bloque + ': en C5 solo se trabajan órdenes de Xiaomi');
         }
         const pz = Number(l.piezas) || 0;
         const act = l.fila ? 'Retrabajo' : (b.bloque === 'Almacén' ? 'Tareas de almacén' : b.bloque === 'Otra área' ? 'Apoyo a otra área' : 'Sin orden');
         rRows.push([id, f, turno, b.bloque, wh, act, fila, marca, modelo, color, tipo || clean_(l.tipo), pz, clean_(l.descripcion), (d.sumarTracker && fila) ? 'Sí' : 'No', now]);
         if (d.sumarTracker && fila) nuevo[fila] = (nuevo[fila] || 0) + pz;
       });
-      jRows.push([id, f, turno, b.bloque, wh, hc, horas, hc * horas, sueldo, hc * sueldo, clean_(b.obs), clean_(d.capturo), now]);
+      jRows.push([id, f, turno, b.bloque, wh, hc, horas, hc * horas, tarifa, hc * horas * tarifa, clean_(b.obs), clean_(d.capturo), now]);
     });
 
     // Avance del tracker: suma solo la diferencia contra lo ya sumado por este reporte.
@@ -430,7 +451,7 @@ function saveTurno_(d) {
       });
     }
 
-    deleteById_(shJ, id); deleteById_(shR, id);
+    deleteByIdWh_(shJ, id, whs); deleteByIdWh_(shR, id, whs);
     if (jRows.length) shJ.getRange(shJ.getLastRow() + 1, 1, jRows.length, jRows[0].length).setValues(jRows);
     if (rRows.length) shR.getRange(shR.getLastRow() + 1, 1, rRows.length, rRows[0].length).setValues(rRows);
     return { id: id, jornadas: jRows.length, registros: rRows.length, avisos: avisos };

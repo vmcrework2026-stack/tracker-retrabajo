@@ -98,3 +98,10 @@ Junto al selector de orden. **Por OT** (encendido) muestra una orden a la vez; *
 
 ### Mesas de trabajo: personas asignadas
 Cada tarjeta de mesa muestra las personas asignadas en el día y turno elegidos (con desglose por turno cuando hay más de uno).
+
+### Panel de análisis bajo el calendario
+Dos tarjetas debajo de "Progreso del mes" que siguen el mes o el día elegido en el calendario:
+- **Resumen:** anillos de piezas que entraron y retrabajadas (con órdenes y terminadas), avance del periodo, onda de piezas que entraron por día y piezas pendientes.
+- **Desglose:** barras por marca, tipo de retrabajo o turno (retrabajadas y pendientes) y compromisos: vencidas, vencen en 7 días y a tiempo.
+
+En los estilos Estándar y Liquid Glass usa el diseño índigo con turquesa y rosa; en los estilos con paleta propia (Brisa, Nothing, Nocturno, Halo…) toma los colores del tema.

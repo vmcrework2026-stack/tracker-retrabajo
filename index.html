@@ -1505,6 +1505,69 @@
   body.nothing.nl .calside{background:linear-gradient(170deg,#161616,#0E0E0E);color:#F2F2F2;border-color:transparent;--nink:#F2F2F2;--nmut:#8C8C8C;--nline:rgba(255,255,255,.08);--ngh:#2A2A2A;--ninv:#0A0A0A}
   body.nothing .bcard .kbar .kt{background:radial-gradient(circle,var(--ngh) 2.6px,transparent 3px) 0 50%/8px 9px repeat-x}
   body.nothing .bcard .kbar .kf{background:var(--nink)!important}
+
+  /* columna lateral y panel de análisis (diseño de la referencia: índigo, turquesa y rosa) */
+  .side-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .side-col .calside{position:static;max-height:none}
+  body.cal-closed .side-col{display:none}
+  .anal{--an-bg1:#3A4580;--an-bg2:#283160;--an-trk:rgba(255,255,255,.12);--an-row:rgba(16,20,48,.45);--an-pill:#C9B3F0;--an-pillt:#2A2357;--an-ink:#fff;
+    position:relative;overflow:hidden;border-radius:26px;padding:18px 18px 0;color:var(--an-ink);
+    background:linear-gradient(170deg,var(--an-bg1),var(--an-bg2));border:1px solid rgba(255,255,255,.08);box-shadow:0 22px 40px rgba(20,22,60,.35)}
+  .anal2{padding-bottom:18px}
+  .an-t{fill:currentColor}.an-m{fill:currentColor;opacity:.7}
+  .an-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .an-dots3{display:flex;gap:8px}
+  .an-dots3 i{width:12px;height:12px;border-radius:50%;background:#8E7CF0}
+  .an-dots3 i:nth-child(2){background:#E57BB3}.an-dots3 i:nth-child(3){background:#8FD7E8}
+  .an-per{font-size:11.5px;opacity:.75;font-weight:600}
+  .an-rings{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+  .an-rings svg{width:100%;max-width:118px;display:block;margin:0 auto}
+  .an-rings em{display:inline-block;margin-top:8px;font-style:normal;font-size:10.5px;font-weight:600;color:var(--an-pillt);background:var(--an-pill);padding:3px 12px;border-radius:999px}
+  .an-rings b{display:block;margin-top:5px;font-size:15px;font-weight:700}
+  .an-pct{display:flex;align-items:center;gap:10px;margin:18px 0 0}
+  .an-pct .lines{display:flex;flex-direction:column;gap:4px}
+  .an-pct .lines i{display:block;height:3px;border-radius:2px;background:currentColor}
+  .an-pct .lines i:nth-child(1){width:30px}.an-pct .lines i:nth-child(2){width:22px;opacity:.75}.an-pct .lines i:nth-child(3){width:30px;opacity:.5}
+  .an-pct b{font-size:30px;font-weight:600;letter-spacing:-.5px}
+  .an-pct small{font-size:11px;opacity:.7;align-self:flex-end;margin-bottom:6px}
+  .an-foot{position:relative;margin:4px -18px 0;height:150px}
+  .an-wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:130px;display:block}
+  .an-dots{position:absolute;left:0;right:0;bottom:0;height:130px;pointer-events:none}
+  .an-dots i{position:absolute;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+  .an-dots i.sel{width:12px;height:12px;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+  .an-big{position:absolute;right:18px;bottom:14px;text-align:right;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .an-big small{display:block;font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;opacity:.85}
+  .an-big b{font-size:30px;font-weight:700;letter-spacing:-.5px;line-height:1.05}
+  .an-head2{text-align:center;padding:2px 0 8px}
+  .an-head2 b{display:block;font-size:26px;font-weight:700;letter-spacing:-.5px}
+  .an-head2 small{font-size:11px;opacity:.7}
+  .an-tabs{display:flex;border-bottom:1px solid rgba(255,255,255,.12);margin:4px 0 14px}
+  .an-tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;color:inherit;opacity:.6;font:inherit;font-size:12.5px;font-weight:600;padding:7px 0;cursor:pointer}
+  .an-tabs button.on{opacity:1;border-bottom-color:currentColor}
+  .anal.propio .an-tabs button:not(.on){color:#E57BB3;opacity:.85}
+  .an-bars{display:flex;align-items:flex-end;gap:9px;height:140px;padding:0 4px}
+  .an-bars .ab{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
+  .an-bars .ab-t{flex:1;width:100%;max-width:15px;border-radius:4px;background:rgba(10,14,40,.55);display:flex;align-items:flex-end;overflow:hidden}
+  .an-bars .ab-t i{display:block;width:100%;border-radius:4px}
+  .an-bars span{font-size:9.5px;opacity:.7;white-space:nowrap}
+  .an-empty{font-size:12.5px;opacity:.7;padding:24px 0;text-align:center}
+  .an-list{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+  .an-row{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--an-row)}
+  .an-row svg{width:32px;height:32px}
+  .an-row b{display:block;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase}
+  .an-row small{display:block;font-size:10.5px;opacity:.6}
+  .an-row strong{font-size:22px;font-weight:700}
+  /* en estilos con paleta fija el panel toma sus colores */
+  .anal:not(.propio){--an-bg1:var(--card,#2d3d44);--an-bg2:var(--card,#1f2a2f);--an-trk:var(--track);--an-row:rgba(127,127,127,.1);--an-ink:var(--ink);--an-pill:var(--track);--an-pillt:var(--ink)}
+  body.lumio .anal{background:linear-gradient(165deg,rgba(255,255,255,.86),rgba(255,255,255,.66));border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 18px 40px rgba(10,50,65,.08)}
+  body.nothing .anal{background:linear-gradient(170deg,var(--ncard),var(--ncard2));border:1px solid var(--nline)}
+  body.nothing .an-pct b,body.nothing .an-big b,body.nothing .an-row strong,body.nothing .an-head2 b{font-family:Doto,"Space Mono",monospace;font-weight:900}
+  body.nothing .an-tabs button,body.nothing .an-row b{font-family:"Space Mono",monospace}
+  body.nocturno .anal,body.glow .anal{background:linear-gradient(160deg, rgba(22,32,58,.72), rgba(10,15,28,.78));border:1px solid rgba(148,170,230,.14)}
+  body.light .anal:not(.propio) .an-big{color:var(--ink);text-shadow:none}
+  body.light .anal:not(.propio) .an-tabs{border-bottom-color:var(--line)}
+  .anal:not(.propio) .an-bars .ab-t{background:var(--track)}
+  body.light .anal.propio{box-shadow:0 18px 36px rgba(40,49,96,.25)}
 </style>
 </head>
 <body>
@@ -1689,7 +1752,8 @@
       </div>
     </div>
 
-    <!-- panel lateral: progreso por calendario -->
+    <!-- columna lateral: calendario + análisis del periodo -->
+    <div class="side-col">
     <aside class="calside" id="calSide">
       <div class="ttl"><h3 id="calTitle">Progreso del mes</h3><button id="calClose" title="Ocultar calendario">×</button></div>
       <div class="cal-ring" id="calRing"></div>
@@ -1701,6 +1765,9 @@
       <div class="cal-key"><span><i style="background:#84A98C"></i>100 %</span><span><i style="background:#d9b452"></i>En avance</span><span><i style="background:#ef7d6b"></i>Vencida</span></div>
       <div class="cal-day" id="calDay"></div>
     </aside>
+    <aside class="anal" id="calAnal" aria-label="Análisis del periodo"></aside>
+    <aside class="anal anal2" id="calAnal2" aria-label="Desglose del periodo"></aside>
+    </div>
    </div>
   </section>
 
@@ -2817,6 +2884,68 @@ const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto"
 let calMonth = null, calSel = null;   // calMonth "yyyy-mm", calSel "yyyy-mm-dd"
 const passesNoDate = o => { const d=F.desde,h=F.hasta; F.desde=""; F.hasta=""; const r=passes(o); F.desde=d; F.hasta=h; return r; };
 function shiftMonth(ym, n){ const [y,m]=ym.split("-").map(Number); const d=new Date(y,m-1+n,1); return `${d.getFullYear()}-${pad(d.getMonth()+1)}`; }
+/* ===== panel de análisis bajo el calendario (sigue el mes o el día elegido) ===== */
+let analTab = "marca";
+const ANAL_FIJO = /\b(lumio|nothing|nocturno|glow|neo|vision|frost|aurora|grafito|mono|celeste)\b/;
+function renderAnal(pool){
+  const el=$("#calAnal"), el2=$("#calAnal2"); if(!el) return;
+  const propio = !ANAL_FIJO.test(document.body.className);       // estilo propio de la referencia (índigo, turquesa y rosa)
+  const A = propio ? "#3FC5D1" : C_RET, B = propio ? "#E57BB3" : C_PEN;
+  const [y,m]=calMonth.split("-").map(Number), dim=new Date(y,m,0).getDate(), hoy=todayISO();
+  const enP = o => o.fecha && (calSel ? o.fecha===calSel : o.fecha.startsWith(calMonth));
+  const rows = pool.filter(enP), pz=sum(rows,o=>o.cantidad), ret=sum(rows,o=>o.retrabajadas), pen=Math.max(pz-ret,0);
+  const term=rows.filter(o=>o.estatusCalc==="Terminado").length;
+  const ring=(p,val,unit,col)=>{ const R=42,C=2*Math.PI*R,v=Math.max(0,Math.min(1,p));
+    return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--an-trk)" stroke-width="4.5"/>${v>0?`<circle cx="50" cy="50" r="${R}" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${C*v} ${C}" transform="rotate(-90 50 50)"/>`:""}
+      <text x="50" y="53" text-anchor="middle" font-size="20" font-weight="500" class="an-t">${val}</text><text x="50" y="67" text-anchor="middle" font-size="8" class="an-m">${unit}</text></svg>`; };
+  // onda del mes: piezas que entraron por día
+  const mes = pool.filter(o=>o.fecha && o.fecha.startsWith(calMonth));
+  const lastD = calMonth===hoy.slice(0,7) ? +hoy.slice(8) : dim, dz=[];
+  for(let d=1; d<=lastD; d++){ const iso=`${calMonth}-${String(d).padStart(2,"0")}`; dz.push(sum(mes.filter(o=>o.fecha===iso),o=>o.cantidad)); }
+  // suavizado (media móvil de 3 días) para que la onda se lea como tendencia
+  const sz = dz.map((v,i)=>{ const w=dz.slice(Math.max(0,i-1),i+2); return w.reduce((a,b)=>a+b,0)/w.length; });
+  const W=320,H=120, mxd=Math.max(1,...sz), xs=i=>i*W/Math.max(lastD-1,1), ys=v=>H-64-v/mxd*(H-76);   // la onda queda arriba del número grande
+  const P=sz.map((v,i)=>[xs(i),ys(v)]);
+  let d=""; if(P.length){ d=`M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
+    for(let i=0;i<P.length-1;i++){ const p0=P[i-1]||P[i], p1=P[i], p2=P[i+1], p3=P[i+2]||p2;
+      d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`; } }
+  const marcas = P.filter((_,i)=>i>0 && i<P.length-1 && i%Math.max(1,Math.round(lastD/5))===0);
+  const selI = calSel ? +calSel.slice(8)-1 : -1;
+  const onda = d ? `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="an-wave"><defs><linearGradient id="anG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${B}" stop-opacity=".75"/><stop offset="1" stop-color="${propio?"#6D5BD0":B}" stop-opacity="${propio?".55":".08"}"/></linearGradient></defs>
+      <path d="${d} L${W},${H} L0,${H} Z" fill="url(#anG)"/><path d="${d}" fill="none" stroke="${A}" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+      ${selI>=0&&selI<P.length?`<line x1="${P[selI][0]}" x2="${P[selI][0]}" y1="0" y2="${H}" stroke="#fff" stroke-opacity=".35" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/>`:""}</svg>
+      <div class="an-dots">${marcas.map(q=>`<i style="left:${q[0]/W*100}%;top:${q[1]/H*100}%;background:${A}"></i>`).join("")}${selI>=0&&selI<P.length?`<i class="sel" style="left:${P[selI][0]/W*100}%;top:${P[selI][1]/H*100}%;background:${A}"></i>`:""}</div>` : "";
+  const per = calSel ? new Date(calSel+"T12:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"}) : `${MESES[m-1]} ${y}`;
+  const capi = t => t.charAt(0).toUpperCase()+t.slice(1);
+  el.classList.toggle("propio", propio); el2.classList.toggle("propio", propio);
+  el.innerHTML = `<div class="an-top"><span class="an-dots3"><i></i><i></i><i></i></span><span class="an-per">${esc(capi(per))}</span></div>
+    <div class="an-rings">
+      <div>${ring(term/Math.max(rows.length,1), short(pz), "piezas", A)}<em>Órdenes</em><b>${fmtN(rows.length)}</b></div>
+      <div>${ring(pz?ret/pz:0, short(ret), "retrabajadas", B)}<em>Terminadas</em><b>${fmtN(term)}</b></div></div>
+    <div class="an-pct"><span class="lines" style="color:${B}"><i></i><i></i><i></i></span><b style="color:${B}">${fmtP(pz?ret/pz:0)}</b><small>avance ${calSel?"del día":"del mes"}</small></div>
+    <div class="an-foot">${onda}<div class="an-big"><small>piezas pendientes</small><b>${fmtN(pen)}</b></div></div>`;
+  // tarjeta 2: barras por pestaña + compromisos
+  let grupos=[];
+  if(analTab==="turno"){ const ls=(typeof prodLines==="function"?prodLines():[]).filter(l=>l.fecha&&(calSel?l.fecha===calSel:l.fecha.startsWith(calMonth))); const g={};
+    ls.forEach(l=>{ const k=l.turno||"—"; (g[k]=g[k]||{k,a:0,b:0}).a+=l.piezas||0; }); grupos=Object.values(g); }
+  else { const g={}; rows.forEach(o=>{ const k=o[analTab]||"—"; const x=g[k]||(g[k]={k,a:0,b:0}); x.a+=o.retrabajadas; x.b+=o.pendientes; }); grupos=Object.values(g).sort((p,q)=>(q.a+q.b)-(p.a+p.b)).slice(0,8); }
+  const mx=Math.max(1,...grupos.map(g=>g.a+g.b)), totT=sum(grupos,g=>g.a+g.b);
+  const barras = grupos.length ? `<div class="an-bars">${grupos.map((g,i)=>{ const h=(g.a+g.b)/mx*100, hb=(g.a+g.b)?g.b/(g.a+g.b)*100:0, col=i%2?B:A;
+      return `<div class="ab" data-tip="${esc(g.k)} · ${fmtN(g.a)} retrabajadas${analTab!=="turno"?` · ${fmtN(g.b)} pendientes`:""}"><div class="ab-t"><i style="height:${Math.max(h,3)}%;background:linear-gradient(180deg,${B} ${hb}%,${col} ${hb}%)"></i></div><span>${esc(String(g.k).slice(0,5))}</span></div>`; }).join("")}</div>`
+    : `<div class="an-empty">${analTab==="turno"?"Sin reportes de turno en este periodo.":"Sin órdenes en este periodo."}</div>`;
+  const abiertas=rows.filter(o=>o.abierta), en7=iso=>{ const x=(new Date(iso+"T12:00")-new Date(hoy+"T12:00"))/864e5; return x>=0&&x<=7; };
+  const venc=abiertas.filter(o=>o.vencida), pronto=abiertas.filter(o=>!o.vencida&&o.compromiso&&en7(o.compromiso)), tiempo=abiertas.filter(o=>!o.vencida&&!pronto.includes(o));
+  const pie=(p,col)=>{ const a=2*Math.PI*Math.max(0,Math.min(.9999,p)), x=18+15*Math.sin(a), yy=18-15*Math.cos(a);
+    return `<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="var(--an-trk)"/>${p>0?`<path d="M18,18 L18,3 A15,15 0 ${a>Math.PI?1:0} 1 ${x.toFixed(2)},${yy.toFixed(2)} Z" fill="${col}"/>`:""}</svg>`; };
+  const den=Math.max(abiertas.length,1);
+  const fila=(lst,t,sub,col)=>`<div class="an-row">${pie(lst.length/den,col)}<div><b>${t}</b><small>${sub}</small></div><strong>${fmtN(lst.length)}</strong></div>`;
+  const tabN = {marca:"Marcas",tipo:"Tipos",turno:"Turnos"};
+  el2.innerHTML = `<div class="an-head2"><b>${short(totT)}</b><small>piezas por ${tabN[analTab].toLowerCase().replace(/s$/,"")}</small></div>
+    <div class="an-tabs">${Object.entries(tabN).map(([k,t])=>`<button data-at="${k}" class="${analTab===k?"on":""}">${t}</button>`).join("")}</div>
+    ${barras}
+    <div class="an-list">${fila(venc,"Vencidas","fuera de compromiso",B)}${fila(pronto,"Vencen en 7 días","atender esta semana",A)}${fila(tiempo,"A tiempo","dentro del plazo",A)}</div>`;
+  bindTips(el2);
+}
 function renderCal(){
   if(document.body.classList.contains("cal-closed")) return;
   const pool = state.ordenes.filter(passesNoDate);
@@ -2824,6 +2953,7 @@ function renderCal(){
   const byDay = {};
   pool.forEach(o=>{ if(!o.fecha) return; const g=byDay[o.fecha]||(byDay[o.fecha]={n:0,pz:0,ret:0,pen:0,venc:0,list:[]}); g.n++; g.pz+=o.cantidad; g.ret+=o.retrabajadas; g.pen+=o.pendientes; if(o.vencida) g.venc++; g.list.push(o); });
   const [y,m] = calMonth.split("-").map(Number);
+  renderAnal(pool);
   // resumen: día elegido o mes completo
   const inSel = calSel ? [calSel] : Object.keys(byDay).filter(k=>k.startsWith(calMonth));
   const agg = inSel.reduce((a,k)=>{ const g=byDay[k]; if(g){ a.n+=g.n; a.pz+=g.pz; a.ret+=g.ret; a.pen+=g.pen; } return a; },{n:0,pz:0,ret:0,pen:0});
@@ -4149,6 +4279,8 @@ function setCal(open){ document.body.classList.toggle("cal-closed", !open); $("#
 $("#btnCal").onclick=()=>setCal(document.body.classList.contains("cal-closed"));
 $("#calClose").onclick=()=>setCal(false);
 if(store.get("trw_cal")==="0") { document.body.classList.add("cal-closed"); $("#btnCal").classList.remove("on"); }
+$("#calAnal2").onclick=async e=>{ const b=e.target.closest("[data-at]"); if(!b) return; analTab=b.dataset.at;
+  if(analTab==="turno" && !PRODS.jornadas.length){ try{ await loadProd(); }catch(_){} } renderCal(); };
 $("#calMonths").onclick=e=>{ const b=e.target.closest("button[data-m]"); if(!b) return; calMonth=b.dataset.m; calSel=null; renderCal(); };
 $("#calGrid").onclick=e=>{ const b=e.target.closest(".day"); if(!b) return; hideTip(); const d=b.dataset.d; calSel = calSel===d ? null : d; if(d.slice(0,7)!==calMonth) calMonth=d.slice(0,7); renderCal(); };
 $("#calDay").onclick=e=>{

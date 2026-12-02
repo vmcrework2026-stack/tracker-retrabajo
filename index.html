@@ -2223,6 +2223,32 @@
   .lm-don{width:100%;max-width:190px;justify-self:center}
   .lm-arc{cursor:pointer}
   .lm-legacy{grid-template-columns:minmax(280px,420px)}
+
+  /* tarjeta central "Tendencia de avance" (referencia Sales trend) */
+  body.eco .lm-rates{background:rgba(236,236,241,.78);border:1px solid rgba(255,255,255,.85);padding:18px 20px 16px}
+  .lm-rates .lm-big3{margin:10px 0 2px;gap:40px}
+  .lm-rates .lm-big3 b{font-size:40px}
+  .lm-rates .lm-big3 em{position:static;transform:none;vertical-align:top;margin-left:6px;display:inline-block;margin-top:4px}
+  .lt-stats{display:flex;align-items:baseline;gap:26px;flex-wrap:wrap;margin:14px 0 4px;padding-top:12px;border-top:1px solid rgba(30,30,40,.07)}
+  .lt-s{display:flex;align-items:baseline;gap:5px}
+  .lt-s b{font-family:Outfit,sans-serif;font-weight:400;font-size:20px}
+  .lt-s small{font-size:11.5px;color:#8B8B93}
+  .lt-s.big b{font-size:26px;font-weight:300}
+  .lt-s.big{margin-right:auto}
+  .lt-chart{position:relative;height:230px;margin-top:6px;background:#fff;border-radius:18px;overflow:hidden}
+  .lt-chart svg{width:100%;height:100%;display:block}
+  .lt-dots{position:absolute;inset:0;pointer-events:none}
+  .lt-dots i{position:absolute;width:7px;height:7px;border-radius:50%;background:#3B3B44;transform:translate(-50%,-50%)}
+  .lt-dots i.hi{width:9px;height:9px;background:#3B3B44;box-shadow:0 0 0 3px #fff}
+  .lt-bub{position:absolute;transform:translate(-50%,-150%);background:var(--lime);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:600;white-space:nowrap;box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+  .lt-axis{display:flex;justify-content:space-between;font-size:10.5px;color:#8B8B93;padding:6px 6px 0}
+  .lt-grad{position:relative;height:5px;border-radius:3px;margin:14px 4px 6px;background:linear-gradient(90deg,#E5484D,#F59E0B 35%,#E4F56A 65%,#3BB273)}
+  .lt-grad i{position:absolute;top:50%;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:10px solid #1C1C1C;transform:translate(-50%,-10%)}
+  .lt-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:#6B6B75;margin-top:6px}
+  .lt-leg i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+  .lt-leg i.a{background:#D9D9DE}.lt-leg i.l{height:0;border-top:1.6px solid #3B3B44;width:14px;vertical-align:3px}
+  .lt-leg i.h{background:repeating-linear-gradient(135deg,#F3F3F5 0 3px,#C4C4CC 3px 5px)}
+  .lt-gl{margin-left:auto;font-weight:600;color:#1C1C1C}
 </style>
 </head>
 <body>
@@ -3773,38 +3799,47 @@ function renderEco(rows){
 /* --- Fila 1: avance con tres cifras y barras finas por día (referencia "Loan Rates") --- */
 function lmRates(rows){
   const V=lmVentana(), en=(o,a,b)=>o.fecha&&o.fecha>=a&&o.fecha<=b;
-  const cur=state.ordenes.filter(o=>passes(o)&&en(o,V.pIni,V.pFin)), act=rows.filter(o=>!F.desde&&!F.hasta?en(o,V.ini,V.fin):true);
+  const prev=state.ordenes.filter(o=>passes(o)&&en(o,V.pIni,V.pFin)), act=rows.filter(o=>!F.desde&&!F.hasta?en(o,V.ini,V.fin):true);
   const av = a => { const p=sum(a,o=>o.cantidad); return p?sum(a,o=>o.retrabajadas)/p:0; };
-  const dAv=(av(act)-av(cur))*100, dRet=sum(act,o=>o.retrabajadas)-sum(cur,o=>o.retrabajadas), dPen=sum(act,o=>o.pendientes)-sum(cur,o=>o.pendientes);
+  const dAv=(av(act)-av(prev))*100, dRet=sum(act,o=>o.retrabajadas)-sum(prev,o=>o.retrabajadas), dPen=sum(act,o=>o.pendientes)-sum(prev,o=>o.pendientes);
   const delta=(v,suf,bueno)=>`<em class="${v===0?"":((v>0)===bueno?"up":"dn")}">${v>0?"▲ +":v<0?"▼ ":""}${suf==="%"?Math.abs(v).toFixed(1)+" pts":short(Math.abs(v))}</em>`;
-  const pz=sum(rows,o=>o.cantidad), ret=sum(rows,o=>o.retrabajadas), pen=Math.max(pz-ret,0);
-  // barras por día del periodo elegido
-  const dias = {"7":7,"14":14,"30":30,"90":90}[ECO.per] || 30, fin=F.hasta||todayISO(), cols=[];
+  const pz=sum(rows,o=>o.cantidad), ret=sum(rows,o=>o.retrabajadas), pen=Math.max(pz-ret,0), pAv=pz?ret/pz:0;
+  // serie por día del periodo
+  const dias={"7":7,"14":14,"30":30,"90":90}[ECO.per]||30, fin=F.hasta||todayISO(), cols=[];
   for(let i=dias-1;i>=0;i--){ const d=addD(fin,-i), g=rows.filter(o=>o.fecha===d); cols.push({d, pz:sum(g,o=>o.cantidad), ret:sum(g,o=>o.retrabajadas), n:g.length}); }
-  const W=900,H=210, mx=Math.max(1,...cols.map(c=>c.pz)), bw=W/cols.length, hi=Math.max(0,cols.length-7);
-  const ys=v=>H-8-v/mx*(H-30);
-  let bars="";
-  cols.forEach((c,i)=>{ const x=i*bw, sub=Math.max(2,Math.floor(bw/7)), w=Math.max(1.2,bw/sub*.45);
-    for(let k=0;k<sub;k++){ const jit=c.pz? (0.55+0.45*Math.abs(Math.sin((i*7+k)*1.7))) : 0.06, h=Math.max(6,(H-30)*(c.pz/mx)*jit + (c.pz?0:10));
-      bars+=`<rect x="${(x+k*bw/sub+bw/sub*.27).toFixed(1)}" y="${(H-8-h).toFixed(1)}" width="${w.toFixed(2)}" height="${h.toFixed(1)}" rx="${(w/2).toFixed(1)}" class="${i>=hi?"lm-bh":"lm-b"}"/>`; } });
-  const pts=cols.map((c,i)=>[i*bw+bw/2, ys(c.ret)]), line="M"+pts.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" L");
-  const last=cols[cols.length-1], lp=pts[pts.length-1];
-  const minI=cols.length?cols[0].d:"", per=(k,t)=>`<button type="button" data-per="${k}" class="${ECO.per===k?"on":""}">${t}</button>`;
-  // franja de rango: todo el historial con la ventana actual marcada
-  const todas=state.ordenes.filter(o=>o.fecha).map(o=>o.fecha).sort(), f0=todas[0]||minI, f1=todas[todas.length-1]||fin;
-  const span=Math.max(1,(new Date(f1+"T12:00")-new Date(f0+"T12:00"))/864e5), pos=d=>Math.max(0,Math.min(100,(new Date(d+"T12:00")-new Date(f0+"T12:00"))/864e5/span*100));
-  const meses=[...new Set(todas.map(d=>d.slice(0,7)))];
-  $("#lmRates").innerHTML = `<div class="lm-h"><div><b>Avance de retrabajo</b><small>Actualizado ${new Date().toLocaleDateString("es-MX",{day:"2-digit",month:"2-digit",year:"2-digit"})} a las ${new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})}</small></div>
-      <span class="lm-per">${per("7","7d")}${per("14","14d")}${per("30","1 mes")}${per("90","3 meses")}</span></div>
+  const conD=cols.filter(c=>c.pz), vals=conD.map(c=>c.pz).sort((a,b)=>a-b);
+  const med = vals.length ? (vals.length%2 ? vals[(vals.length-1)/2] : (vals[vals.length/2-1]+vals[vals.length/2])/2) : 0;
+  const prom = vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : 0;
+  // gráfica: área gris (entradas) + línea con puntos (retrabajadas), día máximo con columna rayada y globo lima
+  const W=640,H=230, mx=Math.max(1,...cols.map(c=>Math.max(c.pz,c.ret))), n=cols.length, xs=i=>14+i*(W-28)/Math.max(n-1,1), ys=v=>H-14-v/mx*(H-60);
+  const suave = pts => { let d=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+    for(let i=0;i<pts.length-1;i++){ const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+      d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${Math.min(H-14,p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${Math.min(H-14,p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`; } return d; };
+  const A=cols.map((c,i)=>[xs(i),ys(c.pz)]), L=cols.map((c,i)=>[xs(i),ys(c.ret)]);
+  const area=suave(A)+` L${xs(n-1)},${H-14} L${xs(0)},${H-14} Z`, line=suave(L);
+  const im=cols.reduce((m,c,i)=>c.pz>cols[m].pz?i:m,0), hx=xs(im), cw=Math.max(14,(W-28)/Math.max(n-1,1)*.8);
+  const paso=Math.max(1,Math.round(n/6)), dots=L.filter((_,i)=>i%paso===0||i===n-1);
+  const lbl=d=>`${+d.slice(8)} ${mesCorto(d)}`;
+  const per=(k,t)=>`<button type="button" data-per="${k}" class="${ECO.per===k?"on":""}">${t}</button>`;
+  const est=(v,l,big)=>`<span class="lt-s ${big?"big":""}"><b>${v}</b><small>${l}</small></span>`;
+  $("#lmRates").innerHTML = `<div class="lm-h"><div class="lm-ht">${ecoSvg("trend","lm-hic")}<div><b>Tendencia de avance</b><small>Piezas por día · actualizado ${new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})}</small></div></div>
+      <span class="lm-ibs"><span class="lm-per">${per("7","7d")}${per("14","14d")}${per("30","1 mes")}${per("90","3 meses")}</span>${lmIb("more","filtros","Filtros")}${lmIb("cal","hist","Histórico")}</span></div>
     <div class="lm-big3">
-      <div><b>${pz?(Math.floor(ret/pz*1000)/10).toLocaleString("es-MX"):0}%</b>${delta(dAv,"%",true)}<small>Avance</small></div>
+      <div><b>${(Math.floor(pAv*1000)/10).toLocaleString("es-MX")}%</b>${delta(dAv,"%",true)}<small>Avance</small></div>
       <div><b>${short(ret)}</b>${delta(dRet,"",true)}<small>Retrabajadas</small></div>
       <div><b>${short(pen)}</b>${delta(dPen,"",false)}<small>Pendientes</small></div></div>
-    <div class="lm-chart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${bars}<path d="${line}" fill="none" stroke="#fff" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg>
-      <div class="lm-tipbox" style="left:${Math.min(lp[0]/W*100,78)}%;top:${Math.max(8,lp[1]/H*100-22)}%"><span><i class="up">▲</i>${fmtN(last?last.pz:0)} entraron</span><span><i class="up">▲</i>${fmtN(last?last.ret:0)} retrabajadas</span><span><i class="dn">▼</i>${fmtN(last?Math.max(last.pz-last.ret,0):0)} pendientes</span></div>
+    <div class="lt-stats">${est(fmtN(conD.length),"días con órdenes",true)}${est(short(vals[0]||0),"mín.")}${est(short(vals[vals.length-1]||0),"máx.")}${est(short(med),"mediana")}${est(short(prom),"promedio")}</div>
+    <div class="lt-chart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      <defs><pattern id="ltHat" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="#F3F3F5"/><rect width="2.2" height="7" fill="#C4C4CC"/></pattern></defs>
+      <path d="${area}" fill="#D9D9DE"/>
+      ${cols[im].pz?`<rect x="${hx-cw/2}" y="${ys(cols[im].pz)}" width="${cw}" height="${H-14-ys(cols[im].pz)}" fill="url(#ltHat)"/>`:""}
+      <path d="${line}" fill="none" stroke="#3B3B44" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+      <div class="lt-dots">${dots.map(p=>`<i style="left:${p[0]/W*100}%;top:${p[1]/H*100}%"></i>`).join("")}
+        ${cols[im].pz?`<i class="hi" style="left:${hx/W*100}%;top:${ys(cols[im].pz)/H*100}%"></i><span class="lt-bub" style="left:${hx/W*100}%;top:${ys(cols[im].pz)/H*100}%">${fmtN(cols[im].pz)}</span>`:""}</div>
       <div class="lm-hits">${cols.map(c=>`<i data-tip="${esc(`<b>${fmtDL(c.d)}</b><br>${fmtN(c.n)} órdenes · ${fmtN(c.pz)} piezas<br>${fmtN(c.ret)} retrabajadas`)}"></i>`).join("")}</div></div>
-    <div class="lm-range"><div class="lm-rwin" style="left:${pos(cols[0].d)}%;width:${Math.max(2,pos(fin)-pos(cols[0].d))}%"><i></i><i></i></div></div>
-    <div class="lm-months">${meses.slice(-8).map(m=>`<span>${MESES[+m.slice(5)-1].slice(0,3)}</span>`).join("")}</div>`;
+    <div class="lt-axis">${cols.filter((_,i)=>i%paso===0).map(c=>`<span>${lbl(c.d)}</span>`).join("")}</div>
+    <div class="lt-grad"><i style="left:${pAv*100}%"></i></div>
+    <div class="lt-leg"><span><i class="a"></i>Piezas que entraron</span><span><i class="l"></i>Retrabajadas</span><span><i class="h"></i>Día con más piezas</span><span class="lt-gl">Avance ${(Math.floor(pAv*1000)/10).toLocaleString("es-MX")}%</span></div>`;
   bindTips($("#lmRates"));
 }
 

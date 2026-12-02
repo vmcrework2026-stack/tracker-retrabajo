@@ -1574,6 +1574,384 @@
   body.glow .an-rings em{background:color-mix(in srgb, var(--hacc) 30%, transparent);color:#fff}
   body.nocturno .an-rings em{background:rgba(59,130,246,.22);color:#DCE8FF}
   body.mono .an-pct b,body.mono .an-big b{font-family:"JetBrains Mono",monospace}
+
+  /* =====================================================================
+     Estilo Ecosistema: claro, crema y gris con amarillo, menta y lila
+     ===================================================================== */
+  .ecod{display:none}
+  body.eco{--ink:#1E1E1E;--muted:#8A8A86;--line:rgba(0,0,0,.07);--track:#E6E6E1;--radius:28px;--card:#FAFAF7;--e-yel:#F4C542;--e-mint:#CFE5DF;--e-lila:#E5D4F2;--e-dark:#1E1E1E;
+    font-family:"Inter Tight",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink);
+    background:radial-gradient(900px 700px at 100% 100%, rgba(246,214,110,.45), transparent 60%) fixed,radial-gradient(900px 600px at 0% 0%, #F4F4F1, transparent 70%) fixed,#E4E4DF}
+  body.eco .dash-layout{display:none}
+  body.eco .ecod{display:block}
+  /* marco general con doble borde (imagen 2) */
+  body.eco main{background:linear-gradient(140deg,rgba(247,247,244,.92),rgba(250,244,222,.9));border-radius:44px;margin:10px 14px 18px 96px;padding:8px 26px 28px;
+    box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 9px rgba(255,255,255,.55),0 0 0 10px rgba(0,0,0,.06),0 40px 80px rgba(60,55,30,.12)}
+  body.eco header{background:transparent;border:0;color:var(--ink);padding-left:104px}
+  body.eco header h1{font-family:Outfit,"Inter Tight",sans-serif;font-weight:400;font-size:20px;letter-spacing:.2px;padding:6px 16px;border:1.5px solid rgba(0,0,0,.55);border-radius:999px;display:inline-block}
+  body.eco header .sub{color:var(--muted);margin-top:4px}
+  body.eco .logo-img{filter:grayscale(1) contrast(1.15) brightness(.9)}
+  body.eco .menu-btn{background:#fff;border:1px solid rgba(0,0,0,.06);color:var(--ink);border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+  /* botones laterales: columna de íconos sobre el marco, activo en círculo negro con punto */
+  body.eco nav.tabs.dock{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;gap:14px!important}
+  body.eco nav.tabs.dock button{width:44px;height:44px;border-radius:50%!important;background:transparent;color:#55554F;position:relative}
+  body.eco nav.tabs.dock button:hover{background:#fff;color:var(--ink)}
+  body.eco nav.tabs.dock button.active{background:var(--e-dark);color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+  body.eco nav.tabs.dock button.active::before{content:"";position:absolute;left:-13px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--e-dark);transform:translateY(-50%)}
+  body.eco nav.tabs.dock button .lbl{background:var(--e-dark)!important;color:#fff}
+  @media (max-width:820px){ body.eco main{margin:6px;padding:6px 12px 90px;border-radius:28px} body.eco header{padding-left:16px} body.eco nav.tabs.dock{background:#fff;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.12)} body.eco nav.tabs.dock button.active::before{display:none} }
+  /* tarjetas, botones y campos en todas las pestañas */
+  body.eco .card,body.eco .table-wrap,body.eco .rt-b,body.eco .gk,body.eco .kpi,body.eco dialog:not(.eco-hist),body.eco .drawer,body.eco .bcard,body.eco .calside{background:rgba(255,255,255,.78);border:1px solid #fff;border-radius:28px;color:var(--ink);box-shadow:0 14px 34px rgba(60,55,30,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  body.eco .card h3,body.eco .chart-head h3{font-family:Outfit,"Inter Tight",sans-serif;font-weight:500;font-size:18px;text-transform:none;letter-spacing:0}
+  body.eco .btn,body.eco .quick button,body.eco .seg,body.eco .tabsmini,body.eco .chip,body.eco .pal,body.eco .filt-btn,body.eco .lock-sw{border-radius:999px}
+  body.eco .btn:not(.light):not(.ghost),body.eco .seg button.on,body.eco .tabsmini button.on,body.eco .quick button.on,body.eco .btn.ghost.on,body.eco .dr-btn.on,body.eco .day.sel,body.eco .pc-d.sel{background:var(--e-dark);color:#fff;border:0;box-shadow:none}
+  body.eco .btn.light,body.eco .btn.ghost,body.eco .quick button,body.eco .filt-btn,body.eco .chip,body.eco .pal,body.eco .seg,body.eco .tabsmini{background:#fff;border:1px solid rgba(0,0,0,.06);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.03)}
+  body.eco .f input,body.eco .f select,body.eco .field input,body.eco .field select,body.eco .field textarea,body.eco .rt-line input,body.eco .rt-line select,body.eco .met-in{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:14px;color:var(--ink)}
+  body.eco .fab{background:var(--e-dark);color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+  body.eco .fab.fab2{background:var(--e-yel);color:var(--e-dark)}
+  body.eco thead th{background:#F6F6F2;color:var(--muted)}
+  body.eco .pill{border-radius:999px}
+  body.eco #tip{background:var(--e-dark);color:#fff;border:0;border-radius:12px}
+  body.eco .hello h2,body.eco .pr-top h2,body.eco .c4-top h2{font-family:Outfit,"Inter Tight",sans-serif;font-weight:300;font-size:40px!important;letter-spacing:-.5px}
+  body.eco .gk .val,body.eco .big-pct .n,body.eco .progress-top .big{font-family:Outfit,"Inter Tight",sans-serif;font-weight:300}
+  body.eco .big-pct .n{background:none;-webkit-text-fill-color:var(--ink)}
+  body.eco .gk.g1{background:var(--e-dark);color:#fff;border-color:transparent}
+  body.eco .gk.g2{background:var(--e-yel);border-color:transparent}
+  body.eco .gk.g3{background:var(--e-mint);border-color:transparent}
+  body.eco .gk.g4{background:var(--e-lila);border-color:transparent}
+  body.eco .deco-wm{opacity:.35}
+  body.eco .bigbar{height:34px;border-radius:999px;background:repeating-linear-gradient(135deg,#fff 0 6px,#E3E3DE 6px 8px);box-shadow:none}
+  body.eco .bigbar .fill{background:var(--e-dark)!important;border-radius:999px}
+  body.eco .bigbar .lbl span{background:var(--e-yel);color:var(--e-dark)}
+  body.eco .ecod *{box-sizing:border-box}
+
+  /* --- cabecera --- */
+  .eco-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:14px 4px 18px}
+  .eco-hi h2{font-family:Outfit,"Inter Tight",sans-serif;font-weight:300;font-size:46px;letter-spacing:-1px;margin:0;line-height:1.05}
+  .eco-date{color:var(--muted);font-size:13px;margin-top:6px}
+  .eco-date::first-letter{text-transform:uppercase}
+  .eco-nums{display:flex;gap:26px;flex-wrap:wrap}
+  .en{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:8px;align-items:end}
+  .en-ic{grid-row:2;width:26px;height:26px;border-radius:8px;background:#E7E7E2;display:grid;place-items:center}
+  .en-ic svg{width:15px;height:15px}
+  .en b{grid-column:1/3;font-family:Outfit,"Inter Tight",sans-serif;font-weight:300;font-size:52px;line-height:1;letter-spacing:-1.5px;justify-self:end}
+  .en small{grid-row:2;grid-column:2;font-size:12px;color:#4B4B46}
+  /* --- píldoras de progreso (imagen 1) --- */
+  .eco-pills{display:flex;gap:8px;align-items:flex-end;margin:0 4px 16px}
+  .ep{min-width:96px}
+  @media (max-width:700px){ .eco-pills{flex-wrap:wrap} .ep{flex:1 1 40%!important;min-width:0} .eco-hi h2{font-size:36px} .en b{font-size:40px} .eco-nums{gap:16px} }
+  .ep-l{display:block;font-size:12.5px;color:#3F3F3A;margin:0 0 7px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ep-b{height:40px;border-radius:999px;display:flex;align-items:center;padding:0 14px;font-size:12px;font-weight:600}
+  .p-dark{background:var(--e-dark);color:#fff}
+  .p-yel{background:var(--e-yel);color:var(--e-dark)}
+  .p-hatch{background:repeating-linear-gradient(135deg,rgba(255,255,255,.9) 0 7px,#D8D8D2 7px 9px);color:#3F3F3A}
+  .p-line{border:1.5px solid #3F3F3A;color:#3F3F3A;justify-content:center}
+  .eco-fslot{margin:0 4px 6px}
+  .eco-fslot .fbar{margin-bottom:10px}
+  /* --- títulos de sección --- */
+  .eco-sec-t{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:22px 4px 12px}
+  .eco-sec-t h3{font-family:Outfit,"Inter Tight",sans-serif;font-weight:400;font-size:28px;letter-spacing:-.4px;margin:0}
+  .eco-sec-t .cap{color:var(--muted);font-size:12.5px}
+  .eh2{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:12px}
+  .eh2 h3{font-family:Outfit,"Inter Tight",sans-serif;font-weight:400;font-size:21px;margin:0}
+  .ecb{width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,0,0,.06);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none}
+  .ecb svg,.ei{width:18px;height:18px}
+  .eco-card{background:rgba(255,255,255,.8);border:1px solid #fff;border-radius:30px;padding:20px;box-shadow:0 14px 34px rgba(60,55,30,.07);min-width:0}
+  .eco-row{display:grid;gap:16px;margin-bottom:16px}
+  .eco-r1{grid-template-columns:minmax(260px,1fr) 3fr}
+  .eco-r2{grid-template-columns:2fr minmax(280px,1fr)}
+  @media (max-width:1100px){ .eco-r1,.eco-r2{grid-template-columns:1fr} }
+  .ea-empty{color:var(--muted);font-size:13px;padding:18px 4px;text-align:center}
+
+  /* --- KPIs estilo Protection (imagen 2) --- */
+  .eco-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+  @media (max-width:1100px){ .eco-kpis{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:600px){ .eco-kpis{grid-template-columns:1fr} }
+  .ek{border-radius:26px;padding:12px 16px 14px;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;position:relative;overflow:hidden}
+  .ek-mint{background:var(--e-mint);color:#1E2B28}
+  .ek-lila{background:var(--e-lila);color:#2A2233}
+  .ek-dark{background:var(--e-dark);color:#F2F2EE}
+  .ek-top{display:flex;gap:10px;align-items:flex-start}
+  .ek-tag{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--e-dark);color:#fff;white-space:nowrap}
+  .ek-dark .ek-tag{background:var(--e-lila);color:#2A2233}
+  .ek-t b{display:block;font-size:13.5px;font-weight:600}
+  .ek-t small{display:block;font-size:11px;opacity:.65;margin-top:2px}
+  .ek-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:10px}
+  .ek-tri,.ek-wave{width:58%;height:64px;display:block}
+  .ek-mint .ek-tri,.ek-lila .ek-tri{color:#3C3C38}
+  .ek-wave{color:#fff}
+  .ek-v{font-family:Outfit,"Inter Tight",sans-serif;font-weight:300;font-size:38px;letter-spacing:-1px;line-height:1;white-space:nowrap}
+
+  /* --- Agenda (imagen 1) --- */
+  .ea-week{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:14px}
+  .ea-week button{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:#BDBDB7;padding:4px 0;border-radius:12px;font:inherit}
+  .ea-week button small{font-size:11px}
+  .ea-week button b{font-family:Outfit,"Inter Tight",sans-serif;font-weight:400;font-size:20px}
+  .ea-week button.has{color:#6E6E68}
+  .ea-week button.on{color:var(--ink);background:#F2F2EE}
+  .ea-week button.on b{font-weight:600}
+  .ea-line{position:relative;display:flex;flex-direction:column;gap:10px;padding-left:4px}
+  .ea-line::before{content:"";position:absolute;left:30px;top:6px;bottom:6px;border-left:1.5px dashed #C9C9C3}
+  .ea-it{display:grid;grid-template-columns:54px 1fr 10px;align-items:center;gap:10px;cursor:pointer}
+  .ea-tm{position:relative;z-index:1;justify-self:center;font-size:11px;padding:4px 9px;border:1.2px solid #3F3F3A;border-radius:999px;background:#fff}
+  .ea-c{background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.04);min-width:0}
+  .ea-c b{display:block;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ea-c small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .ea-it.dark .ea-c{background:var(--e-dark);color:#fff}
+  .ea-it.dark .ea-c small{color:#BDBDB7}
+  .ea-it.dark .ea-tm{background:var(--e-dark);color:#fff;border-color:var(--e-dark)}
+  .ea-dot{width:8px;height:8px;border-radius:50%}
+  .ea-foot{font-size:11.5px;color:var(--muted);margin-top:14px}
+  .ea-foot a{color:var(--ink);font-weight:600}
+
+  /* --- Avance por día estilo Your activity (imagen 2) --- */
+  .eco-act{padding:16px}
+  .ea-tabs{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+  .ea-tabs button[data-met]{border:1px solid rgba(0,0,0,.08);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--ink)}
+  .ea-tabs button[data-met].on{background:var(--e-mint);border-color:var(--e-mint);font-weight:600}
+  .ea-sp{flex:1}
+  .ea-panel{background:var(--e-mint);border-radius:26px;padding:12px 12px 12px 16px;position:relative}
+  .ea-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:11.5px;color:#3F504B;margin-bottom:6px}
+  .ea-more{background:var(--e-lila);color:#2A2233;border-radius:999px;padding:3px 10px;font-weight:600}
+  .ea-per{display:flex;gap:2px;background:rgba(255,255,255,.45);border-radius:999px;padding:2px}
+  .ea-per button{border:0;background:none;font:inherit;font-size:11.5px;color:#3F504B;padding:4px 10px;border-radius:999px;cursor:pointer}
+  .ea-per button.on{background:#fff;color:var(--ink);font-weight:600}
+  .ea-rng{opacity:.8}
+  .ea-leg{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .ea-leg i{display:inline-block;width:16px;height:9px;border-radius:3px}
+  .lg-hat{background:repeating-linear-gradient(135deg,#fff 0 3px,#B5CEC7 3px 5px)}
+  .lg-sol{background:#5E6B67;margin-left:8px}
+  .ea-body{display:grid;grid-template-columns:200px 1fr 46px;gap:12px;align-items:stretch}
+  @media (max-width:900px){ .ea-body{grid-template-columns:1fr} .ea-side{flex-direction:row!important} }
+  .ea-info h3{font-family:Outfit,"Inter Tight",sans-serif;font-weight:400;font-size:24px;margin:6px 0 12px;letter-spacing:-.4px}
+  .ea-mini{background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.6);border-radius:18px;padding:10px 12px;margin-bottom:8px}
+  .ea-mini b{display:block;font-size:12.5px}
+  .ea-mini small{display:block;font-size:10.5px;opacity:.7}
+  .ea-ics{display:flex;gap:6px;margin-top:8px;align-items:center}
+  .ea-ics svg{width:16px;height:16px;opacity:.7}
+  .ea-plus{width:22px;height:22px;border-radius:50%;border:1px solid #6E7E79;display:grid;place-items:center;font-size:13px}
+  .ea-btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .ea-vm{border:0;background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:11px;cursor:pointer;display:flex;align-items:center;gap:4px}
+  .ea-vm svg{width:12px;height:12px}
+  .ea-chart{min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
+  .ea-cols{display:flex;align-items:flex-end;gap:6px;height:236px}
+  .ea-col{flex:1;min-width:0;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;color:#5E6B67}
+  .ea-st{display:flex;flex-direction:column;gap:4px;width:100%;max-width:52px}
+  .ea-st i{display:block;aspect-ratio:1.25;border-radius:10px;position:relative}
+  .ea-st i.b0{background:transparent}
+  .ea-st i.b1{background:#A9BCB6}
+  .ea-st i.b2{background:#7F918B}
+  .ea-st i.b3{background:#5E6B67}
+  .ea-st i.bhat{background:repeating-linear-gradient(135deg,rgba(255,255,255,.85) 0 4px,#B5CEC7 4px 6px)}
+  .ea-st i.bmax{background:#141414}
+  .ea-st i.bmax em{position:absolute;right:4px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--e-yel)}
+  .ea-col small{font-size:10px;white-space:nowrap;height:12px}
+  .ea-col:hover .ea-st i:not(.b0){filter:brightness(.92)}
+  .ea-col.on .ea-st{outline:2px solid #fff;outline-offset:3px;border-radius:12px}
+  .ea-svg{width:100%;height:236px;display:block}
+  .ea-lbls{display:flex;justify-content:space-between;font-size:10px;color:#5E6B67;padding:0 10px}
+  .ea-side{display:flex;flex-direction:column;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:6px}
+  .ea-side button{width:34px;height:34px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+  .ea-side button svg{width:17px;height:17px}
+  .ea-side button.on{background:var(--e-dark);color:#fff}
+
+  /* --- Estatus: líneas + dona (imagen 1) --- */
+  .eco-status{display:grid;grid-template-columns:1.7fr 1fr;gap:0;padding:0;overflow:hidden}
+  @media (max-width:900px){ .eco-status{grid-template-columns:1fr} }
+  .es-l{padding:20px;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(252,246,226,.85))}
+  .es-r{padding:20px;text-align:center;border-left:1px solid rgba(0,0,0,.05);background:rgba(255,253,245,.9)}
+  .es-r h3{font-family:Outfit,"Inter Tight",sans-serif;font-weight:400;font-size:20px;margin:0 0 6px}
+  .es-leg{display:flex;gap:12px;font-size:11.5px;color:#5A5A55}
+  .es-leg i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+  .es-y select{border:1px solid rgba(0,0,0,.06);background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:12px}
+  .es-svg{width:100%;height:auto;display:block;overflow:visible}
+  .es-ax{font-size:10.5px;fill:#8A8A86}
+  .es-ax.on{fill:var(--ink);font-weight:600}
+  .es-m{cursor:pointer}
+  .es-tt{font-size:11px;fill:#fff}
+  .es-don{width:min(190px,100%);display:block;margin:4px auto}
+  .es-big{font-family:Outfit,"Inter Tight",sans-serif;font-size:30px;font-weight:400;fill:var(--ink)}
+  .es-sm{font-size:10px;fill:#8A8A86}
+  .es-pct{display:flex;justify-content:center;gap:18px;margin:4px 0 12px}
+  .es-pct span{font-family:Outfit,"Inter Tight",sans-serif;font-size:22px;display:flex;align-items:center;gap:5px}
+  .es-pct i{width:7px;height:7px;border-radius:50%}
+  .es-pct small{font-family:"Inter Tight",sans-serif;font-size:10.5px;color:var(--muted)}
+  .es-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .es-chips button{border:1px solid rgba(0,0,0,.07);background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:11.5px;cursor:pointer;color:var(--ink)}
+  .es-chips button b{margin-left:3px}
+  .es-chips button.on{background:var(--e-dark);color:#fff}
+
+  /* --- Incidencias (imagen 4) --- */
+  .eco-inc{padding:18px}
+  .ei-h,.ei-h2{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+  .ei-h b,.ei-h2 b{font-size:14px;font-weight:600}
+  .ei-sq{width:14px;height:14px;border-radius:4px;background:#8EE05A;flex:none}
+  .ei-dots{margin-left:auto;color:var(--muted);text-decoration:none;letter-spacing:1px}
+  .ei-err{font-size:11.5px;color:#9A6B00;background:#FFF5D6;border-radius:12px;padding:8px 10px;margin-bottom:10px}
+  .ei-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+  .ei-pic{height:92px;border-radius:16px;background:linear-gradient(160deg,#2C3A33,#5D7A69);display:flex;align-items:flex-end;gap:3px;padding:10px 10px 18px;position:relative}
+  .ei-pic i{flex:1;background:#DDF7C9;border-radius:3px;min-height:3px}
+  .ei-pic small{position:absolute;left:10px;bottom:3px;font-size:9.5px;color:rgba(255,255,255,.75)}
+  .ei-big{text-align:right}
+  .ei-big small{display:block;font-size:11px;color:var(--muted)}
+  .ei-big b{font-family:Outfit,"Inter Tight",sans-serif;font-weight:500;font-size:40px;line-height:1.05}
+  .ei-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+  .ei-chips span{font-size:11px;background:#F1F1EC;border-radius:999px;padding:4px 9px}
+  .ei-nav{margin-left:auto;display:flex;gap:6px}
+  .ei-nav button{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:#fff;cursor:pointer}
+  .ei-nav button:disabled{opacity:.35;cursor:default}
+  .ei-list{display:flex;flex-direction:column}
+  .ei-r{display:grid;grid-template-columns:18px 64px 1fr auto;gap:8px;align-items:center;padding:8px 2px;border-top:1px solid rgba(0,0,0,.05);font-size:12px}
+  .ei-ck{width:16px;height:16px;border-radius:4px;border:1.3px solid #CFCFC9;display:grid;place-items:center;font-size:11px}
+  .ei-r.ok .ei-ck{background:var(--e-dark);color:#fff;border-color:var(--e-dark)}
+  .ei-r b{font-weight:600}
+  .ei-r:not(.ok) b{color:#8A8A86}
+  .ei-d{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ei-d small{display:block;color:var(--muted);font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
+  .ei-r em{font-style:normal;font-size:11px;color:var(--muted);padding:2px 8px;border-radius:999px}
+  .ei-r em.hi{background:#DDF7C9;color:#2B5A16;font-weight:600}
+
+  /* --- tarjetas de marca tipo widget (imagen 5) --- */
+  .eco-brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px 18px;margin-top:6px}
+  .bw{position:relative;background:#0B0B0B;color:#E9E9E4;border-radius:30px;padding:18px 18px 16px;margin-top:26px;cursor:pointer;box-shadow:0 26px 40px rgba(0,0,0,.28);transition:transform .2s}
+  .bw::before{content:"";position:absolute;left:0;top:-26px;width:66%;height:60px;background:#0B0B0B;border-radius:30px 30px 0 0}
+  .bw::after{content:"";position:absolute;left:calc(66% - 1px);top:-1px;width:30px;height:30px;background:radial-gradient(circle at 100% 0,transparent 29px,#0B0B0B 30px)}
+  .bw:hover{transform:translateY(-3px)}
+  .bw.on{outline:2px solid var(--neon);outline-offset:4px}
+  .bw-dots{position:absolute;right:20px;top:-22px;color:#2B2B2B;font-size:18px;letter-spacing:2px;line-height:1}
+  .bw > *:not(.bw-dots){position:relative;z-index:1}
+  .bw > .bw-dots{position:absolute;z-index:2}
+  .bw-h{display:flex;align-items:center;gap:10px;margin-top:-30px}
+  .bw-ic{position:relative;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3A3A3A,#161616);display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+  .bw-ic img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);object-fit:contain;z-index:1}
+  .bw-ic i{font-style:normal;font-weight:700}
+  .bw-ic img + i{visibility:hidden}
+  .bw-h b{display:block;font-size:19px;font-weight:600}
+  .bw-h small{display:block;font-size:11.5px;color:#8C8C86}
+  .bw-big{display:flex;align-items:flex-start;gap:4px;margin:12px 0 12px;font-family:"Barlow Condensed","Oswald",Outfit,sans-serif;position:relative}
+  .bw-big span{font-size:66px;font-weight:400;line-height:.9;letter-spacing:-1px}
+  .bw-big sup{font-size:20px;margin-top:4px;color:#BDBDB7}
+  .bw-badge{position:absolute;right:0;top:6px;font-style:normal;font-family:"Inter Tight",sans-serif;font-size:11px;font-weight:700;background:#FF6A1F;color:#120600;border-radius:7px;padding:4px 8px}
+  .bw-badge.ok{background:var(--neon);color:#0B0B0B}
+  .bw-band{background:var(--neon);color:#0B0B0B;border-radius:20px;padding:12px 14px 10px;box-shadow:0 0 36px color-mix(in srgb,var(--neon) 45%,transparent)}
+  .bw-tl{display:flex;align-items:center;gap:8px}
+  .bw-tl span{display:flex;flex-direction:column;font-size:12px;line-height:1.15}
+  .bw-tl span b{font-weight:700}
+  .bw-tl span small{font-size:8.5px;font-weight:700;letter-spacing:.6px}
+  .bw-tl span.mid{align-items:center}
+  .bw-tl i{flex:1;border-top:2px dotted rgba(0,0,0,.55);height:0}
+  .bw-prog{height:4px;border-radius:2px;background:rgba(0,0,0,.18);margin-top:9px;overflow:hidden}
+  .bw-prog span{display:block;height:100%;background:#0B0B0B}
+  .bw-ft{display:flex;justify-content:space-between;gap:6px;margin-top:12px;font-size:12px;color:#CFCFC9}
+  .bw-ft span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .bw-ft svg{width:15px;height:15px;color:var(--neon)}
+
+  /* --- análisis de la marca (imagen 6) --- */
+  .eco-bdet{display:none;grid-template-columns:1.6fr 1fr;gap:14px;background:#3E5A43;border-radius:30px;padding:14px;margin-top:18px}
+  .eco-bdet.show{display:grid}
+  @media (max-width:1000px){ .eco-bdet.show{grid-template-columns:1fr} }
+  .bd-a{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .bd-inv{background:#162016;color:#EEEADF;border-radius:14px;padding:18px 20px;position:relative}
+  .bd-k{display:flex;flex-direction:column;font-size:12px;font-weight:600;letter-spacing:.6px}
+  .bd-k .g{color:#57E04B}
+  .bd-x{position:absolute;right:16px;top:16px;background:none;border:0;color:#B9B6AA;cursor:pointer;font:inherit;font-size:12px}
+  .bd-num{font-family:Outfit,"Inter Tight",sans-serif;font-weight:800;font-size:86px;letter-spacing:-3px;line-height:1;margin:14px 0 4px;border-top:1px solid rgba(238,234,223,.25);padding-top:14px}
+  .bd-sub{font-size:12px;color:#B9B6AA}
+  .bd-split{display:flex;margin-top:18px;border:1px solid rgba(238,234,223,.35);border-radius:4px}
+  .bd-split > div{flex:1;display:flex;flex-direction:column;border-left:1px solid rgba(238,234,223,.35);min-width:0}
+  .bd-split > div:first-child{border-left:0}
+  .bd-split small{font-size:10.5px;padding:4px 6px;color:#B9B6AA;text-align:right}
+  .bd-split span{height:70px;display:block;position:relative}
+  .bd-split span i{position:absolute;left:0;top:0;background:#F26B2E}
+  .bd-split em{font-style:normal;font-size:10.5px;padding:6px;color:#EEEADF}
+  .bd-row{display:grid;grid-template-columns:1fr 1.8fr;gap:14px}
+  @media (max-width:700px){ .bd-row{grid-template-columns:1fr} }
+  .bd-score{background:#EEEADF;color:#162016;border-radius:14px;padding:16px;display:flex;flex-direction:column}
+  .bd-score b{font-size:13px;font-weight:800;letter-spacing:.4px}
+  .bd-score small{font-size:11px}
+  .bd-sc{margin-top:auto;display:flex;align-items:baseline;gap:4px}
+  .bd-sc span{font-family:Outfit,"Inter Tight",sans-serif;font-weight:800;font-size:70px;letter-spacing:-3px;line-height:1}
+  .bd-bars{background:#162016;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+  .bd-bar{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(238,234,223,.18);padding-bottom:6px}
+  .bd-bar span{background:#57E04B;color:#0E1A0E;border-radius:2px;padding:5px 8px;display:flex;flex-direction:column;min-width:0}
+  .bd-bar span b{font-size:10.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bd-bar span small{font-size:10px}
+  .bd-bar svg{margin-left:auto;width:20px;height:20px;color:#EEEADF;flex:none}
+  .bd-b{border-radius:14px;padding:20px;color:#EEEADF;display:flex;flex-direction:column;gap:16px;
+    background:linear-gradient(180deg,rgba(14,22,14,.1),rgba(14,22,14,.85)),radial-gradient(120% 70% at 50% 0%,#C5B7A5 0%,#7E8C84 35%,#3B4A42 65%,#1C2820 100%)}
+  .bd-hello{font-family:Outfit,"Inter Tight",sans-serif;font-weight:800;font-size:52px;line-height:.95;letter-spacing:-1px;word-break:break-word}
+  .bd-sky small{display:block;margin-top:10px;font-size:11px;font-weight:600;letter-spacing:.5px;line-height:1.5}
+  .bd-bal{border-top:1px solid rgba(238,234,223,.35);padding-top:12px;text-align:right}
+  .bd-bal small{display:block;font-size:11px;font-weight:600;letter-spacing:.5px;text-align:left}
+  .bd-bal b{font-family:Outfit,"Inter Tight",sans-serif;font-weight:800;font-size:64px;letter-spacing:-2px;line-height:1}
+  .bd-ecg{border-top:1px solid rgba(238,234,223,.35);padding-top:12px}
+  .bd-ecg small{font-size:11px;font-weight:600;letter-spacing:.5px}
+  .bd-arcs{width:100%;display:block;margin-top:6px}
+  .bd-arc-t{font-size:9.5px;font-weight:700;fill:#EEEADF;letter-spacing:.4px}
+  .bd-arc-n{font-family:Outfit,"Inter Tight",sans-serif;font-weight:800;fill:#EEEADF}
+
+  /* --- detalle de órdenes (imagen 6, recuadro inferior) --- */
+  .eco-orders{background:#1B261C;color:#EEEADF;border-radius:26px;padding:18px 20px 20px;margin-top:22px}
+  .eo-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+  .eo-h b{font-size:13px;font-weight:800;letter-spacing:.6px}
+  .eo-h small{display:block;font-size:11px;color:#9FA79B;margin-top:2px}
+  .eo-csv{display:flex;align-items:center;gap:6px;background:#EEEADF;color:#1B261C;border:0;border-radius:999px;padding:7px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+  .eo-csv svg{width:15px;height:15px}
+  .eo-list{display:flex;flex-direction:column}
+  .eo-r{display:grid;grid-template-columns:1fr minmax(180px,30%);gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(238,234,223,.16);cursor:pointer}
+  body.solo-vista .eo-r{cursor:default}
+  .eo-track{min-width:0}
+  .eo-bar{display:flex;flex-direction:column;background:#57E04B;color:#0E1A0E;border-radius:2px;padding:6px 10px;min-width:0;max-width:100%}
+  .eo-r.eo-venc .eo-bar{background:#F26B2E}
+  .eo-bar b{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .eo-bar small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .eo-cli{display:flex;align-items:center;gap:10px;min-width:0}
+  .eo-cli svg{width:26px;height:26px;flex:none;color:#EEEADF}
+  .eo-cli b{display:block;font-family:Outfit,"Inter Tight",sans-serif;font-size:18px;font-weight:700;letter-spacing:.2px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .eo-cli small{display:block;font-size:10.5px;color:#9FA79B}
+  .eo-cli > div{min-width:0}
+  .eo-r:hover .eo-bar{filter:brightness(1.08)}
+  .eo-more{margin-top:12px;background:none;border:1px solid rgba(238,234,223,.35);color:#EEEADF;border-radius:999px;padding:8px 14px;font:inherit;font-size:12px;cursor:pointer}
+
+  /* --- histórico (imagen 3) --- */
+  .eco-hist{width:min(1240px,96vw);max-width:none;max-height:92vh;padding:0;border:0;border-radius:30px;background:#273244;color:#E8EDF5;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+  .eco-hist::backdrop{background:rgba(10,14,22,.55);backdrop-filter:blur(4px)}
+  .eh-wrap{display:grid;grid-template-columns:1fr 300px;min-height:0;max-height:92vh}
+  @media (max-width:900px){ .eh-wrap{grid-template-columns:1fr} }
+  .eh-main{padding:22px 22px 24px;overflow:auto}
+  .eh-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+  .eh-title h3{margin:0;font-weight:500;font-size:24px;text-transform:capitalize}
+  .eh-title .cap{color:#93A0B4;font-size:12px}
+  .eh-nav{display:flex;gap:8px}
+  .eh-b{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:#E8EDF5;cursor:pointer;font-size:17px}
+  .eh-dows{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;font-size:11.5px;color:#93A0B4;margin-bottom:8px;padding-left:4px}
+  .eh-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .eh-c{min-height:96px;border-radius:14px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.06);color:#E8EDF5;text-align:left;padding:8px 9px;cursor:pointer;display:flex;flex-direction:column;gap:6px;font:inherit;min-width:0}
+  .eh-c b{font-size:18px;font-weight:400}
+  .eh-c.out{opacity:.45}
+  .eh-c.hoy{background:linear-gradient(180deg,#2C7BE5,rgba(44,123,229,.25))}
+  .eh-c.sel{border:1.5px dashed #6FB1FF;background:rgba(44,123,229,.22)}
+  .eh-c:hover{background:rgba(255,255,255,.11)}
+  .eh-evs{display:flex;flex-direction:column;gap:2px;margin-top:auto;min-width:0}
+  .eh-evs i{font-style:normal;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px;border-left:2px solid var(--c)}
+  .eh-evs i.more{border:0;padding:0;color:#93A0B4}
+  .eh-side{background:rgba(0,0,0,.14);border-left:1px solid rgba(255,255,255,.07);padding:22px 18px;overflow:auto}
+  .eh-side-h b{display:block;font-size:18px}
+  .eh-side-h small{display:block;color:#93A0B4;font-size:12px;text-transform:capitalize;margin-top:2px}
+  .eh-sum{display:flex;gap:8px;margin:14px 0}
+  .eh-sum span{flex:1;background:rgba(255,255,255,.06);border-radius:12px;padding:8px;font-size:10.5px;color:#93A0B4;text-align:center}
+  .eh-sum b{display:block;font-size:17px;color:#E8EDF5;font-weight:600}
+  .eh-list{display:flex;flex-direction:column;gap:10px}
+  .eh-card{background:rgba(255,255,255,.07);border-radius:14px;padding:12px;cursor:pointer;position:relative}
+  .eh-card:hover{background:rgba(255,255,255,.11)}
+  .eh-card .bar{display:block;height:5px;border-radius:3px;margin-bottom:10px}
+  .eh-card > b{display:block;font-size:14px}
+  .eh-card > small{display:block;color:#93A0B4;font-size:11px;margin-top:2px}
+  .eh-row,.eh-row2{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;color:#C1CAD8}
+  .eh-row svg,.eh-row2 svg{width:14px;height:14px}
+  .eh-row em{margin-left:auto;font-style:normal;color:#93A0B4}
+  .eh-cli{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px 9px}
+  .eh-row2 b{margin-left:auto;font-size:12px}
 </style>
 </head>
 <body>
@@ -1614,7 +1992,7 @@
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
     </label>
     <div class="dr-lbl" style="margin-top:6px">Estilo de interfaz</div>
-    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button><button type="button" data-st="celeste">Celeste</button><button type="button" data-st="glow-ocaso">Halo Ocaso</button><button type="button" data-st="glow-obsidiana">Halo Obsidiana</button><button type="button" data-st="glow-azur">Halo Azur</button><button type="button" data-st="glow-brasa">Halo Brasa</button><button type="button" data-st="nocturno">Nocturno</button><button type="button" data-st="lumio">Brisa</button><button type="button" data-st="nothing">Nothing</button><button type="button" data-st="nothingl">Nothing claro</button></span>
+    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button><button type="button" data-st="celeste">Celeste</button><button type="button" data-st="glow-ocaso">Halo Ocaso</button><button type="button" data-st="glow-obsidiana">Halo Obsidiana</button><button type="button" data-st="glow-azur">Halo Azur</button><button type="button" data-st="glow-brasa">Halo Brasa</button><button type="button" data-st="nocturno">Nocturno</button><button type="button" data-st="lumio">Brisa</button><button type="button" data-st="nothing">Nothing</button><button type="button" data-st="nothingl">Nothing claro</button><button type="button" data-st="eco">Ecosistema</button></span>
     <div class="mono-colors" id="monoColors"><label>Color principal <input type="color" id="monoA"></label><label>Color secundario <input type="color" id="monoS"></label><button type="button" class="btn light sm" id="monoReset">Restablecer</button></div>
     <div class="cap sty-note" id="styleNote"></div>
     <details class="logo-up" id="logoUp"><summary>Logotipos de marcas (tarjetas por marca)</summary>
@@ -1666,6 +2044,37 @@
 
   <!-- ================= DASHBOARD GENERAL ================= -->
   <section class="panel active" id="p-dash">
+   <!-- ================= Dashboard del estilo Ecosistema ================= -->
+   <div class="ecod" id="eco" aria-label="Dashboard Ecosistema">
+     <div class="eco-head">
+       <div class="eco-hi">
+         <h2 id="ecoHello">Hola</h2>
+         <div class="eco-date" id="ecoDate"></div>
+       </div>
+       <div class="eco-nums" id="ecoNums"></div>
+     </div>
+     <div class="eco-pills" id="ecoPills"></div>
+     <div class="eco-fslot" id="ecoFslot"></div>
+
+     <div class="eco-sec-t"><h3>Resumen</h3><span class="cap">Órdenes, piezas totales, retrabajadas y pendientes con los filtros actuales</span></div>
+     <div class="eco-kpis" id="ecoKpis"></div>
+
+     <div class="eco-row eco-r1">
+       <div class="eco-card eco-agenda" id="ecoAgenda"></div>
+       <div class="eco-card eco-act" id="ecoAct"></div>
+     </div>
+
+     <div class="eco-row eco-r2">
+       <div class="eco-card eco-status" id="ecoStatus"></div>
+       <div class="eco-card eco-inc" id="ecoInc"></div>
+     </div>
+
+     <div class="eco-sec-t"><h3>Avance por marca</h3><span class="cap">Clic en una marca para ver su análisis</span></div>
+     <div class="eco-brands" id="ecoBrands"></div>
+     <div class="eco-bdet" id="ecoBdet"></div>
+
+     <div class="eco-orders" id="ecoOrders"></div>
+   </div>
    <div class="dash-layout">
     <div class="dash-main">
       <div class="hello">
@@ -2109,6 +2518,9 @@ const PALETAS = {
   },
   nothingD: {
     "#2F3E46":"#0B0B0B","#354F52":"#1B1B1B","#52796F":"#E6E6E6","#84A98C":"#BDBDBD","#CAD2C5":"#F2F2F2","#D9B452":"#D71921","#A77D22":"#9E1016","#F0D78C":"#FF6B6B","#E9C96F":"#E8454B","#F6E7B8":"#FFD6D6","#735700":"#5A0A0D","#A9CDB1":"#CFCFCF","#A9D6B5":"#CFCFCF","#6F9A7B":"#8C8C8C","#A7C3A5":"#A6A6A6","#7D9BB3":"#8A8A8A","#9AA8B1":"#8A8A8A","#9FBFA6":"#B0B0B0","#EF7D6B":"#D71921","#B84A3A":"#9E1016","#14201C":"#0A0A0A","#1C262B":"#0E0E0E","#222E34":"#101010","#27353B":"#151515","#2D3D44":"#1A1A1A","#36474E":"#242424","#2F4047":"#171717","#34464D":"#202020","#1F2A2F":"#0C0C0C","#2A393F":"#161616","#33474E":"#1F1F1F","#26363C":"#141414","#1F2D32":"#0E0E0E","#2B4044":"#181818","#263A3E":"#151515","#0F1619":"#050505","#E7EDE5":"#F2F2F2","#9FB0AA":"#8F8F8F","#D3DDD0":"#DADADA","#BCC6CD":"#A8A8A8","#DFE5DC":"#E4E4E2","#EEF1EC":"#EFEFED","#F6F8F4":"#F7F7F5","#DBE2D8":"#DDDDDB","#EEF2EC":"#EFEFED","#E3E9E1":"#E5E5E3","#F2F5F0":"#F3F3F1","#22302F":"#161616","#5D6E6A":"#6B6B6B","#D7E6DC":"#E2E2E0","#2C5246":"#1A1A1A","#E3EEDF":"#E8E8E6","#3D6B4B":"#2A2A2A","#F8FAF7":"#F9F9F8","#E8F0E6":"#ECECEA","#E6EBE4":"#E8E8E6","rgba(132,169,140":"rgba(190,190,190","rgba(202,210,197":"rgba(230,230,230","rgba(217,180,82":"rgba(215,25,33","rgba(47,62,70":"rgba(20,20,20","rgba(82,121,111":"rgba(200,200,200","rgba(53,79,82":"rgba(40,40,40","rgba(28,38,43":"rgba(14,14,14","rgba(10,15,18":"rgba(0,0,0","rgba(220,110,95":"rgba(215,25,33"
+  },
+  eco: {
+    "#2F3E46":"#111111","#354F52":"#2A2A2A","#52796F":"#1A1A1A","#84A98C":"#6E6E6E","#CAD2C5":"#CFCFCD","#D9B452":"#F4C542","#A77D22":"#C99A12","#F0D78C":"#F8DD85","#E9C96F":"#F6D262","#F6E7B8":"#FBEDC0","#735700":"#6B5200","#A9CDB1":"#9A9A9A","#A9D6B5":"#9A9A9A","#6F9A7B":"#4A4A4A","#A7C3A5":"#8A8A8A","#7D9BB3":"#8A8A8A","#9AA8B1":"#8A8A8A","#9FBFA6":"#A0A0A0","#EF7D6B":"#E5484D","#B84A3A":"#B23A3E","#14201C":"#0A0A0A","#1C262B":"#0E0E0E","#222E34":"#101010","#27353B":"#151515","#2D3D44":"#1A1A1A","#36474E":"#242424","#2F4047":"#171717","#34464D":"#202020","#1F2A2F":"#0C0C0C","#2A393F":"#161616","#33474E":"#1F1F1F","#26363C":"#141414","#1F2D32":"#0E0E0E","#2B4044":"#181818","#263A3E":"#151515","#0F1619":"#050505","#E7EDE5":"#FFFFFF","#9FB0AA":"#B5B5B3","#D3DDD0":"#E6E6E4","#BCC6CD":"#C9C9C7","#DFE5DC":"#E4E4E2","#EEF1EC":"#EFEFED","#F6F8F4":"#F7F7F5","#DBE2D8":"#DDDDDB","#EEF2EC":"#EFEFED","#E3E9E1":"#E5E5E3","#F2F5F0":"#F3F3F1","#22302F":"#161616","#5D6E6A":"#6B6B6B","#D7E6DC":"#E2E2E0","#2C5246":"#1A1A1A","#E3EEDF":"#E8E8E6","#3D6B4B":"#2A2A2A","#F8FAF7":"#F9F9F8","#E8F0E6":"#ECECEA","#E6EBE4":"#E8E8E6","rgba(132,169,140":"rgba(110,110,110","rgba(202,210,197":"rgba(207,207,205","rgba(217,180,82":"rgba(244,197,66","rgba(47,62,70":"rgba(20,20,20","rgba(82,121,111":"rgba(26,26,26","rgba(53,79,82":"rgba(42,42,42","rgba(28,38,43":"rgba(14,14,14","rgba(10,15,18":"rgba(0,0,0","rgba(220,110,95":"rgba(229,72,77"
   },
   nothingL: {
     "#2F3E46":"#111111","#354F52":"#2A2A2A","#52796F":"#1A1A1A","#84A98C":"#6E6E6E","#CAD2C5":"#CFCFCD","#D9B452":"#D71921","#A77D22":"#9E1016","#F0D78C":"#FF6B6B","#E9C96F":"#E8454B","#F6E7B8":"#FFD6D6","#735700":"#5A0A0D","#A9CDB1":"#9A9A9A","#A9D6B5":"#9A9A9A","#6F9A7B":"#4A4A4A","#A7C3A5":"#8A8A8A","#7D9BB3":"#8A8A8A","#9AA8B1":"#8A8A8A","#9FBFA6":"#A0A0A0","#EF7D6B":"#D71921","#B84A3A":"#9E1016","#14201C":"#0A0A0A","#1C262B":"#0E0E0E","#222E34":"#101010","#27353B":"#151515","#2D3D44":"#1A1A1A","#36474E":"#242424","#2F4047":"#171717","#34464D":"#202020","#1F2A2F":"#0C0C0C","#2A393F":"#161616","#33474E":"#1F1F1F","#26363C":"#141414","#1F2D32":"#0E0E0E","#2B4044":"#181818","#263A3E":"#151515","#0F1619":"#050505","#E7EDE5":"#FFFFFF","#9FB0AA":"#B5B5B3","#D3DDD0":"#E6E6E4","#BCC6CD":"#C9C9C7","#DFE5DC":"#E4E4E2","#EEF1EC":"#EFEFED","#F6F8F4":"#F7F7F5","#DBE2D8":"#DDDDDB","#EEF2EC":"#EFEFED","#E3E9E1":"#E5E5E3","#F2F5F0":"#F3F3F1","#22302F":"#161616","#5D6E6A":"#6B6B6B","#D7E6DC":"#E2E2E0","#2C5246":"#1A1A1A","#E3EEDF":"#E8E8E6","#3D6B4B":"#2A2A2A","#F8FAF7":"#F9F9F8","#E8F0E6":"#ECECEA","#E6EBE4":"#E8E8E6","rgba(132,169,140":"rgba(110,110,110","rgba(202,210,197":"rgba(207,207,205","rgba(217,180,82":"rgba(215,25,33","rgba(47,62,70":"rgba(20,20,20","rgba(82,121,111":"rgba(26,26,26","rgba(53,79,82":"rgba(42,42,42","rgba(28,38,43":"rgba(14,14,14","rgba(10,15,18":"rgba(0,0,0","rgba(220,110,95":"rgba(215,25,33"
@@ -2738,6 +3150,342 @@ function sparkline(vals){
     <path d="${d}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${LM()?`<span class="sp-end" style="left:${pts[pts.length-1][0]/W*100}%;top:${pts[pts.length-1][1]/H*100}%"></span>`:""}`;
 }
 
+/* =====================================================================
+   Estilo Ecosistema: dashboard propio (solo cuando body.eco)
+   ===================================================================== */
+const ECO = { per:"14", vista:"barras", sel:null, ordLim:25, brand:null, incPage:0, histMonth:null, histDay:null, year:null };
+const esEco = () => document.body.classList.contains("eco");
+const ECO_NEON = ["#3DFF6E","#E4FF3A","#FF6A1F","#FF2E6A","#35E2FF","#B78CFF","#FFD23F","#7CFFCB"];
+const ecoIc = {
+  box:'<path d="M3 7l9-4 9 4-9 4-9-4zm0 0v10l9 4 9-4V7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+  clock:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  check:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 12.3l2.6 2.6L16 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  bars:'<path d="M6 19V11M12 19V5M18 19v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  trend:'<path d="M4 16l5-5 4 3 7-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  more:'<circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/>',
+  arrow:'<path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  store:'<path d="M4 10l1.5-5h13L20 10M4 10h16v9H4zM4 10a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0M10 19v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  tag:'<path d="M3 12V4h8l10 10-8 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7.5" cy="8" r="1.4" fill="currentColor"/>',
+  dl:'<path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  layers:'<path d="M12 3l9 5-9 5-9-5 9-5zm-9 9l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  alert:'<path d="M12 4l9 16H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>'
+};
+const ecoSvg = (k, cls) => `<svg class="${cls||"ei"}" viewBox="0 0 24 24" aria-hidden="true">${ecoIc[k]||""}</svg>`;
+const addD = (iso, n) => { const d=new Date(iso+"T12:00"); d.setDate(d.getDate()+n); return toISO(d); };
+const mesCorto = iso => MESES[+iso.slice(5,7)-1].slice(0,3);
+
+// Origen de piezas para compartir el mismo filtro que el resto del dashboard
+function renderEco(rows){
+  if(!esEco()) return;
+  const pz=sum(rows,o=>o.cantidad), ret=sum(rows,o=>o.retrabajadas), pen=Math.max(pz-ret,0);
+  const hoy=todayISO(), abiertas=rows.filter(o=>o.abierta), term=rows.filter(o=>o.estatusCalc==="Terminado");
+  const pronto=abiertas.filter(o=>!o.vencida && o.compromiso && o.compromiso>=hoy && o.compromiso<=addD(hoy,7));
+  const h=new Date().getHours();
+  $("#ecoHello").textContent = h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches";
+  $("#ecoDate").textContent = new Date().toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"}) + ` · ${fmtN(rows.length)} de ${fmtN(state.ordenes.length)} órdenes con los filtros`;
+  // números grandes de la cabecera
+  const num=(ic,v,l)=>`<div class="en"><span class="en-ic">${ecoSvg(ic)}</span><b>${fmtN(v)}</b><small>${l}</small></div>`;
+  $("#ecoNums").innerHTML = num("box",abiertas.length,"Abiertas")+num("clock",pronto.length,"Vencen en 7 días")+num("check",term.length,"Terminadas");
+  ecoPills(rows, pz, ret);
+  ecoKpis(rows, pz, ret, pen);
+  ecoAgenda(rows);
+  ecoActividad(rows);
+  ecoStatus(rows);
+  ecoInc();
+  ecoBrands(state.ordenes.filter(o=>passes(o,"marca")));
+  ecoOrders(rows);
+}
+
+/* --- barra de progreso en píldoras (imagen 1) --- */
+function ecoPills(rows, pz, ret){
+  const vencPen = sum(rows.filter(o=>o.vencida),o=>o.pendientes);
+  const sinIni = sum(rows.filter(o=>o.abierta && !o.retrabajadas && !o.vencida),o=>o.pendientes);
+  const enTiempo = Math.max(pz-ret-vencPen-sinIni,0), T=Math.max(pz,1);
+  const seg=[["Retrabajadas",ret,"p-dark"],["Pendientes a tiempo",enTiempo,"p-yel"],["Vencidas",vencPen,"p-hatch"],["Sin iniciar",sinIni,"p-line"]];
+  $("#ecoPills").innerHTML = seg.map(([l,v,c])=>{ const p=v/T; return `<div class="ep" style="flex:${Math.max(p,0.06)} 1 0" data-tip="${esc(`<b>${l}</b><br>${fmtN(v)} piezas`)}"><span class="ep-l">${l}</span><div class="ep-b ${c}"><span>${fmtP(p)}</span></div></div>`; }).join("");
+  bindTips($("#ecoPills"));
+}
+
+/* --- KPIs estilo "Protection" (imagen 2) --- */
+function ecoSerie(rows, campo, dias){
+  const fin = F.hasta || todayISO(), out=[];
+  for(let i=dias-1;i>=0;i--){ const d=addD(fin,-i), g=rows.filter(o=>o.fecha===d); out.push(campo==="n"?g.length:sum(g,o=>o[campo])); }
+  return out;
+}
+function ecoCambio(rows, campo){
+  const fin=F.hasta||todayISO(), a=addD(fin,-29), b=addD(fin,-59);
+  const v = (d1,d2) => { const g=rows.filter(o=>o.fecha>=d1&&o.fecha<=d2); return campo==="n"?g.length:sum(g,o=>o[campo]); };
+  const cur=v(a,fin), prev=v(b,addD(a,-1));
+  return prev ? (cur-prev)/prev : null;
+}
+function ecoTri(vals){  // triángulos a distintas alturas
+  const W=220,H=74, mx=Math.max(1,...vals), n=vals.length;
+  return `<svg viewBox="0 0 ${W} ${H}" class="ek-tri">${vals.map((v,i)=>{ const x=10+i*(W-20)/Math.max(n-1,1), y=H-10-(v/mx)*(H-26), s=v===mx?7:5.5;
+    return `<path d="M${x} ${y-s}l${s} ${s*1.6}h${-2*s}z" fill="currentColor" opacity="${v? (v===mx?1:.55) : .2}" stroke-linejoin="round"/>`; }).join("")}</svg>`;
+}
+function ecoWave(vals){  // líneas verticales finas con contorno
+  const W=240,H=74, mx=Math.max(1,...vals), n=vals.length, st=(W-8)/Math.max(n-1,1);
+  const pts=vals.map((v,i)=>[4+i*st, H-4-(v/mx)*(H-14)]);
+  return `<svg viewBox="0 0 ${W} ${H}" class="ek-wave" preserveAspectRatio="none">${pts.map(([x,y])=>`<line x1="${x}" x2="${x}" y1="${H}" y2="${y}" stroke="currentColor" stroke-width="1" opacity=".55"/>`).join("")}
+    <path d="M${pts.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" L")}" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function ecoKpis(rows, pz, ret, pen){
+  const chg = c => c===null ? "sin datos del mes anterior" : `${c>=0?"subió":"bajó"} ${Math.abs(Math.round(c*100))}% vs. 30 días previos`;
+  const k=(cls,tag,t,v,sub,chart,big)=>`<div class="ek ${cls}"><div class="ek-top"><span class="ek-tag">${tag}</span><div class="ek-t"><b>${t}</b><small>${sub}</small></div></div>
+    <div class="ek-bot">${chart}<div class="ek-v">${big}</div></div></div>`;
+  $("#ecoKpis").innerHTML =
+    k("ek-mint","Órdenes","Órdenes",rows.length, chg(ecoCambio(rows,"n")), ecoTri(ecoSerie(rows,"n",12)), `${fmtN(rows.length)}`)+
+    k("ek-dark","Piezas","Piezas totales",pz, chg(ecoCambio(rows,"cantidad")), ecoWave(ecoSerie(rows,"cantidad",45)), short(pz))+
+    k("ek-lila","Avance","Retrabajadas",ret, `${fmtN(ret)} piezas`, ecoTri(ecoSerie(rows,"retrabajadas",12)), `${fmtP(pz?ret/pz:0)}`)+
+    k("ek-dark ek-pen","Faltan","Pendientes",pen, `${fmtN(rows.filter(o=>o.vencida).length)} orden(es) vencida(s)`, ecoWave(ecoSerie(rows,"pendientes",45)), fmtN(pen));
+}
+
+/* --- Agenda (imagen 1) --- */
+function ecoAgenda(rows){
+  const base = ECO.sel || F.hasta || todayISO(), d0=new Date(base+"T12:00"); d0.setDate(d0.getDate()-d0.getDay());
+  const dias=[...Array(7)].map((_,i)=>{ const d=new Date(d0); d.setDate(d0.getDate()+i); return toISO(d); });
+  const sel = ECO.sel || base, DN=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+  const ent = rows.filter(o=>o.fecha===sel), ven = rows.filter(o=>o.compromiso===sel && o.fecha!==sel);
+  const items = [...ent.map(o=>({o,t:"Registro"})), ...ven.map(o=>({o,t:"Compromiso"}))].slice(0,6);
+  $("#ecoAgenda").innerHTML = `<div class="eh2"><h3>Agenda</h3><button type="button" class="ecb" id="ecoHistBtn" title="Abrir histórico">${ecoSvg("arrow")}</button></div>
+    <div class="ea-week">${dias.map((d,i)=>{ const n=rows.filter(o=>o.fecha===d).length;
+      return `<button type="button" data-d="${d}" class="${d===sel?"on":""} ${n?"has":""}"><small>${DN[i]}</small><b>${+d.slice(8)}</b></button>`; }).join("")}</div>
+    <div class="ea-line">${items.length ? items.map((it,i)=>`<div class="ea-it ${i===0?"dark":""}" data-f="${it.o.fila}">
+        <span class="ea-tm">${it.t==="Registro"?"Entra":"Vence"}</span>
+        <div class="ea-c"><b>${esc(it.o.marca)} · ${esc(it.o.modelo)}</b><small>${esc(it.o.tipo||"")} · ${fmtN(it.o.retrabajadas)}/${fmtN(it.o.cantidad)} pzs</small></div>
+        <i class="ea-dot" style="background:${it.o.vencida?"#E5484D":it.o.estatusCalc==="Terminado"?"#3BB273":"#F4C542"}"></i></div>`).join("")
+      : `<div class="ea-empty">Sin órdenes registradas ni compromisos el ${new Date(sel+"T12:00").toLocaleDateString("es-MX",{day:"numeric",month:"long"})}.</div>`}</div>
+    <div class="ea-foot">${fmtN(ent.length)} registradas · ${fmtN(ven.length)} con compromiso · <a href="#" id="ecoHistLnk">ver histórico</a></div>`;
+}
+
+/* --- Avance por día estilo "Your activity" (imagen 2) --- */
+function ecoActividad(rows){
+  const fin = F.hasta || todayISO(), dias = {"7":7,"14":14,"30":30,"90":90}[ECO.per]||14, semanal = dias>30;
+  const cols=[];
+  if(semanal){ for(let i=12;i>=0;i--){ const e=addD(fin,-i*7), s=addD(e,-6); const g=rows.filter(o=>o.fecha>=s&&o.fecha<=e); cols.push({k:s,end:e,l:`${+s.slice(8)} ${mesCorto(s)}`,ret:sum(g,o=>o.retrabajadas),pen:sum(g,o=>o.pendientes),n:g.length}); } }
+  else for(let i=dias-1;i>=0;i--){ const d=addD(fin,-i), g=rows.filter(o=>o.fecha===d); cols.push({k:d,end:d,l:`${+d.slice(8)} ${mesCorto(d)}`,ret:sum(g,o=>o.retrabajadas),pen:sum(g,o=>o.pendientes),n:g.length}); }
+  const val = c => metric==="ordenes" ? c.n : c.ret+c.pen, mx=Math.max(1,...cols.map(val)), NB=6, imax=cols.reduce((m,c,i)=>val(c)>val(cols[m])?i:m,0);
+  const tot = cols.reduce((a,c)=>a+val(c),0), penT=cols.reduce((a,c)=>a+c.pen,0), nT=cols.reduce((a,c)=>a+c.n,0);
+  let barras;
+  if(ECO.vista==="linea"){
+    const W=640,H=210, xs=i=>20+i*(W-40)/Math.max(cols.length-1,1), ys=v=>H-24-v/mx*(H-48);
+    const d=cols.map((c,i)=>`${i?"L":"M"}${xs(i).toFixed(1)},${ys(val(c)).toFixed(1)}`).join(" ");
+    barras = `<svg viewBox="0 0 ${W} ${H}" class="ea-svg" preserveAspectRatio="none"><path d="${d} L${xs(cols.length-1)},${H-24} L${xs(0)},${H-24} Z" fill="rgba(30,30,30,.08)"/><path d="${d}" fill="none" stroke="#1E1E1E" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+      ${cols.map((c,i)=>`<circle cx="${xs(i)}" cy="${ys(val(c))}" r="${i===imax?5:3.2}" fill="${i===imax?"#1E1E1E":"#fff"}" stroke="#1E1E1E" stroke-width="1.6" data-tip="${esc(`<b>${c.l}</b><br>${fmtN(c.ret)} retrabajadas · ${fmtN(c.pen)} pendientes · ${c.n} órdenes`)}"/>`).join("")}</svg>
+      <div class="ea-lbls">${cols.map((c,i)=>`<span>${(cols.length<=16||i%3===0)?c.l:""}</span>`).join("")}</div>`;
+  }else{
+    barras = `<div class="ea-cols">${cols.map((c,i)=>{ const v=val(c), nb=v?Math.max(1,Math.round(v/mx*NB)):0, nPen = metric==="ordenes"?0:Math.round(nb*(c.ret+c.pen?c.pen/(c.ret+c.pen):0));
+        const bl=[...Array(NB)].map((_,j)=>{ if(j>=nb) return `<i class="b0"></i>`; const top=j===nb-1, pen=j>=nb-nPen;
+          return `<i class="${i===imax&&top?"bmax":pen?"bhat":"b"+Math.min(3,1+Math.floor(j/2))}">${i===imax&&top?'<em></em>':""}</i>`; }).reverse().join("");
+        return `<button type="button" class="ea-col ${ECO.sel&&c.k<=ECO.sel&&ECO.sel<=c.end?"on":""}" data-k="${c.k}" data-e="${c.end}" data-tip="${esc(`<b>${c.l}</b><br>${fmtN(c.ret)} retrabajadas · ${fmtN(c.pen)} pendientes<br>${c.n} órdenes`)}"><span class="ea-st">${bl}</span><small>${cols.length<=16||i%2===0?c.l:""}</small></button>`; }).join("")}</div>`;
+  }
+  const pb=(k,t)=>`<button type="button" data-per="${k}" class="${ECO.per===k?"on":""}">${t}</button>`;
+  $("#ecoAct").innerHTML = `
+    <div class="ea-tabs">${[["piezas","Piezas"],["ordenes","Órdenes"]].map(([k,t])=>`<button type="button" data-met="${k}" class="${metric===k?"on":""}">${t}</button>`).join("")}<span class="ea-sp"></span>
+      <button type="button" class="ecb" id="ecoCsv" title="Descargar CSV">${ecoSvg("dl")}</button></div>
+    <div class="ea-panel">
+      <div class="ea-h"><span class="ea-more">Más</span><span class="ea-per">${pb("7","7d")}${pb("14","14d")}${pb("30","1 mes")}${pb("90","3 meses")}</span><span class="ea-rng">${fmtD(cols[0].k)} – ${fmtD(cols[cols.length-1].end)}</span>
+        <span class="ea-leg"><i class="lg-hat"></i>Pendientes <i class="lg-sol"></i>Retrabajadas</span></div>
+      <div class="ea-body">
+        <div class="ea-info"><h3>${metric==="ordenes"?"Órdenes":"Avance"} por ${semanal?"semana":"día"}</h3>
+          <div class="ea-mini"><b>${fmtN(nT)} órdenes</b><small>en el periodo</small><span class="ea-ics">${ecoSvg("box")}${ecoSvg("layers")}<span class="ea-plus">+</span></span></div>
+          <div class="ea-mini"><b>${fmtN(penT)} pendientes</b><small>${fmtN(tot)} ${metric==="ordenes"?"órdenes":"piezas"} en total</small>
+            <span class="ea-btns"><button type="button" class="ea-vm" data-vm="pen">${ecoSvg("alert")}Ver pendientes</button><button type="button" class="ea-vm" data-vm="all">Ver todo</button></span></div></div>
+        <div class="ea-chart">${barras}</div>
+        <div class="ea-side">${[["barras","bars","Barras"],["linea","trend","Línea"]].map(([k,ic,t])=>`<button type="button" data-v="${k}" class="${ECO.vista===k?"on":""}" title="${t}">${ecoSvg(ic)}</button>`).join("")}
+          <button type="button" data-v="cal" title="Histórico">${ecoSvg("cal")}</button><button type="button" data-v="more" title="Filtros">${ecoSvg("more")}</button></div>
+      </div></div>`;
+  bindTips($("#ecoAct"));
+}
+
+/* --- Estatus: líneas por mes + dona de composición (imagen 1) --- */
+function ecoStatus(rows){
+  const years=[...new Set(state.ordenes.map(o=>o.fecha&&o.fecha.slice(0,4)).filter(Boolean))].sort();
+  const Y = ECO.year && years.includes(ECO.year) ? ECO.year : (years[years.length-1]||String(new Date().getFullYear()));
+  const reg=[], ter=[];
+  for(let m=1;m<=12;m++){ const pre=`${Y}-${String(m).padStart(2,"0")}`, g=rows.filter(o=>o.fecha&&o.fecha.startsWith(pre)); reg.push(g.length); ter.push(g.filter(o=>o.estatusCalc==="Terminado").length); }
+  const W=560,H=330, mx=Math.max(4,...reg), xs=i=>24+i*(W-48)/11, ys=v=>H-26-v/mx*(H-56);
+  const suave = vals => { const P=vals.map((v,i)=>[xs(i),ys(v)]); let d=`M${P[0][0]},${P[0][1].toFixed(1)}`;
+    for(let i=0;i<P.length-1;i++){ const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;
+      d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`; } return d; };
+  const conDatos = reg.map((v,i)=>v?i:-1).filter(i=>i>=0), cm = ECO.mes!=null ? ECO.mes : conDatos.length ? conDatos[conDatos.length-1] : +todayISO().slice(5,7)-1;
+  const gl=[0,.25,.5,.75,1].map(f=>Math.round(mx*f));
+  const lineas = `<svg viewBox="0 0 ${W} ${H}" class="es-svg">
+    ${gl.map(v=>`<text x="0" y="${ys(v)+4}" class="es-ax">${v}</text>`).join("")}
+    <path d="${suave(reg)}" fill="none" stroke="#F4C542" stroke-width="2.6"/><path d="${suave(ter)}" fill="none" stroke="#1E1E1E" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>
+    <line x1="${xs(cm)}" x2="${xs(cm)}" y1="14" y2="${H-26}" stroke="#1E1E1E" stroke-width="1.2"/><circle cx="${xs(cm)}" cy="14" r="3" fill="#1E1E1E"/>
+    <rect x="${Math.min(Math.max(xs(cm)-56,0),W-112)}" y="${ys(reg[cm])-34}" width="112" height="24" rx="12" fill="#1E1E1E"/><text x="${xs(cm)}" y="${ys(reg[cm])-18}" text-anchor="middle" class="es-tt" transform="translate(${Math.min(Math.max(xs(cm),56),W-56)-xs(cm)} 0)">${reg[cm]} reg. · ${ter[cm]} term.</text>
+    ${MESES.map((m,i)=>`<g class="es-m" data-m="${i}">${i===cm?`<rect x="${xs(i)-18}" y="${H-20}" width="36" height="18" rx="9" fill="#fff"/>`:""}<text x="${xs(i)}" y="${H-7}" text-anchor="middle" class="es-ax ${i===cm?"on":""}">${m.slice(0,3)}</text></g>`).join("")}</svg>`;
+  // dona de composición
+  const nT=rows.filter(o=>o.estatusCalc==="Terminado").length, N=rows.length, pT=N?nT/N:0, R=56, C=2*Math.PI*R, gap=10;
+  const a1=Math.max(C*pT-gap,0), a2=Math.max(C*(1-pT)-gap,0);
+  const dona = `<svg viewBox="0 0 150 150" class="es-don"><circle cx="75" cy="75" r="${R}" fill="none" stroke="#F4C542" stroke-width="16" stroke-linecap="round" stroke-dasharray="${a1} ${C}" transform="rotate(-90 75 75)"/>
+    <circle cx="75" cy="75" r="${R}" fill="none" stroke="#1E1E1E" stroke-width="16" stroke-linecap="round" stroke-dasharray="${a2} ${C}" stroke-dashoffset="${-(C*pT)}" transform="rotate(-90 75 75)"/>
+    <text x="75" y="80" text-anchor="middle" class="es-big">${fmtN(N)}</text><text x="75" y="98" text-anchor="middle" class="es-sm">órdenes</text></svg>`;
+  const sel=F.sel.estatusCalc, est=ESTATUS.map(st=>({st,n:rows.filter(o=>o.estatusCalc===st).length})).filter(x=>x.n||sel===x.st);
+  $("#ecoStatus").innerHTML = `<div class="es-l"><div class="eh2"><h3>Estatus de órdenes</h3>
+      <span class="es-leg"><span><i style="background:#F4C542"></i>Registradas</span><span><i style="background:#1E1E1E"></i>Terminadas</span></span>
+      <span class="es-y"><select id="ecoYear" aria-label="Año">${years.map(y=>`<option ${y===Y?"selected":""}>${y}</option>`).join("")}</select></span></div>${lineas}</div>
+    <div class="es-r"><h3>Composición</h3>${dona}
+      <div class="es-pct"><span><i style="background:#F4C542"></i>${fmtP(pT)}<small>terminadas</small></span><span><i style="background:#1E1E1E"></i>${fmtP(1-pT)}<small>sin terminar</small></span></div>
+      <div class="es-chips">${est.map(x=>`<button type="button" data-st="${esc(x.st)}" class="${sel===x.st?"on":""}">${esc(x.st)} <b>${fmtN(x.n)}</b></button>`).join("")}</div></div>`;
+}
+
+/* --- Avance por marca: tarjetas tipo widget (imagen 5) --- */
+function ecoBrands(arr){
+  const g={}; arr.forEach(o=>{ const k=o.marca||"—"; (g[k]=g[k]||[]).push(o); });
+  const all=[...new Set(state.ordenes.map(o=>o.marca).filter(Boolean))].sort();
+  const marcas=Object.entries(g).map(([k,os])=>({k,os,pz:sum(os,o=>o.cantidad),ret:sum(os,o=>o.retrabajadas)})).sort((a,b)=>b.pz-a.pz);
+  $("#ecoBrands").innerHTML = marcas.map(m=>{ const col=ECO_NEON[Math.max(0,all.indexOf(m.k))%ECO_NEON.length], av=m.pz?m.ret/m.pz:0;
+    const fs=m.os.map(o=>o.fecha).filter(Boolean).sort(), ab=m.os.filter(o=>o.abierta).length, ven=m.os.filter(o=>o.vencida).length;
+    const comp=m.os.map(o=>o.compromiso).filter(Boolean).sort(), ent=[...new Set(m.os.map(o=>o.tipo).filter(Boolean))].length;
+    const [ent2, dec] = (Math.floor(av*1000)/10).toFixed(1).split(".");
+    return `<div class="bw ${ECO.brand===m.k?"on":""}" data-k="${esc(m.k)}" style="--neon:${col}" tabindex="0" role="button" aria-label="Ver análisis de ${esc(m.k)}">
+      <span class="bw-dots">•••</span>
+      <div class="bw-h">${marcaLogo(m.k,"bw-ic")}<div><b>${esc(m.k)}</b><small>${fmtN(m.os.length)} órdenes</small></div></div>
+      <div class="bw-big"><span>${ent2}</span><sup>.${dec}%</sup>${ven?`<em class="bw-badge">${ven} vencida${ven>1?"s":""}</em>`:ab?`<em class="bw-badge ok">${ab} abierta${ab>1?"s":""}</em>`:""}</div>
+      <div class="bw-band"><div class="bw-tl"><span><b>${fmtD(fs[0])||"—"}</b><small>PRIMERA</small></span><i></i><span class="mid"><b>${fmtN(m.ret)}</b><small>RETRABAJADAS</small></span><i></i><span><b>${fmtD(fs[fs.length-1])||"—"}</b><small>ÚLTIMA</small></span></div>
+        <div class="bw-prog"><span style="width:${av*100}%"></span></div></div>
+      <div class="bw-ft"><span>${ecoSvg("box")}${short(m.pz)} pzs</span><span>${ecoSvg("clock")}${fmtN(m.pz-m.ret)} pend.</span><span>${ecoSvg("tag")}${ent} tipo${ent!==1?"s":""}</span></div></div>`; }).join("") || `<div class="ea-empty">Sin órdenes con los filtros.</div>`;
+  ecoBrandDetail(ECO.brand && g[ECO.brand] ? {k:ECO.brand, os:g[ECO.brand]} : null);
+}
+/* --- Análisis de la marca (imagen 6) --- */
+function ecoBrandDetail(m){
+  const el=$("#ecoBdet"); if(!m){ el.classList.remove("show"); el.innerHTML=""; return; }
+  const os=m.os, pz=sum(os,o=>o.cantidad), ret=sum(os,o=>o.retrabajadas), pen=Math.max(pz-ret,0), av=pz?ret/pz:0;
+  const meses=[...new Set(os.map(o=>o.fecha&&o.fecha.slice(0,7)).filter(Boolean))].sort().slice(-5);
+  const mpz=meses.map(mm=>{ const g=os.filter(o=>o.fecha&&o.fecha.startsWith(mm)); return {mm, pz:sum(g,o=>o.cantidad), ret:sum(g,o=>o.retrabajadas)}; });
+  const tipos=Object.values(os.reduce((a,o)=>{ const k=o.tipo||"Sin tipo"; const x=a[k]||(a[k]={k,pz:0,ret:0}); x.pz+=o.cantidad; x.ret+=o.retrabajadas; return a; },{})).sort((a,b)=>b.pz-a.pz).slice(0,3);
+  const mods=Object.values(os.reduce((a,o)=>{ const k=o.modelo||"—"; const x=a[k]||(a[k]={k,pz:0,ret:0}); x.pz+=o.cantidad; x.ret+=o.retrabajadas; return a; },{})).sort((a,b)=>b.pz-a.pz).slice(0,4);
+  const ab=os.filter(o=>o.abierta), aTiempo = os.length ? Math.round(os.filter(o=>!o.vencida).length/os.length*100) : 0;
+  // arcos concéntricos por tipo
+  const arcs = tipos.map((t,i)=>{ const R=134-i*34, p=t.pz?t.ret/t.pz:0, L=Math.PI*R, x0=150-R, r2=R-17;
+    return `<path d="M${x0} 162 A${R} ${R} 0 0 1 ${150+R} 162" fill="none" stroke="rgba(238,234,223,.16)" stroke-width="13"/>
+      <path d="M${x0} 162 A${R} ${R} 0 0 1 ${150+R} 162" fill="none" stroke="#EEEADF" stroke-width="13" stroke-dasharray="${L*p} ${L}"/>
+      <path id="bdArc${i}" d="M${150-r2} 162 A${r2} ${r2} 0 0 1 ${150+r2} 162" fill="none"/>
+      <text class="bd-arc-t" dy="3"><textPath href="#bdArc${i}" startOffset="${8+i*4}%">${esc(t.k.toUpperCase())} ${Math.round(p*100)}/100</textPath></text>`; }).join("");
+  const ult = os.map(o=>o.fecha).filter(Boolean).sort().pop();
+  el.innerHTML = `<div class="bd-a">
+      <div class="bd-inv"><div class="bd-k"><span class="g">AVANCE DE</span><span>${esc(m.k.toUpperCase())}</span></div><button type="button" class="bd-x" id="ecoBdClose">Cerrar ×</button>
+        <div class="bd-num">${fmtN(ret)}</div><div class="bd-sub">de ${fmtN(pz)} piezas · ${fmtN(os.length)} órdenes en ${meses.length} mes${meses.length!==1?"es":""}</div>
+        <div class="bd-split">${mpz.map(x=>`<div><small>${short(x.pz)}</small><span><i style="height:100%;width:${x.pz?x.ret/x.pz*100:0}%"></i></span><em>${mesCorto(x.mm+"-01").toUpperCase()} ${x.mm.slice(2,4)}</em></div>`).join("")}</div></div>
+      <div class="bd-row">
+        <div class="bd-score"><b>A TIEMPO</b><small>órdenes sin vencer</small><div class="bd-sc"><span>${aTiempo}</span><small>/100</small></div></div>
+        <div class="bd-bars">${mods.map(x=>`<div class="bd-bar"><span style="width:${Math.max(x.pz?x.ret/x.pz:0,.18)*100}%"><b>${esc(x.k.toUpperCase())}</b><small>${fmtN(x.ret)}/${fmtN(x.pz)}</small></span>${ecoSvg("box")}</div>`).join("")}</div>
+      </div></div>
+    <div class="bd-b"><div class="bd-sky"><div class="bd-hello">${esc(m.k.toUpperCase())}</div><small>${fmtN(ab.length)} ${ab.length===1?"ORDEN ABIERTA":"ÓRDENES ABIERTAS"}<br>ÚLTIMO REGISTRO ${fmtDL(ult)||"—"}</small></div>
+      <div class="bd-bal"><small>PIEZAS PENDIENTES</small><b>${fmtN(pen)}</b></div>
+      <div class="bd-ecg"><small>AVANCE POR TIPO<br>DE RETRABAJO</small>
+        <svg viewBox="0 0 300 168" class="bd-arcs">${arcs}<text x="150" y="160" text-anchor="middle" class="bd-arc-n" font-size="46">${Math.round(av*100)}</text></svg></div></div>`;
+  el.classList.add("show");
+}
+
+/* --- Detalle de órdenes (imagen 6, recuadro inferior) --- */
+function ecoOrders(rows){
+  const s=sortRows(rows,{k:"fecha",dir:-1}).slice(0,ECO.ordLim);
+  $("#ecoOrders").innerHTML = `<div class="eo-h"><div><b>DETALLE DE ÓRDENES</b><small>${fmtN(rows.length)} órdenes con los filtros · la tienda destino a la derecha</small></div>
+      <button type="button" class="eo-csv" id="ecoCsv2">${ecoSvg("dl")}CSV</button></div>
+    <div class="eo-list">${s.map(o=>{ const p=o.cantidad?Math.min(o.retrabajadas/o.cantidad,1):0;
+      return `<div class="eo-r ${o.vencida?"eo-venc":""}" data-f="${o.fila}" title="${soloVista()?"":"Clic para actualizar el avance"}">
+        <div class="eo-track"><span class="eo-bar" style="width:${Math.max(p,.22)*100}%"><b>${esc(String(o.marca||"").toUpperCase())} · ${esc(String(o.modelo||"").toUpperCase())}</b><small>${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)} · ${esc(o.tipo||"")} · ${fmtD(o.fecha)}</small></span></div>
+        <div class="eo-cli">${ecoSvg("store")}<div><b>${esc(o.cliente||"Sin cliente")}</b><small>${esc(o.estatusCalc)}${o.compromiso?` · compromiso ${fmtD(o.compromiso)}`:""}</small></div></div></div>`; }).join("") || `<div class="ea-empty">Sin órdenes con estos filtros.</div>`}</div>
+    ${rows.length>ECO.ordLim?`<button type="button" class="eo-more" id="ecoMas">Mostrar más (${fmtN(rows.length-ECO.ordLim)})</button>`:""}`;
+}
+
+/* --- Histórico (calendario mensual, imagen 3) --- */
+function ecoHistOpen(iso){
+  const base = iso || ECO.sel || F.hasta || todayISO();
+  ECO.histMonth = base.slice(0,7); ECO.histDay = base;
+  ecoHistRender(); const d=$("#ecoHist"); if(!d.open) d.showModal();
+}
+function ecoHistRender(){
+  const [y,m]=ECO.histMonth.split("-").map(Number), first=new Date(y,m-1,1), start=new Date(first); start.setDate(1-first.getDay());
+  const pool=state.ordenes.filter(o=>passes(o)), hoy=todayISO();
+  $("#ehMonth").textContent = `${MESES[m-1].charAt(0).toUpperCase()+MESES[m-1].slice(1)} ${y}`;
+  const col = o => o.vencida ? "#FF7A45" : o.estatusCalc==="Terminado" ? "#C7F25C" : "#4FA8FF";
+  let g=""; for(let i=0;i<42;i++){ const d=new Date(start); d.setDate(start.getDate()+i); const iso=toISO(d), fuera=d.getMonth()!==m-1;
+    const ev=pool.filter(o=>o.fecha===iso);
+    g += `<button type="button" class="eh-c ${fuera?"out":""} ${iso===hoy?"hoy":""} ${iso===ECO.histDay?"sel":""}" data-d="${iso}"><b>${d.getDate()}</b>
+      <span class="eh-evs">${ev.slice(0,3).map(o=>`<i style="--c:${col(o)}">${esc(o.marca)} ${esc(o.modelo)}</i>`).join("")}${ev.length>3?`<i class="more">+${ev.length-3} más</i>`:""}</span></button>`; }
+  $("#ehGrid").innerHTML=g;
+  const dia=ECO.histDay, ent=pool.filter(o=>o.fecha===dia), ven=pool.filter(o=>o.compromiso===dia && o.fecha!==dia);
+  $("#ehDayLbl").textContent = new Date(dia+"T12:00").toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  $("#ehSum").innerHTML = `<span><b>${fmtN(ent.length)}</b>registradas</span><span><b>${fmtN(sum(ent,o=>o.cantidad))}</b>piezas</span><span><b>${fmtN(ven.length)}</b>vencen</span>`;
+  const card=(o,t)=>`<div class="eh-card" data-f="${o.fila}"><i class="bar" style="background:${col(o)}"></i><b>${esc(o.marca)} · ${esc(o.modelo)}</b><small>${esc(o.tipo||"")}${o.color?" · "+esc(o.color):""}</small>
+      <div class="eh-row">${ecoSvg("clock")}<span>${fmtD(o.fecha)} → ${fmtD(o.compromiso)||"sin compromiso"}</span><em>${t}</em></div>
+      <div class="eh-row2"><span class="eh-cli">${ecoSvg("store")}${esc(o.cliente||"Sin cliente")}</span><b>${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)}</b></div></div>`;
+  $("#ehList").innerHTML = (ent.map(o=>card(o,"Registro")).join("") + ven.map(o=>card(o,"Compromiso")).join("")) || `<div class="ea-empty">Sin órdenes este día.</div>`;
+}
+
+/* --- Incidencias de Rework (AppSheet) --- */
+const INC = { rows:null, cargando:false, error:"", appUrl:"" };
+async function ecoIncLoad(){
+  if(INC.cargando) return; INC.cargando=true;
+  try{
+    if(!live()){ INC.rows = INC_DEMO; INC.error=""; }
+    else { const j = await api("GET","incid"); INC.rows = j.incidencias||[]; INC.appUrl=j.appUrl||""; INC.error=""; }
+  }catch(e){ INC.rows=[]; INC.error = /no válida|acción/i.test(e.message) ? "Para ver las incidencias agrega el bloque de incidencias al Apps Script (ver README)." : e.message; }
+  INC.cargando=false; if(esEco()) ecoInc();
+}
+function ecoInc(){
+  const el=$("#ecoInc"); if(!el) return;
+  if(INC.rows===null){ el.innerHTML=`<div class="ei-h"><span class="ei-sq"></span><b>Incidencias Rework</b></div><div class="ea-empty">Cargando incidencias…</div>`; ecoIncLoad(); return; }
+  const d1=F.desde, d2=F.hasta, selM=F.sel.marca;
+  const rs = INC.rows.filter(r=>(!d1||r.fecha>=d1)&&(!d2||r.fecha<=d2)&&(!selM||String(r.marca).toLowerCase()===String(selM).toLowerCase())).sort((a,b)=>b.fecha<a.fecha?-1:1);
+  const pz=sum(rs,r=>+r.piezas||0), corr=rs.filter(r=>r.corregida).length;
+  const tipos=Object.entries(rs.reduce((a,r)=>{ const k=String(r.desc||"").replace(/^\d+\s*/,""); a[k]=(a[k]||0)+1; return a; },{})).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  const fin=d2||todayISO(), dias=[...Array(14)].map((_,i)=>addD(fin,i-13)), por=dias.map(d=>rs.filter(r=>r.fecha===d).length), mx=Math.max(1,...por);
+  const PER=5, pages=Math.max(1,Math.ceil(rs.length/PER)); ECO.incPage=Math.min(ECO.incPage,pages-1);
+  const vis=rs.slice(ECO.incPage*PER, ECO.incPage*PER+PER), maxP=Math.max(0,...vis.map(r=>+r.piezas||0));
+  el.innerHTML = `<div class="ei-h"><span class="ei-sq"></span><b>Incidencias Rework</b>${INC.appUrl?`<a class="ei-dots" href="${esc(INC.appUrl)}" target="_blank" rel="noopener" title="Abrir en AppSheet">•••</a>`:`<span class="ei-dots">•••</span>`}</div>
+    ${INC.error?`<div class="ei-err">${esc(INC.error)}</div>`:""}
+    <div class="ei-top"><div class="ei-pic">${por.map(v=>`<i style="height:${v/mx*100}%"></i>`).join("")}<small>últimos 14 días</small></div>
+      <div class="ei-big"><small>Piezas</small><b>${fmtN(pz)}</b><small>${fmtN(rs.length)} incidencias · ${fmtN(corr)} corregidas</small></div></div>
+    <div class="ei-chips">${tipos.map(([k,n])=>`<span>${esc(k.length>22?k.slice(0,21)+"…":k)} <b>${n}</b></span>`).join("")}</div>
+    <div class="ei-h2"><span class="ei-sq"></span><b>Corrección</b><span class="ei-nav"><button type="button" data-ip="-1" ${ECO.incPage?"":"disabled"} aria-label="Anteriores">‹</button><button type="button" data-ip="1" ${ECO.incPage<pages-1?"":"disabled"} aria-label="Siguientes">›</button></span></div>
+    <div class="ei-list">${vis.map(r=>`<div class="ei-r ${r.corregida?"ok":""}"><span class="ei-ck">${r.corregida?"✓":""}</span><b>${fmtN(+r.piezas||0)}/${fmtN(+r.auditadas||0)}</b>
+        <span class="ei-d">${esc(r.marca)} · ${esc(r.modelo)}<small>${esc(String(r.desc||"").replace(/^\d+\s*/,""))}</small></span><em class="${(+r.piezas||0)===maxP&&maxP?"hi":""}">${fmtD(r.fecha)}</em></div>`).join("") || `<div class="ea-empty">Sin incidencias de Rework en el periodo.</div>`}</div>`;
+}
+// Incidencias de ejemplo (ficticias) para el modo demostración
+const INC_DEMO = (()=>{ const t=todayISO(), D=["01 Etiqueta con daño","01 Posición incorrecta de la etiqueta","03 Proceso incompleto","01 Equipo sin etiquetar","03 No se cambió UPC","02 Celofán dañado"], M=[["Xiaomi","MODELO X1"],["ZTE","MODELO Z2"],["Oppo","MODELO O3"],["Realme","MODELO R4"]];
+  return [...Array(18)].map((_,i)=>{ const m=M[i%4]; return {id:"demo"+i, marca:m[0], modelo:m[1], fecha:addD(t,-Math.floor(i*1.6)), turno:["1RO","2DO"][i%2], piezas:[2,5,1,8,3,10][i%6], auditadas:[10,600,560,400,8,300][i%6], desc:D[i%6], corregida:i%4!==0}; }); })();
+
+/* --- montaje: mover filtros al dashboard Ecosistema y eventos --- */
+function ecoMontar(on){
+  const fb=$("#p-dash .fbar"), fp=$("#fPanel"), slot=$("#ecoFslot"), home=$("#p-dash .dash-main .hello");
+  if(on && fb && fb.parentNode!==slot){ slot.appendChild(fb); slot.appendChild(fp); }
+  if(!on && fb && fb.parentNode===slot){ home.after(fb); fb.after(fp); }
+}
+document.addEventListener("click", e=>{
+  if(!esEco()) return;
+  const t=e.target, inEco=t.closest("#eco");
+  if(t.closest("#ecoHistBtn") || t.closest("#ecoHistLnk")){ e.preventDefault(); ecoHistOpen(ECO.sel); return; }
+  if(!inEco && !t.closest("#ecoHist")) return;
+  let b;
+  if((b=t.closest(".ea-week button[data-d]"))){ ECO.sel = ECO.sel===b.dataset.d ? null : b.dataset.d; ecoAgenda(lastFiltered); ecoActividad(lastFiltered); return; }
+  if((b=t.closest(".ea-it[data-f]"))){ openAvance(b.dataset.f); return; }
+  if((b=t.closest("[data-per]"))){ ECO.per=b.dataset.per; ecoActividad(lastFiltered); return; }
+  if((b=t.closest("[data-met]"))){ metric=b.dataset.met; $$("#segMetric button").forEach(x=>x.classList.toggle("on",x.dataset.m===metric)); renderDash(); return; }
+  if((b=t.closest(".ea-side [data-v]"))){ const v=b.dataset.v; if(v==="cal") ecoHistOpen(ECO.sel); else if(v==="more") $("#btnFiltros").click(); else { ECO.vista=v; ecoActividad(lastFiltered); } return; }
+  if((b=t.closest(".ea-col"))){ hideTip(); const k=b.dataset.k, en=b.dataset.e; if(F.desde===k&&F.hasta===en){ F.desde=""; F.hasta=""; } else { F.desde=k; F.hasta=en; } $$("#dQuick button[data-q]").forEach(x=>x.classList.remove("on")); renderDash(); return; }
+  if((b=t.closest("[data-vm]"))){ if(b.dataset.vm==="pen"){ F.sel.estatusCalc = F.sel.estatusCalc==="Pendiente" ? undefined : "Pendiente"; if(!F.sel.estatusCalc) delete F.sel.estatusCalc; renderDash(); } else $("#ecoOrders").scrollIntoView({behavior:"smooth"}); return; }
+  if(t.closest("#ecoCsv")||t.closest("#ecoCsv2")){ $("#btnCsv").click(); return; }
+  if((b=t.closest(".es-m[data-m]"))){ ECO.mes=+b.dataset.m; ecoStatus(lastFiltered); return; }
+  if((b=t.closest(".es-chips button[data-st]"))){ setSel("estatusCalc", b.dataset.st); return; }
+  if((b=t.closest(".bw[data-k]"))){ ECO.brand = ECO.brand===b.dataset.k ? null : b.dataset.k; ecoBrands(state.ordenes.filter(o=>passes(o,"marca"))); if(ECO.brand) $("#ecoBdet").scrollIntoView({behavior:"smooth",block:"nearest"}); return; }
+  if(t.closest("#ecoBdClose")){ ECO.brand=null; ecoBrands(state.ordenes.filter(o=>passes(o,"marca"))); return; }
+  if((b=t.closest(".eo-r[data-f]"))){ openAvance(b.dataset.f); return; }
+  if(t.closest("#ecoMas")){ ECO.ordLim+=25; ecoOrders(lastFiltered); return; }
+  if((b=t.closest("[data-ip]"))){ ECO.incPage=Math.max(0,ECO.incPage+(+b.dataset.ip)); ecoInc(); return; }
+  if((b=t.closest(".eh-c[data-d]"))){ ECO.histDay=b.dataset.d; if(b.classList.contains("out")) ECO.histMonth=b.dataset.d.slice(0,7); ecoHistRender(); return; }
+  if((b=t.closest(".eh-card[data-f]"))){ $("#ecoHist").close(); openAvance(b.dataset.f); return; }
+  if(t.closest("#ehClose")){ $("#ecoHist").close(); return; }
+  if(t.closest("#ehPrev")||t.closest("#ehNext")){ const [y,m]=ECO.histMonth.split("-").map(Number), d=new Date(y,m-1+(t.closest("#ehNext")?1:-1),1); ECO.histMonth=toISO(d).slice(0,7); ecoHistRender(); return; }
+});
+document.addEventListener("change", e=>{ if(e.target.id==="ecoYear"){ ECO.year=e.target.value; ECO.mes=null; ecoStatus(lastFiltered); } });
+document.addEventListener("keydown", e=>{ if(esEco() && e.key==="Enter" && e.target.classList && e.target.classList.contains("bw")) e.target.click(); });
+
 function renderDash(){
   if(!$("#p-dash").classList.contains("active")) { dashDirty = true; return; }
   dashDirty = false;
@@ -2791,6 +3539,7 @@ function renderDash(){
 
   renderDetail();
   renderCal();
+  renderEco(rows);
 }
 function statusChart(el, arr){
   const val = o => metric==="piezas" ? o.cantidad : 1;
@@ -4157,13 +4906,14 @@ $("#btnRefresh").onclick=load;
 
 
 function drTemaSum(){ const st=$("#styleSeg button.on"), pal=$("#palList .pal.on b"); const el=$("#drTemaSum"); if(!el) return;
-  const fijo = ["aurora","frost","neo","vision","grafito","mono","celeste","glow","nocturno","lumio","nothing"].some(c=>document.body.classList.contains(c));
+  const fijo = ["aurora","frost","neo","vision","grafito","mono","celeste","glow","nocturno","lumio","nothing","eco"].some(c=>document.body.classList.contains(c));
   el.textContent = `${document.body.classList.contains("light")?"Claro":"Oscuro"} · ${st?st.textContent:""}${fijo?"":" · "+(pal?pal.textContent.replace(" ✓",""):"")}`; }
 const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su propia paleta rojo-naranja; funciona en modo claro y oscuro"}, aurora:{pal:"blanco", theme:"dark", nota:"Cristal blanco usa solo blancos y modo oscuro"}, frost:{pal:"frost", theme:"light", nota:"Esmerilado azul usa su propia paleta azul y modo claro"},
   vcrema:{pal:"vcrema", theme:"dark", nota:"Vision crema usa vidrio humo con acento crema"}, vnaranja:{pal:"vnaranja", theme:"dark", nota:"Vision naranja usa vidrio oscuro con acento naranja"}, vazul:{pal:"vazul", theme:"dark", nota:"Vision azul usa vidrio gris con acento azul"},
   grafito:{pal:"grafito", theme:"dark", nota:"Grafito usa carbón mate con acento rojo-naranja"},
   celeste:{pal:"celeste", theme:"dark", nota:"Celeste usa gris carbón con acento azul cielo"},
   "glow-ocaso":{pal:"glow-ocaso", theme:"dark", nota:"Halo Ocaso: tarjetas con halo bronce y pizarra"}, "glow-obsidiana":{pal:"glow-obsidiana", theme:"dark", nota:"Halo Obsidiana: halo azul pizarra y alabastro"},
+  eco:{pal:"eco", theme:"light", nota:"Ecosistema: crema y gris con amarillo, menta y lila; dashboard reorganizado"},
   nothing:{pal:"nothingD", theme:"dark", nota:"Nothing: monocromo con rojo, matriz de puntos y tipografía de puntos"},
   nothingl:{pal:"nothingL", theme:"light", nota:"Nothing claro: gris claro, negro y rojo con gráficas de puntos"},
   lumio:{pal:"lumio", theme:"light", nota:"Brisa: fondo azul difuminado, vidrio blanco y gráficas de puntos y segmentos"},
@@ -4173,9 +4923,10 @@ const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su pro
 const VISION = ["vcrema","vnaranja","vazul"];
 const GLOW = ["glow-ocaso","glow-obsidiana","glow-azur","glow-brasa"];
 function setEstilo(st){
-  st = ["glass","aurora","frost","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl",...VISION,...GLOW].includes(st) ? st : "std";
-  const prevFijo = ["aurora","frost","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl",...VISION,...GLOW].some(c=>document.body.classList.contains(c));
-  document.body.classList.toggle("glass", !["std","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl",...GLOW].includes(st));
+  st = ["glass","aurora","frost","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...VISION,...GLOW].includes(st) ? st : "std";
+  const prevFijo = ["aurora","frost","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...VISION,...GLOW].some(c=>document.body.classList.contains(c));
+  document.body.classList.toggle("glass", !["std","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...GLOW].includes(st));
+  document.body.classList.toggle("eco", st==="eco"); ecoMontar(st==="eco");
   document.body.classList.toggle("nothing", st==="nothing"||st==="nothingl");
   document.body.classList.toggle("nl", st==="nothingl");
   document.body.classList.toggle("nocturno", st==="nocturno");
@@ -4197,7 +4948,7 @@ function setEstilo(st){
   const savedTheme = (()=>{ try{ return localStorage.getItem("trw_theme")||"dark"; }catch(e){ return "dark"; } })();
   const fijo = ESTILOS_FIJOS[st];
   if(fijo){ setPaleta(fijo.pal, false); setTheme(fijo.theme || savedTheme, false); }
-  else if(prevFijo || ["blanco","frost","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl",...VISION,...GLOW,"nothingD","nothingL"].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
+  else if(prevFijo || ["blanco","frost","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl",...VISION,...GLOW,"nothingD","nothingL","eco"].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
   $("#palList").classList.toggle("locked", !!fijo);
   $("#themeSw").disabled = !!(fijo && fijo.theme);
   drTemaSum();
@@ -4214,7 +4965,8 @@ const FUENTES = {
   nocturno: ["Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400"],
   lumio: ["Manrope:wght@300;400;500;600;700", "Outfit:wght@200;300;400;500"],
   nothing: ["Doto:wght@500;700;900", "Space+Mono:wght@400;700", "Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400"],
-  glow: ["Unbounded:wght@400;500;600", "Sora:wght@300;400;500;600"]
+  glow: ["Unbounded:wght@400;500;600", "Sora:wght@300;400;500;600"],
+  eco: ["Outfit:wght@200;300;400;500;600;800", "Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400", "Barlow+Condensed:wght@300;400;500"]
 };
 function cargarFuentes(st){
   const key = GLOW.includes(st) ? "glow" : st==="nothingl" ? "nothing" : st;
@@ -4320,5 +5072,23 @@ setTheme(store.get("trw_theme") || "dark");
 setEstilo((()=>{ try{ return localStorage.getItem("trw_style")||"std"; }catch(e){ return "std"; } })());
 load();
 </script>
+<!-- ================= Histórico (calendario detallado del estilo Ecosistema) ================= -->
+<dialog id="ecoHist" class="eco-hist" aria-label="Histórico de órdenes">
+  <div class="eh-wrap">
+    <div class="eh-main">
+      <div class="eh-top">
+        <div class="eh-title"><h3 id="ehMonth">Mes</h3><span class="cap">Histórico de órdenes por fecha de registro</span></div>
+        <div class="eh-nav"><button type="button" class="eh-b" id="ehPrev" aria-label="Mes anterior">‹</button><button type="button" class="eh-b" id="ehNext" aria-label="Mes siguiente">›</button><button type="button" class="eh-b" id="ehClose" aria-label="Cerrar">×</button></div>
+      </div>
+      <div class="eh-dows"><span>Domingo</span><span>Lunes</span><span>Martes</span><span>Miércoles</span><span>Jueves</span><span>Viernes</span><span>Sábado</span></div>
+      <div class="eh-grid" id="ehGrid"></div>
+    </div>
+    <aside class="eh-side">
+      <div class="eh-side-h"><div><b>Del día</b><small id="ehDayLbl"></small></div></div>
+      <div class="eh-sum" id="ehSum"></div>
+      <div class="eh-list" id="ehList"></div>
+    </aside>
+  </div>
+</dialog>
 </body>
 </html>

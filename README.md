@@ -105,3 +105,19 @@ Dos tarjetas debajo de "Progreso del mes" que siguen el mes o el día elegido en
 - **Desglose:** barras por marca, tipo de retrabajo o turno (retrabajadas y pendientes) y compromisos: vencidas, vencen en 7 días y a tiempo.
 
 El panel toma la tarjeta y los dos colores principales de cada estilo y paleta (en Nothing con anillos y barras de puntos).
+
+### Estilo Ecosistema (dashboard reorganizado)
+En **Opciones → Apariencia → Ecosistema** el Dashboard cambia a una distribución más limpia, inspirada en paneles claros (crema, gris, amarillo, menta y lila), con marco de doble borde y botones laterales:
+- **Cabecera:** saludo, órdenes abiertas / que vencen en 7 días / terminadas y barra de progreso en píldoras (retrabajadas, pendientes a tiempo, vencidas, sin iniciar).
+- **Resumen:** órdenes, piezas totales, retrabajadas y pendientes en tarjetas menta, lila y negras con mini gráficas.
+- **Agenda:** semana con las órdenes que entran o vencen; el botón ↗ abre el **histórico** (calendario mensual con las órdenes de cada día y su detalle).
+- **Avance por día:** bloques apilados (pendientes con trama), periodos 7d / 14d / 1 mes / 3 meses y vista de barras o línea.
+- **Estatus de órdenes:** líneas por mes (registradas y terminadas) + dona de composición con filtros por estatus.
+- **Incidencias Rework:** de la app de incidencias de AppSheet (ver abajo).
+- **Avance por marca:** tarjetas negras con banda de color; al hacer clic se abre el análisis de la marca (piezas por mes, a tiempo, modelos y avance por tipo).
+- **Detalle de órdenes:** barras de avance con la tienda destino destacada; clic para actualizar el avance.
+
+#### Incidencias de Rework en el tracker
+1. En tu Apps Script crea un archivo nuevo **Incidencias** y pega `apps-script/Incidencias.gs`.
+2. En `doPost`, debajo de `const body = JSON.parse(...)`, agrega: `if (body.action === 'incid') return incidRoute_(body);`
+3. Guarda y publica una **Nueva versión**. Solo se leen las incidencias del área **Rework**; sin conexión se muestran incidencias ficticias de ejemplo.

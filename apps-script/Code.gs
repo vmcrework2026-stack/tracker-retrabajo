@@ -45,6 +45,7 @@ function doGet(e) {
 function doPost(e) {
   return handle_(() => {
     const body = JSON.parse(e.postData.contents || '{}');
+    if (body.action === 'incid') return incidRoute_(body);   // ver Incidencias.gs
     // Lecturas por POST (la página ya no manda el PIN en la URL): aceptan PIN de edición o de solo vista.
     if (body.action === 'data' || body.action === 'prod') {
       const rol = rolDe_(body.pin);

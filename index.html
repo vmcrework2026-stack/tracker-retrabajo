@@ -2323,6 +2323,39 @@
   .bw2-av{display:block!important;height:4px;border-radius:2px;background:rgba(255,255,255,.2);margin-top:4px;overflow:hidden}
   .bw2-av i{display:block;height:100%;background:var(--lime)}
   .bw2-p{font-size:10px!important;opacity:.75!important}
+
+  /* tarjetas de marca en vidrio oscuro con anillo luminoso */
+  body.eco .eco-brands{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding:22px;border-radius:30px;
+    background:radial-gradient(60% 70% at 85% 110%,rgba(255,170,90,.55),transparent 70%),linear-gradient(180deg,#B9C3CF 0%,#C9BBA8 55%,#B99878 100%);border:1px solid rgba(255,255,255,.7)}
+  .gc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 16px 16px;border-radius:34px;cursor:pointer;color:#F4F1EC;
+    background:linear-gradient(170deg,rgba(70,66,62,.55),rgba(28,27,26,.72));border:1px solid rgba(255,255,255,.18);
+    -webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 24px 40px rgba(40,25,10,.3),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .25s}
+  .gc:hover{transform:translateY(-3px)}
+  .gc.on{box-shadow:0 0 0 2px var(--lime),0 24px 40px rgba(40,25,10,.3)}
+  .gc-top{display:flex;align-items:center;gap:7px;font-size:10.5px;color:rgba(244,241,236,.8);margin-bottom:12px}
+  .gc-dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.85)}
+  .gc-sep{width:1px;height:10px;background:rgba(255,255,255,.35)}
+  .gc-ring{--g:#FFB25B;width:134px;height:134px;border-radius:50%;padding:5px;position:relative;
+    background:conic-gradient(from 200deg,var(--g) 0 calc(var(--av)*360deg),rgba(255,255,255,.14) 0);
+    box-shadow:0 0 26px rgba(255,170,80,.55),0 0 60px rgba(255,140,60,.25)}
+  .gc.gc-venc .gc-ring{--g:#FF6A3D}
+  .gc-in{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#4A4642,#191817 72%);box-shadow:inset 0 0 18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.12)}
+  .gc-logo{position:relative;width:70px;height:70px;display:grid;place-items:center}
+  .gc-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.95}
+  .gc-logo i{font-style:normal;font-size:38px;font-weight:600}.gc-logo img + i{visibility:hidden}
+  .gc-name{margin-top:16px;font-family:Outfit,sans-serif;font-weight:300;font-size:24px;letter-spacing:-.2px}
+  .gc-sub{font-size:12px;color:rgba(244,241,236,.85);margin-top:2px}
+  .gc-meta{font-size:10.5px;color:rgba(244,241,236,.6);margin-top:4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gc-btns{display:flex;gap:12px;margin-top:16px}
+  .gc-btns button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#F4F1EC;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .gc-btns button:hover{background:rgba(255,255,255,.2)}
+  .gc-btns svg{width:18px;height:18px}
+  .gc-side{position:absolute;right:-10px;top:58px;display:flex;flex-direction:column;align-items:center;padding:12px 8px 10px;border-radius:999px;min-width:46px;
+    background:linear-gradient(180deg,rgba(70,66,62,.7),rgba(28,27,26,.8));border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 20px rgba(0,0,0,.25)}
+  .gc-side b{font-family:Outfit,sans-serif;font-weight:400;font-size:14px}
+  .gc-side small{font-size:9px;opacity:.7}
+  .gc-side em{font-style:normal;font-size:8.5px;margin-top:5px;padding:2px 5px;border-radius:6px;background:#FF6A3D;color:#fff}
+  .gc-side::after{content:"";width:14px;height:14px;border-radius:50%;margin-top:8px;background:radial-gradient(circle,#FFD7A0,#FF9A3D 60%,transparent 72%);box-shadow:0 0 12px #FFB25B}
 </style>
 </head>
 <body>
@@ -3722,15 +3755,18 @@ function ecoBrands(arr){
   const g={}; arr.forEach(o=>{ const k=o.marca||"—"; (g[k]=g[k]||[]).push(o); });
   const all=[...new Set(state.ordenes.map(o=>o.marca).filter(Boolean))].sort();
   const marcas=Object.entries(g).map(([k,os])=>({k,os,pz:sum(os,o=>o.cantidad),ret:sum(os,o=>o.retrabajadas)})).sort((a,b)=>b.pz-a.pz);
-  const col=["#2F3B48","#3E3A33","#283447"];
   $("#ecoBrands").innerHTML = marcas.map((m,i)=>{ const av=m.pz?m.ret/m.pz:0, ab=m.os.filter(o=>o.abierta).length, ven=m.os.filter(o=>o.vencida).length;
-    const tipos=[...new Set(m.os.map(o=>o.tipo).filter(Boolean))], cli=Object.entries(m.os.reduce((a,o)=>{ if(o.cliente) a[o.cliente]=(a[o.cliente]||0)+o.cantidad; return a; },{})).sort((a,b)=>b[1]-a[1])[0];
-    return `<div class="rg-cd bw2 ${ECO.brand===m.k?"on":""}" data-k="${esc(m.k)}" style="--c:${col[i%3]}" tabindex="0" role="button" aria-label="Ver análisis de ${esc(m.k)}">
-      <div class="rg-cdl">${marcaLogo(m.k,"rg-logo")}<span class="rg-flag">${fmtN(m.os.length)} órdenes</span>${ven?`<span class="bw2-v">${ven} vencida${ven>1?"s":""}</span>`:""}</div>
-      <div class="rg-cdr"><b>${esc(m.k.toUpperCase())}</b><small>${esc(tipos.slice(0,2).join(" · "))}${tipos.length>2?` +${tipos.length-2}`:""}</small>
-        <span>${ecoSvg("box")}${fmtN(m.ret)}/${fmtN(m.pz)} pzs</span><span>${ecoSvg("store")}${esc(cli?cli[0]:"Sin cliente")}</span>
-        <span class="bw2-av"><i style="width:${av*100}%"></i></span><span class="bw2-p">${(Math.floor(av*1000)/10).toLocaleString("es-MX")}% · ${fmtN(ab)} abierta${ab!==1?"s":""}</span>
-        <button type="button">${ECO.brand===m.k?"Cerrar análisis":"Ver análisis"}</button></div></div>`; }).join("") || `<div class="ea-empty">Sin órdenes con los filtros.</div>`;
+    const fs=m.os.map(o=>o.fecha).filter(Boolean).sort(), ult=fs[fs.length-1];
+    const cli=Object.entries(m.os.reduce((a,o)=>{ if(o.cliente) a[o.cliente]=(a[o.cliente]||0)+o.cantidad; return a; },{})).sort((a,b)=>b[1]-a[1])[0];
+    const pct=(Math.floor(av*1000)/10).toLocaleString("es-MX");
+    return `<div class="gc ${ECO.brand===m.k?"on":""} ${ven?"gc-venc":""}" data-k="${esc(m.k)}" style="--av:${av}" tabindex="0" role="button" aria-label="Ver análisis de ${esc(m.k)}">
+      <div class="gc-top"><span class="gc-dot"></span>${fmtN(m.os.length)} órdenes<span class="gc-sep"></span>${ult?fmtD(ult):"—"}</div>
+      <div class="gc-ring"><div class="gc-in">${marcaLogo(m.k,"gc-logo")}</div></div>
+      <b class="gc-name">${esc(m.k)}</b>
+      <small class="gc-sub">${pct}% de avance · ${fmtN(ab)} abierta${ab!==1?"s":""}</small>
+      <small class="gc-meta">${fmtN(m.ret)}/${fmtN(m.pz)} pzs · ${esc(cli?cli[0]:"Sin cliente")}</small>
+      <div class="gc-btns"><button type="button" data-bact="fil" title="Filtrar por ${esc(m.k)}">${ecoSvg("tag")}</button><button type="button" data-bact="ana" title="${ECO.brand===m.k?"Cerrar análisis":"Ver análisis"}">${ecoSvg(ECO.brand===m.k?"check":"arrow")}</button><button type="button" data-bact="his" title="Ver en el histórico">${ecoSvg("cal")}</button></div>
+      <div class="gc-side"><b>${short(Math.max(m.pz-m.ret,0))}</b><small>pend.</small>${ven?`<em>${ven} venc.</em>`:""}</div></div>`; }).join("") || `<div class="ea-empty">Sin órdenes con los filtros.</div>`;
   ecoBrandDetail(ECO.brand && g[ECO.brand] ? {k:ECO.brand, os:g[ECO.brand]} : null);
 }
 /* --- Análisis de la marca (imagen 6) --- */
@@ -4020,7 +4056,9 @@ document.addEventListener("click", e=>{
   if(t.closest("#ecoCsv")||t.closest("#ecoCsv2")){ $("#btnCsv").click(); return; }
   if((b=t.closest(".es-m[data-m]"))){ ECO.mes=+b.dataset.m; ecoStatus(lastFiltered); return; }
   if((b=t.closest(".es-chips button[data-st]"))){ setSel("estatusCalc", b.dataset.st); return; }
-  if((b=t.closest(".bw[data-k], .bw2[data-k]"))){ ECO.brand = ECO.brand===b.dataset.k ? null : b.dataset.k; ecoBrands(state.ordenes.filter(o=>passes(o,"marca"))); if(ECO.brand) $("#ecoBdet").scrollIntoView({behavior:"smooth",block:"nearest"}); return; }
+  if((b=t.closest(".gc [data-bact]"))){ const k=b.closest(".gc").dataset.k, act=b.dataset.bact;
+    if(act==="fil"){ setSel("marca",k); return; } if(act==="his"){ const fs=state.ordenes.filter(o=>o.marca===k&&o.fecha).map(o=>o.fecha).sort(); ecoHistOpen(fs[fs.length-1]); return; } }
+  if((b=t.closest(".bw[data-k], .bw2[data-k], .gc[data-k]"))){ ECO.brand = ECO.brand===b.dataset.k ? null : b.dataset.k; ecoBrands(state.ordenes.filter(o=>passes(o,"marca"))); if(ECO.brand) $("#ecoBdet").scrollIntoView({behavior:"smooth",block:"nearest"}); return; }
   if(t.closest("#ecoBdClose")){ ECO.brand=null; ecoBrands(state.ordenes.filter(o=>passes(o,"marca"))); return; }
   if((b=t.closest(".eo2-r[data-of]"))){ ECO.oSel=b.dataset.of; ecoOrders(lastFiltered); return; }
   if((b=t.closest("[data-ot]"))){ ECO.oTab=b.dataset.ot; ECO.oSel=null; ecoOrders(lastFiltered); return; }
@@ -4038,7 +4076,7 @@ document.addEventListener("click", e=>{ const b=e.target.closest("#lmRail [data-
   else if(r==="hist") ecoHistOpen(ECO.sel); else if(r==="inc"){ const d=$$("nav.tabs button").find(x=>x.dataset.tab==="dash"); if(d) d.click(); setTimeout(()=>$("#ecoInc").scrollIntoView({behavior:"smooth",block:"center"}),80); }
   else if(r==="datos") $("#btnRefresh").click(); else if(r==="opc") $("#btnMenu").click(); });
 document.addEventListener("change", e=>{ if(e.target.id==="ecoYear"){ ECO.year=e.target.value; ECO.mes=null; ecoStatus(lastFiltered); } });
-document.addEventListener("keydown", e=>{ if(esEco() && e.key==="Enter" && e.target.classList && (e.target.classList.contains("bw")||e.target.classList.contains("bw2"))) e.target.click(); });
+document.addEventListener("keydown", e=>{ if(esEco() && e.key==="Enter" && e.target.classList && (e.target.classList.contains("bw")||e.target.classList.contains("bw2")||e.target.classList.contains("gc"))) e.target.click(); });
 
 function renderDash(){
   if(!$("#p-dash").classList.contains("active")) { dashDirty = true; return; }

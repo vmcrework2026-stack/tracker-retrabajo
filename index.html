@@ -2060,6 +2060,169 @@
   .hr-li{display:flex;justify-content:space-between;gap:6px;font-size:11px;cursor:pointer}
   .hr-li span{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hr-li small{color:#8A8A86;white-space:nowrap}
+
+  /* =====================================================================
+     Ecosistema v2: lavanda claro, vidrio gris y acento lima
+     ===================================================================== */
+  .lm-rail{display:none}
+  body.eco{--lime:#E4F56A;--ink:#1C1C1C;--muted:#8B8B93;--line:rgba(30,30,40,.07);--track:#E1E1E6;--card:#F1F1F4;
+    font-family:Outfit,"Inter Tight",system-ui,sans-serif;
+    background:radial-gradient(900px 600px at 100% 100%, rgba(186,178,232,.55), transparent 65%) fixed,radial-gradient(800px 600px at 0% 100%, rgba(205,232,214,.45), transparent 65%) fixed,radial-gradient(900px 500px at 50% -10%, #F7F7FA, transparent 70%) fixed,#E4E4EA}
+  body.eco main{background:rgba(244,244,247,.72);border-radius:40px;margin:6px 16px 18px 92px;padding:6px 26px 30px;
+    box-shadow:0 0 0 7px rgba(255,255,255,.75),0 0 0 8px rgba(30,30,40,.05),0 40px 80px rgba(60,55,90,.12);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+  body.eco header{padding:14px 26px 10px 30px;min-height:74px}
+  body.eco header h1{border:0;padding:0;font-family:Outfit,sans-serif;font-weight:500;font-size:19px}
+  body.eco header .sub{display:none}
+  body.eco .logo-img{height:46px;filter:grayscale(1) contrast(1.2) brightness(.85)}
+  body.eco .menu-btn{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;background:#fff}
+  body.eco .menu-btn .menu-txt{display:none}
+  /* navegación en píldora arriba al centro */
+  @media (min-width:821px){
+    body.eco nav.tabs.dock{position:absolute!important;left:50%;top:18px;transform:translateX(-50%);flex-direction:row!important;flex-wrap:nowrap!important;white-space:nowrap;gap:4px!important;padding:5px!important;
+      background:rgba(255,255,255,.7)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:999px;box-shadow:0 6px 18px rgba(30,30,40,.05)!important}
+    body.eco nav.tabs.dock button{width:auto!important;height:40px!important;padding:0 16px!important;border-radius:999px!important;display:flex;align-items:center;gap:8px;color:#4B4B55;background:transparent}
+    body.eco nav.tabs.dock button svg{width:17px;height:17px}
+    body.eco nav.tabs.dock button .lbl{position:static!important;opacity:1!important;transform:none!important;background:none!important;box-shadow:none!important;padding:0!important;color:inherit!important;font-size:13px;font-weight:500;letter-spacing:0;text-transform:lowercase;display:inline-block}
+    body.eco nav.tabs.dock button .lbl::first-letter{text-transform:uppercase}
+    body.eco nav.tabs.dock button.active{background:#1C1C1C!important;color:#fff!important}
+    body.eco nav.tabs.dock button.active::before{display:none}
+    body.eco .lm-rail{display:flex;position:fixed;left:24px;top:50%;transform:translateY(-50%);flex-direction:column;gap:12px;z-index:30}
+    body.eco .lm-rail button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.75);color:#3B3B44;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(30,30,40,.06)}
+    body.eco .lm-rail button:first-child{background:#1C1C1C;color:#fff;border-color:#1C1C1C}
+    body.eco .lm-rail button:hover{transform:translateY(-1px)}
+    body.eco .lm-rail svg{width:19px;height:19px}
+  }
+  @media (min-width:821px) and (max-width:1320px){ body.eco nav.tabs.dock button:not(.active) .lbl{display:none} }
+  /* tarjetas y controles generales */
+  body.eco .card,body.eco .table-wrap,body.eco .rt-b,body.eco .gk,body.eco .kpi,body.eco dialog:not(.eco-hist),body.eco .drawer,body.eco .bcard,body.eco .calside,body.eco .eco-card{
+    background:rgba(236,236,241,.78)!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:26px;box-shadow:none!important;color:var(--ink)}
+  body.eco .btn:not(.light):not(.ghost),body.eco .seg button.on,body.eco .tabsmini button.on,body.eco .quick button.on,body.eco .btn.ghost.on,body.eco .dr-btn.on,body.eco .day.sel,body.eco .pc-d.sel{background:#1C1C1C;color:#fff}
+  body.eco .btn.light,body.eco .btn.ghost,body.eco .quick button,body.eco .filt-btn,body.eco .chip,body.eco .seg,body.eco .tabsmini{background:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.95)}
+  body.eco .fab{display:none}
+  body.eco #prReporte.fab:not(.hide){display:grid}
+  body.eco .pill.s-Terminado{background:var(--lime)!important;color:#1C1C1C!important}
+  /* --- cabecera de la página --- */
+  .lm-crumb{display:flex;align-items:center;gap:7px;font-size:12px;color:#8B8B93;margin:18px 2px 6px}
+  .lm-crumb svg{width:15px;height:15px}
+  .lm-crumb i{font-style:normal;color:#1C1C1C}
+  .lm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+  .lm-head h2{font-family:Outfit,sans-serif;font-weight:300;font-size:46px;letter-spacing:-1.2px;margin:0;line-height:1.05}
+  .lm-head .eco-date{font-size:13px;color:#8B8B93;margin-top:6px}
+  .lm-stats{display:flex;gap:34px}
+  .lm-st small{display:block;font-size:12.5px;color:#6B6B75}
+  .lm-st b{font-family:Outfit,sans-serif;font-weight:400;font-size:44px;letter-spacing:-1px;line-height:1.05}
+  .lm-st i{font-style:normal;font-size:16px;vertical-align:top;margin-left:4px}
+  .lm-tools{display:flex;align-items:center;gap:10px;margin:16px 0 18px;flex-wrap:wrap}
+  .lm-tools .eco-fslot{margin:0}
+  .lm-tools .eco-fslot .fbar{margin:0}
+  .lm-sp{flex:1}
+  .lm-ib{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.8);display:grid;place-items:center;cursor:pointer;color:#2B2B33;flex:none;text-decoration:none}
+  .lm-ib svg{width:17px;height:17px}
+  .lm-ib.dark{background:#1C1C1C;color:#fff;border-color:#1C1C1C}
+  .lm-date{display:flex;align-items:center;gap:4px;border:0;background:rgba(255,255,255,.8);border-radius:999px;padding:4px;font:inherit;cursor:pointer}
+  .lm-date svg{width:34px;height:34px;padding:8px;border-radius:50%;background:#1C1C1C;color:#fff}
+  .lm-date span{background:#fff;border-radius:999px;padding:9px 14px;font-size:12px;color:#4B4B55}
+  .lm-new{border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.85);border-radius:999px;padding:12px 18px;font:inherit;font-size:13px;cursor:pointer;color:#1C1C1C}
+  .lm-new:hover{background:#1C1C1C;color:#fff}
+  .lm-card{background:rgba(236,236,241,.78);border:1px solid rgba(255,255,255,.85);border-radius:26px;padding:18px 20px;min-width:0;position:relative}
+  .lm-blue{background:linear-gradient(160deg,rgba(220,226,238,.92),rgba(206,214,230,.9))}
+  .lm-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+  .lm-h b{display:block;font-size:16px;font-weight:500}
+  .lm-h small{display:block;font-size:11.5px;color:#8B8B93;margin-top:2px}
+  .lm-ht{display:flex;align-items:center;gap:10px}
+  .lm-hic{width:34px;height:34px;padding:8px;border-radius:50%;background:rgba(255,255,255,.85);flex:none}
+  .lm-ibs{display:flex;gap:6px}
+  .lm-cap{display:block;font-size:11px;color:#8B8B93;margin-top:8px}
+  .lm-num{font-family:Outfit,sans-serif;font-weight:300;font-size:38px;letter-spacing:-1px;margin:2px 0 8px}
+  .lm-dim{color:#A3A3AC}
+  .lm-unit{font-size:14px;color:#8B8B93;margin-left:6px;letter-spacing:0}
+  /* --- fila 1 --- */
+  .lm-r1{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:14px;margin-bottom:16px}
+  @media (max-width:1100px){ .lm-r1{grid-template-columns:1fr} }
+  .lm-rates{background:transparent;border:0;padding:4px 6px 0}
+  .lm-per{display:flex;gap:2px;background:rgba(255,255,255,.75);border-radius:999px;padding:3px}
+  .lm-per button{border:0;background:none;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer;color:#4B4B55}
+  .lm-per button.on{background:#1C1C1C;color:#fff}
+  .lm-big3{display:flex;gap:44px;flex-wrap:wrap;margin:14px 0 6px}
+  .lm-big3 > div{position:relative}
+  .lm-big3 b{font-family:Outfit,sans-serif;font-weight:300;font-size:52px;letter-spacing:-1.5px;line-height:1}
+  .lm-big3 em{position:absolute;top:-4px;right:-10px;transform:translateX(100%);font-style:normal;font-size:11px;font-weight:600;white-space:nowrap}
+  .lm-big3 em.up{color:#3A9A4A}.lm-big3 em.dn{color:#D2453D}
+  .lm-big3 small{display:block;font-size:12px;color:#8B8B93;margin-top:4px}
+  .lm-chart{position:relative;height:210px;margin-top:10px}
+  .lm-chart svg{width:100%;height:100%;display:block}
+  .lm-b{fill:#FFFFFF;opacity:.95}
+  .lm-bh{fill:#C9C0F0}
+  .lm-hits{position:absolute;inset:0;display:flex}
+  .lm-hits i{flex:1}
+  .lm-hits i:hover{background:rgba(28,28,28,.04)}
+  .lm-tipbox{position:absolute;background:rgba(255,255,255,.85);border:1px solid #fff;border-radius:10px;padding:6px 9px;display:flex;flex-direction:column;gap:2px;font-size:11px;pointer-events:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .lm-tipbox i{font-style:normal;font-size:9px;margin-right:4px}
+  .lm-tipbox i.up{color:#3A9A4A}.lm-tipbox i.dn{color:#D2453D}
+  .lm-range{position:relative;height:30px;border-radius:10px;margin-top:10px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.25)),repeating-linear-gradient(90deg,rgba(28,28,28,.06) 0 2px,transparent 2px 7px)}
+  .lm-rwin{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.8);border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.95)}
+  .lm-rwin i{position:absolute;top:7px;bottom:7px;width:2px;background:#1C1C1C;border-radius:1px;left:6px}
+  .lm-rwin i + i{left:auto;right:6px}
+  .lm-months{display:flex;justify-content:space-between;font-size:11px;color:#8B8B93;padding:6px 4px 0}
+  /* incidencias como conversación */
+  .lm-forum{background:linear-gradient(170deg,rgba(242,240,250,.9),rgba(228,224,244,.9));display:flex;flex-direction:column}
+  .lm-avs{display:inline-flex;margin-left:6px;vertical-align:middle}
+  .lm-av{position:relative;width:20px;height:20px;border-radius:50%;background:#1C1C1C;color:#fff;display:inline-grid;place-items:center;overflow:hidden;margin-left:-5px;border:1.5px solid #F2F0FA;font-size:9px}
+  .lm-av img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:contain}
+  .lm-av i{font-style:normal}.lm-av img + i{visibility:hidden}
+  .lm-msgs{display:flex;flex-direction:column;gap:2px;margin:10px 0;border-top:1px solid rgba(30,30,40,.07);padding-top:8px;flex:1}
+  .lm-msg{display:grid;grid-template-columns:34px 1fr auto;gap:10px;padding:9px 2px}
+  .lm-mav{position:relative;width:34px;height:34px;border-radius:50%;background:#1C1C1C;color:#fff;display:grid;place-items:center;overflow:hidden}
+  .lm-mav img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:contain}
+  .lm-mav i{font-style:normal;font-weight:700;font-size:12px}.lm-mav img + i{visibility:hidden}
+  .lm-mb{min-width:0}
+  .lm-mb b{display:block;font-size:13px;font-weight:600}
+  .lm-mb p{margin:3px 0 0;font-size:12px;color:#55555E;line-height:1.35}
+  .lm-mm{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:10.5px;color:#8B8B93}
+  .lm-mm small{font-size:10px}
+  .lm-mm i{font-style:normal;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:#fff;color:#D2453D;font-size:11px;font-weight:700}
+  .lm-mm i.ok{color:#2E7D3A;background:var(--lime)}
+  .lm-compose{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.85);border-radius:16px;padding:6px 6px 6px 8px;font-size:11.5px;color:#8B8B93}
+  .lm-compose button{width:30px;height:30px;border-radius:10px;border:0;background:#F0EFF5;cursor:pointer}
+  .lm-compose button:disabled{opacity:.4;cursor:default}
+  .lm-send{margin-left:auto;background:#1C1C1C;color:#fff;border-radius:12px;padding:8px 12px;text-decoration:none;font-size:11.5px}
+  .lm-send.off{background:#E4E3EA;color:#8B8B93}
+  /* --- fila 2: franja de marcas --- */
+  .lm-strip{display:flex;gap:0;margin:4px 0 16px;background:rgba(255,255,255,.35);border-radius:16px;padding:10px 6px 0;overflow:hidden}
+  .lm-sg{position:relative;border:0;background:none;padding:0 10px;text-align:left;cursor:pointer;font:inherit;color:#8B8B93;border-left:1px solid rgba(30,30,40,.12);min-width:0}
+  .lm-sg:first-child{border-left:0}
+  .lm-sgt{display:block;min-height:40px}
+  .lm-sgt small{display:block;font-size:12px}
+  .lm-sgt b{display:block;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lm-sga{position:absolute;right:10px;top:2px;font-style:normal;font-size:12px}
+  .lm-ticks{display:block;height:22px;margin-top:6px;background:repeating-linear-gradient(90deg,rgba(30,30,40,.22) 0 1px,transparent 1px 6px)}
+  .lm-sg.on{color:#1C1C1C}
+  .lm-sg.on .lm-sgt b{font-weight:700}
+  .lm-sg.on .lm-ticks{background:repeating-linear-gradient(90deg,#1C1C1C 0 1.5px,transparent 1.5px 6px)}
+  /* --- fila 3 --- */
+  .lm-r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+  @media (max-width:1100px){ .lm-r3{grid-template-columns:1fr} }
+  .lm-vb{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:6px}
+  .lm-vc{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;position:relative;min-width:0}
+  .lm-vc i{display:block;width:100%;max-width:38px;background:#DCDCE2;border-radius:12px;border:1px solid rgba(255,255,255,.9)}
+  .lm-vc i.hat{background:repeating-linear-gradient(135deg,#F2F2F5 0 5px,#C6C6CE 5px 7px)}
+  .lm-vc em{font-style:normal;font-size:10.5px;font-weight:600;background:var(--lime);border-radius:999px;padding:3px 8px;white-space:nowrap}
+  .lm-vc small{font-size:10.5px;color:#8B8B93}
+  .lm-band{width:100%;display:block;margin-top:4px}
+  .lm-pt{font-size:11px;font-weight:600;fill:#1C1C1C}
+  .lm-ax{font-size:10px;fill:#7D8696}
+  .lm-lg{display:flex;gap:14px;font-size:11px;color:#6B7385;margin-top:2px}
+  .lm-lg i{display:inline-block;width:14px;border-top:1.6px solid #7D8696;margin-right:5px;vertical-align:middle}
+  .lm-lg i.d{border-top-style:dashed}
+  .lm-est{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:8px}
+  .lm-leg{display:flex;flex-direction:column;gap:9px}
+  .lm-leg button{display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;font-size:12px;color:#55555E;cursor:pointer;padding:0;text-align:left}
+  .lm-leg button i{width:14px;height:3px;border-radius:2px}
+  .lm-leg button b{margin-left:4px;color:#1C1C1C;font-weight:600}
+  .lm-leg button.on{color:#1C1C1C;font-weight:600}
+  .lm-don{width:100%;max-width:190px;justify-self:center}
+  .lm-arc{cursor:pointer}
+  .lm-legacy{grid-template-columns:minmax(280px,420px)}
 </style>
 </head>
 <body>
@@ -2141,7 +2304,14 @@
 </aside>
 
 
-  <nav class="tabs dock" aria-label="Secciones">
+  <nav class="lm-rail" id="lmRail" aria-label="Accesos rápidos">
+  <button type="button" data-rail="filtros" title="Filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 5v4M8 15v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+  <button type="button" data-rail="hist" title="Histórico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+  <button type="button" data-rail="inc" title="Incidencias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 9h6M9 12h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+  <button type="button" data-rail="datos" title="Actualizar datos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button type="button" data-rail="opc" title="Apariencia y opciones"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+</nav>
+<nav class="tabs dock" aria-label="Secciones">
     <button data-tab="dash" class="active" title="Dashboard" aria-label="DASHBOARD"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">DASHBOARD</span></button>
     <button data-tab="c4" title="Consulta" aria-label="CONSULTA"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4M8 11h6M11 8v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">CONSULTA</span></button>
     <button data-tab="prod" title="Productividad" aria-label="PRODUCTIVIDAD"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">PRODUCTIVIDAD</span></button>
@@ -2154,27 +2324,30 @@
   <section class="panel active" id="p-dash">
    <!-- ================= Dashboard del estilo Ecosistema ================= -->
    <div class="ecod" id="eco" aria-label="Dashboard Ecosistema">
-     <div class="eco-head">
-       <div class="eco-hi">
-         <h2 id="ecoHello">Hola</h2>
-         <div class="eco-date" id="ecoDate"></div>
-       </div>
-       <div class="eco-nums" id="ecoNums"></div>
+     <div class="lm-crumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v9a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Inicio <i>→</i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v9a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span id="lmCrumb">Dashboard</span></div>
+     <div class="lm-head">
+       <div><h2 id="ecoHello">Panel de retrabajo</h2><div class="eco-date" id="ecoDate"></div></div>
+       <div class="lm-stats" id="ecoNums"></div>
      </div>
-     <div class="eco-pills" id="ecoPills"></div>
-     <div class="eco-fslot" id="ecoFslot"></div>
-
-     <div class="eco-sec-t"><h3>Resumen</h3><span class="cap">Órdenes, piezas totales, retrabajadas y pendientes con los filtros actuales</span></div>
-     <div class="eco-kpis" id="ecoKpis"></div>
-
-     <div class="eco-row eco-r1">
+     <div class="lm-tools">
+       <div class="eco-fslot" id="ecoFslot"></div>
+       <span class="lm-sp"></span>
+       <button type="button" class="lm-ib" id="lmSearch" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+       <button type="button" class="lm-date" id="lmDate"></button>
+       <button type="button" class="lm-new" id="lmNew">+ Registrar orden</button>
+     </div>
+     <div class="lm-r1">
+       <div class="lm-card lm-rates" id="lmRates"></div>
+       <div class="lm-card lm-forum" id="ecoInc"></div>
+     </div>
+     <div class="lm-strip" id="lmStrip"></div>
+     <div class="lm-r3">
+       <div class="lm-card" id="lmTotal"></div>
+       <div class="lm-card lm-blue" id="lmComp"></div>
+       <div class="lm-card" id="lmEst"></div>
+     </div>
+     <div class="eco-row eco-r1 lm-legacy">
        <div class="eco-card eco-agenda" id="ecoAgenda"></div>
-       <div class="eco-card eco-act" id="ecoAct"></div>
-     </div>
-
-     <div class="eco-row eco-r2">
-       <div class="eco-card eco-status" id="ecoStatus"></div>
-       <div class="eco-card eco-inc" id="ecoInc"></div>
      </div>
 
      <div class="eco-sec-t"><h3>Avance por marca</h3><span class="cap">Clic en una marca para ver su análisis</span></div>
@@ -3284,27 +3457,6 @@ const addD = (iso, n) => { const d=new Date(iso+"T12:00"); d.setDate(d.getDate()
 const mesCorto = iso => MESES[+iso.slice(5,7)-1].slice(0,3);
 
 // Origen de piezas para compartir el mismo filtro que el resto del dashboard
-function renderEco(rows){
-  if(!esEco()) return;
-  const pz=sum(rows,o=>o.cantidad), ret=sum(rows,o=>o.retrabajadas), pen=Math.max(pz-ret,0);
-  const hoy=todayISO(), abiertas=rows.filter(o=>o.abierta), term=rows.filter(o=>o.estatusCalc==="Terminado");
-  const pronto=abiertas.filter(o=>!o.vencida && o.compromiso && o.compromiso>=hoy && o.compromiso<=addD(hoy,7));
-  const h=new Date().getHours();
-  $("#ecoHello").textContent = h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches";
-  $("#ecoDate").textContent = new Date().toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"}) + ` · ${fmtN(rows.length)} de ${fmtN(state.ordenes.length)} órdenes con los filtros`;
-  // números grandes de la cabecera
-  const num=(ic,v,l)=>`<div class="en"><span class="en-ic">${ecoSvg(ic)}</span><b>${fmtN(v)}</b><small>${l}</small></div>`;
-  $("#ecoNums").innerHTML = num("box",abiertas.length,"Abiertas")+num("clock",pronto.length,"Vencen en 7 días")+num("check",term.length,"Terminadas");
-  ecoPills(rows, pz, ret);
-  ecoKpis(rows, pz, ret, pen);
-  ecoAgenda(rows);
-  ecoActividad(rows);
-  ecoStatus(rows);
-  ecoInc();
-  ecoBrands(state.ordenes.filter(o=>passes(o,"marca")));
-  ecoOrders(rows);
-}
-
 /* --- barra de progreso en píldoras (imagen 1) --- */
 function ecoPills(rows, pz, ret){
   const vencPen = sum(rows.filter(o=>o.vencida),o=>o.pendientes);
@@ -3591,28 +3743,136 @@ async function ecoIncLoad(){
   }catch(e){ INC.rows=[]; INC.error = /no válida|acción/i.test(e.message) ? "Para ver las incidencias agrega el bloque de incidencias al Apps Script (ver README)." : e.message; }
   INC.cargando=false; if(esEco()) ecoInc();
 }
-function ecoInc(){
-  const el=$("#ecoInc"); if(!el) return;
-  if(INC.rows===null){ el.innerHTML=`<div class="ei-h"><span class="ei-sq"></span><b>Incidencias Rework</b></div><div class="ea-empty">Cargando incidencias…</div>`; ecoIncLoad(); return; }
-  const d1=F.desde, d2=F.hasta, selM=F.sel.marca;
-  const rs = INC.rows.filter(r=>(!d1||r.fecha>=d1)&&(!d2||r.fecha<=d2)&&(!selM||String(r.marca).toLowerCase()===String(selM).toLowerCase())).sort((a,b)=>b.fecha<a.fecha?-1:1);
-  const pz=sum(rs,r=>+r.piezas||0), corr=rs.filter(r=>r.corregida).length;
-  const tipos=Object.entries(rs.reduce((a,r)=>{ const k=String(r.desc||"").replace(/^\d+\s*/,""); a[k]=(a[k]||0)+1; return a; },{})).sort((a,b)=>b[1]-a[1]).slice(0,4);
-  const fin=d2||todayISO(), dias=[...Array(14)].map((_,i)=>addD(fin,i-13)), por=dias.map(d=>rs.filter(r=>r.fecha===d).length), mx=Math.max(1,...por);
-  const PER=5, pages=Math.max(1,Math.ceil(rs.length/PER)); ECO.incPage=Math.min(ECO.incPage,pages-1);
-  const vis=rs.slice(ECO.incPage*PER, ECO.incPage*PER+PER), maxP=Math.max(0,...vis.map(r=>+r.piezas||0));
-  el.innerHTML = `<div class="ei-h"><span class="ei-sq"></span><b>Incidencias Rework</b>${INC.appUrl?`<a class="ei-dots" href="${esc(INC.appUrl)}" target="_blank" rel="noopener" title="Abrir en AppSheet">•••</a>`:`<span class="ei-dots">•••</span>`}</div>
-    ${INC.error?`<div class="ei-err">${esc(INC.error)}</div>`:""}
-    <div class="ei-top"><div class="ei-pic">${por.map(v=>`<i style="height:${v/mx*100}%"></i>`).join("")}<small>últimos 14 días</small></div>
-      <div class="ei-big"><small>Piezas</small><b>${fmtN(pz)}</b><small>${fmtN(rs.length)} incidencias · ${fmtN(corr)} corregidas</small></div></div>
-    <div class="ei-chips">${tipos.map(([k,n])=>`<span>${esc(k.length>22?k.slice(0,21)+"…":k)} <b>${n}</b></span>`).join("")}</div>
-    <div class="ei-h2"><span class="ei-sq"></span><b>Corrección</b><span class="ei-nav"><button type="button" data-ip="-1" ${ECO.incPage?"":"disabled"} aria-label="Anteriores">‹</button><button type="button" data-ip="1" ${ECO.incPage<pages-1?"":"disabled"} aria-label="Siguientes">›</button></span></div>
-    <div class="ei-list">${vis.map(r=>`<div class="ei-r ${r.corregida?"ok":""}"><span class="ei-ck">${r.corregida?"✓":""}</span><b>${fmtN(+r.piezas||0)}/${fmtN(+r.auditadas||0)}</b>
-        <span class="ei-d">${esc(r.marca)} · ${esc(r.modelo)}<small>${esc(String(r.desc||"").replace(/^\d+\s*/,""))}</small></span><em class="${(+r.piezas||0)===maxP&&maxP?"hi":""}">${fmtD(r.fecha)}</em></div>`).join("") || `<div class="ea-empty">Sin incidencias de Rework en el periodo.</div>`}</div>`;
-}
 // Incidencias de ejemplo (ficticias) para el modo demostración
 const INC_DEMO = (()=>{ const t=todayISO(), D=["01 Etiqueta con daño","01 Posición incorrecta de la etiqueta","03 Proceso incompleto","01 Equipo sin etiquetar","03 No se cambió UPC","02 Celofán dañado"], M=[["Xiaomi","MODELO X1"],["ZTE","MODELO Z2"],["Oppo","MODELO O3"],["Realme","MODELO R4"]];
   return [...Array(18)].map((_,i)=>{ const m=M[i%4]; return {id:"demo"+i, marca:m[0], modelo:m[1], fecha:addD(t,-Math.floor(i*1.6)), turno:["1RO","2DO"][i%2], piezas:[2,5,1,8,3,10][i%6], auditadas:[10,600,560,400,8,300][i%6], desc:D[i%6], corregida:i%4!==0}; }); })();
+
+/* ===== Ecosistema (lenguaje lima / lavanda): cabecera, avance, franja de marcas y tres tarjetas ===== */
+const LIME = "#E4F56A";
+const lmIb = (ic, act, tip) => `<button type="button" class="lm-ib" data-lm="${act}" title="${tip}">${ecoSvg(ic)}</button>`;
+const lmNum = n => { const t = fmtN(n), k = t.lastIndexOf(","); return k>0 ? `${t.slice(0,k)}<span class="lm-dim">${t.slice(k)}</span>` : t; };
+function lmVentana(){  // periodo actual y el anterior del mismo largo (para los cambios ▲▼)
+  const fin = F.hasta || todayISO(), ini = F.desde || addD(fin,-29), n = Math.round((new Date(fin+"T12:00")-new Date(ini+"T12:00"))/864e5)+1;
+  return { ini, fin, n, pIni:addD(ini,-n), pFin:addD(ini,-1) };
+}
+function renderEco(rows){
+  if(!esEco()) return;
+  const pz=sum(rows,o=>o.cantidad), ret=sum(rows,o=>o.retrabajadas);
+  const h=new Date().getHours();
+  $("#ecoDate").textContent = `${h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches"} · ${new Date().toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"})} · ${fmtN(rows.length)} de ${fmtN(state.ordenes.length)} órdenes con los filtros`;
+  $("#ecoNums").innerHTML = `<div class="lm-st"><small>Órdenes</small><b>${fmtN(rows.length)}</b><i>↗</i></div><div class="lm-st"><small>Avance</small><b>${pz?(Math.floor(ret/pz*1000)/10).toLocaleString("es-MX"):0}%</b><i>↗</i></div>`;
+  $("#lmDate").innerHTML = `${ecoSvg("cal")}<span>${F.desde?fmtD(F.desde):"Inicio"}</span><span>${F.hasta?fmtD(F.hasta):"Hoy"}</span>`;
+  $("#lmNew").style.display = soloVista() ? "none" : "";
+  lmRates(rows); ecoInc(); lmStrip(state.ordenes.filter(o=>passes(o,"marca")));
+  lmTotal(rows); lmComp(rows); lmEst(state.ordenes.filter(o=>passes(o,"estatusCalc")));
+  ecoAgenda(rows);
+  ecoBrands(state.ordenes.filter(o=>passes(o,"marca")));
+  ecoOrders(rows);
+}
+
+/* --- Fila 1: avance con tres cifras y barras finas por día (referencia "Loan Rates") --- */
+function lmRates(rows){
+  const V=lmVentana(), en=(o,a,b)=>o.fecha&&o.fecha>=a&&o.fecha<=b;
+  const cur=state.ordenes.filter(o=>passes(o)&&en(o,V.pIni,V.pFin)), act=rows.filter(o=>!F.desde&&!F.hasta?en(o,V.ini,V.fin):true);
+  const av = a => { const p=sum(a,o=>o.cantidad); return p?sum(a,o=>o.retrabajadas)/p:0; };
+  const dAv=(av(act)-av(cur))*100, dRet=sum(act,o=>o.retrabajadas)-sum(cur,o=>o.retrabajadas), dPen=sum(act,o=>o.pendientes)-sum(cur,o=>o.pendientes);
+  const delta=(v,suf,bueno)=>`<em class="${v===0?"":((v>0)===bueno?"up":"dn")}">${v>0?"▲ +":v<0?"▼ ":""}${suf==="%"?Math.abs(v).toFixed(1)+" pts":short(Math.abs(v))}</em>`;
+  const pz=sum(rows,o=>o.cantidad), ret=sum(rows,o=>o.retrabajadas), pen=Math.max(pz-ret,0);
+  // barras por día del periodo elegido
+  const dias = {"7":7,"14":14,"30":30,"90":90}[ECO.per] || 30, fin=F.hasta||todayISO(), cols=[];
+  for(let i=dias-1;i>=0;i--){ const d=addD(fin,-i), g=rows.filter(o=>o.fecha===d); cols.push({d, pz:sum(g,o=>o.cantidad), ret:sum(g,o=>o.retrabajadas), n:g.length}); }
+  const W=900,H=210, mx=Math.max(1,...cols.map(c=>c.pz)), bw=W/cols.length, hi=Math.max(0,cols.length-7);
+  const ys=v=>H-8-v/mx*(H-30);
+  let bars="";
+  cols.forEach((c,i)=>{ const x=i*bw, sub=Math.max(2,Math.floor(bw/7)), w=Math.max(1.2,bw/sub*.45);
+    for(let k=0;k<sub;k++){ const jit=c.pz? (0.55+0.45*Math.abs(Math.sin((i*7+k)*1.7))) : 0.06, h=Math.max(6,(H-30)*(c.pz/mx)*jit + (c.pz?0:10));
+      bars+=`<rect x="${(x+k*bw/sub+bw/sub*.27).toFixed(1)}" y="${(H-8-h).toFixed(1)}" width="${w.toFixed(2)}" height="${h.toFixed(1)}" rx="${(w/2).toFixed(1)}" class="${i>=hi?"lm-bh":"lm-b"}"/>`; } });
+  const pts=cols.map((c,i)=>[i*bw+bw/2, ys(c.ret)]), line="M"+pts.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" L");
+  const last=cols[cols.length-1], lp=pts[pts.length-1];
+  const minI=cols.length?cols[0].d:"", per=(k,t)=>`<button type="button" data-per="${k}" class="${ECO.per===k?"on":""}">${t}</button>`;
+  // franja de rango: todo el historial con la ventana actual marcada
+  const todas=state.ordenes.filter(o=>o.fecha).map(o=>o.fecha).sort(), f0=todas[0]||minI, f1=todas[todas.length-1]||fin;
+  const span=Math.max(1,(new Date(f1+"T12:00")-new Date(f0+"T12:00"))/864e5), pos=d=>Math.max(0,Math.min(100,(new Date(d+"T12:00")-new Date(f0+"T12:00"))/864e5/span*100));
+  const meses=[...new Set(todas.map(d=>d.slice(0,7)))];
+  $("#lmRates").innerHTML = `<div class="lm-h"><div><b>Avance de retrabajo</b><small>Actualizado ${new Date().toLocaleDateString("es-MX",{day:"2-digit",month:"2-digit",year:"2-digit"})} a las ${new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})}</small></div>
+      <span class="lm-per">${per("7","7d")}${per("14","14d")}${per("30","1 mes")}${per("90","3 meses")}</span></div>
+    <div class="lm-big3">
+      <div><b>${pz?(Math.floor(ret/pz*1000)/10).toLocaleString("es-MX"):0}%</b>${delta(dAv,"%",true)}<small>Avance</small></div>
+      <div><b>${short(ret)}</b>${delta(dRet,"",true)}<small>Retrabajadas</small></div>
+      <div><b>${short(pen)}</b>${delta(dPen,"",false)}<small>Pendientes</small></div></div>
+    <div class="lm-chart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${bars}<path d="${line}" fill="none" stroke="#fff" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg>
+      <div class="lm-tipbox" style="left:${Math.min(lp[0]/W*100,78)}%;top:${Math.max(8,lp[1]/H*100-22)}%"><span><i class="up">▲</i>${fmtN(last?last.pz:0)} entraron</span><span><i class="up">▲</i>${fmtN(last?last.ret:0)} retrabajadas</span><span><i class="dn">▼</i>${fmtN(last?Math.max(last.pz-last.ret,0):0)} pendientes</span></div>
+      <div class="lm-hits">${cols.map(c=>`<i data-tip="${esc(`<b>${fmtDL(c.d)}</b><br>${fmtN(c.n)} órdenes · ${fmtN(c.pz)} piezas<br>${fmtN(c.ret)} retrabajadas`)}"></i>`).join("")}</div></div>
+    <div class="lm-range"><div class="lm-rwin" style="left:${pos(cols[0].d)}%;width:${Math.max(2,pos(fin)-pos(cols[0].d))}%"><i></i><i></i></div></div>
+    <div class="lm-months">${meses.slice(-8).map(m=>`<span>${MESES[+m.slice(5)-1].slice(0,3)}</span>`).join("")}</div>`;
+  bindTips($("#lmRates"));
+}
+
+/* --- Incidencias como conversación (referencia "Community Forum") --- */
+function ecoInc(){
+  const el=$("#ecoInc"); if(!el) return;
+  if(INC.rows===null){ el.innerHTML=`<div class="lm-h"><div><b>Incidencias Rework</b><small>Cargando…</small></div></div>`; ecoIncLoad(); return; }
+  const d1=F.desde, d2=F.hasta, selM=F.sel.marca;
+  const rs = INC.rows.filter(r=>(!d1||r.fecha>=d1)&&(!d2||r.fecha<=d2)&&(!selM||String(r.marca).toLowerCase()===String(selM).toLowerCase())).sort((a,b)=>b.fecha<a.fecha?-1:1);
+  const PER=4, pages=Math.max(1,Math.ceil(rs.length/PER)); ECO.incPage=Math.min(ECO.incPage,pages-1);
+  const vis=rs.slice(ECO.incPage*PER, ECO.incPage*PER+PER), corr=rs.filter(r=>r.corregida).length, pz=sum(rs,r=>+r.piezas||0);
+  const marcas=[...new Set(rs.map(r=>r.marca))].slice(0,3);
+  el.innerHTML = `<div class="lm-h"><div><b>Incidencias Rework</b><small>${fmtN(rs.length)} registros · ${fmtN(pz)} piezas · ${fmtN(corr)} corregidas <span class="lm-avs">${marcas.map(m=>marcaLogo(m,"lm-av")).join("")}</span></small></div>
+      ${INC.appUrl?`<a class="lm-ib" href="${esc(INC.appUrl)}" target="_blank" rel="noopener" title="Abrir en AppSheet">${ecoSvg("arrow")}</a>`:lmIb("arrow","inc","Incidencias")}</div>
+    ${INC.error?`<div class="ei-err">${esc(INC.error)}</div>`:""}
+    <div class="lm-msgs">${vis.map(r=>`<div class="lm-msg">${marcaLogo(r.marca,"lm-mav")}<div class="lm-mb"><b>${esc(r.marca)} · ${esc(r.modelo)}</b><p>${esc(String(r.desc||"").replace(/^\d+\s*/,""))} — ${fmtN(+r.piezas||0)} de ${fmtN(+r.auditadas||0)} piezas</p></div>
+        <span class="lm-mm">${fmtD(r.fecha).slice(0,5)}<small>${esc(r.turno||"")}</small><i class="${r.corregida?"ok":""}" title="${r.corregida?"Con corrección":"Sin corrección"}">${r.corregida?"✓":"!"}</i></span></div>`).join("") || `<div class="ea-empty">Sin incidencias de Rework en el periodo.</div>`}</div>
+    <div class="lm-compose"><button type="button" data-ip="-1" ${ECO.incPage?"":"disabled"} aria-label="Anteriores">‹</button><span>Página ${ECO.incPage+1} de ${pages}</span><button type="button" data-ip="1" ${ECO.incPage<pages-1?"":"disabled"} aria-label="Siguientes">›</button>
+      ${INC.appUrl?`<a class="lm-send" href="${esc(INC.appUrl)}" target="_blank" rel="noopener">Abrir app ➤</a>`:`<span class="lm-send off">App de incidencias</span>`}</div>`;
+}
+
+/* --- Fila 2: participación por marca con regla de rayitas (referencia "Productivity Report") --- */
+function lmStrip(arr){
+  const g={}; arr.forEach(o=>{ const k=o.marca||"—"; g[k]=(g[k]||0)+o.cantidad; });
+  const tot=Object.values(g).reduce((a,b)=>a+b,0)||1, list=Object.entries(g).sort((a,b)=>b[1]-a[1]).slice(0,7), sel=F.sel.marca;
+  $("#lmStrip").innerHTML = list.map(([k,v],i)=>`<button type="button" class="lm-sg ${sel===k||(!sel&&i===0)?"on":""}" data-mk="${esc(k)}" style="flex:${Math.max(v/tot,.07)} 1 0">
+      <span class="lm-sgt"><small>${Math.round(v/tot*100)}%</small><b>${esc(k)}</b></span><i class="lm-sga">${sel===k?"✕":"↗"}</i><span class="lm-ticks"></span></button>`).join("");
+}
+
+/* --- Fila 3: total de piezas por mes, comparación y estatus --- */
+function lmMeses(rows,n){ const ms=[...new Set(rows.map(o=>o.fecha&&o.fecha.slice(0,7)).filter(Boolean))].sort().slice(-n);
+  return ms.map(m=>{ const g=rows.filter(o=>o.fecha&&o.fecha.startsWith(m)); return {m, pz:sum(g,o=>o.cantidad), ret:sum(g,o=>o.retrabajadas), n:g.length}; }); }
+function lmTotal(rows){
+  const ms=lmMeses(rows,7), mx=Math.max(1,...ms.map(x=>x.pz)), im=ms.reduce((a,x,i)=>x.pz>ms[a].pz?i:a,0);
+  $("#lmTotal").innerHTML = `<div class="lm-h"><div class="lm-ht">${ecoSvg("bars","lm-hic")}<b>Total de piezas</b></div><span class="lm-ibs">${lmIb("more","filtros","Filtros")}${lmIb("arrow","ordenes","Ver órdenes")}</span></div>
+    <small class="lm-cap">en el periodo</small><div class="lm-num">${lmNum(sum(rows,o=>o.cantidad))}</div>
+    <div class="lm-vb">${ms.map((x,i)=>`<div class="lm-vc" data-tip="${esc(`<b>${MESES[+x.m.slice(5)-1]} ${x.m.slice(0,4)}</b><br>${fmtN(x.pz)} piezas · ${fmtN(x.n)} órdenes`)}">${i===im?`<em>${short(x.pz)}</em>`:""}<i class="${i===im?"hat":""}" style="height:${Math.max(12,x.pz/mx*100)}%"></i><small>${MESES[+x.m.slice(5)-1].slice(0,3)}</small></div>`).join("") || `<div class="ea-empty">Sin datos</div>`}</div>`;
+  bindTips($("#lmTotal"));
+}
+function lmComp(rows){
+  const ms=lmMeses(rows,6), W=420,H=170, mx=Math.max(1,...ms.map(x=>x.pz)), n=ms.length;
+  const xs=i=>20+i*(W-40)/Math.max(n-1,1), y=v=>H-24-v/mx*(H-50);
+  const top=ms.map((x,i)=>[xs(i),y(x.pz)]), bot=ms.map((x,i)=>[xs(i),y(x.ret)]);
+  const pathT="M"+top.map(p=>p.join(",")).join(" L"), pathB="M"+bot.map(p=>p.join(",")).join(" L"), band=pathT+" L"+bot.slice().reverse().map(p=>p.join(",")).join(" L")+" Z";
+  const lm=ms[n-1], pm=ms[n-2], dif = lm&&pm&&pm.pz ? ((lm.ret/(lm.pz||1))-(pm.ret/(pm.pz||1)))*100 : null;
+  const pz=sum(rows,o=>o.cantidad), ret=sum(rows,o=>o.retrabajadas);
+  $("#lmComp").innerHTML = `<div class="lm-h"><div class="lm-ht">${ecoSvg("trend","lm-hic")}<b>Entradas vs. retrabajadas</b></div><span class="lm-ibs"><button type="button" class="lm-ib dark" data-lm="hist" title="Histórico">${ecoSvg("cal")}</button>${lmIb("arrow","hist","Histórico")}</span></div>
+    <small class="lm-cap">pendientes en el periodo</small><div class="lm-num">${lmNum(Math.max(pz-ret,0))}<span class="lm-unit">pzs</span></div>
+    ${n?`<svg viewBox="0 0 ${W} ${H}" class="lm-band"><defs><pattern id="lmHat2" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="#CDD3DD"/><rect width="2.4" height="7" fill="#9AA3B2"/></pattern></defs>
+      <path d="${band}" fill="url(#lmHat2)"/><path d="${pathT}" fill="none" stroke="#7D8696" stroke-width="1.4" stroke-dasharray="3 4"/><path d="${pathB}" fill="none" stroke="#7D8696" stroke-width="1.4"/>
+      ${top.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#3E4552"/>`).join("")}${bot.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#3E4552"/>`).join("")}
+      ${dif!==null?`<line x1="${xs(n-1)}" x2="${xs(n-1)}" y1="${top[n-1][1]}" y2="${bot[n-1][1]}" stroke="#3E4552" stroke-width="1.2"/><rect x="${Math.min(xs(n-1)-26,W-56)}" y="${(top[n-1][1]+bot[n-1][1])/2-11}" width="52" height="22" rx="11" fill="${LIME}"/><text x="${Math.min(xs(n-1),W-30)}" y="${(top[n-1][1]+bot[n-1][1])/2+4}" text-anchor="middle" class="lm-pt">${dif>=0?"+":""}${dif.toFixed(0)}%</text>`:""}
+      ${ms.map((x,i)=>`<text x="${xs(i)}" y="${H-4}" text-anchor="middle" class="lm-ax">${MESES[+x.m.slice(5)-1].slice(0,3)}</text>`).join("")}</svg>
+      <div class="lm-lg"><span><i class="d"></i>Entraron</span><span><i></i>Retrabajadas</span></div>`:`<div class="ea-empty">Sin datos</div>`}`;
+}
+function lmEst(arr){
+  const COL={"Terminado":"#A6E3A1","En proceso":"#A9CFF2","Pendiente":"#F4B6B6","En pausa":"#D6D6D3","Cancelado":"#C9C9C6"};
+  const sel=F.sel.estatusCalc, est=ESTATUS.map(st=>({st,n:arr.filter(o=>o.estatusCalc===st).length})).filter(x=>x.n), N=Math.max(1,sum(est,x=>x.n));
+  const R=60, C=2*Math.PI*R, gap=6; let acc=0, arcs="", pill="";
+  const big = est.reduce((a,x)=>x.n>a.n?x:a, est[0]||{n:0});
+  est.forEach(x=>{ const L=Math.max(C*x.n/N-gap,1.5), on=sel?sel===x.st:x===big;
+    arcs+=`<circle cx="80" cy="80" r="${R}" fill="none" stroke="${on?"url(#lmHatE)":COL[x.st]}" stroke-width="26" stroke-dasharray="${L} ${C}" stroke-dashoffset="${-acc}" transform="rotate(-90 80 80)" data-st="${esc(x.st)}" class="lm-arc"/>`;
+    if(on){ const a=(acc+L/2)/C*2*Math.PI-Math.PI/2; pill=`<rect x="${80+R*Math.cos(a)-21}" y="${80+R*Math.sin(a)-11}" width="42" height="22" rx="11" fill="${LIME}"/><text x="${80+R*Math.cos(a)}" y="${80+R*Math.sin(a)+4}" text-anchor="middle" class="lm-pt">${Math.round(x.n/N*100)}%</text>`; }
+    acc+=C*x.n/N; });
+  $("#lmEst").innerHTML = `<div class="lm-h"><div class="lm-ht">${ecoSvg("check","lm-hic")}<div><b>Estatus</b><small>Desglose de órdenes</small></div></div><span class="lm-ibs">${lmIb("more","filtros","Filtros")}${lmIb("arrow","consulta","Ir a Consulta")}</span></div>
+    <div class="lm-est"><div class="lm-leg">${est.map(x=>`<button type="button" data-st="${esc(x.st)}" class="${sel===x.st?"on":""}"><i style="background:${COL[x.st]}"></i>${esc(x.st)}<b>${fmtN(x.n)}</b></button>`).join("")}</div>
+      <svg viewBox="0 0 160 160" class="lm-don"><defs><pattern id="lmHatE" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" fill="#E3E3E0"/><rect width="2.2" height="6" fill="#A8A8A4"/></pattern></defs>${arcs}${pill}</svg></div>`;
+}
 
 /* --- montaje: mover filtros al dashboard Ecosistema y eventos --- */
 function ecoMontar(on){
@@ -3626,14 +3886,20 @@ document.addEventListener("click", e=>{
   if(t.closest("#ecoHistBtn") || t.closest("#ecoHistLnk")){ e.preventDefault(); ecoHistOpen(ECO.sel); return; }
   if(!inEco && !t.closest("#ecoHist")) return;
   let b;
+  if((b=t.closest(".lm-sg[data-mk]"))){ setSel("marca", b.dataset.mk); return; }
+  if((b=t.closest(".lm-leg button[data-st], .lm-arc[data-st]"))){ setSel("estatusCalc", b.dataset.st||b.getAttribute("data-st")); return; }
+  if((b=t.closest("[data-lm]"))){ const a2=b.dataset.lm; if(a2==="filtros") $("#btnFiltros").click(); else if(a2==="hist") ecoHistOpen(ECO.sel); else if(a2==="ordenes") $("#ecoOrders").scrollIntoView({behavior:"smooth"}); else if(a2==="consulta") $$("nav.tabs button").find(x=>x.dataset.tab==="c4").click(); else if(a2==="inc") $("#ecoInc").scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  if(t.closest("#lmNew")){ $("#fab").click(); return; }
+  if(t.closest("#lmDate")){ $("#btnFiltros").click(); return; }
+  if(t.closest("#lmSearch")){ if(!$("#fPanel").classList.contains("open")) $("#btnFiltros").click(); setTimeout(()=>$("#fBuscar").focus(),60); return; }
   if((b=t.closest("[data-cm]"))){ const [pf,dl]=b.dataset.cm.split(":"), key=pf==="h"?"histMonth":"calMes", [yy,mm]=(ECO[key]||todayISO().slice(0,7)).split("-").map(Number);
     ECO[key]=toISO(new Date(yy,mm-1+(+dl),1)).slice(0,7); if(pf==="h") ecoHistRender(); else ecoAgenda(lastFiltered); return; }
-  if((b=t.closest(".mc-d[data-cd]"))){ const d=b.dataset.cd; if(t.closest("#ecoHist")){ ECO.histDay=d; ECO.histMonth=d.slice(0,7); ecoHistRender(true); } else { ECO.sel=d; ECO.calMes=d.slice(0,7); ecoAgenda(lastFiltered); ecoActividad(lastFiltered); ecoHistOpen(d); } return; }
+  if((b=t.closest(".mc-d[data-cd]"))){ const d=b.dataset.cd; if(t.closest("#ecoHist")){ ECO.histDay=d; ECO.histMonth=d.slice(0,7); ecoHistRender(true); } else { ECO.sel=d; ECO.calMes=d.slice(0,7); ecoAgenda(lastFiltered); ecoHistOpen(d); } return; }
   if((b=t.closest("[data-of2]"))){ const f=b.dataset.of2; if($("#ecoHist").open) $("#ecoHist").close(); openAvance(f); return; }
   if(t.closest("#ecoNueva")){ $("#fab").click(); return; }
-  if((b=t.closest(".ea-week button[data-d]"))){ ECO.sel = b.dataset.d; ecoAgenda(lastFiltered); ecoActividad(lastFiltered); ecoHistOpen(ECO.sel); return; }
+  if((b=t.closest(".ea-week button[data-d]"))){ ECO.sel = b.dataset.d; ecoAgenda(lastFiltered); ecoHistOpen(ECO.sel); return; }
   if((b=t.closest(".ea-it[data-f]"))){ openAvance(b.dataset.f); return; }
-  if((b=t.closest("[data-per]"))){ ECO.per=b.dataset.per; ecoActividad(lastFiltered); return; }
+  if((b=t.closest("[data-per]"))){ ECO.per=b.dataset.per; lmRates(lastFiltered); return; }
   if((b=t.closest("[data-met]"))){ metric=b.dataset.met; $$("#segMetric button").forEach(x=>x.classList.toggle("on",x.dataset.m===metric)); renderDash(); return; }
   if((b=t.closest(".ea-side [data-v]"))){ const v=b.dataset.v; if(v==="cal") ecoHistOpen(ECO.sel); else if(v==="more") $("#btnFiltros").click(); else { ECO.vista=v; ecoActividad(lastFiltered); } return; }
   if((b=t.closest(".ea-col"))){ hideTip(); const k=b.dataset.k, en=b.dataset.e; if(F.desde===k&&F.hasta===en){ F.desde=""; F.hasta=""; } else { F.desde=k; F.hasta=en; } $$("#dQuick button[data-q]").forEach(x=>x.classList.remove("on")); renderDash(); return; }
@@ -3654,6 +3920,10 @@ document.addEventListener("click", e=>{
   if(t.closest("#ehClose")){ $("#ecoHist").close(); return; }
   if(t.closest("#ehPrev")||t.closest("#ehNext")){ const [y,m]=ECO.histMonth.split("-").map(Number), d=new Date(y,m-1+(t.closest("#ehNext")?1:-1),1); ECO.histMonth=toISO(d).slice(0,7); ECO.histDay=ECO.histMonth+"-01"; ecoHistRender(true); return; }
 });
+document.addEventListener("click", e=>{ const b=e.target.closest("#lmRail [data-rail]"); if(!b) return; const r=b.dataset.rail;
+  if(r==="filtros"){ const d=$$("nav.tabs button").find(x=>x.dataset.tab==="dash"); if(d && !d.classList.contains("active")) d.click(); $("#btnFiltros").click(); }
+  else if(r==="hist") ecoHistOpen(ECO.sel); else if(r==="inc"){ const d=$$("nav.tabs button").find(x=>x.dataset.tab==="dash"); if(d) d.click(); setTimeout(()=>$("#ecoInc").scrollIntoView({behavior:"smooth",block:"center"}),80); }
+  else if(r==="datos") $("#btnRefresh").click(); else if(r==="opc") $("#btnMenu").click(); });
 document.addEventListener("change", e=>{ if(e.target.id==="ecoYear"){ ECO.year=e.target.value; ECO.mes=null; ecoStatus(lastFiltered); } });
 document.addEventListener("keydown", e=>{ if(esEco() && e.key==="Enter" && e.target.classList && e.target.classList.contains("bw")) e.target.click(); });
 

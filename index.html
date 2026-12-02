@@ -2436,6 +2436,53 @@
   .bm-grp span{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:4px}
   .bm-grp span i,.bm-grp span em{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
   .bm-grp span i{background:rgba(255,255,255,.4)}.bm-grp span em{background:#E4F56A}
+
+  /* Actualizar avance en Ecosistema */
+  .oe{display:none}
+  body.eco .oe{display:block}
+  body.eco #p-ord .oe-old{display:none!important}
+  .oe-hi{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:16px 0 16px;flex-wrap:wrap}
+  .oe-hi h2{margin:0;font-weight:400;font-size:28px}
+  .oe-hi small{font-size:13px;color:#6B6B75}
+  .oe-icons{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:6px 8px}
+  .oe-icons button{width:36px;height:36px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:#3B3B44}
+  .oe-icons button:hover{background:#fff}
+  .oe-icons svg,.oe-ib svg{width:18px;height:18px}
+  .oe-badge{min-width:22px;height:22px;border-radius:999px;background:#E5484D;color:#fff;font-size:11px;display:grid;place-items:center;padding:0 6px}
+  .oe-tabs{display:flex;gap:30px;background:rgba(236,236,241,.85);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:14px 20px;margin-bottom:12px;flex-wrap:wrap}
+  .oe-tabs button{border:0;background:none;font:inherit;font-size:14.5px;color:#55555E;cursor:pointer;padding:2px 0;border-bottom:1.5px solid transparent}
+  .oe-tabs button i{font-style:normal;font-size:11px;color:#8B8B93;margin-left:2px}
+  .oe-tabs button.on{color:#1C1C1C;border-bottom-color:#1C1C1C;font-weight:500}
+  .oe-bar{display:flex;align-items:center;gap:10px;background:rgba(236,236,241,.85);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:12px 12px 12px 20px;margin-bottom:12px}
+  .oe-bar b{font-size:16px;font-weight:500}
+  .oe-sp{flex:1}
+  .oe-bar input{border:1px solid rgba(0,0,0,.08);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;width:min(260px,40vw)}
+  .oe-ib{width:36px;height:36px;border-radius:10px;border:1px solid rgba(0,0,0,.08);background:#fff;display:grid;place-items:center;cursor:pointer}
+  .oe-sel select{border:1px solid rgba(0,0,0,.08);background:#fff;border-radius:10px;padding:9px 34px 9px 14px;font:inherit;font-size:13px;cursor:pointer}
+  .oe-card{background:rgba(255,255,255,.86);border:1px solid #fff;border-radius:26px;padding:12px;overflow:auto}
+  .oe-t{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+  body.eco .oe-t thead th{text-transform:none;letter-spacing:0;font-size:12.5px;position:static;background:#E6E6EA!important;color:#3B3B44;font-weight:500;text-align:left;padding:12px 14px;cursor:pointer;white-space:nowrap}
+  .oe-t thead th:first-child{border-radius:999px 0 0 999px}.oe-t thead th:last-child{border-radius:0 999px 999px 0;cursor:default}
+  body.eco .oe-t tbody td{background:transparent!important;padding:12px 14px;border-bottom:1px solid rgba(30,30,40,.1);color:#3B3B44;vertical-align:middle}
+  .oe-t tbody tr{cursor:pointer}
+  body.eco .oe-t tbody tr:hover td{background:#fff!important}
+  .oe-t td small{display:block;font-size:10.5px;color:#8B8B93}
+  .oe-t td b{font-weight:600;color:#1C1C1C}
+  .oe-pb{display:inline-block;width:46px;height:5px;border-radius:3px;background:#E6E6EA;margin-right:6px;vertical-align:middle;overflow:hidden}
+  .oe-pb i{display:block;height:100%;background:#1C1C1C}
+  .oe-vt{color:#E5484D!important}
+  .oe-act{white-space:nowrap}
+  .oe-act button{width:30px;height:30px;border:0;background:none;cursor:pointer;color:#3B3B44;border-radius:8px}
+  .oe-act button:hover{background:#EDEDF1}
+  .oe-act svg{width:19px;height:19px}
+  .oe-empty{text-align:center;color:#8B8B93;padding:30px!important}
+  .oe-pag{display:inline-flex;align-items:center;gap:4px;margin-top:14px;background:rgba(236,236,241,.85);border:1px solid #fff;border-radius:999px;padding:5px}
+  .oe-pag button{min-width:42px;height:28px;border-radius:999px;border:1px solid rgba(0,0,0,.08);background:#E6E6EA;font:inherit;font-size:12px;cursor:pointer;color:#55555E}
+  .oe-pag button.on{background:#E4F56A;border-color:#E4F56A;color:#1C1C1C}
+  .oe-pag button.nx{min-width:30px;width:30px;border-radius:50%;background:#fff}
+  .oe-pag button:first-child{min-width:30px;width:30px;border-radius:50%}
+  .oe-pag button:disabled{opacity:.4;cursor:default}
+  .oe-pag span{font-size:11.5px;color:#8B8B93;padding:0 10px}
 </style>
 </head>
 <body>
@@ -2927,7 +2974,8 @@
 
   <!-- ================= ÓRDENES ================= -->
   <section class="panel" id="p-ord">
-    <div class="card" style="margin-bottom:12px">
+    <div class="oe" id="oEco"></div>
+    <div class="card oe-old" style="margin-bottom:12px">
       <div class="filters" style="margin:0">
         <div class="f grow"><label>Buscar</label><input type="search" id="oBuscar" placeholder="Modelo, factura, cliente, responsable…"></div>
         <div class="f"><label>Marca</label><select id="oMarca"></select></div>
@@ -2936,10 +2984,10 @@
       </div>
       <div class="cap" style="margin-top:8px">Pulsa <b>Actualizar</b> (o cualquier parte de la fila) para cambiar las piezas retrabajadas, la cantidad o el estatus de una orden.</div>
     </div>
-    <div class="table-wrap">
+    <div class="table-wrap oe-old">
       <table class="big"><thead><tr id="oHead"></tr></thead><tbody id="oBody"></tbody></table>
     </div>
-    <div class="table-foot"><span id="oFoot"></span><button class="btn light sm" id="oMas" style="display:none">Mostrar más</button></div>
+    <div class="table-foot oe-old"><span id="oFoot"></span><button class="btn light sm" id="oMas" style="display:none">Mostrar más</button></div>
   </section>
 </main>
 
@@ -5461,7 +5509,45 @@ function renderRecent(){
 /* ================= órdenes ================= */
 let oSort = {k:"fecha",dir:-1}, oLimit = 150;
 const OCOLS = [BTN_COL, ...COLS, {k:"observaciones",t:"Observaciones",c:"wrap"}];
+/* Actualizar avance en Ecosistema (referencia "Starline"): pestañas, barra de lista, tabla con acciones y paginación */
+const OE = { tab:"abiertas", q:"", marca:"", pag:0, buscar:false, sort:{k:"fecha",dir:-1} };
+function renderOrdEco(){
+  if(!esEco()) return;
+  const el=$("#oEco"), hoy=todayISO(), h=new Date().getHours();
+  const base=state.ordenes.filter(o=>(!OE.marca||o.marca===OE.marca)&&(!OE.q||[o.orden,o.modelo,o.facturas,o.upc,o.cliente,o.responsable,o.marca,o.color,o.tipo].join(" ").toLowerCase().includes(OE.q)));
+  const T={todas:base, abiertas:base.filter(o=>o.abierta), vencidas:base.filter(o=>o.vencida), terminadas:base.filter(o=>o.estatusCalc==="Terminado")};
+  const rows=sortRows(T[OE.tab]||base, OE.sort), PER=10, pages=Math.max(1,Math.ceil(rows.length/PER)); OE.pag=Math.min(OE.pag,pages-1);
+  const vis=rows.slice(OE.pag*PER, OE.pag*PER+PER), marcas=[...new Set(state.ordenes.map(o=>o.marca).filter(Boolean))].sort();
+  const th=(k,t)=>`<th data-ok="${k}">${t}${OE.sort.k===k?(OE.sort.dir>0?" ▲":" ▼"):""}</th>`;
+  const ini=Math.max(0,Math.min(OE.pag-2,pages-5)), pg=[...Array(Math.min(5,pages))].map((_,i)=>ini+i);
+  const eye='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+  const pen='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19z M14.5 6.5l3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  el.innerHTML = `<div class="oe-hi"><div><h2>${h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches"} 👋</h2><small>Esto es lo que pasa con tus órdenes de retrabajo.</small></div>
+      <div class="oe-icons"><button type="button" data-oe="buscar" title="Buscar">${'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}</button><button type="button" data-oe="datos" title="Actualizar datos">${ecoSvg("trend")}</button><button type="button" data-oe="hist" title="Histórico">${ecoSvg("cal")}</button><span class="oe-badge" title="Órdenes vencidas">${fmtN(T.vencidas.length)}</span></div></div>
+    <div class="oe-tabs">${[["todas","Todas"],["abiertas","Abiertas"],["vencidas","Vencidas"],["terminadas","Terminadas"]].map(([k,t])=>`<button type="button" data-ot2="${k}" class="${OE.tab===k?"on":""}">${t} <i>${fmtN(T[k].length)}</i></button>`).join("")}</div>
+    <div class="oe-bar"><b>Lista de órdenes</b><span class="oe-sp"></span>
+      ${OE.buscar||OE.q?`<input type="search" id="oeQ" placeholder="Modelo, factura, cliente…" value="${esc(OE.q)}">`:""}
+      <button type="button" class="oe-ib" data-oe="buscar" title="Buscar">${'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}</button>
+      <label class="oe-sel"><select id="oeMarca"><option value="">Todas las marcas</option>${marcas.map(m=>`<option ${OE.marca===m?"selected":""}>${esc(m)}</option>`).join("")}</select></label></div>
+    <div class="oe-card"><table class="oe-t"><thead><tr>${th("orden","Orden")}${th("marca","Marca / modelo")}${th("tipo","Tipo")}${th("cliente","Tienda destino")}${th("cantidad","Piezas")}${th("avance","Avance")}${th("estatusCalc","Estatus")}<th>Acción</th></tr></thead>
+      <tbody>${vis.map(o=>`<tr data-f="${o.fila}" class="${o.vencida?"oe-v":""}"><td>${esc(String(o.orden||o.fila))}<small>${fmtD(o.fecha)}</small></td><td><b>${esc(o.marca)}</b> ${esc(o.modelo)}${o.color?`<small>${esc(o.color)}</small>`:""}</td><td>${esc(o.tipo||"")}</td><td>${esc(o.cliente||"—")}</td>
+        <td>${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)}</td><td><span class="oe-pb"><i style="width:${Math.min(o.avance,1)*100}%"></i></span>${fmtP(o.avance)}</td><td>${esc(o.estatusCalc)}${o.vencida?`<small class="oe-vt">vencida</small>`:""}</td>
+        <td class="oe-act"><button type="button" data-oa="ver" title="Ver la orden en Consulta">${eye}</button>${soloVista()?"":`<button type="button" data-oa="edit" title="Actualizar avance">${pen}</button>`}</td></tr>`).join("") || `<tr><td colspan="8" class="oe-empty">Sin órdenes en esta vista.</td></tr>`}</tbody></table></div>
+    <div class="oe-pag"><button type="button" data-pg="${OE.pag-1}" ${OE.pag?"":"disabled"} aria-label="Anterior">‹</button>${pg.map(i=>`<button type="button" data-pg="${i}" class="${i===OE.pag?"on":""}">${i+1}</button>`).join("")}<button type="button" data-pg="${OE.pag+1}" class="nx" ${OE.pag<pages-1?"":"disabled"} aria-label="Siguiente">›</button><span>${fmtN(rows.length)} órdenes</span></div>`;
+}
+document.addEventListener("click", e=>{
+  if(!e.target.closest("#oEco")) return; let b;
+  if((b=e.target.closest("[data-ot2]"))){ OE.tab=b.dataset.ot2; OE.pag=0; renderOrdEco(); return; }
+  if((b=e.target.closest("[data-pg]"))){ OE.pag=+b.dataset.pg; renderOrdEco(); return; }
+  if((b=e.target.closest("th[data-ok]"))){ const k=b.dataset.ok; OE.sort = OE.sort.k===k ? {k,dir:-OE.sort.dir} : {k,dir:k==="fecha"||k==="cantidad"||k==="avance"?-1:1}; renderOrdEco(); return; }
+  if((b=e.target.closest("[data-oe]"))){ const a=b.dataset.oe; if(a==="buscar"){ OE.buscar=!OE.buscar||!!OE.q; renderOrdEco(); const q=$("#oeQ"); if(q) q.focus(); } else if(a==="datos") $("#btnRefresh").click(); else if(a==="hist") ecoHistOpen(); return; }
+  if((b=e.target.closest("[data-oa]"))){ const f=b.closest("tr").dataset.f; if(b.dataset.oa==="edit") openAvance(f); else { c4Sel=f; setC4Lock(true); $$("nav.tabs button").find(x=>x.dataset.tab==="c4").click(); } return; }
+  if((b=e.target.closest(".oe-t tbody tr[data-f]")) && !soloVista()){ openAvance(b.dataset.f); }
+});
+document.addEventListener("input", e=>{ if(e.target.id==="oeQ"){ OE.q=e.target.value.trim().toLowerCase(); OE.pag=0; const p=e.target.selectionStart; renderOrdEco(); const q=$("#oeQ"); if(q){ q.focus(); q.setSelectionRange(p,p); } } });
+document.addEventListener("change", e=>{ if(e.target.id==="oeMarca"){ OE.marca=e.target.value; OE.pag=0; renderOrdEco(); } });
 function renderOrdenes(){
+  renderOrdEco();
   const q = $("#oBuscar").value.trim().toLowerCase(), m=$("#oMarca").value, st=$("#oEstatus").value, ab=$("#oAbiertas").checked;
   fillSelect($("#oMarca"), distinct(state.ordenes,"marca",state.listas.marcas), "Todas", m);
   fillSelect($("#oEstatus"), ESTATUS, "Todos", st);

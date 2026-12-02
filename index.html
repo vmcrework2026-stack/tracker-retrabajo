@@ -2326,36 +2326,36 @@
 
   /* tarjetas de marca en vidrio oscuro con anillo luminoso */
   body.eco .eco-brands{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding:22px;border-radius:30px;
-    background:radial-gradient(60% 70% at 85% 110%,rgba(255,170,90,.55),transparent 70%),linear-gradient(180deg,#B9C3CF 0%,#C9BBA8 55%,#B99878 100%);border:1px solid rgba(255,255,255,.7)}
-  .gc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 16px 16px;border-radius:34px;cursor:pointer;color:#F4F1EC;
-    background:linear-gradient(170deg,rgba(70,66,62,.55),rgba(28,27,26,.72));border:1px solid rgba(255,255,255,.18);
-    -webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 24px 40px rgba(40,25,10,.3),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .25s}
+    background:radial-gradient(60% 80% at 100% 110%,rgba(186,178,232,.75),transparent 70%),radial-gradient(50% 70% at 0% 100%,rgba(205,232,214,.7),transparent 70%),linear-gradient(180deg,#EDEDF2,#E2E1EC);border:1px solid rgba(255,255,255,.85)}
+  .gc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 16px 16px;border-radius:34px;cursor:pointer;color:#1C1C1C;
+    background:linear-gradient(170deg,rgba(255,255,255,.72),rgba(236,236,241,.55));border:1px solid rgba(255,255,255,.95);
+    -webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 20px 36px rgba(60,55,90,.12),inset 0 1px 0 #fff;transition:transform .25s}
   .gc:hover{transform:translateY(-3px)}
-  .gc.on{box-shadow:0 0 0 2px var(--lime),0 24px 40px rgba(40,25,10,.3)}
-  .gc-top{display:flex;align-items:center;gap:7px;font-size:10.5px;color:rgba(244,241,236,.8);margin-bottom:12px}
-  .gc-dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.85)}
-  .gc-sep{width:1px;height:10px;background:rgba(255,255,255,.35)}
-  .gc-ring{--g:#FFB25B;width:134px;height:134px;border-radius:50%;padding:5px;position:relative;
-    background:conic-gradient(from 200deg,var(--g) 0 calc(var(--av)*360deg),rgba(255,255,255,.14) 0);
-    box-shadow:0 0 26px rgba(255,170,80,.55),0 0 60px rgba(255,140,60,.25)}
-  .gc.gc-venc .gc-ring{--g:#FF6A3D}
-  .gc-in{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#4A4642,#191817 72%);box-shadow:inset 0 0 18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.12)}
+  .gc.on{box-shadow:0 0 0 2px #1C1C1C,0 20px 36px rgba(60,55,90,.12)}
+  .gc-top{display:flex;align-items:center;gap:7px;font-size:10.5px;color:#6B6B75;margin-bottom:12px}
+  .gc-dot{width:14px;height:14px;border-radius:50%;background:#1C1C1C;box-shadow:inset 0 0 0 4px #1C1C1C,inset 0 0 0 7px var(--lime)}
+  .gc-sep{width:1px;height:10px;background:rgba(30,30,40,.2)}
+  .gc-ring{--g:#D6EE3A;width:134px;height:134px;border-radius:50%;padding:5px;position:relative;
+    background:conic-gradient(from 200deg,var(--g) 0 calc(var(--av)*360deg),#D9D4F2 0);
+    box-shadow:0 0 22px rgba(214,238,58,.55),0 0 50px rgba(201,192,240,.6)}
+  .gc.gc-venc .gc-ring{--g:#E5484D;box-shadow:0 0 22px rgba(229,72,77,.4),0 0 50px rgba(201,192,240,.6)}
+  .gc-in{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#3A3A42,#141416 72%);box-shadow:inset 0 0 18px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.12)}
   .gc-logo{position:relative;width:70px;height:70px;display:grid;place-items:center}
   .gc-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.95}
   .gc-logo i{font-style:normal;font-size:38px;font-weight:600}.gc-logo img + i{visibility:hidden}
   .gc-name{margin-top:16px;font-family:Outfit,sans-serif;font-weight:300;font-size:24px;letter-spacing:-.2px}
-  .gc-sub{font-size:12px;color:rgba(244,241,236,.85);margin-top:2px}
-  .gc-meta{font-size:10.5px;color:rgba(244,241,236,.6);margin-top:4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gc-sub{font-size:12px;color:#3B3B44;margin-top:2px}
+  .gc-meta{font-size:10.5px;color:#8B8B93;margin-top:4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .gc-btns{display:flex;gap:12px;margin-top:16px}
-  .gc-btns button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#F4F1EC;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-  .gc-btns button:hover{background:rgba(255,255,255,.2)}
+  .gc-btns button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.75);color:#1C1C1C;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .gc-btns button:hover{background:#1C1C1C;color:#fff}
   .gc-btns svg{width:18px;height:18px}
   .gc-side{position:absolute;right:-10px;top:58px;display:flex;flex-direction:column;align-items:center;padding:12px 8px 10px;border-radius:999px;min-width:46px;
-    background:linear-gradient(180deg,rgba(70,66,62,.7),rgba(28,27,26,.8));border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 20px rgba(0,0,0,.25)}
+    background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(236,236,241,.85));border:1px solid #fff;color:#1C1C1C;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 20px rgba(60,55,90,.12)}
   .gc-side b{font-family:Outfit,sans-serif;font-weight:400;font-size:14px}
   .gc-side small{font-size:9px;opacity:.7}
-  .gc-side em{font-style:normal;font-size:8.5px;margin-top:5px;padding:2px 5px;border-radius:6px;background:#FF6A3D;color:#fff}
-  .gc-side::after{content:"";width:14px;height:14px;border-radius:50%;margin-top:8px;background:radial-gradient(circle,#FFD7A0,#FF9A3D 60%,transparent 72%);box-shadow:0 0 12px #FFB25B}
+  .gc-side em{font-style:normal;font-size:8.5px;margin-top:5px;padding:2px 5px;border-radius:6px;background:#E5484D;color:#fff}
+  .gc-side::after{content:"";width:14px;height:14px;border-radius:50%;margin-top:8px;background:radial-gradient(circle,#F6FFB8,#D6EE3A 60%,transparent 72%);box-shadow:0 0 12px #D6EE3A}
 </style>
 </head>
 <body>

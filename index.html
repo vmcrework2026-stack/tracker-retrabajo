@@ -2356,6 +2356,86 @@
   .gc-side small{font-size:9px;opacity:.7}
   .gc-side em{font-style:normal;font-size:8.5px;margin-top:5px;padding:2px 5px;border-radius:6px;background:#E5484D;color:#fff}
   .gc-side::after{content:"";width:14px;height:14px;border-radius:50%;margin-top:8px;background:radial-gradient(circle,#F6FFB8,#D6EE3A 60%,transparent 72%);box-shadow:0 0 12px #D6EE3A}
+
+  /* ventana de órdenes por marca */
+  .bm{width:min(1220px,97vw);max-width:none;max-height:94vh;padding:0;border:0;border-radius:30px;background:#D9D9DB;color:#1C1C1C;box-shadow:0 40px 90px rgba(0,0,0,.35);font-family:Outfit,"Inter Tight",sans-serif;overflow:auto}
+  .bm::backdrop{background:rgba(30,30,40,.45);backdrop-filter:blur(3px)}
+  .bm-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;margin:14px auto 0;width:max-content;max-width:94%;background:#111;border-radius:999px;padding:5px;flex-wrap:wrap}
+  .bm-bar button{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:#E8E8E8;border-radius:999px;padding:8px 14px;font:inherit;font-size:12.5px;cursor:pointer}
+  .bm-bar button svg{width:15px;height:15px}
+  .bm-bar button.on{background:#fff;color:#111}
+  .bm-bar button:hover:not(.on){background:rgba(255,255,255,.12)}
+  .bm-sp{width:14px}
+  .bm-body{padding:14px 30px 30px}
+  .bm-crumb{font-size:13px;color:#55555E;margin-top:8px}
+  .bm-tr{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .bm-tr h2{margin:4px 0 0;font-weight:300;font-size:44px;letter-spacing:-1px}
+  .bm-meta{display:flex;gap:26px;align-items:flex-end;flex-wrap:wrap}
+  .bm-meta small{display:block;font-size:10.5px;color:#6B6B75}
+  .bm-meta b{font-size:13px;font-weight:500}
+  .bm-who{display:flex;align-items:center;gap:8px}
+  .bm-logo,.bm-av{position:relative;width:38px;height:38px;border-radius:50%;background:#1C1C1C;color:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
+  .bm-logo img,.bm-av img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
+  .bm-logo i,.bm-av i{font-style:normal;font-weight:700}.bm-logo img + i,.bm-av img + i{visibility:hidden}
+  .bm-tabs{display:flex;gap:34px;border-bottom:1px solid rgba(0,0,0,.12);margin-top:16px}
+  .bm-tabs button{border:0;background:none;font:inherit;font-size:18px;color:#6B6B75;padding:8px 0;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .bm-tabs button.on{color:#1C1C1C;border-bottom-color:#1C1C1C}
+  .bm-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}
+  @media (max-width:900px){ .bm-kpis{grid-template-columns:repeat(2,1fr)} }
+  .bm-k{background:#ECECEE;border-radius:22px;padding:14px 16px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}
+  .bm-k small{font-size:11px;color:#55555E}
+  .bm-k b{font-size:34px;font-weight:300;letter-spacing:-.5px}
+  .bm-k b span{font-size:13px;color:#6B6B75;margin-left:3px;letter-spacing:0}
+  .bm-low{display:grid;grid-template-columns:minmax(260px,1fr) 2.2fr;gap:12px}
+  @media (max-width:900px){ .bm-low{grid-template-columns:1fr} }
+  .bm-left{display:flex;flex-direction:column;gap:10px}
+  .bm-flow{display:flex;align-items:center;gap:8px;background:#ECECEE;border-radius:20px;padding:10px}
+  .bm-flow > span{font-size:10px;color:#1C1C1C}
+  .bm-p{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:5px 12px 5px 5px;min-width:0;flex:1}
+  .bm-p b{display:block;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bm-p small{font-size:10px;color:#8B8B93}
+  .bm-p .bm-av{width:30px;height:30px}
+  .bm-av2{width:30px;height:30px;border-radius:50%;background:#E4F56A;display:grid;place-items:center;flex:none}
+  .bm-av2 svg{width:16px;height:16px}
+  .bm-chipbox{background:#ECECEE;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:16px;flex:1}
+  .bm-sec h4{margin:0 0 8px;font-size:18px;font-weight:400}.bm-sec h4 span{color:#6B6B75}
+  .bm-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .bm-chips button{border:1px solid rgba(0,0,0,.12);background:transparent;border-radius:999px;padding:6px 11px;font:inherit;font-size:11.5px;cursor:pointer;color:#1C1C1C}
+  .bm-chips button i{font-style:normal;color:#8B8B93}
+  .bm-chips button.on{background:#1C1C1C;color:#fff;border-color:#1C1C1C}.bm-chips button.on i{color:#bbb}
+  .bm-clr{align-self:flex-start;border:0;background:#1C1C1C;color:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:11.5px;cursor:pointer}
+  .bm-right{border-radius:26px;padding:20px;color:#F2F7F7;background:linear-gradient(135deg,#9AA7A8 0%,#5E9C9C 40%,#2E9AA3 75%,#1F8E9B 100%);min-width:0}
+  .bm-search{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:12px}
+  .bm-search svg{width:18px;height:18px;opacity:.8}
+  .bm-search input{flex:1;border:0;background:transparent;color:#fff;font:inherit;font-size:17px;outline:none}
+  .bm-search input::placeholder{color:rgba(255,255,255,.7)}
+  .bm-sent{display:flex;align-items:center;gap:18px;margin:16px 0 10px;font-size:13px;flex-wrap:wrap}
+  .bm-sent b{font-weight:500;margin-right:auto}
+  .bm-sent i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .pos{background:#E4F56A}.neu{background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 1px,transparent 1px 3px)}.neg{background:#FF8A5B}
+  .bm-tl{position:relative;height:30px;border-radius:999px;background:rgba(255,255,255,.14)}
+  .bm-b{position:absolute;top:5px;height:20px;border-radius:999px;transform:translateX(-50%);min-width:10px;opacity:.95}
+  .bm-b.neu{border:1px solid rgba(255,255,255,.6)}
+  .bm-now{position:absolute;top:-8px;bottom:-4px;width:1px;background:#fff}
+  .bm-now::before{content:"";position:absolute;top:-2px;left:-4px;border:4px solid transparent;border-top:6px solid #fff}
+  .bm-tla{display:flex;justify-content:space-between;font-size:10.5px;opacity:.8;margin-top:6px}
+  .bm-right h3{margin:16px 0 10px;font-weight:400;font-size:20px}.bm-right h3 span{opacity:.7}
+  .bm-list{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto;padding-right:4px}
+  .bm-msg{display:grid;grid-template-columns:38px 1fr auto 34px;gap:10px;align-items:center;background:rgba(255,255,255,.16);border-radius:16px;padding:8px 10px;cursor:pointer}
+  .bm-msg:hover{background:rgba(255,255,255,.26)}
+  .bm-mt{min-width:0}
+  .bm-mt b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bm-mt small{display:block;font-size:10.5px;opacity:.75}
+  .bm-mt p b{display:inline;font-size:12px}
+  .bm-mt p{margin:3px 0 0;font-size:12px;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bm-st{font-size:10.5px;padding:4px 9px;border-radius:999px;color:#1C1C1C;white-space:nowrap}
+  .bm-st.neu{background:rgba(255,255,255,.85)}
+  .bm-dots{width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.18);color:#fff;cursor:pointer;font-size:10px}
+  .bm-grp{display:flex;flex-direction:column;gap:3px;text-align:left;border:0;background:rgba(255,255,255,.16);border-radius:16px;padding:10px 12px;color:#fff;font:inherit;cursor:pointer}
+  .bm-grp b{font-size:13px;font-weight:600}.bm-grp small{font-size:11px;opacity:.8}
+  .bm-grp span{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:4px}
+  .bm-grp span i,.bm-grp span em{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+  .bm-grp span i{background:rgba(255,255,255,.4)}.bm-grp span em{background:#E4F56A}
 </style>
 </head>
 <body>
@@ -2483,7 +2563,7 @@
        <div class="eco-card eco-agenda" id="ecoAgenda"></div>
      </div>
 
-     <div class="eco-sec-t"><h3>Avance por marca</h3><span class="cap">Clic en una marca para ver su análisis</span></div>
+     <div class="eco-sec-t"><h3>Avance por marca</h3><span class="cap">Clic en una marca para ver todas sus órdenes</span></div>
      <div class="eco-brands" id="ecoBrands"></div>
      <div class="eco-bdet" id="ecoBdet"></div>
 
@@ -3765,9 +3845,9 @@ function ecoBrands(arr){
       <b class="gc-name">${esc(m.k)}</b>
       <small class="gc-sub">${pct}% de avance · ${fmtN(ab)} abierta${ab!==1?"s":""}</small>
       <small class="gc-meta">${fmtN(m.ret)}/${fmtN(m.pz)} pzs · ${esc(cli?cli[0]:"Sin cliente")}</small>
-      <div class="gc-btns"><button type="button" data-bact="fil" title="Filtrar por ${esc(m.k)}">${ecoSvg("tag")}</button><button type="button" data-bact="ana" title="${ECO.brand===m.k?"Cerrar análisis":"Ver análisis"}">${ecoSvg(ECO.brand===m.k?"check":"arrow")}</button><button type="button" data-bact="his" title="Ver en el histórico">${ecoSvg("cal")}</button></div>
+      <div class="gc-btns"><button type="button" data-bact="fil" title="Filtrar por ${esc(m.k)}">${ecoSvg("tag")}</button><button type="button" data-bact="ana" title="Ver órdenes de la marca">${ecoSvg("arrow")}</button><button type="button" data-bact="his" title="Ver en el histórico">${ecoSvg("cal")}</button></div>
       <div class="gc-side"><b>${short(Math.max(m.pz-m.ret,0))}</b><small>pend.</small>${ven?`<em>${ven} venc.</em>`:""}</div></div>`; }).join("") || `<div class="ea-empty">Sin órdenes con los filtros.</div>`;
-  ecoBrandDetail(ECO.brand && g[ECO.brand] ? {k:ECO.brand, os:g[ECO.brand]} : null);
+  $("#ecoBdet").classList.remove("show"); $("#ecoBdet").innerHTML="";
 }
 /* --- Análisis de la marca (imagen 6) --- */
 function ecoBrandDetail(m){
@@ -4023,6 +4103,67 @@ function lmEst(arr){
       <svg viewBox="0 0 160 160" class="lm-don"><defs><pattern id="lmHatE" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" fill="#E3E3E0"/><rect width="2.2" height="6" fill="#A8A8A4"/></pattern></defs>${arcs}${pill}</svg></div>`;
 }
 
+
+/* ===== Ventana de órdenes por marca (referencia "Discuss New Opportunity") ===== */
+const BM = { k:null, tab:"ordenes", q:"", f:null };
+function bmOpen(k){ BM.k=k; BM.tab="ordenes"; BM.q=""; BM.f=null; bmRender(); const d=$("#bmDlg"); if(!d.open) d.showModal(); }
+function bmRender(){
+  const k=BM.k, all=state.ordenes.filter(o=>o.marca===k), hoy=todayISO();
+  const vis=all.filter(o=>(!BM.f||o[BM.f.c]===BM.f.v) && (!BM.q || [o.orden,o.modelo,o.color,o.tipo,o.cliente,o.upc,o.facturas,o.responsable].join(" ").toLowerCase().includes(BM.q)));
+  const pz=sum(all,o=>o.cantidad), ret=sum(all,o=>o.retrabajadas), ab=all.filter(o=>o.abierta), ven=all.filter(o=>o.vencida);
+  const fs=all.map(o=>o.fecha).filter(Boolean).sort(), ult=fs[fs.length-1], prim=fs[0];
+  const dur=all.filter(o=>o.fecha&&o.compromiso).map(o=>Math.max(0,(new Date(o.compromiso)-new Date(o.fecha))/864e5)), plazo=dur.length?dur.reduce((a,b)=>a+b,0)/dur.length:0;
+  const ic=(n,t)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ecoIc[n]||""}</svg>${t}`;
+  $("#bmBar").innerHTML = `<button type="button" class="on" data-bm="filtrar">${ic("check","Filtrar dashboard")}</button><button type="button" data-bm="hist">${ic("cal","Histórico")}</button>
+    <button type="button" data-bm="csv">${ic("dl","Descargar CSV")}</button><button type="button" data-bm="limpiar">${ic("layers","Quitar filtros")}</button><span class="bm-sp"></span><button type="button" data-bm="cerrar" class="bm-x" aria-label="Cerrar">✕</button>`;
+  const tabs=[["ordenes","Órdenes"],["modelo","Por modelo"],["tipo","Por tipo"]];
+  $("#bmHead").innerHTML = `<div class="bm-crumb">Marcas</div><div class="bm-tr"><h2>${esc(k)}</h2>
+      <div class="bm-meta"><div><small>Órdenes abiertas</small><b>${fmtN(ab.length)}</b></div><div><small>Primera</small><b>${fmtDL(prim)||"—"}</b></div><div><small>Última</small><b>${fmtDL(ult)||"—"}</b></div>
+        <div class="bm-who">${marcaLogo(k,"bm-logo")}<div><small>Estatus</small><b>${ven.length?`${ven.length} vencida${ven.length>1?"s":""}`:ab.length?"En proceso":"Al día"}</b></div></div></div></div>
+    <div class="bm-tabs">${tabs.map(([t,l])=>`<button type="button" data-bt="${t}" class="${BM.tab===t?"on":""}">${l}</button>`).join("")}</div>`;
+  const kp=(l,v,u)=>`<div class="bm-k"><small>${l}</small><b>${v}<span>${u||""}</span></b></div>`;
+  $("#bmKpis").innerHTML = kp("Retrabajadas / pendientes",`${short(ret)}/${short(Math.max(pz-ret,0))}`," pzs")+kp("Avance",(Math.floor((pz?ret/pz:0)*1000)/10).toLocaleString("es-MX")," %")+kp("Órdenes",fmtN(all.length)," OT")+kp("Vencidas",fmtN(ven.length)," OT")+kp("Plazo promedio",Math.round(plazo)," días");
+  const grupo=c=>Object.entries(all.reduce((a,o)=>{ const v=o[c]||"—"; a[v]=(a[v]||0)+1; return a; },{})).sort((a,b)=>b[1]-a[1]);
+  const chips=(c,t)=>{ const g=grupo(c); return `<div class="bm-sec"><h4>${t} <span>(${g.length})</span></h4><div class="bm-chips">${g.slice(0,8).map(([v,n])=>`<button type="button" data-fc="${c}" data-fv="${esc(v)}" class="${BM.f&&BM.f.c===c&&BM.f.v===v?"on":""}">${esc(v)} <i>(${n})</i></button>`).join("")}</div></div>`; };
+  $("#bmLeft").innerHTML = `<div class="bm-flow"><div class="bm-p">${marcaLogo(k,"bm-av")}<div><b>${esc(k)}</b><small>Marca</small></div></div><span>▶</span><div class="bm-p"><span class="bm-av2">${ecoSvg("store")}</span><div><b>${esc((grupo("cliente")[0]||["Sin cliente"])[0])}</b><small>Cliente principal</small></div></div></div>
+    <div class="bm-chipbox">${chips("modelo","Modelos")}${chips("tipo","Tipos de retrabajo")}${chips("cliente","Tiendas destino")}${BM.f?`<button type="button" class="bm-clr" data-fc="">Quitar filtro: ${esc(BM.f.v)} ✕</button>`:""}</div>`;
+  // línea de tiempo: una burbuja por orden según su fecha
+  const t0=prim?new Date(prim+"T12:00"):new Date(), t1=ult?new Date(addD(ult,1)+"T12:00"):new Date(), span=Math.max(1,(t1-t0)/864e5);
+  const pos=d=>((new Date(d+"T12:00")-t0)/864e5)/span*100, cls=o=>o.vencida?"neg":o.estatusCalc==="Terminado"?"pos":"neu";
+  const blobs=vis.filter(o=>o.fecha).map(o=>`<i class="bm-b ${cls(o)}" style="left:${pos(o.fecha)}%;width:${Math.max(2.5,Math.min(14,(o.cantidad/Math.max(1,...all.map(x=>x.cantidad)))*14))}%" data-tip="${esc(`<b>${o.modelo}</b><br>${fmtDL(o.fecha)} · ${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)}`)}"></i>`).join("");
+  let lista;
+  if(BM.tab==="ordenes"){
+    lista = sortRows(vis,{k:"fecha",dir:-1}).slice(0,60).map(o=>`<div class="bm-msg" data-of2="${o.fila}">${marcaLogo(k,"bm-av")}<div class="bm-mt"><b>${esc(o.modelo)}${o.color?" · "+esc(o.color):""}</b><small># ${esc(String(o.orden||o.fila))} · ${fmtD(o.fecha)} → ${fmtD(o.compromiso)||"—"}</small>
+        <p>${esc(o.tipo||"")} · ${esc(o.cliente||"Sin cliente")} · <b>${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)}</b> pzs</p></div><span class="bm-st ${cls(o)}">${esc(o.estatusCalc)}</span><button type="button" class="bm-dots" title="${soloVista()?"Ver":"Actualizar avance"}">•••</button></div>`).join("");
+  } else {
+    const c=BM.tab, g={}; vis.forEach(o=>{ const v=o[c]||"—"; const x=g[v]||(g[v]={v,n:0,pz:0,ret:0}); x.n++; x.pz+=o.cantidad; x.ret+=o.retrabajadas; });
+    const mx=Math.max(1,...Object.values(g).map(x=>x.pz));
+    lista = Object.values(g).sort((a,b)=>b.pz-a.pz).map(x=>`<button type="button" class="bm-grp" data-fc="${c}" data-fv="${esc(x.v)}"><b>${esc(x.v)}</b><small>${fmtN(x.n)} órdenes · ${fmtN(x.ret)}/${fmtN(x.pz)} pzs</small><span><i style="width:${x.pz/mx*100}%"></i><em style="width:${x.pz?x.ret/x.pz*x.pz/mx*100:0}%"></em></span></button>`).join("");
+  }
+  $("#bmRight").innerHTML = `<label class="bm-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="bmQ" type="search" placeholder="Buscar en las órdenes de ${esc(k)}" value="${esc(BM.q)}"></label>
+    <div class="bm-sent"><b>Estatus en el tiempo</b><span><i class="pos"></i>Terminada</span><span><i class="neu"></i>En proceso</span><span><i class="neg"></i>Vencida</span></div>
+    <div class="bm-tl">${blobs}<i class="bm-now" style="left:${Math.min(100,Math.max(0,pos(hoy)))}%"></i></div>
+    <div class="bm-tla"><span>${fmtD(prim)||""}</span><span>${fmtD(ult)||""}</span></div>
+    <h3>${BM.tab==="ordenes"?`Órdenes <span>(${fmtN(vis.length)})</span>`:BM.tab==="modelo"?"Por modelo":"Por tipo de retrabajo"}</h3>
+    <div class="bm-list">${lista || `<div class="ea-empty" style="color:#E6F2F2">Sin órdenes con este filtro.</div>`}</div>`;
+  bindTips($("#bmRight"));
+}
+document.addEventListener("click", e=>{
+  const d=e.target.closest("#bmDlg"); if(!d) return; let b;
+  if(e.target===d){ d.close(); return; }
+  if((b=e.target.closest("[data-bm]"))){ const a=b.dataset.bm;
+    if(a==="cerrar") d.close();
+    else if(a==="filtrar"){ d.close(); setSel("marca",BM.k); }
+    else if(a==="hist"){ const fs=state.ordenes.filter(o=>o.marca===BM.k&&o.fecha).map(o=>o.fecha).sort(); d.close(); ecoHistOpen(fs[fs.length-1]); }
+    else if(a==="csv"){ const prev=lastFiltered; lastFiltered=state.ordenes.filter(o=>o.marca===BM.k); $("#btnCsv").click(); lastFiltered=prev; }
+    else if(a==="limpiar"){ BM.f=null; BM.q=""; bmRender(); }
+    return; }
+  if((b=e.target.closest("[data-bt]"))){ BM.tab=b.dataset.bt; bmRender(); return; }
+  if((b=e.target.closest("[data-fc]"))){ const c=b.dataset.fc, v=b.dataset.fv; BM.f = !c || (BM.f&&BM.f.c===c&&BM.f.v===v) ? null : {c,v}; if(c && BM.tab!=="ordenes") BM.tab="ordenes"; bmRender(); return; }
+  if((b=e.target.closest(".bm-msg[data-of2]"))){ d.close(); openAvance(b.dataset.of2); return; }
+});
+document.addEventListener("input", e=>{ if(e.target.id==="bmQ"){ BM.q=e.target.value.trim().toLowerCase(); const pos=e.target.selectionStart; bmRender(); const q=$("#bmQ"); q.focus(); q.setSelectionRange(pos,pos); } });
+
 /* --- montaje: mover filtros al dashboard Ecosistema y eventos --- */
 function ecoMontar(on){
   const fb=$("#p-dash .fbar"), fp=$("#fPanel"), slot=$("#ecoFslot"), home=$("#p-dash .dash-main .hello");
@@ -4058,7 +4199,7 @@ document.addEventListener("click", e=>{
   if((b=t.closest(".es-chips button[data-st]"))){ setSel("estatusCalc", b.dataset.st); return; }
   if((b=t.closest(".gc [data-bact]"))){ const k=b.closest(".gc").dataset.k, act=b.dataset.bact;
     if(act==="fil"){ setSel("marca",k); return; } if(act==="his"){ const fs=state.ordenes.filter(o=>o.marca===k&&o.fecha).map(o=>o.fecha).sort(); ecoHistOpen(fs[fs.length-1]); return; } }
-  if((b=t.closest(".bw[data-k], .bw2[data-k], .gc[data-k]"))){ ECO.brand = ECO.brand===b.dataset.k ? null : b.dataset.k; ecoBrands(state.ordenes.filter(o=>passes(o,"marca"))); if(ECO.brand) $("#ecoBdet").scrollIntoView({behavior:"smooth",block:"nearest"}); return; }
+  if((b=t.closest(".bw[data-k], .bw2[data-k], .gc[data-k]"))){ bmOpen(b.dataset.k); return; }
   if(t.closest("#ecoBdClose")){ ECO.brand=null; ecoBrands(state.ordenes.filter(o=>passes(o,"marca"))); return; }
   if((b=t.closest(".eo2-r[data-of]"))){ ECO.oSel=b.dataset.of; ecoOrders(lastFiltered); return; }
   if((b=t.closest("[data-ot]"))){ ECO.oTab=b.dataset.ot; ECO.oSel=null; ecoOrders(lastFiltered); return; }
@@ -5698,6 +5839,14 @@ setEstilo((()=>{ try{ return localStorage.getItem("trw_style")||"std"; }catch(e)
 load();
 </script>
 <!-- ================= Histórico (calendario detallado del estilo Ecosistema) ================= -->
+<dialog id="bmDlg" class="bm" aria-label="Órdenes de la marca">
+  <div class="bm-bar" id="bmBar"></div>
+  <div class="bm-body">
+    <div class="bm-head" id="bmHead"></div>
+    <div class="bm-kpis" id="bmKpis"></div>
+    <div class="bm-low"><div class="bm-left" id="bmLeft"></div><div class="bm-right" id="bmRight"></div></div>
+  </div>
+</dialog>
 <dialog id="ecoHist" class="eco-hist" aria-label="Histórico de órdenes">
   <div class="eh-wrap">
     <aside class="eh-left" id="ehLeft"></aside>

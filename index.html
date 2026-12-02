@@ -3257,8 +3257,8 @@ function demoProd(){
     if(!ords.length) return;
     ["1RO","2DO",rnd()<.3?"MIXTO":null].filter(Boolean).forEach(t=>{
       const id=f+"|"+t, horas=t==="MIXTO"?9:8, sueldo=tarifaDe(f);
-      const xi = ords.filter(o=>/xiaomi/i.test(o.marca)), otras = ords.filter(o=>!/xiaomi/i.test(o.marca));
-      // C4: órdenes que no son de Xiaomi · C5: solo Xiaomi
+      const xi = ords.filter(o=>whOrden(o)==="C5"), otras = ords.filter(o=>whOrden(o)==="C4");
+      // C4: órdenes que no son de Xiaomi y encelofanado de cualquier marca · C5: Xiaomi (sin encelofanado)
       [["C4",otras],["C5",xi]].forEach(([wh,pool])=>{ if(!pool.length) return;
         MESAS.forEach((m,i)=>{
           if(rnd()<(wh==="C5"?.5:.3)) return;
@@ -3470,7 +3470,7 @@ function renderProdInd(){
      ${kbar("Piezas por hora-hombre", o.x.phh/mx("phh"), o.x.phh.toFixed(1), C_RET)}
      ${kbar("Costo por pieza", o.x.cpp/mx("cpp"), fmtM(o.x.cpp,2), C_PEN)}
      ${kbar("Horas-hombre", o.x.hhAll/mx("hhAll"), fmtN(o.x.hhAll), "#52796F")}
-     ${o.w==="C5"?'<div class="rt-sub">Todo lo de Xiaomi se trabaja aquí.</div>':""}</div>`).join("")}</div>`;
+     ${o.w==="C5"?'<div class="rt-sub">Xiaomi se trabaja aquí, excepto el encelofanado (C4).</div>':""}</div>`).join("")}</div>`;
 
   // 6. por tipo de retrabajo
   const tl = ls.filter(isRw);
@@ -3517,6 +3517,9 @@ const tarifaDe = iso => esDomingo(iso) ? TARIFA_DOMINGO : TARIFA_HORA;
 const bloquesDe = wh => wh==="C5" ? MESAS : BLOQUES;
 const whDe = x => String((x && x.wh) || "C4").toUpperCase();
 const esXiaomi = o => /xiaomi/i.test((o && o.marca) || "");
+const esCelofan = o => /celof/i.test((o && o.tipo) || "");
+// Almacén donde se captura una orden: Xiaomi va a C5, excepto el encelofanado, que solo se hace en C4 (de cualquier marca).
+const whOrden = o => (esXiaomi(o) && !esCelofan(o)) ? "C5" : "C4";
 const ordDeFila = f => state.ordenes.find(o=>String(o.fila)===String(f));
 const bkey = (w,b) => w+"|"+b;
 const lineaPz = l => (Number(l.piezas)||0) + (Number(l.mas)||0);
@@ -3552,10 +3555,10 @@ function renderTurnoForm(){
   $("#rtTarifa").textContent = `${fmtM(tarifaDe(RT.fecha))} por hora${esDomingo(RT.fecha)?" · domingo":""}`;
   $("#rtCapturo").value = RT.capturo || "";
   $$("#rtWh button").forEach(b=>b.classList.toggle("on", b.dataset.w===W));
-  $("#rtWhNote").textContent = (W==="C5" ? "Solo órdenes de Xiaomi." : "Las órdenes de Xiaomi se capturan en C5.") + " Cada almacén se guarda por separado.";
+  $("#rtWhNote").textContent = (W==="C5" ? "Solo órdenes de Xiaomi (el encelofanado de Xiaomi se captura en C4)." : "Las órdenes de Xiaomi se capturan en C5, excepto encelofanado, que se hace aquí.") + " Cada almacén se guarda por separado.";
   $("#rtNote").textContent = RT.existe[W] ? `Ya hay un reporte de ${W} guardado para ${fmtDL(RT.fecha)} · ${RT.turno}. Puedes seguir capturando: en cada orden ves las piezas que llevan y agregas las nuevas.` : "";
   $("#rtGuardar").textContent = `Guardar reporte ${W}`;
-  const ords = ordenesParaTurno().filter(o=> W==="C5" ? esXiaomi(o) : !esXiaomi(o));
+  const ords = ordenesParaTurno().filter(o=> whOrden(o)===W);
   const marcasO = [...new Set(ords.map(o=>o.marca))];
   const optO = sel => `<option value="">Elige la orden…</option>` + marcasO.map(m=>`<optgroup label="${esc(m)}">${ords.filter(o=>o.marca===m).map(o=>`<option value="${esc(o.fila)}" ${String(o.fila)===String(sel)?"selected":""}>${esc(o.marca)} · ${esc(o.modelo)}${o.color?" "+esc(o.color):""} · ${esc(o.tipo)} · ${fmtD(o.fecha)} · ${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)}${o.abierta?"":" · terminada"}</option>`).join("")}</optgroup>`).join("")
     + (sel && !ords.some(o=>String(o.fila)===String(sel)) ? (()=>{ const o=ordDeFila(sel); return o?`<option value="${esc(o.fila)}" selected>${esc(o.marca)} · ${esc(o.modelo)} · ${fmtD(o.fecha)}</option>`:""; })() : "");
@@ -3633,7 +3636,8 @@ async function saveTurno(){
       if(W==="C5" && l.fila===undefined){ msg.textContent=`C5 · ${b}: en C5 solo se capturan órdenes de Xiaomi; quita el trabajo sin orden.`; return; }
       if(l.fila){ const o=ordDeFila(l.fila);
         if(W==="C5" && o && !esXiaomi(o)){ msg.textContent=`C5 · ${b}: ${o.marca} ${o.modelo} no es de Xiaomi. En C5 solo se trabajan órdenes de Xiaomi.`; return; }
-        if(W==="C4" && esXiaomi(o)){ msg.textContent=`C4 · ${b}: las órdenes de Xiaomi se capturan en C5.`; return; } }
+        if(W==="C5" && o && esCelofan(o)){ msg.textContent=`C5 · ${b}: el encelofanado solo se hace en C4 (aunque sea de Xiaomi). Captúralo en C4.`; return; }
+        if(W==="C4" && o && whOrden(o)==="C5"){ msg.textContent=`C4 · ${b}: las órdenes de Xiaomi se capturan en C5 (solo el encelofanado va en C4).`; return; } }
     }
     bloques.push({bloque:b, wh:W, headcount:hc, obs:B.obs||"", lineas: lineas.map(l=>l.fila!==undefined ? {fila:Number(l.fila), piezas:lineaPz(l)} : {descripcion:l.descripcion||"", tipo:l.tipo||"", piezas:Number(l.piezas)||0})});
   }

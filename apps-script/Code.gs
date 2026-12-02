@@ -424,8 +424,11 @@ function saveTurno_(d) {
           const o = tr.getRange(fila, 1, 1, NCOLS).getValues()[0];
           marca = str_(o[C.marca - 1]); modelo = str_(o[C.modelo - 1]); color = str_(o[C.color - 1]); tipo = str_(o[C.tipo - 1]);
           if (!marca) throw new Error('La orden de la fila ' + fila + ' ya no existe');
-          if (/xiaomi/i.test(marca) && wh !== 'C5') throw new Error(b.bloque + ': Xiaomi solo se trabaja en C5');
-          if (!/xiaomi/i.test(marca) && wh === 'C5') throw new Error(b.bloque + ': en C5 solo se trabajan órdenes de Xiaomi');
+          // Xiaomi se trabaja en C5, excepto el encelofanado, que solo se hace en C4 (de cualquier marca).
+          const celofan = /celof/i.test(tipo), xiaomi = /xiaomi/i.test(marca);
+          if (celofan && wh !== 'C4') throw new Error(b.bloque + ': el encelofanado solo se hace en C4');
+          if (xiaomi && !celofan && wh !== 'C5') throw new Error(b.bloque + ': Xiaomi se trabaja en C5 (solo el encelofanado va en C4)');
+          if (!xiaomi && wh === 'C5') throw new Error(b.bloque + ': en C5 solo se trabajan órdenes de Xiaomi');
         }
         const pz = Number(l.piezas) || 0;
         const act = l.fila ? 'Retrabajo' : (b.bloque === 'Almacén' ? 'Tareas de almacén' : b.bloque === 'Otra área' ? 'Apoyo a otra área' : 'Sin orden');

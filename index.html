@@ -3442,8 +3442,8 @@ function ecoOrders(rows){
   if(o){ const p=o.cantidad?Math.min(o.retrabajadas/o.cantidad,1):0, ini=String(o.responsable||"?").trim().charAt(0).toUpperCase();
     const box=(v,l,ic)=>`<div class="eo2-box"><b>${v}</b>${ecoSvg(ic||"arrow","eo2-arr")}<small>${l}</small></div>`;
     det = `<div class="eo2-top">
-        <div class="eo2-c1"><small>Detalle de la orden</small><div class="eo2-num"><span>#</span>${esc(String(o.orden||o.fila))}<em class="${o.vencida?"v":""}">${esc(o.estatusCalc)}</em></div>
-          <small class="eo2-mm">${esc(o.marca)} · ${esc(o.modelo)}${o.color?" · "+esc(o.color):""}</small></div>
+        <div class="eo2-c1"><small>Detalle de la orden</small><div class="eo2-num">${esc(o.marca||"Sin marca")}<em class="${o.vencida?"v":""}">${esc(o.estatusCalc)}</em></div>
+          <small class="eo2-mm"># ${esc(String(o.orden||o.fila))} · ${esc(o.modelo)}${o.color?" · "+esc(o.color):""}</small></div>
         <div class="eo2-c2"><small>Tienda destino</small><div class="eo2-cli">${ecoSvg("store")}<b>${esc(o.cliente||"Sin cliente")}</b></div><small class="eo2-mm">${o.carrier?esc(o.carrier)+" · ":""}${o.upc?"UPC "+esc(o.upc):""}</small></div>
         <div class="eo2-c3"><small>Responsable</small><div class="eo2-who"><span class="eo2-ava">${esc(ini)}</span><div><b>${esc(o.responsable||"Sin asignar")}</b><small>${esc(o.tipo||"")}</small></div></div></div></div>
       <div class="eo2-boxes">${box(fmtN(o.retrabajadas),"Retrabajadas")}${box(fmtN(o.pendientes),"Pendientes")}${box(fmtP(p),cuando(o),"clock")}

@@ -2249,6 +2249,69 @@
   .lt-leg i.a{background:#D9D9DE}.lt-leg i.l{height:0;border-top:1.6px solid #3B3B44;width:14px;vertical-align:3px}
   .lt-leg i.h{background:repeating-linear-gradient(135deg,#F3F3F5 0 3px,#C4C4CC 3px 5px)}
   .lt-gl{margin-left:auto;font-weight:600;color:#1C1C1C}
+
+  /* ===== Registrar orden en Ecosistema (referencia "Tickets") ===== */
+  .rg-hi,.rg-side,.rg-cards{display:none}
+  body.eco #p-reg .forms{grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);grid-template-areas:"form side" "cards side";gap:16px}
+  body.eco #formOrden{grid-area:form;padding:26px 26px 22px}
+  body.eco #p-reg .recent{display:none}
+  body.eco #formOrden > h2{display:none}
+  body.eco .rg-hi{display:block;margin-bottom:18px}
+  body.eco .rg-hi span{display:block;font-family:Outfit,sans-serif;font-weight:300;font-size:30px;color:#A3A3AC}
+  body.eco .rg-hi b{display:block;font-family:Outfit,sans-serif;font-weight:300;font-size:44px;letter-spacing:-1px;line-height:1.08}
+  body.eco #formOrden .sect{float:left;clear:left;width:96px;margin:0;padding-top:30px;font-size:13.5px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink);border:0}
+  body.eco #formOrden .grid3,body.eco #formOrden .grid{margin:0 0 10px 106px;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.75);border-radius:20px;padding:10px 12px;gap:8px 10px}
+  body.eco #formOrden .field label{font-size:10.5px;color:#8B8B93;margin:0 0 3px 10px;text-transform:none;letter-spacing:0}
+  body.eco #formOrden .field input,body.eco #formOrden .field select{border-radius:999px;background:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.95);padding:9px 14px;font-size:13px}
+  body.eco #formOrden .field textarea{border-radius:16px;background:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.95)}
+  body.eco #formOrden .preview{clear:both;margin:4px 0 10px 106px;border-radius:999px}
+  body.eco #formOrden .actions{clear:both;justify-content:center;margin-top:16px}
+  body.eco #btnGuardar{padding:14px 40px;border-radius:999px;background:#1C1C1C;font-size:14px}
+  body.eco #btnLimpiarForm{border-radius:999px}
+  @media (max-width:900px){ body.eco #p-reg .forms{grid-template-columns:1fr;grid-template-areas:"form" "side" "cards"} body.eco #formOrden .sect{float:none;width:auto;padding:12px 0 6px} body.eco #formOrden .grid3,body.eco #formOrden .grid,body.eco #formOrden .preview{margin-left:0} }
+  body.eco .rg-side{grid-area:side;display:flex;flex-direction:column;gap:16px}
+  body.eco .rg-cal{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;padding:20px}
+  body.eco .rg-cal h3{font-family:Outfit,sans-serif;font-weight:400;font-size:20px;margin:0 0 12px}
+  body.eco .rg-cal .mc-h{background:rgba(255,255,255,.7);border-radius:999px;padding:4px 6px 4px 14px}
+  body.eco .rg-cal .mc-d b{border-radius:50%;font-weight:400;font-size:13.5px;width:28px;height:28px}
+  body.eco .rg-cal .mc-d.on b{background:#1C1C1C;color:#fff}
+  body.eco .rg-cal .mc-d.hoy:not(.on) b{outline:1px solid #1C1C1C}
+  body.eco .rg-cal .mc-d span i{width:4px;height:4px;background:#8E86E8!important}
+  .rg-cr{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .rg-cr h4{font-family:Outfit,sans-serif;font-weight:400;font-size:17px;margin:0}
+  .rg-tasks{background:rgba(255,255,255,.7);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+  .rg-task{display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;font:inherit;font-size:11.5px;text-align:left;cursor:pointer;color:var(--ink);min-width:0}
+  .rg-task span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rg-task i{width:12px;height:12px;border-radius:50%;border:1.2px solid #8B8B93;flex:none}
+  .rg-task.ok i{background:#1C1C1C;border-color:#1C1C1C}
+  .rg-task.ok span{text-decoration:line-through;color:#8B8B93}
+  .rg-none{font-size:11.5px;color:#A3A3AC}
+  .rg-add{margin-top:auto;align-self:flex-end;border:0;background:#1C1C1C;color:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-size:12px;cursor:pointer}
+  body.eco .rg-day{padding:18px 20px}
+  .rg-dh b{display:block;font-size:14px;font-weight:500}.rg-dh small{font-size:11.5px;color:#8B8B93}
+  .rg-tl{position:relative;margin-top:12px;min-height:220px}
+  .rg-slot{height:74px;border-top:1px solid rgba(30,30,40,.08);position:relative}
+  .rg-slot span{position:absolute;left:0;top:-8px;font-size:10px;color:#A3A3AC;background:rgba(236,236,241,.9);padding-right:6px}
+  .rg-evs{position:absolute;left:18px;right:0;top:10px;display:flex;flex-direction:column;gap:8px;border-left:1px solid rgba(30,30,40,.08);padding-left:10px}
+  .rg-ev{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.85);border-radius:12px;padding:9px 10px 9px 12px;border-left:3px solid #1C1C1C}
+  .rg-ev div{flex:1;min-width:0}
+  .rg-ev b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rg-ev small{font-size:11px;color:#8B8B93}
+  .rg-ev button{border:0;background:#1C1C1C;color:#fff;border-radius:999px;padding:7px 16px;font:inherit;font-size:11.5px;cursor:pointer}
+  body.eco .rg-cards{grid-area:cards;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px}
+  @media (max-width:700px){ body.eco .rg-cards{grid-template-columns:1fr} }
+  .rg-cd{display:grid;grid-template-columns:44% 1fr;min-height:150px;border-radius:14px;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--c),#121417)}
+  .rg-cdl{position:relative;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.18),transparent 60%);display:grid;place-items:center}
+  .rg-logo{position:relative;width:64px;height:64px;display:grid;place-items:center}
+  .rg-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.9}
+  .rg-logo i{font-style:normal;font-size:34px;font-weight:700;opacity:.7}.rg-logo img + i{visibility:hidden}
+  .rg-flag{position:absolute;left:6px;top:6px;font-size:9.5px;background:rgba(255,255,255,.22);border-radius:6px;padding:2px 6px}
+  .rg-cdr{padding:10px 10px 10px 4px;display:flex;flex-direction:column;gap:4px;min-width:0;background:linear-gradient(90deg,transparent,rgba(0,0,0,.25))}
+  .rg-cdr b{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rg-cdr small{font-size:10px;opacity:.7;margin-bottom:4px}
+  .rg-cdr span{display:flex;align-items:center;gap:5px;font-size:10.5px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rg-cdr span svg{width:12px;height:12px;flex:none}
+  .rg-cdr button{margin-top:auto;border:0;background:#fff;color:#1C1C1C;border-radius:999px;padding:6px;font:inherit;font-size:11px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -2689,6 +2752,7 @@
     <div class="forms">
       <form class="card" id="formOrden" autocomplete="off">
         <h2>Nueva orden de retrabajo</h2>
+        <div class="rg-hi"><span id="rgHey">Hola</span><b>¿Qué orden registramos?</b></div>
         <div class="sect">Orden</div>
         <div class="grid3">
           <div class="field"><label>Fecha de orden <span class="req">*</span></label><input type="date" name="fecha" required></div>
@@ -2724,6 +2788,11 @@
           <span class="msg" id="regMsg"></span>
         </div>
       </form>
+      <div class="rg-side">
+        <div class="card rg-cal" id="rgCal"></div>
+        <div class="card rg-day" id="rgDay"></div>
+      </div>
+      <div class="card rg-cards" id="rgCards"></div>
       <div class="card recent">
         <h2>Últimas órdenes</h2>
         <div class="cap" style="margin:-8px 0 10px">Clic en una orden para actualizar su avance</div>
@@ -5163,7 +5232,40 @@ function preview(el, cant, ret, man){
   return o;
 }
 function regPreview(){ const f=$("#formOrden"); preview($("#regPreview"), Number(f.cantidad.value)||0, Number(f.retrabajadas.value)||0, f.estatusManual.value); }
+/* Registro en el estilo Ecosistema: saludo, calendario de compromisos, agenda del día y últimas órdenes en tarjetas */
+let RG = { dia:null, mes:null };
+function renderRegEco(){
+  if(!esEco() || !$("#rgCal")) return;
+  const hoy=todayISO(); RG.dia = RG.dia || hoy; RG.mes = RG.mes || RG.dia.slice(0,7);
+  const h=new Date().getHours(); $("#rgHey").textContent = h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches";
+  const pool=state.ordenes, f=new Date(RG.dia+"T12:00"), sig=addD(RG.dia,1), fs=new Date(sig+"T12:00");
+  const tit = d => { const t=d.toLocaleDateString("es-MX",{day:"numeric",month:"long",weekday:"short"}); return t.charAt(0).toUpperCase()+t.slice(1); };
+  const lista = iso => { const vs=pool.filter(o=>o.compromiso===iso).slice(0,4);
+    return vs.length ? vs.map(o=>`<button type="button" class="rg-task ${o.estatusCalc==="Terminado"?"ok":""}" data-fila="${esc(o.fila)}"><i></i><span>${esc(o.marca)} ${esc(o.modelo)} → ${esc(o.cliente||"sin cliente")}</span></button>`).join("")
+      : `<div class="rg-none">Sin compromisos</div>`; };
+  $("#rgCal").innerHTML = `<div class="rg-cl"><h3>Calendario</h3>${miniCal(RG.mes, RG.dia, pool, "r")}</div>
+    <div class="rg-cr"><h4>${tit(f)}</h4><div class="rg-tasks">${lista(RG.dia)}</div><h4>${tit(fs)}</h4><div class="rg-tasks">${lista(sig)}</div>
+      <button type="button" class="rg-add" id="rgUsar">Usar como compromiso</button></div>`;
+  const ent=pool.filter(o=>o.fecha===RG.dia);
+  $("#rgDay").innerHTML = `<div class="rg-dh"><b>Registradas el ${f.toLocaleDateString("es-MX",{day:"numeric",month:"long"})}</b><small>${fmtN(ent.length)} órdenes · ${fmtN(sum(ent,o=>o.cantidad))} piezas</small></div>
+    <div class="rg-tl">${[1,2,3].map(()=>`<div class="rg-slot"></div>`).join("")}
+      <div class="rg-evs">${ent.slice(0,4).map(o=>`<div class="rg-ev"><div><b>${esc(o.marca)} · ${esc(o.modelo)}</b><small>${esc(o.tipo||"")} · ${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)}</small></div>${soloVista()?"":`<button type="button" data-fila="${esc(o.fila)}">Avance</button>`}</div>`).join("") || `<div class="rg-none" style="padding:18px 0">Sin órdenes registradas este día</div>`}</div></div>`;
+  const last=[...pool].sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"") || Number(b.fila)-Number(a.fila)).slice(0,3);
+  const col=["#2F3B48","#3E3A33","#283447"];
+  $("#rgCards").innerHTML = last.map((o,i)=>`<div class="rg-cd" style="--c:${col[i%3]}"><div class="rg-cdl">${marcaLogo(o.marca,"rg-logo")}<span class="rg-flag">${esc(o.marca)}</span></div>
+      <div class="rg-cdr"><b>${esc(o.modelo)}</b><small>${esc(o.tipo||"")}${o.color?" · "+esc(o.color):""}</small>
+        <span>${ecoSvg("box")}${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)} pzs</span><span>${ecoSvg("store")}${esc(o.cliente||"Sin cliente")}</span>
+        ${soloVista()?"":`<button type="button" data-fila="${esc(o.fila)}">Actualizar</button>`}</div></div>`).join("");
+}
+document.addEventListener("click", e=>{
+  if(!esEco() || !e.target.closest("#p-reg")) return; let b;
+  if((b=e.target.closest("[data-cm^='r:']"))){ const [y,m]=RG.mes.split("-").map(Number); RG.mes=toISO(new Date(y,m-1+(+b.dataset.cm.split(":")[1]),1)).slice(0,7); renderRegEco(); return; }
+  if((b=e.target.closest("#rgCal .mc-d[data-cd]"))){ RG.dia=b.dataset.cd; RG.mes=RG.dia.slice(0,7); renderRegEco(); return; }
+  if(e.target.closest("#rgUsar")){ $("#formOrden").compromiso.value=RG.dia; $("#formOrden").compromiso.focus(); return; }
+  if((b=e.target.closest("#rgDay [data-fila], #rgCards [data-fila], #rgCal [data-fila]"))){ openAvance(b.dataset.fila); return; }
+});
 function renderRecent(){
+  renderRegEco();
   const last = [...state.ordenes].sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"") || Number(b.fila)-Number(a.fila)).slice(0,14);
   $("#recBody").innerHTML = last.length ? last.map(o=>`<tr class="click" data-fila="${esc(o.fila)}"><td class="c">${fmtD(o.fecha)}</td><td>${esc(o.marca)}</td><td>${esc(o.modelo)}</td><td class="num">${fmtN(o.cantidad)}</td><td>${pbar(o.avance)}</td><td class="c">${pill(o.estatusCalc,o.vencida)}</td></tr>`).join("") : `<tr><td colspan="6" class="empty">Sin órdenes.</td></tr>`;
 }

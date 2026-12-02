@@ -52,3 +52,9 @@ function readIncid_() {
   }
   return { incidencias: out.slice(-400), appUrl: INCID_APP_URL };
 }
+
+// Prueba desde el editor: elige "probarIncidencias" en la lista de funciones y presiona Ejecutar.
+function probarIncidencias() {
+  const r = readIncid_();
+  Logger.log(r.incidencias.length + ' incidencias de Rework. Última: ' + JSON.stringify(r.incidencias[r.incidencias.length - 1]));
+}

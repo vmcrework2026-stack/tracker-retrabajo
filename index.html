@@ -2312,6 +2312,17 @@
   .rg-cdr span{display:flex;align-items:center;gap:5px;font-size:10.5px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rg-cdr span svg{width:12px;height:12px;flex:none}
   .rg-cdr button{margin-top:auto;border:0;background:#fff;color:#1C1C1C;border-radius:999px;padding:6px;font:inherit;font-size:11px;cursor:pointer}
+
+  /* tarjetas de marca con el formato de las tarjetas de registro */
+  body.eco .eco-brands{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;background:rgba(236,236,241,.6);border:1px solid rgba(255,255,255,.85);border-radius:26px;padding:12px}
+  .bw2{cursor:pointer;min-height:176px;transition:transform .2s}
+  .bw2:hover{transform:translateY(-2px)}
+  .bw2.on{outline:2px solid var(--lime);outline-offset:3px}
+  .bw2 .rg-logo{width:78px;height:78px}
+  .bw2-v{position:absolute;left:6px;bottom:6px;font-size:9.5px;background:#F26B2E;border-radius:6px;padding:2px 6px}
+  .bw2-av{display:block!important;height:4px;border-radius:2px;background:rgba(255,255,255,.2);margin-top:4px;overflow:hidden}
+  .bw2-av i{display:block;height:100%;background:var(--lime)}
+  .bw2-p{font-size:10px!important;opacity:.75!important}
 </style>
 </head>
 <body>
@@ -3711,17 +3722,15 @@ function ecoBrands(arr){
   const g={}; arr.forEach(o=>{ const k=o.marca||"—"; (g[k]=g[k]||[]).push(o); });
   const all=[...new Set(state.ordenes.map(o=>o.marca).filter(Boolean))].sort();
   const marcas=Object.entries(g).map(([k,os])=>({k,os,pz:sum(os,o=>o.cantidad),ret:sum(os,o=>o.retrabajadas)})).sort((a,b)=>b.pz-a.pz);
-  $("#ecoBrands").innerHTML = marcas.map(m=>{ const col=ECO_NEON[Math.max(0,all.indexOf(m.k))%ECO_NEON.length], av=m.pz?m.ret/m.pz:0;
-    const fs=m.os.map(o=>o.fecha).filter(Boolean).sort(), ab=m.os.filter(o=>o.abierta).length, ven=m.os.filter(o=>o.vencida).length;
-    const comp=m.os.map(o=>o.compromiso).filter(Boolean).sort(), ent=[...new Set(m.os.map(o=>o.tipo).filter(Boolean))].length;
-    const [ent2, dec] = (Math.floor(av*1000)/10).toFixed(1).split(".");
-    return `<div class="bw ${ECO.brand===m.k?"on":""}" data-k="${esc(m.k)}" style="--neon:${col}" tabindex="0" role="button" aria-label="Ver análisis de ${esc(m.k)}">
-      <span class="bw-dots">•••</span>
-      <div class="bw-h">${marcaLogo(m.k,"bw-ic")}<div><b>${esc(m.k)}</b><small>${fmtN(m.os.length)} órdenes</small></div></div>
-      <div class="bw-big"><span>${ent2}</span><sup>.${dec}%</sup>${ven?`<em class="bw-badge">${ven} vencida${ven>1?"s":""}</em>`:ab?`<em class="bw-badge ok">${ab} abierta${ab>1?"s":""}</em>`:""}</div>
-      <div class="bw-band"><div class="bw-tl"><span><b>${fmtD(fs[0])||"—"}</b><small>PRIMERA</small></span><i></i><span class="mid"><b>${fmtN(m.ret)}</b><small>RETRABAJADAS</small></span><i></i><span><b>${fmtD(fs[fs.length-1])||"—"}</b><small>ÚLTIMA</small></span></div>
-        <div class="bw-prog"><span style="width:${av*100}%"></span></div></div>
-      <div class="bw-ft"><span>${ecoSvg("box")}${short(m.pz)} pzs</span><span>${ecoSvg("clock")}${fmtN(m.pz-m.ret)} pend.</span><span>${ecoSvg("tag")}${ent} tipo${ent!==1?"s":""}</span></div></div>`; }).join("") || `<div class="ea-empty">Sin órdenes con los filtros.</div>`;
+  const col=["#2F3B48","#3E3A33","#283447"];
+  $("#ecoBrands").innerHTML = marcas.map((m,i)=>{ const av=m.pz?m.ret/m.pz:0, ab=m.os.filter(o=>o.abierta).length, ven=m.os.filter(o=>o.vencida).length;
+    const tipos=[...new Set(m.os.map(o=>o.tipo).filter(Boolean))], cli=Object.entries(m.os.reduce((a,o)=>{ if(o.cliente) a[o.cliente]=(a[o.cliente]||0)+o.cantidad; return a; },{})).sort((a,b)=>b[1]-a[1])[0];
+    return `<div class="rg-cd bw2 ${ECO.brand===m.k?"on":""}" data-k="${esc(m.k)}" style="--c:${col[i%3]}" tabindex="0" role="button" aria-label="Ver análisis de ${esc(m.k)}">
+      <div class="rg-cdl">${marcaLogo(m.k,"rg-logo")}<span class="rg-flag">${fmtN(m.os.length)} órdenes</span>${ven?`<span class="bw2-v">${ven} vencida${ven>1?"s":""}</span>`:""}</div>
+      <div class="rg-cdr"><b>${esc(m.k.toUpperCase())}</b><small>${esc(tipos.slice(0,2).join(" · "))}${tipos.length>2?` +${tipos.length-2}`:""}</small>
+        <span>${ecoSvg("box")}${fmtN(m.ret)}/${fmtN(m.pz)} pzs</span><span>${ecoSvg("store")}${esc(cli?cli[0]:"Sin cliente")}</span>
+        <span class="bw2-av"><i style="width:${av*100}%"></i></span><span class="bw2-p">${(Math.floor(av*1000)/10).toLocaleString("es-MX")}% · ${fmtN(ab)} abierta${ab!==1?"s":""}</span>
+        <button type="button">${ECO.brand===m.k?"Cerrar análisis":"Ver análisis"}</button></div></div>`; }).join("") || `<div class="ea-empty">Sin órdenes con los filtros.</div>`;
   ecoBrandDetail(ECO.brand && g[ECO.brand] ? {k:ECO.brand, os:g[ECO.brand]} : null);
 }
 /* --- Análisis de la marca (imagen 6) --- */
@@ -4011,7 +4020,7 @@ document.addEventListener("click", e=>{
   if(t.closest("#ecoCsv")||t.closest("#ecoCsv2")){ $("#btnCsv").click(); return; }
   if((b=t.closest(".es-m[data-m]"))){ ECO.mes=+b.dataset.m; ecoStatus(lastFiltered); return; }
   if((b=t.closest(".es-chips button[data-st]"))){ setSel("estatusCalc", b.dataset.st); return; }
-  if((b=t.closest(".bw[data-k]"))){ ECO.brand = ECO.brand===b.dataset.k ? null : b.dataset.k; ecoBrands(state.ordenes.filter(o=>passes(o,"marca"))); if(ECO.brand) $("#ecoBdet").scrollIntoView({behavior:"smooth",block:"nearest"}); return; }
+  if((b=t.closest(".bw[data-k], .bw2[data-k]"))){ ECO.brand = ECO.brand===b.dataset.k ? null : b.dataset.k; ecoBrands(state.ordenes.filter(o=>passes(o,"marca"))); if(ECO.brand) $("#ecoBdet").scrollIntoView({behavior:"smooth",block:"nearest"}); return; }
   if(t.closest("#ecoBdClose")){ ECO.brand=null; ecoBrands(state.ordenes.filter(o=>passes(o,"marca"))); return; }
   if((b=t.closest(".eo2-r[data-of]"))){ ECO.oSel=b.dataset.of; ecoOrders(lastFiltered); return; }
   if((b=t.closest("[data-ot]"))){ ECO.oTab=b.dataset.ot; ECO.oSel=null; ecoOrders(lastFiltered); return; }
@@ -4029,7 +4038,7 @@ document.addEventListener("click", e=>{ const b=e.target.closest("#lmRail [data-
   else if(r==="hist") ecoHistOpen(ECO.sel); else if(r==="inc"){ const d=$$("nav.tabs button").find(x=>x.dataset.tab==="dash"); if(d) d.click(); setTimeout(()=>$("#ecoInc").scrollIntoView({behavior:"smooth",block:"center"}),80); }
   else if(r==="datos") $("#btnRefresh").click(); else if(r==="opc") $("#btnMenu").click(); });
 document.addEventListener("change", e=>{ if(e.target.id==="ecoYear"){ ECO.year=e.target.value; ECO.mes=null; ecoStatus(lastFiltered); } });
-document.addEventListener("keydown", e=>{ if(esEco() && e.key==="Enter" && e.target.classList && e.target.classList.contains("bw")) e.target.click(); });
+document.addEventListener("keydown", e=>{ if(esEco() && e.key==="Enter" && e.target.classList && (e.target.classList.contains("bw")||e.target.classList.contains("bw2"))) e.target.click(); });
 
 function renderDash(){
   if(!$("#p-dash").classList.contains("active")) { dashDirty = true; return; }

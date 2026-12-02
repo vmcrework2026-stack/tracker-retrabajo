@@ -1890,29 +1890,74 @@
   .bd-arc-t{font-size:9.5px;font-weight:700;fill:#EEEADF;letter-spacing:.4px}
   .bd-arc-n{font-family:Outfit,"Inter Tight",sans-serif;font-weight:800;fill:#EEEADF}
 
-  /* --- detalle de órdenes (imagen 6, recuadro inferior) --- */
-  .eco-orders{background:#1B261C;color:#EEEADF;border-radius:26px;padding:18px 20px 20px;margin-top:22px}
-  .eo-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
-  .eo-h b{font-size:13px;font-weight:800;letter-spacing:.6px}
-  .eo-h small{display:block;font-size:11px;color:#9FA79B;margin-top:2px}
-  .eo-csv{display:flex;align-items:center;gap:6px;background:#EEEADF;color:#1B261C;border:0;border-radius:999px;padding:7px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
-  .eo-csv svg{width:15px;height:15px}
-  .eo-list{display:flex;flex-direction:column}
-  .eo-r{display:grid;grid-template-columns:1fr minmax(180px,30%);gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(238,234,223,.16);cursor:pointer}
-  body.solo-vista .eo-r{cursor:default}
-  .eo-track{min-width:0}
-  .eo-bar{display:flex;flex-direction:column;background:#57E04B;color:#0E1A0E;border-radius:2px;padding:6px 10px;min-width:0;max-width:100%}
-  .eo-r.eo-venc .eo-bar{background:#F26B2E}
-  .eo-bar b{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .eo-bar small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .eo-cli{display:flex;align-items:center;gap:10px;min-width:0}
-  .eo-cli svg{width:26px;height:26px;flex:none;color:#EEEADF}
-  .eo-cli b{display:block;font-family:Outfit,"Inter Tight",sans-serif;font-size:18px;font-weight:700;letter-spacing:.2px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .eo-cli small{display:block;font-size:10.5px;color:#9FA79B}
-  .eo-cli > div{min-width:0}
-  .eo-r:hover .eo-bar{filter:brightness(1.08)}
-  .eo-more{margin-top:12px;background:none;border:1px solid rgba(238,234,223,.35);color:#EEEADF;border-radius:999px;padding:8px 14px;font:inherit;font-size:12px;cursor:pointer}
-
+  /* --- detalle de órdenes (panel oscuro con lista + detalle, como la referencia de facturas) --- */
+  .eco-orders{--lime:#E4FF3A;background:#2B2B2B;color:#F1F1EE;border-radius:34px;padding:18px;margin-top:28px;position:relative}
+  .eo2-notch{position:absolute;left:50%;top:-1px;transform:translateX(-50%);display:flex;gap:6px;background:#F4F2EA;padding:10px 12px 12px;border-radius:0 0 28px 28px;z-index:1}
+  .eo2-notch::before,.eo2-notch::after{content:"";position:absolute;top:0;width:28px;height:28px}
+  .eo2-notch::before{left:-28px;background:radial-gradient(circle at 0 100%,transparent 27.5px,#F4F2EA 28px)}
+  .eo2-notch::after{right:-28px;background:radial-gradient(circle at 100% 100%,transparent 27.5px,#F4F2EA 28px)}
+  .eo2-notch button{border:1px solid rgba(0,0,0,.08);background:#fff;color:#1E1E1E;border-radius:999px;padding:8px 14px;font:inherit;font-size:12.5px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .eo2-notch button i{font-style:normal;font-size:11px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#EDEDE8}
+  .eo2-notch button.on{background:var(--lime);border-color:var(--lime);font-weight:600}
+  .eo2-notch button.on i{background:#fff}
+  .eo2-head{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 14px;min-height:52px}
+  .eo2-head b{font-size:15px;font-weight:500}
+  .eo2-hb{display:flex;gap:8px}
+  .eo2-ic{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:#F1F1EE;display:grid;place-items:center;cursor:pointer}
+  .eo2-ic svg{width:17px;height:17px}
+  .eo2-body{display:grid;grid-template-columns:minmax(300px,1fr) 2fr;gap:14px;align-items:start}
+  @media (max-width:1000px){ .eo2-body{grid-template-columns:1fr} .eo2-notch{flex-wrap:wrap;justify-content:center;max-width:92%} }
+  .eo2-list{display:flex;flex-direction:column;gap:8px;max-height:560px;overflow:auto;padding-right:4px}
+  .eo2-r{display:grid;grid-template-columns:36px 1fr auto auto;gap:10px;align-items:center;background:#353535;border:0;border-radius:20px;padding:8px 14px 8px 8px;color:#F1F1EE;font:inherit;text-align:left;cursor:pointer}
+  .eo2-r:hover{background:#3D3D3D}
+  .eo2-r.on{background:#8FA5B6;color:#fff}
+  .eo2-av{position:relative;width:36px;height:36px;border-radius:50%;background:#E9E9E4;color:#1E1E1E;display:grid;place-items:center;overflow:hidden}
+  .eo2-av img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:contain;filter:invert(1)}
+  .eo2-av i{font-style:normal;font-weight:700;font-size:14px}
+  .eo2-av img + i{visibility:hidden}
+  .eo2-id{min-width:0}
+  .eo2-id b{display:block;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .eo2-id small{display:block;font-size:11.5px;color:#A9A9A4}
+  .eo2-r.on .eo2-id small{color:#EEF3F6}
+  .eo2-st{font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:#BDBDB7;background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(255,255,255,.05) 5px 7px);white-space:nowrap}
+  .eo2-st.v{color:#FFB08A;border-color:rgba(255,140,90,.4)}
+  .eo2-r.on .eo2-st{background:#fff;color:#1E1E1E;border-color:#fff;font-weight:600}
+  .eo2-amt{font-family:Outfit,"Inter Tight",sans-serif;font-size:17px;white-space:nowrap}
+  .eo2-amt small{font-family:"Inter Tight",sans-serif;font-size:10px;opacity:.6;margin-right:3px}
+  .eo2-r.on .eo2-amt{font-weight:600}
+  .eo2-more{background:none;border:1px solid rgba(255,255,255,.2);color:#F1F1EE;border-radius:999px;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer}
+  .eo2-det{background:#7F98AB;border-radius:26px;padding:20px;color:#fff;min-width:0}
+  .eo2-top{display:grid;grid-template-columns:1.1fr 1.3fr 1fr;gap:14px;align-items:start}
+  @media (max-width:760px){ .eo2-top{grid-template-columns:1fr} }
+  .eo2-top small{display:block;font-size:12px;color:#E7EEF3}
+  .eo2-num{display:flex;align-items:center;gap:8px;font-family:Outfit,"Inter Tight",sans-serif;font-size:34px;font-weight:400;margin-top:6px;flex-wrap:wrap}
+  .eo2-num span{font-size:22px;opacity:.85}
+  .eo2-num em{font-style:normal;font-family:"Inter Tight",sans-serif;font-size:11.5px;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 10px}
+  .eo2-num em.v{background:#FF8A5B;border-color:#FF8A5B}
+  .eo2-mm{margin-top:4px;opacity:.9}
+  /* la tienda destino se lleva el protagonismo (en el lugar del logotipo de la empresa) */
+  .eo2-cli{display:flex;align-items:center;gap:10px;margin-top:6px}
+  .eo2-cli svg{width:34px;height:34px;flex:none}
+  .eo2-cli b{font-family:Outfit,"Inter Tight",sans-serif;font-size:30px;font-weight:700;letter-spacing:-.5px;line-height:1.05;text-transform:uppercase;word-break:break-word}
+  .eo2-who{display:flex;align-items:center;gap:10px;margin-top:6px}
+  .eo2-ava{width:38px;height:38px;border-radius:50%;background:#F3B23B;color:#2B2B2B;display:grid;place-items:center;font-weight:700;flex:none}
+  .eo2-who b{display:block;font-size:13.5px;font-weight:600}
+  .eo2-who small{font-size:11px!important}
+  .eo2-boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 12px}
+  @media (max-width:760px){ .eo2-boxes{grid-template-columns:repeat(2,1fr)} }
+  .eo2-box{position:relative;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px 14px 12px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;font:inherit;text-align:left}
+  .eo2-box b{font-family:Outfit,"Inter Tight",sans-serif;font-size:22px;font-weight:400}
+  .eo2-box small{font-size:11.5px;color:#EEF3F6}
+  .eo2-arr{position:absolute;right:12px;top:12px;width:14px;height:14px;opacity:.8}
+  .eo2-add{align-items:center;justify-content:center;font-size:24px;cursor:pointer;background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 6px,rgba(255,255,255,.2) 6px 8px)}
+  .eo2-add:disabled{opacity:.4;cursor:default}
+  .eo2-bot{display:flex;align-items:center;gap:20px;background:rgba(255,255,255,.18);border-radius:20px;padding:12px 14px 12px 16px;flex-wrap:wrap}
+  .eo2-bot small{display:block;font-size:11px;color:#EEF3F6}
+  .eo2-bot b{font-family:Outfit,"Inter Tight",sans-serif;font-size:18px;font-weight:400}
+  .eo2-icos{margin-left:auto;display:flex;gap:8px}
+  .eo2-icos button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+  .eo2-icos svg{width:16px;height:16px}
+  .eo2-go{background:var(--lime);color:#1E1E1E;border:0;border-radius:999px;padding:11px 18px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
   /* --- histórico (imagen 3) --- */
   .eco-hist{width:min(1240px,96vw);max-width:none;max-height:92vh;padding:0;border:0;border-radius:30px;background:#273244;color:#E8EDF5;box-shadow:0 40px 90px rgba(0,0,0,.45)}
   .eco-hist::backdrop{background:rgba(10,14,22,.55);backdrop-filter:blur(4px)}
@@ -3153,7 +3198,7 @@ function sparkline(vals){
 /* =====================================================================
    Estilo Ecosistema: dashboard propio (solo cuando body.eco)
    ===================================================================== */
-const ECO = { per:"14", vista:"barras", sel:null, ordLim:25, brand:null, incPage:0, histMonth:null, histDay:null, year:null };
+const ECO = { per:"14", vista:"barras", sel:null, ordLim:25, oTab:"abiertas", oSel:null, brand:null, incPage:0, histMonth:null, histDay:null, year:null };
 const esEco = () => document.body.classList.contains("eco");
 const ECO_NEON = ["#3DFF6E","#E4FF3A","#FF6A1F","#FF2E6A","#35E2FF","#B78CFF","#FFD23F","#7CFFCB"];
 const ecoIc = {
@@ -3383,14 +3428,35 @@ function ecoBrandDetail(m){
 
 /* --- Detalle de órdenes (imagen 6, recuadro inferior) --- */
 function ecoOrders(rows){
-  const s=sortRows(rows,{k:"fecha",dir:-1}).slice(0,ECO.ordLim);
-  $("#ecoOrders").innerHTML = `<div class="eo-h"><div><b>DETALLE DE ÓRDENES</b><small>${fmtN(rows.length)} órdenes con los filtros · la tienda destino a la derecha</small></div>
-      <button type="button" class="eo-csv" id="ecoCsv2">${ecoSvg("dl")}CSV</button></div>
-    <div class="eo-list">${s.map(o=>{ const p=o.cantidad?Math.min(o.retrabajadas/o.cantidad,1):0;
-      return `<div class="eo-r ${o.vencida?"eo-venc":""}" data-f="${o.fila}" title="${soloVista()?"":"Clic para actualizar el avance"}">
-        <div class="eo-track"><span class="eo-bar" style="width:${Math.max(p,.22)*100}%"><b>${esc(String(o.marca||"").toUpperCase())} · ${esc(String(o.modelo||"").toUpperCase())}</b><small>${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)} · ${esc(o.tipo||"")} · ${fmtD(o.fecha)}</small></span></div>
-        <div class="eo-cli">${ecoSvg("store")}<div><b>${esc(o.cliente||"Sin cliente")}</b><small>${esc(o.estatusCalc)}${o.compromiso?` · compromiso ${fmtD(o.compromiso)}`:""}</small></div></div></div>`; }).join("") || `<div class="ea-empty">Sin órdenes con estos filtros.</div>`}</div>
-    ${rows.length>ECO.ordLim?`<button type="button" class="eo-more" id="ecoMas">Mostrar más (${fmtN(rows.length-ECO.ordLim)})</button>`:""}`;
+  const hoy=todayISO(), dias=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
+  const grupos = { todas:rows, abiertas:rows.filter(o=>o.abierta), vencidas:rows.filter(o=>o.vencida), terminadas:rows.filter(o=>o.estatusCalc==="Terminado") };
+  const tab = grupos[ECO.oTab] ? ECO.oTab : "abiertas", lista = sortRows(grupos[tab],{k:"fecha",dir:-1});
+  const vis = lista.slice(0,ECO.ordLim);
+  let o = lista.find(x=>String(x.fila)===String(ECO.oSel)) || vis[0];
+  const cuando = x => x.estatusCalc==="Terminado" ? "Terminada" : !x.compromiso ? "Sin compromiso" : x.vencida ? `Venció hace ${dias(x.compromiso,hoy)} d` : dias(hoy,x.compromiso)===0 ? "Vence hoy" : `En ${dias(hoy,x.compromiso)} días`;
+  const tabs = [["todas","Todas"],["abiertas","Abiertas"],["vencidas","Vencidas"],["terminadas","Terminadas"]];
+  const fila = x => `<button type="button" class="eo2-r ${o&&x.fila===o.fila?"on":""}" data-of="${x.fila}">
+      ${marcaLogo(x.marca,"eo2-av")}<span class="eo2-id"><b># ${esc(String(x.orden||x.fila))}</b><small>${esc(x.modelo||"")} · ${cuando(x)}</small></span>
+      <span class="eo2-st ${x.vencida?"v":""}">${esc(x.estatusCalc)}</span><span class="eo2-amt"><small>pzs</small>${fmtN(x.cantidad)}</span></button>`;
+  let det = `<div class="ea-empty" style="color:#C9D3DB">Sin órdenes en esta vista.</div>`;
+  if(o){ const p=o.cantidad?Math.min(o.retrabajadas/o.cantidad,1):0, ini=String(o.responsable||"?").trim().charAt(0).toUpperCase();
+    const box=(v,l,ic)=>`<div class="eo2-box"><b>${v}</b>${ecoSvg(ic||"arrow","eo2-arr")}<small>${l}</small></div>`;
+    det = `<div class="eo2-top">
+        <div class="eo2-c1"><small>Detalle de la orden</small><div class="eo2-num"><span>#</span>${esc(String(o.orden||o.fila))}<em class="${o.vencida?"v":""}">${esc(o.estatusCalc)}</em></div>
+          <small class="eo2-mm">${esc(o.marca)} · ${esc(o.modelo)}${o.color?" · "+esc(o.color):""}</small></div>
+        <div class="eo2-c2"><small>Tienda destino</small><div class="eo2-cli">${ecoSvg("store")}<b>${esc(o.cliente||"Sin cliente")}</b></div><small class="eo2-mm">${o.carrier?esc(o.carrier)+" · ":""}${o.upc?"UPC "+esc(o.upc):""}</small></div>
+        <div class="eo2-c3"><small>Responsable</small><div class="eo2-who"><span class="eo2-ava">${esc(ini)}</span><div><b>${esc(o.responsable||"Sin asignar")}</b><small>${esc(o.tipo||"")}</small></div></div></div></div>
+      <div class="eo2-boxes">${box(fmtN(o.retrabajadas),"Retrabajadas")}${box(fmtN(o.pendientes),"Pendientes")}${box(fmtP(p),cuando(o),"clock")}
+        <button type="button" class="eo2-box eo2-add" data-act="upd" title="Actualizar avance" ${soloVista()?"disabled":""}>+</button></div>
+      <div class="eo2-bot"><div><small>Fecha de la orden</small><b>${fmtDL(o.fecha)||"—"}</b></div><div><small>Compromiso</small><b>${fmtDL(o.compromiso)||"—"}</b></div><div><small>Cantidad total</small><b>${fmtN(o.cantidad)}</b></div>
+        <span class="eo2-icos">${o.estatusCalc==="Terminado"?`<button type="button" data-act="ev" title="Evidencia de OT concluida">${ecoSvg("check")}</button>`:""}<button type="button" data-act="cal" title="Ver en el histórico">${ecoSvg("cal")}</button></span>
+        ${soloVista()?"":`<button type="button" class="eo2-go" data-act="upd">Actualizar avance</button>`}</div>`;
+  }
+  $("#ecoOrders").innerHTML = `<div class="eo2-notch">${tabs.map(([k,t])=>`<button type="button" data-ot="${k}" class="${tab===k?"on":""}">${t}${k!=="todas"?` <i>${grupos[k].length}</i>`:""}</button>`).join("")}</div>
+    <div class="eo2-head"><b>Detalle de órdenes</b><span class="eo2-hb"><button type="button" class="eo2-ic" id="ecoCsv2" title="Descargar CSV">${ecoSvg("dl")}</button><button type="button" class="eo2-ic" data-act="filtros" title="Filtros">${ecoSvg("more")}</button></span></div>
+    <div class="eo2-body"><div class="eo2-list">${vis.map(fila).join("") || `<div class="ea-empty" style="color:#9A9A95">Sin órdenes con estos filtros.</div>`}
+        ${lista.length>ECO.ordLim?`<button type="button" class="eo2-more" id="ecoMas">Mostrar más (${fmtN(lista.length-ECO.ordLim)})</button>`:""}</div>
+      <div class="eo2-det" data-f="${o?o.fila:""}">${det}</div></div>`;
 }
 
 /* --- Histórico (calendario mensual, imagen 3) --- */
@@ -3475,7 +3541,10 @@ document.addEventListener("click", e=>{
   if((b=t.closest(".es-chips button[data-st]"))){ setSel("estatusCalc", b.dataset.st); return; }
   if((b=t.closest(".bw[data-k]"))){ ECO.brand = ECO.brand===b.dataset.k ? null : b.dataset.k; ecoBrands(state.ordenes.filter(o=>passes(o,"marca"))); if(ECO.brand) $("#ecoBdet").scrollIntoView({behavior:"smooth",block:"nearest"}); return; }
   if(t.closest("#ecoBdClose")){ ECO.brand=null; ecoBrands(state.ordenes.filter(o=>passes(o,"marca"))); return; }
-  if((b=t.closest(".eo-r[data-f]"))){ openAvance(b.dataset.f); return; }
+  if((b=t.closest(".eo2-r[data-of]"))){ ECO.oSel=b.dataset.of; ecoOrders(lastFiltered); return; }
+  if((b=t.closest("[data-ot]"))){ ECO.oTab=b.dataset.ot; ECO.oSel=null; ecoOrders(lastFiltered); return; }
+  if((b=t.closest(".eo2-det [data-act], .eo2-head [data-act]"))){ const f=(t.closest(".eo2-det")||{}).dataset?.f, a2=b.dataset.act;
+    if(a2==="upd" && f) openAvance(f); else if(a2==="ev" && f) evidenciaOT(f, true); else if(a2==="cal"){ const ord=state.ordenes.find(x=>String(x.fila)===String(f)); ecoHistOpen(ord&&ord.fecha); } else if(a2==="filtros") $("#btnFiltros").click(); return; }
   if(t.closest("#ecoMas")){ ECO.ordLim+=25; ecoOrders(lastFiltered); return; }
   if((b=t.closest("[data-ip]"))){ ECO.incPage=Math.max(0,ECO.incPage+(+b.dataset.ip)); ecoInc(); return; }
   if((b=t.closest(".eh-c[data-d]"))){ ECO.histDay=b.dataset.d; if(b.classList.contains("out")) ECO.histMonth=b.dataset.d.slice(0,7); ecoHistRender(); return; }

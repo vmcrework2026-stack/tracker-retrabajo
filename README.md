@@ -115,7 +115,7 @@ En **Opciones → Apariencia → Ecosistema** el Dashboard cambia a una distribu
 - **Estatus de órdenes:** líneas por mes (registradas y terminadas) + dona de composición con filtros por estatus.
 - **Incidencias Rework:** de la app de incidencias de AppSheet (ver abajo).
 - **Avance por marca:** tarjetas negras con banda de color; al hacer clic se abre el análisis de la marca (piezas por mes, a tiempo, modelos y avance por tipo).
-- **Detalle de órdenes:** barras de avance con la tienda destino destacada; clic para actualizar el avance.
+- **Detalle de órdenes:** panel oscuro con pestañas Todas / Abiertas / Vencidas / Terminadas, lista de órdenes a la izquierda y el detalle de la orden elegida a la derecha, con la **tienda destino** destacada, piezas, fechas y el botón para actualizar el avance.
 
 #### Incidencias de Rework en el tracker
 1. En tu Apps Script crea un archivo nuevo **Incidencias** y pega `apps-script/Incidencias.gs`.

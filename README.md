@@ -110,7 +110,7 @@ El panel toma la tarjeta y los dos colores principales de cada estilo y paleta (
 En **Opciones → Apariencia → Ecosistema** el Dashboard cambia a una distribución más limpia, inspirada en paneles claros (crema, gris, amarillo, menta y lila), con marco de doble borde y botones laterales:
 - **Cabecera:** saludo, órdenes abiertas / que vencen en 7 días / terminadas y barra de progreso en píldoras (retrabajadas, pendientes a tiempo, vencidas, sin iniciar).
 - **Resumen:** órdenes, piezas totales, retrabajadas y pendientes en tarjetas menta, lila y negras con mini gráficas.
-- **Calendario:** mes con el día elegido en rojo y puntos por día con órdenes (azul registrada, verde terminada, naranja vencida), órdenes del día y compromisos cercanos. Al hacer clic en un día se abre el **histórico**: calendario y listas a la izquierda, los días del mes en números grandes con sus órdenes (registro y compromiso, tipo, cliente y piezas) y un resumen del mes a la derecha.
+- **Agenda:** semana con las órdenes que entran o vencen. Al hacer clic en un día (o en ↗) se abre el **histórico**: calendario y listas a la izquierda, los días del mes en números grandes con sus órdenes (registro y compromiso, tipo, cliente y piezas) y un resumen del mes a la derecha.
 - **Avance por día:** bloques apilados (pendientes con trama), periodos 7d / 14d / 1 mes / 3 meses y vista de barras o línea.
 - **Estatus de órdenes:** líneas por mes (registradas y terminadas) + dona de composición con filtros por estatus.
 - **Incidencias Rework:** de la app de incidencias de AppSheet (ver abajo).

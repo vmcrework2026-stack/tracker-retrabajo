@@ -1683,7 +1683,6 @@
   .ek-v{font-family:Outfit,"Inter Tight",sans-serif;font-weight:300;font-size:38px;letter-spacing:-1px;line-height:1;white-space:nowrap}
 
   /* --- Calendario (columna de la referencia de calendario) --- */
-  .eco-agenda{background:#E9E8E2;display:flex;flex-direction:column}
   .ca-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
   .ca-top h3{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:21px;margin:0;flex:1}
   .ca-ti{width:20px;height:20px;color:#8A8A86}
@@ -1721,6 +1720,28 @@
   .ca-nada{font-size:12px;color:#A3A39E}
   .ca-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:16px;font-size:11px;color:#8A8A86}
   .ca-plus{width:38px;height:38px;border-radius:50%;border:0;background:#1E1E1E;color:#fff;font-size:22px;cursor:pointer;flex:none}
+  /* --- Agenda (imagen 1) --- */
+  .ea-week{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:14px}
+  .ea-week button{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:#BDBDB7;padding:4px 0;border-radius:12px;font:inherit}
+  .ea-week button small{font-size:11px}
+  .ea-week button b{font-family:Outfit,"Inter Tight",sans-serif;font-weight:400;font-size:20px}
+  .ea-week button.has{color:#6E6E68}
+  .ea-week button.on{color:var(--ink);background:#F2F2EE}
+  .ea-week button.on b{font-weight:600}
+  .ea-line{position:relative;display:flex;flex-direction:column;gap:10px;padding-left:4px}
+  .ea-line::before{content:"";position:absolute;left:30px;top:6px;bottom:6px;border-left:1.5px dashed #C9C9C3}
+  .ea-it{display:grid;grid-template-columns:54px 1fr 10px;align-items:center;gap:10px;cursor:pointer}
+  .ea-tm{position:relative;z-index:1;justify-self:center;font-size:11px;padding:4px 9px;border:1.2px solid #3F3F3A;border-radius:999px;background:#fff}
+  .ea-c{background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.04);min-width:0}
+  .ea-c b{display:block;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ea-c small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .ea-it.dark .ea-c{background:var(--e-dark);color:#fff}
+  .ea-it.dark .ea-c small{color:#BDBDB7}
+  .ea-it.dark .ea-tm{background:var(--e-dark);color:#fff;border-color:var(--e-dark)}
+  .ea-dot{width:8px;height:8px;border-radius:50%}
+  .ea-foot{font-size:11.5px;color:var(--muted);margin-top:14px}
+  .ea-foot a{color:var(--ink);font-weight:600}
+
   /* --- Avance por día estilo Your activity (imagen 2) --- */
   .eco-act{padding:16px;display:flex;flex-direction:column}
   .eco-act .ea-panel{flex:1;display:flex;flex-direction:column}
@@ -3349,10 +3370,20 @@ function calListas(pool, sel){
     <div class="ca-ev">${tareas.map(o=>`<div class="ca-t ${o.estatusCalc==="Terminado"?"ok":""}" data-of2="${o.fila}"><span class="ca-ic" style="background:${DOT_COL(o)}"></span><b>${esc(o.marca)} · ${esc(o.cliente||o.modelo)}</b><small>${fmtD(o.compromiso)}</small><i class="ca-ck">${o.estatusCalc==="Terminado"?"✓":""}</i></div>`).join("") || `<div class="ca-nada">Sin compromisos cercanos.</div>`}</div>`;
 }
 function ecoAgenda(rows){
-  const sel = ECO.sel || F.hasta || todayISO(); ECO.calMes = ECO.calMes || sel.slice(0,7);
-  $("#ecoAgenda").innerHTML = `<div class="ca-top">${ecoSvg("cal","ca-ti")}<h3>Calendario</h3><button type="button" class="ecb" id="ecoHistBtn" title="Abrir histórico">${ecoSvg("arrow")}</button></div>
-    ${miniCal(ECO.calMes, sel, rows, "d")}${calListas(rows, sel)}
-    <div class="ca-foot"><span>Clic en un día para ver el histórico</span>${soloVista()?"":`<button type="button" class="ca-plus" id="ecoNueva" title="Registrar orden">+</button>`}</div>`;
+  const base = ECO.sel || F.hasta || todayISO(), d0=new Date(base+"T12:00"); d0.setDate(d0.getDate()-d0.getDay());
+  const dias=[...Array(7)].map((_,i)=>{ const d=new Date(d0); d.setDate(d0.getDate()+i); return toISO(d); });
+  const sel = ECO.sel || base, DN=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+  const ent = rows.filter(o=>o.fecha===sel), ven = rows.filter(o=>o.compromiso===sel && o.fecha!==sel);
+  const items = [...ent.map(o=>({o,t:"Registro"})), ...ven.map(o=>({o,t:"Compromiso"}))].slice(0,6);
+  $("#ecoAgenda").innerHTML = `<div class="eh2"><h3>Agenda</h3><button type="button" class="ecb" id="ecoHistBtn" title="Abrir histórico">${ecoSvg("arrow")}</button></div>
+    <div class="ea-week">${dias.map((d,i)=>{ const n=rows.filter(o=>o.fecha===d).length;
+      return `<button type="button" data-d="${d}" class="${d===sel?"on":""} ${n?"has":""}"><small>${DN[i]}</small><b>${+d.slice(8)}</b></button>`; }).join("")}</div>
+    <div class="ea-line">${items.length ? items.map((it,i)=>`<div class="ea-it ${i===0?"dark":""}" data-f="${it.o.fila}">
+        <span class="ea-tm">${it.t==="Registro"?"Entra":"Vence"}</span>
+        <div class="ea-c"><b>${esc(it.o.marca)} · ${esc(it.o.modelo)}</b><small>${esc(it.o.tipo||"")} · ${fmtN(it.o.retrabajadas)}/${fmtN(it.o.cantidad)} pzs</small></div>
+        <i class="ea-dot" style="background:${it.o.vencida?"#E5484D":it.o.estatusCalc==="Terminado"?"#3BB273":"#F4C542"}"></i></div>`).join("")
+      : `<div class="ea-empty">Sin órdenes registradas ni compromisos el ${new Date(sel+"T12:00").toLocaleDateString("es-MX",{day:"numeric",month:"long"})}.</div>`}</div>
+    <div class="ea-foot">${fmtN(ent.length)} registradas · ${fmtN(ven.length)} con compromiso<br>Clic en un día para ver su <a href="#" id="ecoHistLnk">histórico</a></div>`;
 }
 
 /* --- Avance por día estilo "Your activity" (imagen 2) --- */
@@ -3600,7 +3631,7 @@ document.addEventListener("click", e=>{
   if((b=t.closest(".mc-d[data-cd]"))){ const d=b.dataset.cd; if(t.closest("#ecoHist")){ ECO.histDay=d; ECO.histMonth=d.slice(0,7); ecoHistRender(true); } else { ECO.sel=d; ECO.calMes=d.slice(0,7); ecoAgenda(lastFiltered); ecoActividad(lastFiltered); ecoHistOpen(d); } return; }
   if((b=t.closest("[data-of2]"))){ const f=b.dataset.of2; if($("#ecoHist").open) $("#ecoHist").close(); openAvance(f); return; }
   if(t.closest("#ecoNueva")){ $("#fab").click(); return; }
-  if((b=t.closest(".ea-week button[data-d]"))){ ECO.sel = ECO.sel===b.dataset.d ? null : b.dataset.d; ecoAgenda(lastFiltered); ecoActividad(lastFiltered); return; }
+  if((b=t.closest(".ea-week button[data-d]"))){ ECO.sel = b.dataset.d; ecoAgenda(lastFiltered); ecoActividad(lastFiltered); ecoHistOpen(ECO.sel); return; }
   if((b=t.closest(".ea-it[data-f]"))){ openAvance(b.dataset.f); return; }
   if((b=t.closest("[data-per]"))){ ECO.per=b.dataset.per; ecoActividad(lastFiltered); return; }
   if((b=t.closest("[data-met]"))){ metric=b.dataset.met; $$("#segMetric button").forEach(x=>x.classList.toggle("on",x.dataset.m===metric)); renderDash(); return; }

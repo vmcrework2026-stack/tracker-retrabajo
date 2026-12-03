@@ -7152,6 +7152,19 @@ $("#c4Eq").onclick=e=>{ const r=e.target.closest(".eq-row"); if(r){ hideTip(); c
 $("#c4Tl").onclick=e=>{ const r=e.target.closest(".tl-item"); if(r){ hideTip(); c4Sel=r.dataset.fila; setC4Lock(true); renderC4(); } };
 $("#c4Upd").onclick=()=>{ if(c4Sel!=null) openAvance(c4Sel); };
 
+/* ===== Evitar órdenes repetidas =====
+   Duplicada (se bloquea): misma marca, modelo, color, tipo, cantidad y tienda, y comparten al menos una factura.
+   Posible repetida (pide confirmar): mismos datos y misma fecha, y alguna de las dos no tiene factura. */
+const dupN = v => String(v??"").toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
+const dupFacts = v => new Set(String(v||"").split(/[\/,;]+/).map(dupN).filter(f=>f && !["N/A","NA","N","A","N7A","-","0","SIN FACTURA"].includes(f)));
+function buscarDuplicado(d){
+  const k=o=>[o.marca,o.modelo,o.color,o.tipo,Number(o.cantidad)||0,o.cliente].map(dupN).join("|"), kd=k(d), fd=dupFacts(d.facturas);
+  const mismos=state.ordenes.filter(o=>k(o)===kd);
+  const dup=mismos.find(o=>[...dupFacts(o.facturas)].some(f=>fd.has(f)));
+  if(dup) return {tipo:"dup", o:dup, f:[...dupFacts(dup.facturas)].filter(f=>fd.has(f))};
+  const pos=mismos.find(o=>o.fecha===d.fecha && (!fd.size || !dupFacts(o.facturas).size));
+  return pos ? {tipo:"pos", o:pos} : null;
+}
 const fo = $("#formOrden");
 fo.marca.addEventListener("change", updateModelos);
 ["cantidad","retrabajadas","estatusManual"].forEach(n=>fo[n].addEventListener("input", regPreview));
@@ -7162,6 +7175,11 @@ fo.addEventListener("submit", async e=>{
   d.cantidad=Number(d.cantidad); if(d.retrabajadas!=="") d.retrabajadas=Number(d.retrabajadas);
   d.modelo=d.modelo.trim().toUpperCase(); d.color=d.color.trim().toUpperCase(); d.cliente=d.cliente.trim().toUpperCase(); d.responsable=d.responsable.trim().toUpperCase();
   if(d.retrabajadas!=="" && d.retrabajadas>d.cantidad){ msg.className="msg err"; msg.textContent="Las piezas retrabajadas no pueden ser más que la cantidad total."; return; }
+  d.modelo=d.modelo.replace(/\s+/g," "); d.color=d.color.replace(/\s+/g," "); d.cliente=d.cliente.replace(/\s+/g," ");
+  const rep=buscarDuplicado(d), od=rep&&rep.o, desc=od?`${od.marca} · ${od.modelo}${od.color?" "+od.color:""} · ${fmtN(od.cantidad)} pzs · ${od.cliente||"sin tienda"} (fila ${od.fila}, ${fmtD(od.fecha)})`:"";
+  if(rep && rep.tipo==="dup"){ msg.className="msg err"; msg.textContent=`No se registró: ya existe esta orden con la factura ${rep.f.join(" / ")} — ${desc}. Si es otra orden, revisa la factura.`; return; }
+  if(rep && rep.tipo==="pos" && !confirm(`Ya hay una orden igual registrada el mismo día:\n${desc}\n\nNo tiene factura para distinguirlas. ¿Registrar de todos modos?`)){ msg.className="msg err"; msg.textContent="No se registró: posible orden repetida. Agrega la factura para distinguirla."; return; }
+  d.forzar = rep && rep.tipo==="pos" ? 1 : 0;
   const btn=$("#btnGuardar"); btn.disabled=true; msg.className="msg"; msg.textContent="Guardando…";
   try{
     if(live()){

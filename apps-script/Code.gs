@@ -161,6 +161,7 @@ function addOrden_(d) {
   lock.waitLock(20000);
   try {
     const hr = headerRow_(sh);
+    revisarDuplicado_(sh, hr, d, cantidad);
     const row = nextFreeRow_(sh, hr + 1);
     const set = (col, v) => sh.getRange(row, col).setValue(v);
     set(C.orden, clean_(d.orden) || ORDEN_DEFAULT);
@@ -174,6 +175,26 @@ function addOrden_(d) {
     return { fila: row };
   } finally {
     lock.releaseLock();
+  }
+}
+
+// Evita órdenes repetidas. Bloquea si coinciden marca, modelo, color, tipo, cantidad y tienda
+// y comparten una factura; si además es la misma fecha y alguna no tiene factura, pide confirmar (d.forzar).
+function revisarDuplicado_(sh, hr, d, cantidad) {
+  const N = v => String(v == null ? '' : v).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+  const F = v => String(v || '').split(/[\/,;]+/).map(N).filter(f => f && ['N/A','NA','N','A','N7A','-','0','SIN FACTURA'].indexOf(f) < 0);
+  const last = sh.getLastRow(); if (last <= hr) return;
+  const vals = sh.getRange(hr + 1, 1, last - hr, NCOLS).getValues();
+  const key = [d.marca, d.modelo, d.color, d.tipo, cantidad, d.cliente].map(N).join('|');
+  const fd = F(d.facturas), dia = String(d.fecha || '');
+  for (let i = 0; i < vals.length; i++) {
+    const r = vals[i];
+    const k = [r[C.marca-1], r[C.modelo-1], r[C.color-1], r[C.tipo-1], num_(r[C.cantidad-1]), r[C.cliente-1]].map(N).join('|');
+    if (k !== key) continue;
+    const fr = F(r[C.facturas-1]), comun = fr.filter(f => fd.indexOf(f) >= 0);
+    if (comun.length) throw new Error('Orden repetida: ya existe en la fila ' + (hr + 1 + i) + ' con la factura ' + comun.join(' / '));
+    const f0 = r[C.fecha-1], iso = f0 instanceof Date ? Utilities.formatDate(f0, Session.getScriptTimeZone(), 'yyyy-MM-dd') : '';
+    if (!d.forzar && iso === dia && (!fd.length || !fr.length)) throw new Error('Posible orden repetida: igual a la fila ' + (hr + 1 + i) + ' del mismo día. Agrega la factura para distinguirla.');
   }
 }
 

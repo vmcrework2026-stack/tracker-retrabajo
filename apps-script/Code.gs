@@ -54,6 +54,8 @@ function doPost(e) {
     checkPin_(body.pin);
     if (body.action === 'add') return addOrden_(body.datos || {});
     if (body.action === 'update') return updateOrden_(body.datos || {});
+    if (body.action === 'edit') return editOrden_(body.datos || {});
+    if (body.action === 'delete') return deleteOrden_(body.datos || {});
     if (body.action === 'saveTurno') return saveTurno_(body.datos || {});
     if (body.action === 'saveMetas') return saveMetas_(body.datos || {});
     throw new Error('Acción no válida');
@@ -180,7 +182,7 @@ function addOrden_(d) {
 
 // Evita órdenes repetidas. Bloquea si coinciden marca, modelo, color, tipo, cantidad y tienda
 // y comparten una factura; si además es la misma fecha y alguna no tiene factura, pide confirmar (d.forzar).
-function revisarDuplicado_(sh, hr, d, cantidad) {
+function revisarDuplicado_(sh, hr, d, cantidad, omitir) {
   const N = v => String(v == null ? '' : v).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
   const F = v => String(v || '').split(/[\/,;]+/).map(N).filter(f => f && ['N/A','NA','N','A','N7A','-','0','SIN FACTURA'].indexOf(f) < 0);
   const last = sh.getLastRow(); if (last <= hr) return;
@@ -189,12 +191,75 @@ function revisarDuplicado_(sh, hr, d, cantidad) {
   const fd = F(d.facturas), dia = String(d.fecha || '');
   for (let i = 0; i < vals.length; i++) {
     const r = vals[i];
+    if (omitir && hr + 1 + i === omitir) continue;
     const k = [r[C.marca-1], r[C.modelo-1], r[C.color-1], r[C.tipo-1], num_(r[C.cantidad-1]), r[C.cliente-1]].map(N).join('|');
     if (k !== key) continue;
     const fr = F(r[C.facturas-1]), comun = fr.filter(f => fd.indexOf(f) >= 0);
     if (comun.length) throw new Error('Orden repetida: ya existe en la fila ' + (hr + 1 + i) + ' con la factura ' + comun.join(' / '));
-    const f0 = r[C.fecha-1], iso = f0 instanceof Date ? Utilities.formatDate(f0, Session.getScriptTimeZone(), 'yyyy-MM-dd') : '';
+    const iso = iso_(r[C.fecha-1]);
     if (!d.forzar && iso === dia && (!fd.length || !fr.length)) throw new Error('Posible orden repetida: igual a la fila ' + (hr + 1 + i) + ' del mismo día. Agrega la factura para distinguirla.');
+  }
+}
+
+// Comprueba que la fila siga siendo la orden que ve la página (marca y modelo).
+function filaOrden_(sh, hr, d) {
+  const row = Number(d.fila);
+  if (!(row > hr)) throw new Error('Fila no válida');
+  const cur = sh.getRange(row, 1, 1, NCOLS).getValues()[0];
+  if (str_(cur[C.marca - 1]) !== String(d.marcaAntes || '').trim() || str_(cur[C.modelo - 1]) !== String(d.modeloAntes || '').trim()) {
+    throw new Error('La fila cambió en el Sheet. Pulsa Actualizar y vuelve a intentar.');
+  }
+  return row;
+}
+
+// Edita todos los datos de una orden (no toca las columnas con fórmula).
+function editOrden_(d) {
+  const cantidad = Number(d.cantidad);
+  if (!d.fecha || !d.marca || !d.modelo || !d.tipo || !(cantidad > 0)) throw new Error('Faltan fecha, marca, modelo, tipo de retrabajo o cantidad');
+  const retr = d.retrabajadas === '' || d.retrabajadas == null ? '' : Number(d.retrabajadas);
+  if (retr !== '' && (isNaN(retr) || retr < 0 || retr > cantidad)) throw new Error('Piezas retrabajadas no válidas');
+  const sh = sheet_();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const hr = headerRow_(sh);
+    const row = filaOrden_(sh, hr, d);
+    revisarDuplicado_(sh, hr, Object.assign({}, d, { forzar: 1 }), cantidad, row);
+    sh.getRange(row, C.orden, 1, 2).setValues([[clean_(d.orden) || ORDEN_DEFAULT, date_(d.fecha)]]);
+    sh.getRange(row, C.marca, 1, 6).setValues([[clean_(d.marca), clean_(d.modelo), clean_(d.color), clean_(d.upc), clean_(d.carrier), clean_(d.tipo)]]);
+    sh.getRange(row, C.cantidad, 1, 2).setValues([[cantidad, retr]]);
+    sh.getRange(row, C.estatusManual).setValue(clean_(d.estatusManual));
+    sh.getRange(row, C.responsable, 1, 5).setValues([[clean_(d.responsable), d.compromiso ? date_(d.compromiso) : '',
+      clean_(d.cliente), clean_(d.facturas), clean_(d.observaciones)]]);
+    return { fila: row };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Elimina una orden: borra su fila del TRACKER y ajusta las filas que guardan los reportes de Productividad.
+function deleteOrden_(d) {
+  const sh = sheet_();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const hr = headerRow_(sh);
+    const row = filaOrden_(sh, hr, d);
+    sh.deleteRow(row);
+    const shR = prodSheet_('registros'), last = shR.getLastRow();
+    if (last >= 2) {
+      const col = shR.getRange(2, 7, last - 1, 1), vals = col.getValues();
+      let cambio = false;
+      vals.forEach(v => {
+        const f = v[0] === '' ? '' : num_(v[0]);
+        if (f === row) { v[0] = ''; cambio = true; }
+        else if (f !== '' && f > row) { v[0] = f - 1; cambio = true; }
+      });
+      if (cambio) col.setValues(vals);
+    }
+    return { fila: row, eliminada: true };
+  } finally {
+    lock.releaseLock();
   }
 }
 

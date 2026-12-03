@@ -3255,6 +3255,10 @@
     body.eco nav.tabs.dock button.active{color:#fff!important;background:linear-gradient(180deg,rgba(47,124,103,.9),rgba(15,90,70,.92))!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 6px 16px rgba(15,90,70,.35)!important}
     body.eco main{padding-bottom:110px!important}
   }
+
+  .av-adm{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+  .av-adm .av-del{color:#C2362B!important;border-color:rgba(194,54,43,.35)!important}
+  #dlgEditOT{width:min(860px,96vw)}
 </style>
 </head>
 <body>
@@ -3799,6 +3803,31 @@
     <div class="msg" id="evMsg" style="margin-top:8px"></div>
   </div>
 </dialog>
+<dialog id="dlgEditOT">
+  <div class="dh">Editar orden de trabajo</div>
+  <form class="db" id="formEditOT" novalidate>
+    <div class="meta" id="eoMeta"></div>
+    <div class="grid3">
+      <div class="field"><label>Fecha de orden *</label><input type="date" name="fecha" required></div>
+      <div class="field"><label>Orden de trabajo</label><input name="orden"></div>
+      <div class="field"><label>Fecha compromiso</label><input type="date" name="compromiso"></div>
+      <div class="field"><label>Marca *</label><select name="marca" required></select></div>
+      <div class="field"><label>Modelo *</label><input name="modelo" required></div>
+      <div class="field"><label>Color</label><input name="color"></div>
+      <div class="field"><label>UPC</label><input name="upc"></div>
+      <div class="field"><label>Carrier</label><select name="carrier"></select></div>
+      <div class="field"><label>Tipo de retrabajo *</label><select name="tipo" required></select></div>
+      <div class="field"><label>Cantidad total *</label><input type="number" name="cantidad" min="1" step="1" required></div>
+      <div class="field"><label>Piezas retrabajadas</label><input type="number" name="retrabajadas" min="0" step="1"></div>
+      <div class="field"><label>Estatus</label><select name="estatusManual"></select></div>
+      <div class="field"><label>Responsable</label><input name="responsable"></div>
+      <div class="field"><label>Tienda / cliente destino</label><input name="cliente"></div>
+      <div class="field"><label>Factura(s)</label><input name="facturas" placeholder="Separa varias con /"></div>
+    </div>
+    <div class="grid" style="margin-top:8px"><div class="field full"><label>Observaciones</label><textarea name="observaciones"></textarea></div></div>
+    <div class="actions"><button type="submit" class="btn" id="btnEoGuardar">Guardar cambios</button><button type="button" class="btn light" id="btnEoCancelar">Cancelar</button><span class="msg" id="eoMsg"></span></div>
+  </form>
+</dialog>
 <dialog id="dlgAvance">
   <div class="dh">Actualizar avance de la orden</div>
   <form class="db" id="formAvance" novalidate>
@@ -3818,6 +3847,7 @@
     </div>
     <div class="preview" id="avPreview"></div>
     <div class="actions"><button type="submit" class="btn" id="btnAvGuardar">Guardar avance</button><button type="button" class="btn light" id="btnAvCancelar">Cancelar</button><button type="button" class="btn light" id="btnAvEvid" style="display:none">Evidencia de cierre</button><span class="msg" id="avMsg"></span></div>
+    <div class="av-adm"><button type="button" class="btn light sm" id="btnAvEditar">✎ Editar OT completa</button><button type="button" class="btn light sm av-del" id="btnAvEliminar">🗑 Eliminar OT</button></div>
   </form>
 </dialog>
 
@@ -4392,6 +4422,7 @@ const DIM_LABEL = {marca:"Marca",tipo:"Tipo",carrier:"Carrier",modelo:"Modelo",c
 let F = { desde:"", hasta:"", q:"", sel:{} };
 let metric = "piezas", grain = "dia";
 function passes(o, skipDim){
+  if(o.estatusCalc==="Cancelado" && skipDim!=="estatusCalc" && F.sel.estatusCalc!=="Cancelado") return false;
   if(F.desde && (!o.fecha || o.fecha < F.desde)) return false;
   if(F.hasta && (!o.fecha || o.fecha > F.hasta)) return false;
   for(const d of DIMS){ if(d!==skipDim && F.sel[d] && o[d]!==F.sel[d]) return false; }
@@ -7080,6 +7111,46 @@ fa.addEventListener("submit", async e=>{
   }catch(err){ msg.className="msg err"; msg.textContent="No se guardó: "+err.message; }
   finally{ btn.disabled=false; }
 });
+
+/* ===== Editar por completo o eliminar una OT (desde Actualizar avance) ===== */
+const feo=$("#formEditOT");
+const eoOpts=(sel, lista, cur, vacio)=>{ const v=[...new Set([...(lista||[]), cur].filter(Boolean))]; sel.innerHTML=(vacio?`<option value="">${vacio}</option>`:"")+v.map(x=>`<option ${x===cur?"selected":""}>${esc(x)}</option>`).join(""); };
+$("#btnAvEditar").onclick=()=>{
+  const o=editing; if(!o) return; $("#dlgAvance").close();
+  $("#eoMeta").innerHTML=`Fila <b>${o.fila}</b> del Sheet · ${esc(o.marca)} · ${esc(o.modelo)}`;
+  eoOpts(feo.marca, state.listas.marcas, o.marca); eoOpts(feo.carrier, state.listas.carriers, o.carrier, "—"); eoOpts(feo.tipo, state.listas.tipos, o.tipo);
+  eoOpts(feo.estatusManual, state.listas.estatus, state.listas.estatus.includes(o.estatusManual)?o.estatusManual:"", "Automático (según piezas)");
+  ["fecha","orden","compromiso","modelo","color","upc","cantidad","retrabajadas","responsable","cliente","facturas","observaciones"].forEach(k=>{ feo[k].value = o[k]==null?"":o[k]; });
+  $("#eoMsg").textContent=""; $("#eoMsg").className="msg"; $("#dlgEditOT").showModal();
+};
+$("#btnEoCancelar").onclick=()=>$("#dlgEditOT").close();
+feo.addEventListener("submit", async e=>{
+  e.preventDefault(); const o=editing, msg=$("#eoMsg"); if(!o) return;
+  const d=Object.fromEntries(new FormData(feo));
+  ["modelo","color","cliente","responsable"].forEach(k=>d[k]=String(d[k]||"").trim().replace(/\s+/g," ").toUpperCase());
+  d.cantidad=Number(d.cantidad); if(d.retrabajadas!=="") d.retrabajadas=Number(d.retrabajadas);
+  if(!d.fecha||!d.marca||!d.modelo||!d.tipo||!(d.cantidad>0)){ msg.className="msg err"; msg.textContent="Faltan fecha, marca, modelo, tipo o cantidad."; return; }
+  if(d.retrabajadas!=="" && d.retrabajadas>d.cantidad){ msg.className="msg err"; msg.textContent="Las retrabajadas no pueden ser más que la cantidad total."; return; }
+  const otras=state.ordenes.filter(x=>x!==o), guard=state.ordenes; state.ordenes=otras; const rep=buscarDuplicado(d); state.ordenes=guard;
+  if(rep && rep.tipo==="dup"){ msg.className="msg err"; msg.textContent=`No se guardó: quedaría igual a la fila ${rep.o.fila} con la factura ${rep.f.join(" / ")}.`; return; }
+  const btn=$("#btnEoGuardar"); btn.disabled=true; msg.className="msg"; msg.textContent="Guardando…";
+  try{
+    if(live()){ await api("POST","edit",{datos:{...d, fila:o.fila, marcaAntes:o.raw.marca, modeloAntes:o.raw.modelo}}); $("#dlgEditOT").close(); flash(`Orden de la fila ${o.fila} actualizada.`); await load(); }
+    else { Object.assign(o, canon({...o.raw, ...d, fila:o.fila, raw:{...o.raw, ...d}})); $("#dlgEditOT").close(); renderAll(); flash("Orden editada en esta vista (modo demostración, no se guarda)."); }
+  }catch(err){ msg.className="msg err"; msg.textContent="No se guardó: "+err.message; }
+  finally{ btn.disabled=false; }
+});
+$("#btnAvEliminar").onclick=async ()=>{
+  const o=editing, msg=$("#avMsg"); if(!o) return;
+  const desc=`${o.marca} · ${o.modelo}${o.color?" "+o.color:""} · ${fmtN(o.cantidad)} pzs · ${o.cliente||"sin tienda"}${o.facturas?" · factura "+o.facturas:""}`;
+  if(!confirm(`¿Eliminar la orden de la fila ${o.fila}?\n\n${desc}\n\nSe borra la fila del Sheet y no se puede deshacer desde la página.`)) return;
+  const t=prompt('Para confirmar escribe ELIMINAR'); if(String(t||"").trim().toUpperCase()!=="ELIMINAR"){ msg.className="msg err"; msg.textContent="No se eliminó."; return; }
+  msg.className="msg"; msg.textContent="Eliminando…";
+  try{
+    if(live()){ await api("POST","delete",{datos:{fila:o.fila, marcaAntes:o.raw.marca, modeloAntes:o.raw.modelo}}); $("#dlgAvance").close(); flash(`Orden de la fila ${o.fila} eliminada.`); await load(); }
+    else { state.ordenes=state.ordenes.filter(x=>x!==o); $("#dlgAvance").close(); renderAll(); flash("Orden eliminada en esta vista (modo demostración, no se guarda)."); }
+  }catch(err){ msg.className="msg err"; msg.textContent="No se eliminó: "+err.message; }
+};
 function flash(t){
   let el=$("#flash"); if(!el){ el=document.createElement("div"); el.id="flash"; el.style.cssText="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--p5);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.2)"; document.body.appendChild(el); }
   el.textContent=t; el.style.display="block"; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display="none",3500);

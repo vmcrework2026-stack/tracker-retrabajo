@@ -3161,6 +3161,99 @@
   .mzd-none{font-size:12px;color:#8A8F8D;padding:8px}
   @media (max-width:1200px){ .mzd-mid{grid-template-columns:1fr 1fr} .mzd-stage{grid-column:1/-1;order:-1} .mzd-top{grid-template-columns:auto 1fr} .mzd-ts{grid-column:1/-1} }
   @media (max-width:700px){ .mzd-mid{grid-template-columns:1fr} .mzd-bot{grid-template-columns:1fr} }
+
+  /* ===== Calendario de Productividad (vidrio esmeralda) ===== */
+  #pcEco{display:none}
+  body.eco #pcEco{display:block;height:100%}
+  body.eco .pr-cal > :not(#pcEco){display:none!important}
+  body.eco .card.pr-cal{padding:0!important;overflow:hidden;background:transparent!important;border:0!important;box-shadow:none!important}
+  .pce{height:100%;box-sizing:border-box;border-radius:28px;padding:20px 22px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;
+    background:radial-gradient(160px 140px at 70% 45%,rgba(11,40,30,.55),transparent 70%),radial-gradient(220px 180px at 15% 85%,rgba(143,195,177,.55),transparent 70%),radial-gradient(200px 160px at 90% 0%,rgba(214,232,182,.45),transparent 70%),linear-gradient(150deg,#4E7B5F,#2F6B56 45%,#0F5A46);
+    border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 40px rgba(15,60,48,.25)}
+  .pce-top{display:flex;align-items:center;gap:8px}
+  .pce-seg{flex:1;display:flex;background:rgba(255,255,255,.12);border-radius:16px;padding:4px}
+  .pce-seg button{flex:1;border:0;background:none;border-radius:12px;padding:9px 0;font:inherit;font-size:15px;color:rgba(255,255,255,.7);cursor:pointer}
+  .pce-seg button.on{background:#fff;color:#16301F;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+  .pce-gear{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}
+  .pce-big{display:flex;justify-content:space-between;align-items:flex-end;margin-top:4px}
+  .pce-big b{font-family:Outfit,sans-serif;font-size:clamp(30px,3.2vw,44px);font-weight:500;letter-spacing:-1.5px;line-height:1;background:linear-gradient(180deg,#fff,rgba(255,255,255,.7));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .pce-big b small{font-size:14px;letter-spacing:0;margin-left:8px;-webkit-text-fill-color:rgba(255,255,255,.6)}
+  .pce-big strong{font-family:Outfit,sans-serif;font-size:clamp(36px,3.8vw,54px);font-weight:400;letter-spacing:-2px;line-height:1}
+  .pce-w{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 2px;text-align:center}
+  .pce-dl{font-size:13px;color:rgba(255,255,255,.6);padding-bottom:2px}
+  .pce-d{border:0;background:none;color:#fff;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0}
+  .pce-d span{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px}
+  .pce-m .pce-d span{width:30px;height:30px;font-size:14px;border-radius:10px}
+  .pce-d i{width:4px;height:4px;border-radius:50%}.pce-d i.has{background:rgba(255,255,255,.8)}
+  .pce-d:hover span{background:rgba(255,255,255,.14)}
+  .pce-d.hoy span{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+  .pce-d.on span{background:#fff;color:#16301F;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+  .pce-d.out{opacity:.4}
+  .pce-f{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+  .pce-l,.pce-n{display:flex;align-items:center;gap:8px;white-space:nowrap;border:0;background:none;color:rgba(255,255,255,.8);font:inherit;font-size:14px;cursor:pointer}
+  .pce-l svg,.pce-n svg{width:18px;height:18px}
+  .pce-n{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 16px;color:#fff}
+  /* ===== Tarjetas por marca (vidrio esmeralda oscuro) ===== */
+  body.eco .eco-brands{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))!important}
+  .xb2{position:relative;border-radius:30px;padding:18px 18px 16px;color:#fff;cursor:pointer;outline:none;overflow:hidden;
+    background:radial-gradient(180px 160px at 50% 42%,rgba(0,0,0,.35),transparent 70%),radial-gradient(220px 180px at 0% 100%,rgba(47,124,103,.85),transparent 70%),radial-gradient(200px 170px at 100% 0%,rgba(143,195,177,.45),transparent 70%),linear-gradient(170deg,#1B2A25,#0E3B30 55%,#2F6B56);
+    border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 22px 44px rgba(10,40,32,.22);transition:transform .2s,box-shadow .2s}
+  .xb2:hover,.xb2:focus-visible{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 30px 54px rgba(10,40,32,.3)}
+  .xb2.on{box-shadow:0 0 0 2px #8FC3B1,0 30px 54px rgba(10,40,32,.3)}
+  .xb2.v{background:radial-gradient(180px 160px at 50% 42%,rgba(0,0,0,.35),transparent 70%),radial-gradient(220px 180px at 0% 100%,rgba(180,90,60,.6),transparent 70%),radial-gradient(200px 170px at 100% 0%,rgba(143,195,177,.4),transparent 70%),linear-gradient(170deg,#1B2A25,#0E3B30 55%,#2F6B56)}
+  .xb2-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .xb2-h small{font-size:11.5px;color:rgba(255,255,255,.65)}.xb2-h b{display:block;font-family:Outfit,sans-serif;font-size:28px;font-weight:400;letter-spacing:-.5px;margin-top:2px}
+  .xb2-logo{position:relative;width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff}
+  .xb2-logo img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain}.xb2-logo i{font-style:normal;font-weight:700}.xb2-logo img + i{visibility:hidden}
+  .xb2-logo.sm{width:34px;height:34px;background:#13201C}.xb2-logo.sm img{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+  .xb2-g{position:relative;width:190px;margin:4px auto 0}.xg{width:100%;display:block}
+  .xb2-v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .xb2-v strong{font-family:Doto,"Space Mono",monospace;font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1}.xb2-v strong small{font-size:18px}
+  .xb2-v span{font-size:12px;color:rgba(255,255,255,.75);margin-top:4px}
+  .xb2-t{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 12px}
+  .xb2-t > div{border-radius:16px;padding:9px 10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .xb2-t small{display:block;font-size:10.5px;color:rgba(255,255,255,.65)}.xb2-t b{display:block;font-size:20px;font-weight:500}.xb2-t em{font-style:normal;font-size:10px;color:rgba(255,255,255,.55)}
+  .xb2-t .bad b{color:#FFB59E}
+  .xbp{position:relative;display:flex;align-items:center;height:44px;border-radius:999px;margin-top:8px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+  .xbp-f{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,rgba(143,195,177,.35),rgba(207,230,221,.55));border-right:2px solid #fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+  .xbp.inv .xbp-f{background:linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.3))}
+  .xbp-l{position:relative;padding-left:16px;font-size:13px;width:96px;flex:none}
+  .xbp-d{position:relative;flex:1;display:flex;justify-content:space-around}.xbp-d i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.4)}
+  .xbp-v{position:relative;padding:0 16px 0 10px;text-shadow:0 1px 4px rgba(0,0,0,.35);font-size:13px;font-weight:500;white-space:nowrap}
+  .xb2-more{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:12px;color:rgba(255,255,255,.75)}.xb2-more svg{width:13px;height:13px}
+  /* ===== Órdenes de la marca como tabla "Orders" ===== */
+  body.eco .xot{background:rgba(255,255,255,.82)!important;padding:18px 20px 14px!important}
+  .xo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .xo-t{display:flex;align-items:center;gap:10px;flex:1;min-width:220px}.xo-t b{display:block;font-family:Outfit,sans-serif;font-size:22px;font-weight:400}.xo-t small{font-size:11.5px;color:#8A8F8D}
+  .xo-q{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E6EAE8;border-radius:999px;padding:8px 14px;min-width:240px;color:#8A8F8D}.xo-q svg{width:16px;height:16px}
+  .xo-q input{border:0;background:none;outline:none;font:inherit;font-size:12.5px;width:100%;color:#161A19}
+  .xo-s select{appearance:none;-webkit-appearance:none;border:1px solid #E6EAE8;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%23161A19' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center/14px;border-radius:999px;padding:9px 34px 9px 16px;font:inherit;font-size:12.5px;cursor:pointer}
+  .xo-x{width:36px;height:36px;border-radius:50%;border:1px solid #E6EAE8;background:#fff;cursor:pointer}
+  .xo-tw{overflow-x:auto}
+  .xo-tb{width:100%;border-collapse:collapse;font-size:13px}
+  body.eco .xo-tb th{background:none!important;color:#5B605E!important;font-weight:500!important;font-size:12.5px!important;text-transform:none!important;letter-spacing:0!important;text-align:left;padding:10px!important;border:0!important;white-space:nowrap}
+  body.eco .xo-tb td{padding:12px 10px!important;border:0!important;border-top:1px solid #EEF0EF!important;background:none!important;vertical-align:middle;color:#161A19}
+  .xo-tb .n{text-align:right}.xo-tb small{display:block;font-size:11px;color:#8A8F8D;margin-top:2px}.xo-tb b{font-weight:500}
+  .xo-tb tbody tr{cursor:pointer;transition:background .15s}.xo-tb tbody tr:hover{background:rgba(207,230,221,.3)}
+  .xo-cb{width:28px}.xo-cb i{display:block;width:16px;height:16px;border:1.5px solid #C9CECC;border-radius:4px}
+  .xo-store{font-weight:600;color:#0F5A46;text-transform:uppercase;font-size:12px}
+  .xo-st{display:inline-block;border-radius:999px;padding:4px 12px;font-size:12px;background:#EEF0EF;color:#5B605E;white-space:nowrap}
+  .xo-st.ok{background:#DDF3E8;color:#1F8A5B}.xo-st.pr{background:#DCEAF6;color:#2E6CB5}.xo-st.pe{background:#FCEBD7;color:#C2772A}.xo-st.v{background:#FBE1DC;color:#C9473A}
+  .xo-m{font-size:18px;color:#5B605E}.xo-empty{text-align:center;color:#8A8F8D;padding:24px!important}
+  /* ===== Dock flotante de vidrio líquido abajo al centro ===== */
+  @media (min-width:821px){
+    body.eco nav.tabs.dock{position:fixed!important;top:auto!important;bottom:22px!important;left:50%!important;transform:translateX(-50%)!important;z-index:60;
+      flex-direction:row!important;gap:2px!important;padding:6px!important;border-radius:999px!important;
+      background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.28))!important;border:1px solid rgba(255,255,255,.85)!important;
+      box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(15,90,70,.12),0 18px 40px rgba(15,60,48,.22),0 2px 6px rgba(15,60,48,.08)!important;
+      -webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6)}
+    body.eco nav.tabs.dock button{flex-direction:column!important;justify-content:center;gap:4px!important;width:auto!important;min-width:96px;height:66px!important;padding:0 16px!important;border:0!important;margin:0!important;border-radius:999px!important;color:#1E4D40!important;background:transparent!important}
+    body.eco nav.tabs.dock button svg{width:22px!important;height:22px!important}
+    body.eco nav.tabs.dock button .lbl{font-size:12px!important;font-weight:600!important}
+    body.eco nav.tabs.dock button:hover{background:rgba(255,255,255,.45)!important}
+    body.eco nav.tabs.dock button.active{color:#fff!important;background:linear-gradient(180deg,rgba(47,124,103,.9),rgba(15,90,70,.92))!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 6px 16px rgba(15,90,70,.35)!important}
+    body.eco main{padding-bottom:110px!important}
+  }
 </style>
 </head>
 <body>
@@ -3505,6 +3598,7 @@
     <div id="prInd">
       <section class="pr-sel">
         <div class="card pr-cal">
+          <div id="pcEco"></div>
           <div class="pc-head"><button type="button" class="pc-nav" id="pcPrev" aria-label="Mes anterior">◀</button><span id="pcMes"></span><button type="button" class="pc-nav" id="pcNext" aria-label="Mes siguiente">▶</button></div>
           <div class="pc-grid" id="pcGrid"></div>
           <div class="pc-foot"><span class="pc-key"><i style="background:#84A98C"></i>Con reporte · el anillo es el avance del día</span><button type="button" class="btn light sm" id="pcTodo">Ver todo el periodo</button></div>
@@ -5243,36 +5337,13 @@ function xBrands(arr){
   const marcas=Object.entries(g).map(([k,os])=>({k,os,pz:sum(os,o=>o.cantidad),ret:sum(os,o=>o.retrabajadas)})).sort((a,b)=>b.pz-a.pz);
   const el=$("#ecoBrands");
   el.innerHTML = `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="xRingG" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="${XC.e1}"/><stop offset="1" stop-color="${XC.m}"/></linearGradient></defs></svg>`
-   + marcas.map(m=>{ const av=m.pz?m.ret/m.pz:0, ab=m.os.filter(o=>o.abierta).length, ven=m.os.filter(o=>o.vencida).length, term=m.os.filter(o=>o.estatusCalc==="Terminado").length, pen=Math.max(m.pz-m.ret,0);
-    return `<div class="xb ${ECO.xb===m.k?"on":""} ${ven?"xb-venc":""}" data-xb="${esc(m.k)}" tabindex="0" role="button" aria-expanded="${ECO.xb===m.k}" aria-label="Ver órdenes de ${esc(m.k)}">
-      <div class="xb-hero"><div class="xb-tx">${marcaLogo(m.k,"xb-logo")}<b>${esc(m.k)}</b><span><b>${fmtN(m.os.length)}</b> órdenes · <b>${fmtN(m.pz)}</b> piezas</span>
-          <span><b>${fmtN(ab)}</b> abiertas${ven?` · <em>${fmtN(ven)} vencida${ven!==1?"s":""}</em>`:""}</span><span>Faltan <b>${fmtN(pen)}</b> piezas</span></div>
-        ${xRing(av,104,10,xPct(av)+"%")}<span class="xb-plus" aria-hidden="true">${ECO.xb===m.k?"−":"+"}</span></div>
-      ${xStep("Piezas retrabajadas",`${short(m.ret)} / ${short(m.pz)}`,av)}
-      ${xStep("Órdenes terminadas",`${fmtN(term)} / ${fmtN(m.os.length)}`,m.os.length?term/m.os.length:0)}
-      ${xStep("Piezas pendientes",fmtN(pen),m.pz?pen/m.pz:0,true)}</div>`; }).join("") || `<div class="ea-empty">Sin órdenes con los filtros.</div>`;
+   + marcas.map(m=>xbCard(m, ECO.xb)).join("") || `<div class="ea-empty">Sin órdenes con los filtros.</div>`;
   // panel desplegado: se inserta al final de la fila de la tarjeta abierta
-  const card=ECO.xb && el.querySelector(`.xb[data-xb="${CSS.escape(ECO.xb)}"]`);
+  const card=ECO.xb && el.querySelector(`[data-xb="${CSS.escape(ECO.xb)}"]`);
   if(!card){ ECO.xb=null; return; }
-  const m=marcas.find(x=>x.k===ECO.xb), cards=[...el.querySelectorAll(".xb")], cols=Math.max(1,getComputedStyle(el).gridTemplateColumns.split(" ").length);
+  const m=marcas.find(x=>x.k===ECO.xb), cards=[...el.querySelectorAll("[data-xb]")], cols=Math.max(1,getComputedStyle(el).gridTemplateColumns.split(" ").length);
   const i=cards.indexOf(card), last=cards[Math.min(cards.length-1, Math.floor(i/cols)*cols+cols-1)];
   const p=document.createElement("div"); p.className="xot"; p.innerHTML=xOtPanel(m); last.after(p);
-}
-function xOtPanel(m){
-  const T={abiertas:m.os.filter(o=>o.abierta), vencidas:m.os.filter(o=>o.vencida), terminadas:m.os.filter(o=>o.estatusCalc==="Terminado"), todas:m.os};
-  const tab=ECO.xbTab in T ? ECO.xbTab : (T.abiertas.length?"abiertas":"todas"), lista=[...T[tab]].sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")), lim=ECO.xbLim||8;
-  const nav=[["abiertas","Abiertas","clock"],["vencidas","Vencidas","alert"],["terminadas","Terminadas","check"],["todas","Todas","layers"]];
-  return `<div class="xot-h"><div>${marcaLogo(m.k,"xb-logo sm")}<b>Órdenes de ${esc(m.k)}</b><small>${fmtN(lista.length)} ${tab} · clic en una orden para actualizar su avance</small></div>
-      <button type="button" class="x-cb" data-xbx="1" title="Cerrar">✕</button></div>
-    <div class="xot-g">${lista.slice(0,lim).map(o=>{ const p=o.cantidad?o.retrabajadas/o.cantidad:0;
-      return `<button type="button" class="xot-t ${o.vencida?"xot-venc":""}" data-xof="${esc(o.fila)}" title="${esc(`${o.modelo} · ${o.tipo||""} · ${o.cliente||"sin cliente"}`)}">
-        <span class="xot-k">${ecoSvg(o.estatusCalc==="Terminado"?"check":o.vencida?"alert":"box")}<b>${esc(o.modelo||"—")}</b></span>
-        <span class="xot-n"><b>${fmtN(o.retrabajadas)}</b><small>/ ${fmtN(o.cantidad)} pzs</small></span>${xRing(p,62,7)}
-        <span class="xot-s">${esc(o.tipo||"Sin tipo")}${o.color?" · "+esc(o.color):""}<br>${esc(o.cliente||"Sin tienda")} · ${o.compromiso?`compromiso ${fmtD(o.compromiso)}`:"sin compromiso"}</span>
-        <span class="xot-p ${o.vencida?"v":o.estatusCalc==="Terminado"?"ok":""}">${o.vencida?"Vencida":esc(o.estatusCalc)}</span></button>`; }).join("") || `<div class="ea-empty">Sin órdenes ${tab}.</div>`}</div>
-    ${lista.length>lim?`<button type="button" class="xot-more" data-xbm="1">Mostrar ${fmtN(Math.min(8,lista.length-lim))} más (quedan ${fmtN(lista.length-lim)})</button>`:""}
-    <div class="xot-nav"><div class="xot-pill">${nav.map(([k,t,ic])=>`<button type="button" data-xbt="${k}" class="${tab===k?"on":""}">${ecoSvg(ic)}<span>${t} <i>${fmtN(T[k].length)}</i></span></button>`).join("")}</div>
-      <button type="button" class="xot-more3" data-xbv="1" title="Ver análisis completo de ${esc(m.k)}">${ecoSvg("more")}</button></div>`;
 }
 document.addEventListener("click", e=>{
   if(!esEco()) return; const t=e.target; let b;
@@ -5280,14 +5351,89 @@ document.addEventListener("click", e=>{
   if((b=t.closest("[data-xbt]"))){ ECO.xbTab=b.dataset.xbt; ECO.xbLim=8; xBrands(state.ordenes.filter(o=>passes(o,"marca"))); return; }
   if((b=t.closest("[data-xbm]"))){ ECO.xbLim=(ECO.xbLim||8)+8; xBrands(state.ordenes.filter(o=>passes(o,"marca"))); return; }
   if((b=t.closest("[data-xbv]"))){ bmOpen(ECO.xb); return; }
-  if((b=t.closest("[data-xof]"))){ openAvance(b.dataset.xof); return; }
-  if((b=t.closest(".xb[data-xb]"))){ const k=b.dataset.xb; ECO.xb = ECO.xb===k ? null : k; ECO.xbTab=null; ECO.xbLim=8; xBrands(state.ordenes.filter(o=>passes(o,"marca")));
+  if((b=t.closest("[data-xof]"))){ odOpen(b.dataset.xof); return; }
+  if((b=t.closest("#ecoBrands [data-xb]"))){ const k=b.dataset.xb; ECO.xb = ECO.xb===k ? null : k; ECO.xbTab=null; ECO.xbLim=8; xBrands(state.ordenes.filter(o=>passes(o,"marca")));
     const p=$(".xot"); if(p) setTimeout(()=>p.scrollIntoView({behavior:"smooth",block:"nearest"}),40); return; }
   if((b=t.closest(".x-tile[data-st], .x-sg[data-st]"))){ setSel("estatusCalc", b.dataset.st||b.getAttribute("data-st")); return; }
   if((b=t.closest(".x-bc[data-d]"))){ ecoHistOpen(b.dataset.d); return; }
   if((b=t.closest("[data-vm='ven']"))){ ECO.oTab="vencidas"; ECO.oSel=null; ecoOrders(lastFiltered); $("#ecoOrders").scrollIntoView({behavior:"smooth"}); e.stopPropagation(); return; }
 }, true);
 document.addEventListener("keydown", e=>{ if(esEco() && e.key==="Enter" && e.target.classList && e.target.classList.contains("xb")) e.target.click(); });
+
+/* ===== Calendario de Productividad (Ecosistema): tarjeta de vidrio semanal / mensual ===== */
+let PC_MODO = "sem";
+function prCalEco(all){
+  const el=$("#pcEco"); if(!el) return; if(!esEco()){ el.innerHTML=""; return; }
+  const [y,m]=prCalMonth.split("-").map(Number), dim=new Date(y,m,0).getDate();
+  const byDay=prDayStats(all.filter(l=>prPass(l,"fecha"))), sel=PF.desde&&PF.desde===PF.hasta?PF.desde:"", hoy=todayISO();
+  const conRep=Object.keys(byDay).filter(k=>k.startsWith(prCalMonth)).sort();
+  const ancla = sel && sel.startsWith(prCalMonth) ? sel : (hoy.startsWith(prCalMonth) ? hoy : (conRep.pop()||`${prCalMonth}-01`));
+  const DL=["D","L","M","M","J","V","S"], cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+  const dia=(iso,fuera)=>{ const g=byDay[iso], a=g?agg(g):null, n=+iso.slice(8);
+    return `<button type="button" class="pce-d ${iso===sel?"on":""} ${iso===hoy?"hoy":""} ${fuera?"out":""}" data-pcd="${iso}" ${a?`data-tip="${esc(`<b>${fmtD(iso)}</b><br>${fmtN(a.pz)} piezas · ${a.phh.toFixed(1)} pz/HH`)}"`:""}><span>${n}</span><i class="${a?"has":""}"></i></button>`; };
+  let cuerpo="";
+  if(PC_MODO==="sem"){ const f=new Date(ancla+"T12:00"), ini=addD(ancla,-f.getDay()), sem=[...Array(7)].map((_,i)=>addD(ini,i));
+    cuerpo=`<div class="pce-w">${DL.map(d=>`<span class="pce-dl">${d}</span>`).join("")}${sem.map(d=>dia(d,!d.startsWith(prCalMonth))).join("")}</div>`; }
+  else { const st=new Date(y,m-1,1).getDay();
+    cuerpo=`<div class="pce-w pce-m">${DL.map(d=>`<span class="pce-dl">${d}</span>`).join("")}${"<span></span>".repeat(st)}${[...Array(dim)].map((_,i)=>dia(`${prCalMonth}-${pad(i+1)}`)).join("")}</div>`; }
+  const big = sel ? +sel.slice(8) : (PF.desde||PF.hasta ? "·" : "—");
+  el.innerHTML = `<div class="pce">
+    <div class="pce-top"><div class="pce-seg"><button type="button" data-pcm="sem" class="${PC_MODO==="sem"?"on":""}">Semanal</button><button type="button" data-pcm="mes" class="${PC_MODO==="mes"?"on":""}">Mensual</button></div>
+      <button type="button" class="pce-gear" data-pcn="-1" aria-label="Mes anterior">‹</button><button type="button" class="pce-gear" data-pcn="1" aria-label="Mes siguiente">›</button></div>
+    <div class="pce-big"><b>${cap(MESES[m-1])}<small>${y}</small></b><strong>${big}</strong></div>
+    ${cuerpo}
+    <div class="pce-f"><button type="button" class="pce-l" data-pct="1">${ecoSvg("cal")}Todo el periodo</button><button type="button" class="pce-n" data-pcr="1">${ecoSvg("plus")}Reporte</button></div></div>`;
+  bindTips(el);
+}
+document.addEventListener("click", e=>{
+  if(!e.target.closest("#pcEco")) return; const t=e.target; let b;
+  if((b=t.closest("[data-pcm]"))){ PC_MODO=b.dataset.pcm; renderProdInd(); return; }
+  if((b=t.closest("[data-pcn]"))){ $(+b.dataset.pcn<0?"#pcPrev":"#pcNext").click(); return; }
+  if((b=t.closest("[data-pct]"))){ $("#pcTodo").click(); return; }
+  if((b=t.closest("[data-pcr]"))){ const v=$('#prViews button[data-v="cap"]'); if(v) v.click(); return; }
+  if((b=t.closest("[data-pcd]"))){ const k=b.dataset.pcd; if(PF.desde===k&&PF.hasta===k){PF.desde="";PF.hasta="";} else {PF.desde=k;PF.hasta=k; prCalMonth=k.slice(0,7);} renderProdInd(); return; }
+});
+
+/* ===== Avance por marca: tarjetas de vidrio esmeralda (referencias Halix / Energy / Volume) ===== */
+function xbGauge(p){ const R=74, a0=Math.PI*0.75, span=Math.PI*1.5, q=Math.min(Math.max(p,0),1), pt=a=>[100+R*Math.cos(a),100+R*Math.sin(a)];
+  const arc=(f0,f1)=>{ const [x0,y0]=pt(a0+span*f0),[x1,y1]=pt(a0+span*f1); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 ${span*(f1-f0)>Math.PI?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+  const [kx,ky]=pt(a0+span*q);
+  return `<svg viewBox="0 0 200 200" class="xg" aria-hidden="true"><defs><linearGradient id="xgG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2F7C67"/><stop offset=".6" stop-color="#8FC3B1"/><stop offset="1" stop-color="#E9FFF6"/></linearGradient></defs>
+    <path d="${arc(0,1)}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="12" stroke-linecap="round"/>
+    ${q>0?`<path d="${arc(0,Math.max(q,.01))}" fill="none" stroke="url(#xgG)" stroke-width="12" stroke-linecap="round"/>`:""}
+    <rect x="${(kx-4).toFixed(1)}" y="${(ky-9).toFixed(1)}" width="8" height="18" rx="4" fill="#fff" transform="rotate(${((a0+span*q)*180/Math.PI+90).toFixed(1)} ${kx.toFixed(1)} ${ky.toFixed(1)})"/></svg>`; }
+function xbPill(lbl, val, p, inv){ const q=Math.min(Math.max(p||0,0),1);
+  return `<div class="xbp ${inv?"inv":""}"><span class="xbp-f" style="width:max(${q*100}%,64px)"></span><span class="xbp-l">${lbl}</span><span class="xbp-d">${[...Array(6)].map(()=>"<i></i>").join("")}</span><span class="xbp-v">${val}</span></div>`; }
+function xbCard(m, ECOxb){
+  const av=m.pz?m.ret/m.pz:0, ab=m.os.filter(o=>o.abierta).length, ven=m.os.filter(o=>o.vencida).length, term=m.os.filter(o=>o.estatusCalc==="Terminado").length, pen=Math.max(m.pz-m.ret,0);
+  const txt=av>=1?"Completo":av>=.9?"Casi listo":av>=.5?"En curso":av>0?"Arrancando":"Sin avance";
+  return `<div class="xb2 ${ECOxb===m.k?"on":""} ${ven?"v":""}" data-xb="${esc(m.k)}" tabindex="0" role="button" aria-expanded="${ECOxb===m.k}" aria-label="Ver órdenes de ${esc(m.k)}">
+    <div class="xb2-h"><div><small>${fmtN(m.os.length)} órdenes · ${fmtN(m.pz)} piezas</small><b>${esc(m.k)}</b></div>${marcaLogo(m.k,"xb2-logo")}</div>
+    <div class="xb2-g">${xbGauge(av)}<div class="xb2-v"><strong>${Math.floor(av*1000)/10}<small>%</small></strong><span>${txt}</span></div></div>
+    <div class="xb2-t"><div><small>Abiertas</small><b>${fmtN(ab)}</b><em>${ab?`${fmtN(ab)} en curso`:"al día"}</em></div><div class="${ven?"bad":""}"><small>Vencidas</small><b>${fmtN(ven)}</b><em>${ven?"atender":"ninguna"}</em></div><div><small>Faltan</small><b>${short(pen)}</b><em>piezas</em></div></div>
+    ${xbPill("Retrabajadas",`${short(m.ret)}/${short(m.pz)}`,av)}${xbPill("Terminadas",`${fmtN(term)}/${fmtN(m.os.length)}`,m.os.length?term/m.os.length:0)}
+    <span class="xb2-more">${ECOxb===m.k?"Ocultar órdenes":"Ver órdenes"} ${ecoSvg("arrow")}</span></div>`;
+}
+
+/* ===== Órdenes de la marca desplegadas como tabla "Orders" ===== */
+function xOtPanel(m){
+  const T={abiertas:m.os.filter(o=>o.abierta), vencidas:m.os.filter(o=>o.vencida), terminadas:m.os.filter(o=>o.estatusCalc==="Terminado"), todas:m.os};
+  const tab=ECO.xbTab in T ? ECO.xbTab : (T.abiertas.length?"abiertas":"todas"), q=(ECO.xbQ||"").toLowerCase();
+  const lista=[...T[tab]].filter(o=>!q||[o.orden,o.modelo,o.color,o.tipo,o.cliente].join(" ").toLowerCase().includes(q)).sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")), lim=ECO.xbLim||8;
+  const stc=o=>o.vencida?"v":({"Terminado":"ok","En proceso":"pr","Pendiente":"pe","En pausa":"pa"})[o.estatusCalc]||"";
+  return `<div class="xo-h"><div class="xo-t">${marcaLogo(m.k,"xb2-logo sm")}<span><b>Órdenes de ${esc(m.k)}</b><small>${fmtN(lista.length)} ${tab} · clic en una fila para ver el detalle</small></span></div>
+      <label class="xo-q">${ecoSvg("search")}<input type="search" id="xoQ" placeholder="Buscar orden, modelo, tienda" value="${esc(ECO.xbQ||"")}"></label>
+      <span class="xo-s"><select id="xoSt">${[["abiertas","Abiertas"],["vencidas","Vencidas"],["terminadas","Terminadas"],["todas","Todos los estatus"]].map(([k,t])=>`<option value="${k}" ${k===tab?"selected":""}>${t} (${fmtN(T[k].length)})</option>`).join("")}</select></span>
+      <button type="button" class="xo-x" data-xbx="1" aria-label="Cerrar">✕</button></div>
+    <div class="xo-tw"><table class="xo-tb"><thead><tr><th class="xo-cb"><i></i></th><th>Orden</th><th>Modelo</th><th>Tienda destino</th><th>Fecha y compromiso</th><th class="n">Cantidad</th><th class="n">Avance</th><th>Estatus</th><th class="n">Más</th></tr></thead>
+      <tbody>${lista.slice(0,lim).map(o=>{ const p=o.cantidad?Math.min(o.retrabajadas/o.cantidad,1):0;
+        return `<tr data-xof="${esc(o.fila)}"><td class="xo-cb"><i></i></td><td><b>#${esc(String(o.orden||o.fila).replace(/^VMC-ASRE-/,""))}</b></td><td><b>${esc(o.modelo||"—")}</b><small>${esc(o.tipo||"")}${o.color?" · "+esc(o.color):""}</small></td>
+          <td class="xo-store">${esc(o.cliente||"Sin tienda")}</td><td>${fmtD(o.fecha)||"—"}<small>${o.compromiso?`Comp. ${fmtD(o.compromiso)}`:"Sin compromiso"}</small></td>
+          <td class="n">${fmtN(o.cantidad)}</td><td class="n">${fmtN(o.retrabajadas)}<small>${fmtP(p)}</small></td><td><span class="xo-st ${stc(o)}">${o.vencida?"Vencida":esc(o.estatusCalc)}</span></td><td class="n"><span class="xo-m">⋮</span></td></tr>`; }).join("") || `<tr><td colspan="9" class="xo-empty">Sin órdenes ${tab}.</td></tr>`}</tbody></table></div>
+    ${lista.length>lim?`<button type="button" class="xot-more" data-xbm="1">Mostrar ${fmtN(Math.min(8,lista.length-lim))} más (quedan ${fmtN(lista.length-lim)})</button>`:""}`;
+}
+document.addEventListener("change", e=>{ if(e.target.id==="xoSt"){ ECO.xbTab=e.target.value; ECO.xbLim=8; xBrands(state.ordenes.filter(o=>passes(o,"marca"))); } });
+document.addEventListener("input", e=>{ if(e.target.id==="xoQ"){ ECO.xbQ=e.target.value; const p=e.target.selectionStart; xBrands(state.ordenes.filter(o=>passes(o,"marca"))); const i=$("#xoQ"); if(i){ i.focus(); i.setSelectionRange(p,p); } } });
 
 /* --- montaje: mover filtros al dashboard Ecosistema y eventos --- */
 function ecoMontar(on){
@@ -6213,7 +6359,7 @@ document.addEventListener("click", e=>{
 function renderProdInd(){
   const all = prodLines();
   const ls = all.filter(l=>prPass(l)), a = agg(ls);
-  renderPrCal(all); renderPrTl(all);
+  renderPrCal(all); renderPrTl(all); prCalEco(all);
   $("#prSummary").textContent = `${fmtN(a.turnos)} reportes de turno · ${fmtN(new Set(ls.map(l=>l.fecha)).size)} días`;
 
   // KPIs con tendencia diaria
@@ -7116,7 +7262,7 @@ const FUENTES = {
   lumio: ["Manrope:wght@300;400;500;600;700", "Outfit:wght@200;300;400;500"],
   nothing: ["Doto:wght@500;700;900", "Space+Mono:wght@400;700", "Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400"],
   glow: ["Unbounded:wght@400;500;600", "Sora:wght@300;400;500;600"],
-  eco: ["Outfit:wght@200;300;400;500;600;800", "JetBrains+Mono:wght@400;500", "Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400", "Barlow+Condensed:wght@300;400;500"]
+  eco: ["Outfit:wght@200;300;400;500;600;800", "JetBrains+Mono:wght@400;500", "Doto:wght@500;700;900", "Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400", "Barlow+Condensed:wght@300;400;500"]
 };
 function cargarFuentes(st){
   const key = GLOW.includes(st) ? "glow" : st==="nothingl" ? "nothing" : st;

@@ -2874,6 +2874,100 @@
   .tl-leg i.o{background:#fff;box-shadow:0 0 0 1px #DDE3E0}.tl-leg i.d{background:repeating-linear-gradient(135deg,#DDE3E0 0 3px,#F4F6F5 3px 6px)}.tl-leg i.v{background:#fff;box-shadow:inset 3px 0 0 #C9573F,0 0 0 1px #DDE3E0}
   .tl-leg small{color:#A3A3A3}
   @media (max-width:800px){ .tl-cols span{font-size:10px} .tl-q input{width:140px} .tl-wm{display:none} .tl-title h2{font-size:24px} }
+
+  /* ===== Detalle de órdenes (referencia "parclgo Orders") ===== */
+  body.eco .eco-orders{background:rgba(255,255,255,.8)!important;color:var(--ink);border:1px solid #fff;border-radius:28px;padding:0;overflow:hidden;box-shadow:var(--glass-sh);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  .po-top{display:flex;align-items:center;gap:22px;padding:18px 26px;border-bottom:1px solid #ECEFEE}
+  .po-top h3{margin:0;font-size:18px;font-weight:600;font-family:Outfit,sans-serif}
+  .po-q{display:flex;align-items:center;gap:10px;background:#F3F5F4;border-radius:999px;padding:10px 16px;min-width:320px;color:#5B605E}.po-q svg{width:17px;height:17px}
+  .po-q input{border:0;background:none;font:inherit;font-size:13px;outline:none;width:100%;color:var(--ink)}
+  .po-bell{width:42px;height:42px;border-radius:50%;border:0;background:#F3F5F4;display:grid;place-items:center;cursor:pointer;color:#3D4643}.po-bell svg{width:18px;height:18px}
+  .po-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:16px 18px;border-bottom:1px solid #ECEFEE}
+  .po-k{display:flex;gap:12px;align-items:center;border:0;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer;padding:6px 10px;border-radius:16px;min-width:0}
+  .po-k + .po-k{border-left:1px solid #ECEFEE;border-radius:0 16px 16px 0}
+  .po-k:hover{background:rgba(207,230,221,.3)}.po-k.on{background:rgba(207,230,221,.55)}
+  .po-ki{width:44px;height:44px;border-radius:14px;background:#13201C;color:#fff;display:grid;place-items:center;flex:none}.po-ki svg{width:20px;height:20px}
+  .po-k.on .po-ki{background:var(--e1)}
+  .po-k small{display:block;font-size:12px;font-weight:500}.po-k b{display:block;font-size:20px;font-weight:600;font-family:Outfit,sans-serif;white-space:nowrap}
+  .po-k em{font-style:normal;font-size:11px;font-weight:600;color:var(--muted)}.po-k em.up{color:#2F9E6B}.po-k em.dn{color:#C9573F}
+  .po-k i{display:block;font-style:normal;font-size:11px;color:var(--muted)}
+  .po-fil{display:flex;align-items:flex-end;gap:14px;padding:18px 26px 12px;flex-wrap:wrap}
+  .po-f small{display:block;font-size:12px;font-weight:500;margin:0 0 6px 2px}
+  .po-f select,.po-rg{appearance:none;-webkit-appearance:none;border:0;background:#F1F3F2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23fff'/%3E%3Cpath d='M8 10.5l4 4 4-4' fill='none' stroke='%23161A19' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center/22px;border-radius:12px;padding:11px 40px 11px 14px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;min-width:150px}
+  .po-rg i{display:none}
+  .po-exp{display:flex;align-items:center;gap:8px;border:0;background:#13201C;color:#fff;border-radius:12px;padding:11px 18px;font:inherit;font-size:13px;cursor:pointer}.po-exp svg{width:17px;height:17px}
+  .po-exp:hover{background:var(--e1)}
+  .po-tw{padding:0 26px;overflow-x:auto}
+  .po-tb{width:100%;border-collapse:collapse;font-size:13px}
+  body.eco .po-tb th{background:none!important;color:#5B605E!important;font-weight:500!important;font-size:12px!important;text-transform:none!important;letter-spacing:0!important;text-align:left;padding:12px 10px!important;border-bottom:1px solid #ECEFEE!important;border-top:1px solid #ECEFEE!important;cursor:pointer;white-space:nowrap}
+  body.eco .po-tb td{padding:12px 10px!important;border-bottom:1px solid #ECEFEE!important;vertical-align:middle;background:none!important;color:var(--ink)}
+  .po-tb small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .po-r{cursor:pointer;transition:background .15s}.po-r:hover{background:rgba(207,230,221,.22)}.po-r.on{background:rgba(207,230,221,.4)}
+  .po-cb{width:34px}.po-cb i{display:block;width:18px;height:18px;border:1.5px solid #C9CECC;border-radius:5px}
+  .po-r.on .po-cb i{background:var(--e1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--e1)}
+  .po-id{font-weight:600;white-space:nowrap}
+  .po-m{display:flex;align-items:center;gap:10px}.po-m b{font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:.2px}
+  .po-av{position:relative;width:32px;height:32px;border-radius:50%;background:#13201C;color:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
+  .po-av img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:contain}.po-av i{font-style:normal;font-size:12px;font-weight:700}.po-av img + i{visibility:hidden}
+  .po-st{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:500;white-space:nowrap;background:#EEF0EF;color:#5B605E}
+  .po-st i{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .po-st.ok{background:#DDF3E8;color:#1F8A5B}.po-st.pr{background:#DDEBFA;color:#2E6CB5}.po-st.pe{background:#FCEBD7;color:#C2772A}.po-st.v{background:#FBE1DC;color:#C9473A}.po-st.ca{background:#EEE;color:#888}
+  .po-t{display:inline-flex;align-items:center;gap:7px;background:#EEF5F2;color:var(--e1);border-radius:10px;padding:6px 10px;max-width:220px}
+  .po-t svg{width:15px;height:15px;flex:none}.po-t b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;font-size:12.5px}
+  .po-ty{color:#5B605E;max-width:170px}
+  .po-d{font-weight:600;white-space:nowrap}.po-red{color:#C9473A!important}
+  .po-num{text-align:right}.po-num b{font-weight:600;white-space:nowrap}
+  .po-pb{display:block;height:4px;border-radius:3px;background:#E5E5E5;margin-top:6px;overflow:hidden;min-width:70px}.po-pb i{display:block;height:100%;background:linear-gradient(90deg,var(--e1),var(--em));border-radius:3px}
+  .po-ac{text-align:right;width:70px}.po-dots{border:0;background:none;font-size:18px;color:#5B605E;cursor:pointer;width:30px;height:30px;border-radius:50%}.po-r:hover .po-dots{background:#fff}
+  .po-empty{text-align:center;color:var(--muted);padding:30px!important}
+  .po-det > td{padding:0 0 14px!important;background:rgba(207,230,221,.4)!important}
+  .po-dw{display:grid;grid-template-columns:1.2fr 1.2fr 1.1fr 1fr;gap:12px;padding:4px 12px 0}
+  .po-hero{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px 16px;min-width:0}
+  .po-hero > div{min-width:0}.po-hero small{display:block;font-size:11px;color:var(--muted);margin:0}
+  .po-hero b{display:block;font-family:Outfit,sans-serif;font-weight:600;font-size:28px;letter-spacing:-.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+  .po-hero span{font-size:11.5px;color:#5B605E}
+  .po-hlogo{position:relative;width:52px;height:52px;border-radius:16px;background:#13201C;color:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
+  .po-hlogo img{position:absolute;inset:11px;width:calc(100% - 22px);height:calc(100% - 22px);object-fit:contain}.po-hlogo i{font-style:normal;font-weight:700}.po-hlogo img + i{visibility:hidden}
+  .po-hero.dest{background:linear-gradient(140deg,#0F5A46,#2F7C67);color:#fff}.po-hero.dest small,.po-hero.dest span{color:rgba(255,255,255,.8)}
+  .po-hic{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}.po-hic svg{width:26px;height:26px}
+  .po-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .po-mini > div{background:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;justify-content:center}.po-mini small{font-size:11px;color:var(--muted);margin:0}.po-mini b{font-family:Outfit,sans-serif;font-size:22px;font-weight:600}
+  .po-side{background:#fff;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+  .po-side > small{font-size:11.5px;color:#5B605E;margin:0}
+  .po-who{display:flex;gap:10px;align-items:center}.po-who > span{width:34px;height:34px;border-radius:50%;background:#F2C94C;display:grid;place-items:center;font-weight:700}
+  .po-who b{display:block;font-size:13px}.po-who small{margin:0}
+  .po-acts{display:flex;gap:6px;align-items:center}
+  .po-ib{width:34px;height:34px;border-radius:50%;border:1px solid #E1E5E3;background:#fff;display:grid;place-items:center;cursor:pointer}.po-ib svg{width:16px;height:16px}
+  .po-go{flex:1;border:0;background:var(--e1);color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:12.5px;cursor:pointer}
+  .po-foot{display:flex;justify-content:space-between;align-items:center;padding:16px 26px 20px;font-size:13px;color:#5B605E;flex-wrap:wrap;gap:10px}
+  .po-pg{display:flex;align-items:center;gap:8px}
+  .po-pg button{min-width:36px;height:36px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.06);font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+  .po-pg button:first-child,.po-pg button:last-child{background:none;box-shadow:none;font-size:18px}
+  .po-pg button.on{background:#13201C;color:#fff}.po-pg button:disabled{opacity:.35;cursor:default}
+  @media (max-width:1200px){ .po-kpis{grid-template-columns:repeat(3,1fr);row-gap:10px} .po-dw{grid-template-columns:1fr 1fr} .po-q{min-width:0;flex:1} }
+  @media (max-width:700px){ .po-kpis{grid-template-columns:1fr 1fr} .po-dw{grid-template-columns:1fr} }
+  /* Productividad: tarjeta principal visible en Ecosistema */
+  body.eco .gk.g1{background:radial-gradient(160px 120px at 85% 15%, rgba(207,230,221,.55), transparent 70%),linear-gradient(140deg,#0B3F32,#0F5A46 50%,#2F7C67)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important}
+  body.eco .gk.g1 .lbl,body.eco .gk.g1 .ft,body.eco .gk.g1 .val{color:#fff!important}
+  /* mesas: despliegue de OT por turno (todos los estilos) */
+  #prMesas .bcard[data-mesa]{cursor:pointer!important;transition:transform .15s}
+  #prMesas .bcard[data-mesa]:hover{transform:translateY(-2px)}
+  #prMesas .bcard.on{outline:2px solid var(--c-ret);outline-offset:2px}
+  .mz{grid-column:1/-1;border:1px solid var(--line);border-radius:22px;padding:16px 18px;background:color-mix(in srgb,var(--card) 92%,var(--c-ret) 8%)}
+  body.eco .mz{background:rgba(255,255,255,.8);border-color:#fff;box-shadow:var(--glass-sh)}
+  .mz-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.mz-h b{font-size:16px;font-weight:600}.mz-h small{display:block;font-size:12px;color:var(--muted)}
+  .mz-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+  .mz-ts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+  .mz-t{border-radius:16px;background:color-mix(in srgb,var(--ink) 4%,transparent);padding:12px}
+  .mz-th{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.mz-th b{font-size:14px}.mz-th small{font-size:11.5px;color:var(--muted)}.mz-th span{margin-left:auto;font-size:11.5px;color:var(--muted)}
+  .mz-o{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:8px;border-radius:12px;cursor:pointer;width:100%;border:0;background:none;font:inherit;color:var(--ink);text-align:left}
+  .mz-o:hover{background:color-mix(in srgb,var(--c-ret) 14%,transparent)}
+  .mz-o .po-av{width:30px;height:30px}
+  .mz-o b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mz-o small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mz-n{text-align:right;font-size:12px;white-space:nowrap}.mz-n b{font-size:14px}
+  .mz-s{display:inline-block;font-size:10.5px;font-weight:600;border-radius:999px;padding:2px 8px;margin-top:3px;background:color-mix(in srgb,var(--c-ret) 18%,transparent);color:var(--c-ret)}
+  .mz-s.on{background:color-mix(in srgb,var(--c-pen) 25%,transparent);color:var(--ink)}
+  body.nothing .mz,body.nothing .mz-t,body.nothing .mz-o{border-radius:0}
 </style>
 </head>
 <body>
@@ -4333,35 +4427,62 @@ function ecoBrandDetail(m){
 /* --- Detalle de órdenes (imagen 6, recuadro inferior) --- */
 function ecoOrders(rows){
   const hoy=todayISO(), dias=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
-  const grupos = { todas:rows, abiertas:rows.filter(o=>o.abierta), vencidas:rows.filter(o=>o.vencida), terminadas:rows.filter(o=>o.estatusCalc==="Terminado") };
-  const tab = grupos[ECO.oTab] ? ECO.oTab : "abiertas", lista = sortRows(grupos[tab],{k:"fecha",dir:-1});
-  const vis = lista.slice(0,ECO.ordLim);
-  let o = lista.find(x=>String(x.fila)===String(ECO.oSel)) || vis[0];
-  const cuando = x => x.estatusCalc==="Terminado" ? "Terminada" : !x.compromiso ? "Sin compromiso" : x.vencida ? `Venció hace ${dias(x.compromiso,hoy)} d` : dias(hoy,x.compromiso)===0 ? "Vence hoy" : `En ${dias(hoy,x.compromiso)} días`;
-  const tabs = [["todas","Todas"],["abiertas","Abiertas"],["vencidas","Vencidas"],["terminadas","Terminadas"]];
-  const fila = x => `<button type="button" class="eo2-r ${o&&x.fila===o.fila?"on":""}" data-of="${x.fila}">
-      ${marcaLogo(x.marca,"eo2-av")}<span class="eo2-id"><b># ${esc(String(x.orden||x.fila))}</b><small>${esc(x.modelo||"")} · ${cuando(x)}</small></span>
-      <span class="eo2-st ${x.vencida?"v":""}">${esc(x.estatusCalc)}</span><span class="eo2-amt"><small>pzs</small>${fmtN(x.cantidad)}</span></button>`;
-  let det = `<div class="ea-empty" style="color:#C9D3DB">Sin órdenes en esta vista.</div>`;
-  if(o){ const p=o.cantidad?Math.min(o.retrabajadas/o.cantidad,1):0, ini=String(o.responsable||"?").trim().charAt(0).toUpperCase();
-    const box=(v,l,ic)=>`<div class="eo2-box"><b>${v}</b>${ecoSvg(ic||"arrow","eo2-arr")}<small>${l}</small></div>`;
-    det = `<div class="eo2-top">
-        <div class="eo2-c1"><small>Detalle de la orden</small><div class="eo2-num">${esc(o.marca||"Sin marca")}<em class="${o.vencida?"v":""}">${esc(o.estatusCalc)}</em></div>
-          <small class="eo2-mm"># ${esc(String(o.orden||o.fila))} · ${esc(o.modelo)}${o.color?" · "+esc(o.color):""}</small></div>
-        <div class="eo2-c2"><small>Tienda destino</small><div class="eo2-cli">${ecoSvg("store")}<b>${esc(o.cliente||"Sin cliente")}</b></div><small class="eo2-mm">${o.carrier?esc(o.carrier)+" · ":""}${o.upc?"UPC "+esc(o.upc):""}</small></div>
-        <div class="eo2-c3"><small>Responsable</small><div class="eo2-who"><span class="eo2-ava">${esc(ini)}</span><div><b>${esc(o.responsable||"Sin asignar")}</b><small>${esc(o.tipo||"")}</small></div></div></div></div>
-      <div class="eo2-boxes">${box(fmtN(o.retrabajadas),"Retrabajadas")}${box(fmtN(o.pendientes),"Pendientes")}${box(fmtP(p),cuando(o),"clock")}
-        <button type="button" class="eo2-box eo2-add" data-act="upd" title="Actualizar avance" ${soloVista()?"disabled":""}>+</button></div>
-      <div class="eo2-bot"><div><small>Fecha de la orden</small><b>${fmtDL(o.fecha)||"—"}</b></div><div><small>Compromiso</small><b>${fmtDL(o.compromiso)||"—"}</b></div><div><small>Cantidad total</small><b>${fmtN(o.cantidad)}</b></div>
-        <span class="eo2-icos">${o.estatusCalc==="Terminado"?`<button type="button" data-act="ev" title="Evidencia de OT concluida">${ecoSvg("check")}</button>`:""}<button type="button" data-act="cal" title="Ver en el histórico">${ecoSvg("cal")}</button></span>
-        ${soloVista()?"":`<button type="button" class="eo2-go" data-act="upd">Actualizar avance</button>`}</div>`;
-  }
-  $("#ecoOrders").innerHTML = `<div class="eo2-notch">${tabs.map(([k,t])=>`<button type="button" data-ot="${k}" class="${tab===k?"on":""}">${t}${k!=="todas"?` <i>${grupos[k].length}</i>`:""}</button>`).join("")}</div>
-    <div class="eo2-head"><b>Detalle de órdenes</b><span class="eo2-hb"><button type="button" class="eo2-ic" id="ecoCsv2" title="Descargar CSV">${ecoSvg("dl")}</button><button type="button" class="eo2-ic" data-act="filtros" title="Filtros">${ecoSvg("more")}</button></span></div>
-    <div class="eo2-body"><div class="eo2-list">${vis.map(fila).join("") || `<div class="ea-empty" style="color:#9A9A95">Sin órdenes con estos filtros.</div>`}
-        ${lista.length>ECO.ordLim?`<button type="button" class="eo2-more" id="ecoMas">Mostrar más (${fmtN(lista.length-ECO.ordLim)})</button>`:""}</div>
-      <div class="eo2-det" data-f="${o?o.fila:""}">${det}</div></div>`;
+  const prev=xPrev();
+  const G = { todas:rows, abiertas:rows.filter(o=>o.abierta), proceso:rows.filter(o=>o.estatusCalc==="En proceso"), terminadas:rows.filter(o=>o.estatusCalc==="Terminado"), vencidas:rows.filter(o=>o.vencida) };
+  const P = { todas:prev, abiertas:prev.filter(o=>o.abierta), proceso:prev.filter(o=>o.estatusCalc==="En proceso"), terminadas:prev.filter(o=>o.estatusCalc==="Terminado"), vencidas:prev.filter(o=>o.vencida) };
+  const tab = G[ECO.oTab] ? ECO.oTab : "todas";
+  const marcas=[...new Set(rows.map(o=>o.marca).filter(Boolean))].sort(), tiendas=[...new Set(rows.map(o=>o.cliente).filter(Boolean))].sort();
+  const q=(ECO.oQ||"").toLowerCase();
+  const lista = sortRows(G[tab].filter(o=>(!ECO.oMarca||o.marca===ECO.oMarca)&&(!ECO.oTienda||o.cliente===ECO.oTienda)&&(!q||[o.orden,o.marca,o.modelo,o.color,o.cliente,o.tipo,o.responsable,o.facturas].join(" ").toLowerCase().includes(q))), ECO.oSort||{k:"fecha",dir:-1});
+  const PER=8, pages=Math.max(1,Math.ceil(lista.length/PER)); ECO.oPag=Math.min(ECO.oPag||0,pages-1);
+  const vis=lista.slice(ECO.oPag*PER, ECO.oPag*PER+PER);
+  const cuando = x => x.estatusCalc==="Terminado" ? "Terminada" : !x.compromiso ? "Sin compromiso" : x.vencida ? `Venció hace ${dias(x.compromiso,hoy)} d` : dias(hoy,x.compromiso)===0 ? "Vence hoy" : `Vence en ${dias(hoy,x.compromiso)} d`;
+  const stc = x => x.vencida ? "v" : ({"Terminado":"ok","En proceso":"pr","Pendiente":"pe","En pausa":"pa","Cancelado":"ca"})[x.estatusCalc]||"";
+  const kpi=(k,ic,t)=>{ const d=xVar(G[k].length,P[k].length), bueno=k!=="vencidas"&&k!=="abiertas";
+    return `<button type="button" class="po-k ${tab===k?"on":""}" data-pot="${k}"><span class="po-ki">${ecoSvg(ic)}</span><span><small>${t}</small><b>${fmtN(G[k].length)} ${G[k].length||P[k].length?`<em class="${d===0?"":(d>0)===bueno?"up":"dn"}">${d>0?"▲":d<0?"▼":""} ${Math.abs(d).toLocaleString("es-MX",{maximumFractionDigits:1})}%</em>`:""}</b><i>vs. periodo anterior</i></span></button>`; };
+  const sel=(id,lbl,val,opts,todo)=>`<label class="po-f"><small>${lbl}</small><span><select id="${id}"><option value="">${todo}</option>${opts.map(([v,t])=>`<option value="${esc(v)}" ${v===val?"selected":""}>${esc(t)}</option>`).join("")}</select></span></label>`;
+  const th=(k,t,cls)=>`<th class="${cls||""}" data-pos="${k}">${t}${(ECO.oSort||{k:"fecha"}).k===k?((ECO.oSort||{dir:-1}).dir>0?" ↑":" ↓"):""}</th>`;
+  const det = o => { const p=o.cantidad?Math.min(o.retrabajadas/o.cantidad,1):0, ini=String(o.responsable||"?").trim().charAt(0).toUpperCase();
+    return `<tr class="po-det"><td colspan="9"><div class="po-dw">
+      <div class="po-hero">${marcaLogo(o.marca,"po-hlogo")}<div><small>Marca</small><b>${esc(o.marca||"Sin marca")}</b><span>${esc(o.modelo||"")}${o.color?" · "+esc(o.color):""} · # ${esc(String(o.orden||o.fila))}</span></div></div>
+      <div class="po-hero dest"><span class="po-hic">${ecoSvg("store")}</span><div><small>Tienda destino</small><b>${esc(o.cliente||"Sin tienda")}</b><span>${o.carrier?esc(o.carrier)+" · ":""}${o.upc?"UPC "+esc(o.upc):"UPC N/A"}</span></div></div>
+      <div class="po-mini"><div><small>Retrabajadas</small><b>${fmtN(o.retrabajadas)}</b></div><div><small>Pendientes</small><b>${fmtN(o.pendientes)}</b></div><div><small>Avance</small><b>${fmtP(p)}</b><span class="po-pb"><i style="width:${p*100}%"></i></span></div></div>
+      <div class="po-side"><div class="po-who"><span>${esc(ini)}</span><div><b>${esc(o.responsable||"Sin asignar")}</b><small>${esc(o.tipo||"")}</small></div></div>
+        <small>Orden <b>${fmtD(o.fecha)}</b> · Compromiso <b>${o.compromiso?fmtD(o.compromiso):"—"}</b></small>
+        <span class="po-acts"><button type="button" class="po-ib" data-poa="cal" title="Ver en la línea de tiempo">${ecoSvg("cal")}</button>${o.estatusCalc==="Terminado"?`<button type="button" class="po-ib" data-poa="ev" title="Evidencia de OT concluida">${ecoSvg("check")}</button>`:""}${soloVista()?"":`<button type="button" class="po-go" data-poa="upd">Actualizar avance</button>`}</span></div></div></td></tr>`; };
+  const fila = o => { const p=o.cantidad?Math.min(o.retrabajadas/o.cantidad,1):0, on=String(ECO.oSel)===String(o.fila);
+    return `<tr class="po-r ${on?"on":""}" data-pof="${esc(o.fila)}"><td class="po-cb"><i></i></td>
+      <td><b class="po-id">#${esc(String(o.orden||o.fila).replace(/^VMC-ASRE-/,""))}</b><small>${fmtD(o.fecha)}</small></td>
+      <td><span class="po-m">${marcaLogo(o.marca,"po-av")}<span><b>${esc(o.marca||"—")}</b><small>${esc(o.modelo||"")}${o.color?" · "+esc(o.color):""}</small></span></span></td>
+      <td><span class="po-st ${stc(o)}"><i></i>${o.vencida?"Vencida":esc(o.estatusCalc)}</span></td>
+      <td><span class="po-t">${ecoSvg("store")}<b>${esc(o.cliente||"Sin tienda")}</b></span></td>
+      <td class="po-ty">${esc(o.tipo||"—")}</td>
+      <td><b class="po-d">${o.compromiso?fmtD(o.compromiso):"—"}</b><small class="${o.vencida?"po-red":""}">${cuando(o)}</small></td>
+      <td class="po-num"><b>${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)}</b><span class="po-pb"><i style="width:${p*100}%"></i></span></td>
+      <td class="po-ac"><button type="button" class="po-dots" title="${on?"Cerrar detalle":"Ver detalle"}">${on?"−":"⋮"}</button></td></tr>${on?det(o):""}`; };
+  const ini=Math.max(0,Math.min(ECO.oPag-1,pages-4)), pg=[...Array(Math.min(4,pages))].map((_,i)=>ini+i);
+  $("#ecoOrders").innerHTML = `<div class="po-top"><h3>Detalle de órdenes</h3><label class="po-q">${ecoSvg("search")}<input type="search" id="poQ" placeholder="Buscar orden, marca, tienda, modelo…" value="${esc(ECO.oQ||"")}"></label>
+      <span class="lm-sp"></span><button type="button" class="po-bell" data-lm="filtros" title="Filtros">${ecoSvg("filter")}</button></div>
+    <div class="po-kpis">${kpi("todas","box","Total de órdenes")}${kpi("abiertas","clock","Abiertas")}${kpi("proceso","refresh","En proceso")}${kpi("terminadas","check","Terminadas")}${kpi("vencidas","alert","Vencidas")}</div>
+    <div class="po-fil">${sel("poSt","Estatus",tab==="todas"?"":tab,[["abiertas","Abiertas"],["proceso","En proceso"],["terminadas","Terminadas"],["vencidas","Vencidas"]],"Todos los estatus")}
+      <label class="po-f"><small>Rango de fechas</small><button type="button" class="po-rg" data-lm="filtros">${F.desde?fmtD(F.desde):"Inicio"} – ${F.hasta?fmtD(F.hasta):"Hoy"} <i>⌄</i></button></label>
+      ${sel("poMarca","Marca",ECO.oMarca||"",marcas.map(m=>[m,m]),"Todas las marcas")}${sel("poTienda","Tienda destino",ECO.oTienda||"",tiendas.map(m=>[m,m]),"Todas las tiendas")}
+      <span class="lm-sp"></span><button type="button" class="po-exp" id="ecoCsv2">${ecoSvg("dl")}Exportar</button></div>
+    <div class="po-tw"><table class="po-tb"><thead><tr><th class="po-cb"><i></i></th>${th("orden","Orden")}${th("marca","Marca / modelo")}${th("estatusCalc","Estatus")}${th("cliente","Tienda destino")}${th("tipo","Tipo")}${th("compromiso","Compromiso")}${th("cantidad","Piezas","po-num")}<th class="po-ac">Acciones</th></tr></thead>
+      <tbody>${vis.map(fila).join("") || `<tr><td colspan="9" class="po-empty">Sin órdenes con estos filtros.</td></tr>`}</tbody></table></div>
+    <div class="po-foot"><span>Mostrando ${lista.length?fmtN(ECO.oPag*PER+1):0} a ${fmtN(Math.min(lista.length,(ECO.oPag+1)*PER))} de ${fmtN(lista.length)} órdenes</span>
+      <span class="po-pg"><button type="button" data-pop="${ECO.oPag-1}" ${ECO.oPag?"":"disabled"} aria-label="Anterior">‹</button>${pg.map(i=>`<button type="button" data-pop="${i}" class="${i===ECO.oPag?"on":""}">${i+1}</button>`).join("")}${pages>pg.length&&pg[pg.length-1]<pages-1?`<span>…</span><button type="button" data-pop="${pages-1}">${pages}</button>`:""}<button type="button" data-pop="${ECO.oPag+1}" ${ECO.oPag<pages-1?"":"disabled"} aria-label="Siguiente">›</button></span></div>`;
 }
+document.addEventListener("click", e=>{
+  if(!e.target.closest("#ecoOrders")) return; const t=e.target; let b;
+  if((b=t.closest("[data-pot]"))){ ECO.oTab=b.dataset.pot; ECO.oPag=0; ECO.oSel=null; ecoOrders(lastFiltered); e.stopPropagation(); return; }
+  if((b=t.closest("[data-pop]"))){ ECO.oPag=+b.dataset.pop; ECO.oSel=null; ecoOrders(lastFiltered); e.stopPropagation(); return; }
+  if((b=t.closest("th[data-pos]"))){ const k=b.dataset.pos, s=ECO.oSort||{k:"fecha",dir:-1}; ECO.oSort = s.k===k?{k,dir:-s.dir}:{k,dir:["fecha","compromiso","cantidad"].includes(k)?-1:1}; ecoOrders(lastFiltered); e.stopPropagation(); return; }
+  if((b=t.closest("[data-poa]"))){ const f=ECO.oSel, a=b.dataset.poa; if(a==="upd") openAvance(f); else if(a==="ev") evidenciaOT(f,true); else { const o=state.ordenes.find(x=>String(x.fila)===String(f)); ecoHistOpen(o&&(o.compromiso||o.fecha)); } e.stopPropagation(); return; }
+  if((b=t.closest("tr.po-r[data-pof]"))){ const f=b.dataset.pof; ECO.oSel = String(ECO.oSel)===f ? null : f; ecoOrders(lastFiltered); e.stopPropagation(); return; }
+}, true);
+document.addEventListener("input", e=>{ if(e.target.id==="poQ"){ ECO.oQ=e.target.value; ECO.oPag=0; const p=e.target.selectionStart; ecoOrders(lastFiltered); const i=$("#poQ"); i.focus(); i.setSelectionRange(p,p); } });
+document.addEventListener("change", e=>{ const id=e.target.id; if(id==="poSt"){ ECO.oTab=e.target.value||"todas"; } else if(id==="poMarca"){ ECO.oMarca=e.target.value; } else if(id==="poTienda"){ ECO.oTienda=e.target.value; } else return; ECO.oPag=0; ECO.oSel=null; ecoOrders(lastFiltered); });
 
 /* --- Histórico (calendario mensual, imagen 3) --- */
 function ecoHistOpen(iso){
@@ -5651,6 +5772,36 @@ function renderPrTl(all){
     </div>`; }).join("");
   bindTips($("#ptl"));
 }
+
+/* Mesas de trabajo: clic en una mesa despliega las OT trabajadas por turno */
+let PR_MESA=null, PR_MZ={};
+function mzPanel(){
+  const box=$("#prMesas .bcards"); if(!box) return; const old=box.querySelector(".mz"); if(old) old.remove();
+  const card=PR_MESA && box.querySelector(`.bcard[data-mesa="${CSS.escape(PR_MESA)}"]`); if(!card){ PR_MESA=null; return; }
+  const g=(PR_MZ[PR_MESA]||[]).filter(l=>l.actividad==="Retrabajo" || l.fila), TO=["1RO","2DO","3ER","MIXTO"];
+  const turnos=[...new Set(g.map(l=>l.turno))].sort((a,b)=>TO.indexOf(a)-TO.indexOf(b));
+  const sec=t=>{ const gt=g.filter(l=>l.turno===t), by={};
+    gt.forEach(l=>{ const k=l.fila||`${l.marca}|${l.modelo}|${l.tipo}`, x=by[k]||(by[k]={l,pz:0,hh:0,dias:new Set()}); x.pz+=+l.piezas||0; x.hh+=+l.hh||0; if(l.fecha) x.dias.add(l.fecha); });
+    const items=Object.values(by).sort((a,b)=>b.pz-a.pz), ti=(PRODS.turnos||[]).find(x=>x.turno===t)||{};
+    return `<div class="mz-t"><div class="mz-th"><b>Turno ${esc(t)}</b><small>${ti.inicio?`${ti.inicio} – ${ti.fin}`:""}</small><span>${fmtN(items.length)} OT · ${fmtN(sum(items,x=>x.pz))} pzs</span></div>
+      ${items.map(x=>{ const o=x.l.fila && state.ordenes.find(z=>String(z.fila)===String(x.l.fila)), activa=o&&o.estatusCalc!=="Terminado"&&o.estatusCalc!=="Cancelado";
+        const marca=(o&&o.marca)||x.l.marca, modelo=(o&&o.modelo)||x.l.modelo, ds=[...x.dias].sort();
+        return `<button type="button" class="mz-o" ${o?`data-mzf="${esc(o.fila)}"`:""} title="${o?"Abrir la orden":"Sin orden ligada"}">${marcaLogo(marca,"po-av")}
+          <span><b>${esc(marca||"Sin marca")} · ${esc(modelo||"—")}</b><small>${esc((o&&o.tipo)||x.l.tipo||x.l.actividad)}${o&&o.cliente?" · "+esc(o.cliente):""} · ${ds.length>1?`${fmtD(ds[0]).slice(0,5)}–${fmtD(ds[ds.length-1]).slice(0,5)}`:ds[0]?fmtD(ds[0]).slice(0,5):""}</small></span>
+          <span class="mz-n"><b>${fmtN(x.pz)}</b> pzs<br><span class="mz-s ${activa?"on":""}">${o?(activa?"Se está trabajando":esc(o.estatusCalc)):"Sin OT"}</span></span></button>`; }).join("") || `<small style="color:var(--muted)">Sin órdenes en este turno.</small>`}</div>`; };
+  const p=document.createElement("div"); p.className="mz";
+  p.innerHTML=`<div class="mz-h"><div><b>OT de ${esc(PR_MESA)}</b><small>Con el día y turno elegidos · clic en una orden para abrirla</small></div><button type="button" class="mz-x" data-mzx="1" aria-label="Cerrar">✕</button></div>
+    <div class="mz-ts">${turnos.map(sec).join("") || `<small style="color:var(--muted)">Sin órdenes registradas.</small>`}</div>`;
+  const cards=[...box.querySelectorAll(".bcard")], cols=Math.max(1,getComputedStyle(box).gridTemplateColumns.split(" ").length), i=cards.indexOf(card);
+  cards[Math.min(cards.length-1, Math.floor(i/cols)*cols+cols-1)].after(p);
+}
+document.addEventListener("click", e=>{
+  if(!e.target.closest("#prMesas")) return; const t=e.target; let b;
+  if(t.closest("[data-mzx]")){ PR_MESA=null; $$("#prMesas .bcard.on").forEach(x=>x.classList.remove("on")); mzPanel(); return; }
+  if((b=t.closest("[data-mzf]"))){ hideTip(); const f=b.dataset.mzf; if(soloVista()){ c4Sel=f; setC4Lock(true); $$("nav.tabs button").find(x=>x.dataset.tab==="c4").click(); } else openAvance(f); return; }
+  if((b=t.closest(".bcard[data-mesa]"))){ const m=b.dataset.mesa; PR_MESA = PR_MESA===m ? null : m; $$("#prMesas .bcard").forEach(x=>x.classList.toggle("on", x.dataset.mesa===PR_MESA)); mzPanel();
+    const p=$("#prMesas .mz"); if(p) setTimeout(()=>p.scrollIntoView({behavior:"smooth",block:"nearest"}),40); }
+});
 function renderProdInd(){
   const all = prodLines();
   const ls = all.filter(l=>prPass(l)), a = agg(ls);
@@ -5705,15 +5856,18 @@ function renderProdInd(){
     return `<b>${cap(L(pp.tot))} asignada${pp.tot===1?"":"s"}</b>` + Object.entries(pp.porT||{}).map(([t,n])=>`<br>${esc(t)}: ${L(n)}`).join(""); };
   const personIc = (n, pp) => `<span class="pp-ic" ${pp?`data-tip="${esc(ppTip(pp))}"`:""}>${Array.from({length:Math.min(n,12)},()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg>`).join("")}${n>12?`<small>+${n-12}</small>`:""}</span>`;
   // C4 y C5 tienen sus propias mesas: una tarjeta por almacén + mesa que tenga datos.
+  PR_MZ={};
   const mesasWh = WHS.flatMap(w=>MESAS.map(m=>({w, m, g: mesasLs.filter(l=>l.bloque===m && whDe(l)===w)}))).filter(x=>x.g.length);
   $("#prMesas").innerHTML = mesasWh.length ? `<div class="bcards">${mesasWh.map(({w,m:mb,g})=>{ const m=`${w} · ${mb}`, x=agg(g), pp=personasDe(g);
     const ring = x.efic!=null ? x.efic : null;
-    return `<div class="bcard" style="cursor:default" data-k="${m}">
+    PR_MZ[m]=g;
+    return `<div class="bcard ${PR_MESA===m?"on":""}" data-k="${m}" data-mesa="${esc(m)}" title="Clic para ver las OT de la mesa por turno">
       <div class="bc-top">${ring!=null?bRing(Math.min(ring,1)).replace(/>[\d.,]+%<\/text>/, `>${Math.round(ring*100)}%</text>`):`<svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" fill="none" stroke="var(--track)" stroke-width="13"/><text x="46" y="44" text-anchor="middle" font-size="17" font-weight="800" class="svgt">${x.phh.toFixed(1)}</text><text x="46" y="60" text-anchor="middle" font-size="10" class="svgm">pz/HH</text></svg>`}
       <div><div class="bc-name">${m}</div><div class="bc-pp">${personIc(pp.tot, pp)}<span><b>${fmtN(pp.tot)}</b> ${pp.tot===1?"persona asignada":"personas asignadas"}${pp.txt?` <em>(${pp.txt})</em>`:""}</span></div><div class="bc-txt"><b>${fmtN(x.pz)}</b> piezas · <b>${fmtN(x.turnos)}</b> turnos<br><b>${x.phh.toFixed(1)}</b> piezas por hora-hombre<br>Costo por pieza <b>${fmtM(x.cpp,2)}</b></div></div></div>
       ${kbar("Horas-hombre en retrabajo", x.hhAll?x.hh/x.hhAll:0, `${fmtN(x.hh)} HH`, C_RET)}
       ${kbar("Participación en las piezas", a.pz?x.pz/sum(mesasLs.filter(isRw),l=>l.piezas):0, fmtP(sum(mesasLs.filter(isRw),l=>l.piezas)?x.pz/sum(mesasLs.filter(isRw),l=>l.piezas):0), "#52796F")}
     </div>`; }).join("")}</div>` : '<div class="empty">Sin datos.</div>';
+  mzPanel();
 
   // 4. mapa mesa × turno (filas por almacén + mesa)
   const hl = all.filter(l=>prPass(l,"turno"));

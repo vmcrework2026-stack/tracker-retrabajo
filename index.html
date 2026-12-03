@@ -2968,6 +2968,82 @@
   .mz-s{display:inline-block;font-size:10.5px;font-weight:600;border-radius:999px;padding:2px 8px;margin-top:3px;background:color-mix(in srgb,var(--c-ret) 18%,transparent);color:var(--c-ret)}
   .mz-s.on{background:color-mix(in srgb,var(--c-pen) 25%,transparent);color:var(--ink)}
   body.nothing .mz,body.nothing .mz-t,body.nothing .mz-o{border-radius:0}
+
+  /* ===== Ventana de detalle de la orden (ProHealth) ===== */
+  body dialog#odDlg{width:min(1180px,96vw)!important;max-width:none!important;max-height:94vh;padding:0!important;border:0!important;border-radius:30px!important;background:#F3F5F4!important;color:#161A19!important;overflow:auto;box-shadow:0 40px 100px rgba(10,40,32,.35)!important}
+  #odDlg::backdrop{background:rgba(20,30,27,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .od{font-family:Outfit,"Inter Tight",system-ui,sans-serif;padding:22px 26px 26px}
+  .od-top{display:flex;align-items:center;gap:14px}
+  .od-brand{display:flex;align-items:center;gap:10px;font-size:17px;flex:1}.od-brand b{font-weight:600}
+  .od-bl,.od-wm{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#13201C;color:#fff;flex:none}
+  .od-bl{width:32px;height:32px}.od-bl img,.od-wm img{position:absolute;inset:18%;width:64%;height:64%;object-fit:contain}.od-bl i,.od-wm i{font-style:normal;font-weight:700;font-size:12px}.od-bl img+i,.od-wm img+i{visibility:hidden}
+  .od-tabs{display:flex;gap:6px}
+  .od-tabs button{border:0;background:#E7EAE9;border-radius:999px;padding:10px 18px;font:inherit;font-size:13px;color:#5B605E;cursor:pointer}
+  .od-tabs button.on{background:#fff;color:#161A19;box-shadow:0 4px 12px rgba(0,0,0,.05)}.od-tabs button:hover{color:#0F5A46}
+  .od-tr{flex:1;display:flex;justify-content:flex-end;gap:8px;align-items:center}
+  .od-ic{width:42px;height:42px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;color:#161A19;font-size:14px}.od-ic svg{width:18px;height:18px}
+  .od-me{width:46px;height:46px;border-radius:50%;background:linear-gradient(140deg,#2F7C67,#0F5A46);color:#fff;display:grid;place-items:center;font-weight:600;font-size:17px;box-shadow:0 0 0 3px #fff}
+  .od-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;margin-top:22px}
+  .od-hd{display:flex;align-items:center;gap:26px}
+  .od-hd h2{margin:0;font-size:34px;font-weight:700;letter-spacing:-.6px}.od-hd h3{margin:4px 0 0;font-size:30px;font-weight:300;letter-spacing:-.6px}
+  .od-ring{position:relative;width:84px;height:84px}.od-ring svg{width:100%;height:100%}
+  .od-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:400}.od-ring small{font-size:10px;vertical-align:super}
+  .od-stage{position:relative;height:430px;margin-top:6px}
+  .od-mesa{position:absolute;left:12%;right:6%;top:4%;width:82%;height:92%}
+  .od-ch{fill:#8FC3B1}.od-chb{fill:#2F7C67}.od-hh{fill:#0F5A46;opacity:.85}
+  .od-mt{font-size:15px;font-weight:600;fill:#0F5A46;font-family:Outfit,sans-serif}.od-ms{font-size:11px;fill:#5B605E;font-family:Outfit,sans-serif}
+  .od-scale{position:absolute;left:0;top:8%;bottom:14%;width:56px;border-right:1px dashed #CDD3D0}
+  .od-scale span{position:absolute;right:10px;transform:translateY(-50%);font-size:10.5px;color:#A3A3A3}
+  .od-scale i{position:absolute;left:0;right:-8px;border-top:2px solid #0F5A46;font-style:normal}
+  .od-scale i b{position:absolute;left:0;top:-18px;font-size:11px;color:#0F5A46;font-weight:600}
+  .od-zoom{position:absolute;right:2%;top:2%;display:flex;flex-direction:column;gap:8px}
+  .od-zoom span{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#8A8F8D}.od-zoom svg{width:14px;height:14px}
+  .od-chip{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px 6px 6px;font-size:13px;box-shadow:0 10px 24px rgba(15,60,48,.1)}
+  .od-chip span{width:28px;height:28px;border-radius:50%;background:#EEF5F2;color:#0F5A46;display:grid;place-items:center}.od-chip svg{width:14px;height:14px}
+  .od-date{position:absolute;right:0;top:56%;width:150px;border-radius:18px;padding:12px 14px;color:#fff;background:rgba(15,90,70,.55);border:1px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 30px rgba(15,60,48,.2)}
+  .od-date small{display:block;font-size:10.5px;opacity:.85}.od-date b{display:block;font-size:17px;font-weight:500;line-height:1.25}.od-date small:last-child{margin-top:6px}
+  .od-spo{position:absolute;left:9%;bottom:4%;width:190px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 14px 30px rgba(15,60,48,.1)}
+  .od-spo small{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#8A8F8D}.od-spo small svg{width:13px;height:13px}
+  .od-spo b{display:block;font-size:18px;font-weight:500;margin:2px 0}.od-sp{width:100%;height:36px;display:block}
+  .od-spo span{position:absolute;right:12px;bottom:10px;font-size:10px;color:#8A8F8D}
+  .od-right{display:grid;grid-template-columns:1.25fr 1fr;grid-auto-rows:auto;gap:14px;align-content:start}
+  .od-bar1{grid-column:1/-1;display:flex;gap:12px;align-items:center}
+  .od-pillbar{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 8px 8px 16px;min-width:0}
+  .od-pl{font-size:12px;white-space:nowrap;color:#5B605E}.od-dot{display:none!important}
+  .od-store{flex:1;display:flex;align-items:center;gap:8px;background:#F1F3F2;border-radius:999px;padding:9px 14px;min-width:0;color:#0F5A46}
+  .od-store svg{width:16px;height:16px;flex:none}.od-store b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+  .od-dot,.od-ic2{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}.od-dot{background:#0F5A46;color:#fff}.od-ic2{background:#F1F3F2;cursor:pointer}
+  .od-dot svg,.od-ic2 svg{width:16px;height:16px}
+  .od-cta{display:flex;align-items:center;gap:8px;border:0;background:linear-gradient(140deg,#2F7C67,#0F5A46);color:#fff;border-radius:999px;padding:18px 20px;font:inherit;font-size:15px;font-weight:500;cursor:pointer;box-shadow:0 14px 30px rgba(15,90,70,.3);white-space:nowrap}
+  .od-cta svg{width:16px;height:16px}
+  .od-c{background:#fff;border-radius:26px;padding:16px 18px;position:relative;min-width:0}
+  .od-mh{display:flex;align-items:center;gap:12px}.od-mh > div{flex:1;min-width:0}
+  .od-pc{width:44px;height:44px;border-radius:50%;border:1px solid #E5E5E5;display:grid;place-items:center}.od-pc svg{width:18px;height:18px}
+  .od-mh small{display:block;font-size:12px;color:#5B605E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.od-mh b{font-size:22px;font-weight:500}
+  .od-tag{border:1px solid #E5E5E5;border-radius:999px;padding:9px 16px;font-size:13px;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+  .od-bars{display:flex;align-items:flex-end;gap:14px;background:#F1F3F2;border-radius:20px;padding:14px 16px;margin-top:14px;height:96px}
+  .od-bb{flex:1;display:flex;align-items:flex-end;gap:4px;height:100%}
+  .od-bb i{flex:1;max-width:8px;border-radius:4px;background:#D7DBD9}.od-bb i.on{background:#0F5A46}
+  .od-bn b{font-size:22px;font-weight:500}.od-bn sup{font-size:10px;color:#2F7C67;margin-left:3px}.od-bn small{display:block;font-size:11px;color:#8A8F8D}
+  .od-scan{display:flex;flex-direction:column;justify-content:space-between}
+  .od-scan div{display:flex;justify-content:space-between}.od-scan div b{font-size:15px;font-weight:500;line-height:1.2}.od-scan div svg{width:18px;height:18px}
+  .od-scan strong{font-size:30px;font-weight:400}.od-scan sup{font-size:12px;color:#8A8F8D;margin-left:3px}
+  .od-will{min-height:250px}
+  .od-who{display:inline-flex;align-items:center;gap:10px;background:#F1F3F2;border-radius:999px;padding:5px 16px 5px 5px;font-size:13.5px;max-width:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .od-who i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#0F5A46;color:#fff;display:grid;place-items:center;font-weight:600;flex:none}
+  .od-will .od-ic{position:absolute;right:16px;top:14px;background:#F1F3F2}
+  .od-will dl{margin:16px 0 0}.od-will dt{font-size:12px;color:#5B605E;margin-top:10px}.od-will dd{margin:2px 0 0;font-size:26px;font-weight:400;letter-spacing:-.3px}
+  .od-go{position:absolute;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;border:0;background:#0F5A46;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 22px rgba(15,90,70,.35)}
+  .od-go svg{width:18px;height:18px}.od-go.w{background:#fff;color:#161A19;box-shadow:none}
+  .od-dark{overflow:hidden;color:#fff;min-height:250px;background:radial-gradient(160px 140px at 70% 35%, rgba(143,195,177,.45), transparent 70%),radial-gradient(200px 160px at 20% 90%, rgba(47,124,103,.6), transparent 70%),linear-gradient(160deg,#1E2B27,#0B3F32)}
+  .od-wm{position:absolute;right:-30px;top:20px;width:190px;height:190px;background:transparent;opacity:.18;filter:blur(2px)}
+  .od-x,.od-x2{position:absolute;left:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .od-x{top:14px}.od-x2{top:14px;left:66px;cursor:default}.od-x2 svg{width:18px;height:18px}
+  .od-dk{position:absolute;left:16px;right:16px;bottom:78px}
+  .od-chip2{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 11px;font-size:11.5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .od-dk b{display:block;font-size:32px;font-weight:400;letter-spacing:-.5px;margin-top:6px}.od-dk small{font-size:12px;opacity:.8}
+  @media (max-width:980px){ .od-grid{grid-template-columns:1fr} .od-tabs{display:none} .od-stage{height:360px} }
+  @media (max-width:600px){ .od-right{grid-template-columns:1fr} .od-bar1{flex-direction:column;align-items:stretch} .od-hd h2{font-size:26px} .od-hd h3{font-size:22px} .od-date{display:none} }
 </style>
 </head>
 <body>
@@ -4459,7 +4535,7 @@ function ecoOrders(rows){
       <td class="po-ty">${esc(o.tipo||"—")}</td>
       <td><b class="po-d">${o.compromiso?fmtD(o.compromiso):"—"}</b><small class="${o.vencida?"po-red":""}">${cuando(o)}</small></td>
       <td class="po-num"><b>${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)}</b><span class="po-pb"><i style="width:${p*100}%"></i></span></td>
-      <td class="po-ac"><button type="button" class="po-dots" title="${on?"Cerrar detalle":"Ver detalle"}">${on?"−":"⋮"}</button></td></tr>${on?det(o):""}`; };
+      <td class="po-ac"><button type="button" class="po-dots" title="Ver detalle">⋮</button></td></tr>`; };
   const ini=Math.max(0,Math.min(ECO.oPag-1,pages-4)), pg=[...Array(Math.min(4,pages))].map((_,i)=>ini+i);
   $("#ecoOrders").innerHTML = `<div class="po-top"><h3>Detalle de órdenes</h3><label class="po-q">${ecoSvg("search")}<input type="search" id="poQ" placeholder="Buscar orden, marca, tienda, modelo…" value="${esc(ECO.oQ||"")}"></label>
       <span class="lm-sp"></span><button type="button" class="po-bell" data-lm="filtros" title="Filtros">${ecoSvg("filter")}</button></div>
@@ -4479,10 +4555,83 @@ document.addEventListener("click", e=>{
   if((b=t.closest("[data-pop]"))){ ECO.oPag=+b.dataset.pop; ECO.oSel=null; ecoOrders(lastFiltered); e.stopPropagation(); return; }
   if((b=t.closest("th[data-pos]"))){ const k=b.dataset.pos, s=ECO.oSort||{k:"fecha",dir:-1}; ECO.oSort = s.k===k?{k,dir:-s.dir}:{k,dir:["fecha","compromiso","cantidad"].includes(k)?-1:1}; ecoOrders(lastFiltered); e.stopPropagation(); return; }
   if((b=t.closest("[data-poa]"))){ const f=ECO.oSel, a=b.dataset.poa; if(a==="upd") openAvance(f); else if(a==="ev") evidenciaOT(f,true); else { const o=state.ordenes.find(x=>String(x.fila)===String(f)); ecoHistOpen(o&&(o.compromiso||o.fecha)); } e.stopPropagation(); return; }
-  if((b=t.closest("tr.po-r[data-pof]"))){ const f=b.dataset.pof; ECO.oSel = String(ECO.oSel)===f ? null : f; ecoOrders(lastFiltered); e.stopPropagation(); return; }
+  if((b=t.closest("tr.po-r[data-pof]"))){ const f=b.dataset.pof; ECO.oSel=f; $$("#ecoOrders tr.po-r").forEach(r=>r.classList.toggle("on", r.dataset.pof===f)); odOpen(f); e.stopPropagation(); return; }
 }, true);
 document.addEventListener("input", e=>{ if(e.target.id==="poQ"){ ECO.oQ=e.target.value; ECO.oPag=0; const p=e.target.selectionStart; ecoOrders(lastFiltered); const i=$("#poQ"); i.focus(); i.setSelectionRange(p,p); } });
 document.addEventListener("change", e=>{ const id=e.target.id; if(id==="poSt"){ ECO.oTab=e.target.value||"todas"; } else if(id==="poMarca"){ ECO.oMarca=e.target.value; } else if(id==="poTienda"){ ECO.oTienda=e.target.value; } else return; ECO.oPag=0; ECO.oSel=null; ecoOrders(lastFiltered); });
+
+/* ===== Ventana de detalle de la orden (referencia "ProHealth") con mesa de trabajo al centro ===== */
+function odMesaSvg(n, sel){
+  // mesa vista desde arriba (imagen 3): sillas arriba/abajo y en las cabeceras según las personas
+  n=Math.max(0,Math.min(n||0,14)); const ends=n>=4?2:n>=2?1:0, lados=Math.max(0,n-ends), arriba=Math.ceil(lados/2), abajo=lados-arriba;
+  const cols=Math.max(arriba,abajo,3), W=Math.max(210,cols*46+30), H=96, x0=(320-W)/2, y0=112;
+  const silla=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-15" y="-11" width="30" height="22" rx="4" class="od-ch"/><rect x="-15" y="-11" width="30" height="5" rx="2" class="od-chb"/><circle cx="0" cy="3" r="5" class="od-hh"/></g>`;
+  let s="";
+  for(let i=0;i<arriba;i++) s+=silla(x0+W*(i+.5)/arriba, y0-16, 180);
+  for(let i=0;i<abajo;i++) s+=silla(x0+W*(i+.5)/abajo, y0+H+16, 0);
+  if(ends>=1) s+=silla(x0-16, y0+H/2, 90); if(ends>=2) s+=silla(x0+W+16, y0+H/2, -90);
+  return `<svg viewBox="0 0 320 320" class="od-mesa" aria-hidden="true"><defs><linearGradient id="odTop" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4EEEA"/></linearGradient>
+      <radialGradient id="odSh"><stop offset="0" stop-color="#0F5A46" stop-opacity=".18"/><stop offset="1" stop-color="#0F5A46" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="160" cy="${y0+H+58}" rx="${W/2+70}" ry="26" fill="url(#odSh)"/>
+    ${s}<rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="10" fill="url(#odTop)" stroke="#2F7C67" stroke-width="2"/>
+    <line x1="${x0+12}" x2="${x0+W-12}" y1="${y0+H/2}" y2="${y0+H/2}" stroke="#8FC3B1" stroke-dasharray="4 5"/>
+    <path d="M${x0+W/2} ${y0+10}v${H-20}" stroke="#8FC3B1" stroke-dasharray="4 5"/>
+    <text x="160" y="${y0+H/2-8}" text-anchor="middle" class="od-mt">${esc(sel||"Sin mesa")}</text>
+    <text x="160" y="${y0+H/2+16}" text-anchor="middle" class="od-ms">${n?`${n} ${n===1?"persona":"personas"}`:"sin reporte de turno"}</text></svg>`;
+}
+function odOpen(fila){
+  const o=state.ordenes.find(x=>String(x.fila)===String(fila)); if(!o) return;
+  const p=o.cantidad?Math.min(o.retrabajadas/o.cantidad,1):0, hoy=todayISO(), dd=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
+  let ls=[]; try{ ls=prodLines().filter(l=>String(l.fila)===String(o.fila)); }catch(e){}
+  ls.sort((a,b)=>(a.fecha||"").localeCompare(b.fecha||""));
+  const ult=ls[ls.length-1], mesa=ult?`${whDe(ult)} · ${ult.bloque}`:"", hc=ult?Math.round(+ult.hcJ||0):0;
+  const porDia={}; ls.forEach(l=>{ porDia[l.fecha]=(porDia[l.fecha]||0)+(+l.piezas||0); });
+  const dias=Object.keys(porDia).sort(), vals=dias.map(d=>porDia[d]);
+  const barras=(vals.length?vals:[0]).slice(-18), mx=Math.max(1,...barras);
+  const ti=ult && (PRODS.turnos||[]).find(x=>x.turno===ult.turno)||{};
+  const cuando = o.estatusCalc==="Terminado" ? "Terminada" : !o.compromiso ? "Sin compromiso" : o.vencida ? `Venció hace ${dd(o.compromiso,hoy)} d` : dd(hoy,o.compromiso)===0 ? "Vence hoy" : `Vence en ${dd(hoy,o.compromiso)} d`;
+  const ini=String(o.responsable||"?").trim().charAt(0).toUpperCase(), R=34, C=2*Math.PI*R;
+  const spark = vals.length>1 ? (()=>{ const m=Math.max(...vals,1), pts=vals.map((v,i)=>[i/(vals.length-1)*120, 34-v/m*30]); return `<svg viewBox="0 0 120 36" class="od-sp"><path d="M${pts.map(q=>q.join(",")).join(" L")}" fill="none" stroke="#2F7C67" stroke-width="1.6"/><path d="M0,36 L${pts.map(q=>q.join(",")).join(" L")} L120,36Z" fill="rgba(47,124,103,.12)"/></svg>`; })() : `<svg viewBox="0 0 120 36" class="od-sp"><path d="M0,30 L120,${30-p*24}" stroke="#2F7C67" stroke-width="1.6"/></svg>`;
+  const scale=[100,75,50,25,0];
+  $("#odDlg").innerHTML = `<div class="od">
+    <div class="od-top"><span class="od-brand">${marcaLogo(o.marca,"od-bl")}<b>${esc(o.marca||"Sin marca")}</b></span>
+      <span class="od-tabs"><button type="button" class="on">Resumen</button><button type="button" data-oda="cal">Línea de tiempo</button>${o.estatusCalc==="Terminado"?`<button type="button" data-oda="ev">Evidencia</button>`:""}<button type="button" data-oda="c4">Consulta</button></span>
+      <span class="od-tr"><button type="button" class="od-ic" data-oda="cal" title="Ver en la línea de tiempo">${ecoSvg("cal")}</button><button type="button" class="od-ic" data-odx="1" title="Cerrar">✕</button><span class="od-me" title="${esc(o.responsable||"Sin responsable")}">${esc(ini)}</span></span></div>
+    <div class="od-grid">
+      <div class="od-left">
+        <div class="od-hd"><div><h2>Detalle</h2><h3>Orden #${esc(String(o.orden||o.fila).replace(/^VMC-ASRE-/,""))}</h3></div>
+          <div class="od-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" fill="none" stroke="#E5E5E5" stroke-width="9"/><circle cx="40" cy="40" r="${R}" fill="none" stroke="#0F5A46" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 40 40)"/></svg><b>${Math.round(p*100)}<small>%</small></b></div></div>
+        <div class="od-stage">
+          <div class="od-scale">${scale.map(v=>`<span style="top:${(100-v)}%">${v}%</span>`).join("")}<i style="top:${100-p*100}%"><b>${Math.round(p*100)}%</b></i></div>
+          ${odMesaSvg(hc, mesa)}
+          <div class="od-zoom"><span>${ecoSvg("plus")}</span><span>${ecoSvg("arrow")}</span><span>${ecoSvg("search")}</span></div>
+          <div class="od-chip" style="left:20%;top:16%"><span>${ecoSvg("box")}</span>${esc(o.tipo||"Sin tipo")}</div>
+          <div class="od-date"><small>${ult?fmtD(ult.fecha):"Sin reporte"}</small><b>${ult?`Turno ${esc(ult.turno)}`:"Sin turno"}</b><b>${ti.inicio?`${ti.inicio}–${ti.fin}`:"—"}</b><small>${mesa?esc(mesa):"Mesa de trabajo"}</small></div>
+          <div class="od-spo"><small>${ecoSvg("spark")} Piezas por día</small><b>${fmtN(sum(vals,v=>v)||o.retrabajadas)}</b>${spark}<span>${fmtN(dias.length)} día${dias.length===1?"":"s"}</span></div>
+        </div></div>
+      <div class="od-right">
+        <div class="od-bar1"><div class="od-pillbar"><span class="od-pl">Tienda destino</span><span class="od-store">${ecoSvg("store")}<b>${esc(o.cliente||"Sin tienda")}</b></span><span class="od-dot">${ecoSvg("spark")}</span><span class="od-ic2" data-oda="cal">${ecoSvg("cal")}</span></div>
+          ${soloVista()?"":`<button type="button" class="od-cta" data-oda="upd">Actualizar avance ${ecoSvg("arrow")}</button>`}</div>
+        <div class="od-c od-med"><div class="od-mh"><span class="od-pc">${ecoSvg("layers")}</span><div><small>${esc(o.tipo||"Retrabajo")}</small><b>${fmtP(p)}</b></div><span class="od-tag">${esc(o.carrier||o.color||"—")}</span></div>
+          <div class="od-bars"><div class="od-bb">${barras.map((v,i)=>`<i class="${i===barras.length-1?"on":""}" style="height:${12+v/mx*88}%" title="${dias.slice(-18)[i]?fmtD(dias.slice(-18)[i])+": ":""}${fmtN(v)} pzs"></i>`).join("")}</div>
+            <div class="od-bn"><b>${fmtN(o.retrabajadas)}</b><sup>${vals.length?`+${fmtN(vals[vals.length-1])} ▲`:""}</sup><small>Retrabajadas</small></div></div></div>
+        <div class="od-c od-scan"><div><b>Cantidad<br>total</b>${ecoSvg("arrow")}</div><strong>${fmtN(o.cantidad)}<sup>pzs</sup></strong></div>
+        <div class="od-c od-will"><span class="od-who"><i>${esc(ini)}</i>${esc(o.responsable||"Sin responsable")}</span><button type="button" class="od-ic" data-oda="c4" title="Ver en Consulta">${ecoSvg("layers")}</button>
+          <dl><dt>Pendientes</dt><dd>${fmtN(o.pendientes)} pzs</dd><dt>Compromiso</dt><dd>${o.compromiso?fmtD(o.compromiso):"—"}</dd><dt>Fecha de orden</dt><dd>${fmtD(o.fecha)||"—"}</dd></dl>
+          <button type="button" class="od-go" data-oda="cal" title="Línea de tiempo">${ecoSvg("arrow")}</button></div>
+        <div class="od-c od-dark">${marcaLogo(o.marca,"od-wm")}<span class="od-x" data-odx="1">✕</span><span class="od-x2">${ecoSvg(o.vencida?"alert":"check")}</span>
+          <div class="od-dk"><span class="od-chip2">${esc(o.modelo||"—")}${o.color?" · "+esc(o.color):""}</span><b>${o.vencida?"Vencida":esc(o.estatusCalc)}</b><small>${cuando}</small></div>
+          <button type="button" class="od-go w" data-oda="${soloVista()?"c4":"upd"}">${ecoSvg("arrow")}</button></div>
+      </div></div></div>`;
+  $("#odDlg").dataset.f=o.fila; const d=$("#odDlg"); if(!d.open) d.showModal();
+}
+document.addEventListener("click", e=>{
+  const d=$("#odDlg"); if(!d || !e.target.closest("#odDlg")) return; const t=e.target, f=d.dataset.f; let b;
+  if(t===d || t.closest("[data-odx]")){ d.close(); return; }
+  if((b=t.closest("[data-oda]"))){ const a=b.dataset.oda, o=state.ordenes.find(x=>String(x.fila)===String(f)); d.close();
+    if(a==="upd") openAvance(f); else if(a==="ev") evidenciaOT(f,true); else if(a==="cal") ecoHistOpen(o&&(o.compromiso||o.fecha));
+    else if(a==="c4"){ c4Sel=f; setC4Lock(true); $$("nav.tabs button").find(x=>x.dataset.tab==="c4").click(); } }
+});
 
 /* --- Histórico (calendario mensual, imagen 3) --- */
 function ecoHistOpen(iso){
@@ -6822,6 +6971,7 @@ load();
     <div class="bm-low"><div class="bm-left" id="bmLeft"></div><div class="bm-right" id="bmRight"></div></div>
   </div>
 </dialog>
+<dialog id="odDlg" aria-label="Detalle de la orden"></dialog>
 <dialog id="ecoHist" class="eco-hist" aria-label="Línea de tiempo de órdenes"><div id="tlRoot"></div></dialog>
 </body>
 </html>

@@ -3044,6 +3044,63 @@
   .od-dk b{display:block;font-size:32px;font-weight:400;letter-spacing:-.5px;margin-top:6px}.od-dk small{font-size:12px;opacity:.8}
   @media (max-width:980px){ .od-grid{grid-template-columns:1fr} .od-tabs{display:none} .od-stage{height:360px} }
   @media (max-width:600px){ .od-right{grid-template-columns:1fr} .od-bar1{flex-direction:column;align-items:stretch} .od-hd h2{font-size:26px} .od-hd h3{font-size:22px} .od-date{display:none} }
+
+  /* ===== Plano de mesas: blancos + esmeralda + vidrio ===== */
+  .pl-seg{display:flex;gap:4px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:4px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .pl-seg button{border:0;background:none;border-radius:999px;padding:7px 14px;font:inherit;font-size:12.5px;color:#5B605E;cursor:pointer}.pl-seg button.on{background:#0F5A46;color:#fff}
+  .pl{--pe1:#0F5A46;--pe2:#2F7C67;--pg:#A3A3A3;--pl:#E5E5E5;--pw:#FAFAFA;display:grid;grid-template-columns:250px minmax(0,1fr);border-radius:26px;overflow:hidden;color:#161A19;
+    background:rgba(250,250,250,.55);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 20px 50px rgba(15,60,48,.08);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);position:relative}
+  .pl::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(380px 260px at 0% 0%,rgba(47,124,103,.16),transparent 70%),radial-gradient(420px 300px at 100% 100%,rgba(15,90,70,.14),transparent 70%)}
+  .pl > *{position:relative}
+  .pl-l{padding:16px 14px;border-right:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.45);max-height:640px;overflow:auto}
+  .pl-sw{display:flex;border-radius:999px;background:rgba(229,229,229,.6);padding:3px;margin-bottom:10px}
+  .pl-sw button{flex:1;border:0;background:none;border-radius:999px;padding:7px 0;font:inherit;font-size:12px;color:#5B605E;cursor:pointer}.pl-sw button.on{background:var(--pe1);color:#fff;box-shadow:0 4px 10px rgba(15,90,70,.25)}
+  .pl-q{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.8);border:1px solid #fff;border-radius:999px;padding:8px 12px;color:#8A8F8D}.pl-q svg{width:15px;height:15px}
+  .pl-q input{border:0;background:none;font:inherit;font-size:12.5px;outline:none;width:100%;color:#161A19}
+  .pl-sec{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:600;color:var(--pe1);margin:14px 2px 4px;letter-spacing:.3px;text-transform:uppercase}
+  .pl-sec span{display:flex;align-items:center;gap:4px}.pl-sec svg{width:13px;height:13px}.pl-sec.pr{color:#5B605E}
+  .pl-it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:9px;align-items:center;width:100%;border:0;border-bottom:1px solid rgba(15,90,70,.07);background:none;padding:9px 2px;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:10px}
+  .pl-it:hover{background:rgba(207,230,221,.4)}
+  .pl-t{background:rgba(255,255,255,.85);border:1px solid #fff;border-radius:10px;text-align:center;font-size:11px;font-weight:600;padding:5px 0;line-height:1.2;color:var(--pe1)}.pl-t small{display:block;font-size:10px;font-weight:400;color:#8A8F8D}
+  .pl-tx{min-width:0}.pl-tx b{display:block;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl-tx small{display:block;font-size:11px;color:#8A8F8D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pl-tag{font-size:10.5px;font-weight:600;border:1px solid var(--pe2);color:var(--pe1);border-radius:6px;padding:1px 6px;white-space:nowrap}.pl-tag.a{border-color:var(--pg);color:#5B605E}.pl-tag.v{border-color:#D9A79B;color:#A6402B}
+  .pl-none{display:block;font-size:12px;color:#8A8F8D;padding:6px 2px}
+  .pl-r{padding:14px 18px 18px;min-width:0}
+  .pl-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pl-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.75);border:1px solid #fff;border-radius:999px;padding:7px 14px;font-size:12.5px}.pl-pill svg{width:15px;height:15px;color:var(--pe1)}
+  .pl-pill.k{border-radius:14px;padding:6px 12px}.pl-pill.k small{display:block;font-size:10px;color:var(--pe2)}
+  .pl-pill.k svg{width:28px;height:28px;padding:6px;border-radius:50%;background:var(--pe1);color:#fff}
+  .pl-rooms{display:flex;justify-content:center;gap:8px;margin:14px 0 4px}
+  .pl-rooms button{display:flex;align-items:center;gap:8px;border:1px solid transparent;background:none;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;color:#8A8F8D;cursor:pointer}
+  .pl-rooms button.on{background:rgba(255,255,255,.85);border-color:#fff;color:#161A19;font-weight:500}
+  .pl-rooms i{font-style:normal;font-size:10.5px;font-weight:600;border-radius:6px;padding:1px 6px;background:#DCEFE7;color:var(--pe1)}.pl-rooms i.full{background:var(--pe1);color:#fff}
+  .pl-fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 26px;padding:16px 8px 8px}
+  .pl-m{display:flex;flex-direction:column;gap:4px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+  .pl-chs{display:flex;justify-content:space-around;padding:0 10px}
+  .pl-chs i{width:34px;height:12px;border-radius:6px;background:rgba(229,229,229,.9);border:1px solid #fff}.pl-chs i.p{background:#8FC3B1;border-color:#CFE6DD}
+  .pl-tb{display:flex;min-height:84px;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.72);border:1px solid #fff;box-shadow:0 10px 24px rgba(15,60,48,.07);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .15s,box-shadow .15s}
+  .pl-m:hover .pl-tb{transform:translateY(-2px);box-shadow:0 16px 30px rgba(15,60,48,.12)}
+  .pl-tb > span{flex:1;min-width:0;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+  .pl-tb b{font-size:11.5px;color:#8A8F8D;font-weight:600}
+  .pl-tb em{font-style:normal;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pl-tb small{font-size:11px;margin-top:auto}
+  .pl-tb > i{width:8px}
+  .pl-m.trab .pl-tb > i{background:var(--pe2)}.pl-m.trab small{color:var(--pe2)}
+  .pl-m.venc .pl-tb > i{background:#C9573F}.pl-m.venc small{color:#A6402B}
+  .pl-m.term .pl-tb > i{background:var(--pe1)}.pl-m.term small{color:var(--pe1)}
+  .pl-m.libre .pl-tb > i{background:var(--pl)}.pl-m.libre small{color:var(--pg)}.pl-m.libre .pl-tb{background:rgba(255,255,255,.45)}
+  .pl-m.sel .pl-tb{box-shadow:0 0 0 2px var(--pe1),0 16px 30px rgba(15,60,48,.14)}
+  .pl-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:#5B605E;padding:8px 8px 0}
+  .pl-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .pl-leg i.trab{background:var(--pe2)}.pl-leg i.venc{background:#C9573F}.pl-leg i.term{background:var(--pe1)}.pl-leg i.libre{background:var(--pl)}
+  .pl-det{display:grid;grid-template-columns:1.5fr 1.2fr .9fr 1fr auto;gap:12px;align-items:center;margin-top:16px;padding:12px;border-radius:20px;background:rgba(255,255,255,.75);border:1px solid #fff;box-shadow:0 10px 24px rgba(15,60,48,.06)}
+  .pl-det small{display:block;font-size:11px;color:#8A8F8D}.pl-det b{font-size:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .pl-d1{min-width:0;padding-left:6px}.pl-d1 span{font-size:11px;color:var(--pe2)}
+  .pl-dest{background:linear-gradient(140deg,#2F7C67,#0F5A46);color:#fff;border-radius:14px;padding:10px 14px;min-width:0}.pl-dest small{color:rgba(255,255,255,.8)}.pl-dest b{text-transform:uppercase;font-weight:600}
+  .pl-pb{display:block;height:5px;border-radius:3px;background:var(--pl);margin-top:5px;overflow:hidden}.pl-pb i{display:block;height:100%;background:linear-gradient(90deg,#0F5A46,#8FC3B1)}
+  .pl-go{display:flex;align-items:center;gap:6px;border:0;background:#0F5A46;color:#fff;border-radius:999px;padding:11px 16px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap;box-shadow:0 8px 18px rgba(15,90,70,.28)}.pl-go svg{width:14px;height:14px}
+  @media (max-width:1100px){ .pl{grid-template-columns:1fr} .pl-l{max-height:300px;border-right:0} .pl-det{grid-template-columns:1fr 1fr} }
+  @media (max-width:640px){ .pl-fl{grid-template-columns:1fr 1fr} }
 </style>
 </head>
 <body>
@@ -3417,7 +3474,9 @@
           <div id="prUso"></div>
         </div>
         <div class="card chart span12">
-          <div class="chart-head"><div><h3>Mesas de trabajo</h3><div class="cap">Del día y turno elegidos · el anillo es la eficiencia contra la meta</div></div></div>
+          <div class="chart-head"><div><h3>Mesas de trabajo</h3><div class="cap">Del día y turno elegidos · clic en una mesa para ver sus OT</div></div>
+            <div class="pl-seg" id="prMesaSeg"><button type="button" data-mv="plano">Plano</button><button type="button" data-mv="tarjetas">Tarjetas</button></div></div>
+          <div id="prPlano"></div>
           <div id="prMesas"></div>
         </div>
         <div class="card chart span7">
@@ -5922,6 +5981,71 @@ function renderPrTl(all){
   bindTips($("#ptl"));
 }
 
+/* ===== Plano de mesas (referencia de reservaciones) con OT por turno ===== */
+let PR_VISTA = (()=>{ try{ return localStorage.getItem("trw_mesavista")||"plano"; }catch(e){ return "plano"; } })(), PL_WH="C4", PL_SEL=null, PL_Q="";
+function planoMesas(ls, personasDe){
+  const box=$("#prPlano"), cards=$("#prMesas"); if(!box) return;
+  $$("#prMesaSeg button").forEach(b=>b.classList.toggle("on", b.dataset.mv===PR_VISTA));
+  box.style.display = PR_VISTA==="plano" ? "" : "none"; cards.style.display = PR_VISTA==="plano" ? "none" : "";
+  if(PR_VISTA!=="plano") return;
+  const TO=["1RO","2DO","3ER","MIXTO"], hoy=todayISO();
+  const ordDe=f=>f!=null && state.ordenes.find(o=>String(o.fila)===String(f));
+  const dia = PF.desde && PF.desde===PF.hasta ? PF.desde : (ls.map(l=>l.fecha).sort().pop()||hoy);
+  const lsDia = ls.filter(l=>l.fecha===dia);
+  const turnosDia=[...new Set(prodLines().filter(l=>l.fecha===dia).map(l=>l.turno))].sort((a,b)=>TO.indexOf(a)-TO.indexOf(b));
+  const mesa=(w,mb)=>{ const g=lsDia.filter(l=>l.bloque===mb && whDe(l)===w), pp=personasDe(g), x=agg(g);
+    const ots={}; g.filter(l=>l.fila!=null&&l.fila!=="").forEach(l=>{ const k=String(l.fila); (ots[k]=ots[k]||{f:k,pz:0,turnos:new Set()}); ots[k].pz+=+l.piezas||0; ots[k].turnos.add(l.turno); });
+    const lista=Object.values(ots).map(z=>({...z,o:ordDe(z.f)})).filter(z=>z.o).sort((a,b)=>b.pz-a.pz);
+    const st = !g.length ? "libre" : lista.some(z=>z.o.vencida) ? "venc" : lista.some(z=>z.o.abierta) ? "trab" : "term";
+    return {w,mb,k:`${w} · ${mb}`,g,pp,x,lista,st}; };
+  const all = WHS.map(w=>({w, ms:MESAS.map(mb=>mesa(w,mb))}));
+  const cur = all.find(a=>a.w===PL_WH)||all[0];
+  if(!PL_SEL || !cur.ms.some(m=>m.k===PL_SEL)) PL_SEL=(cur.ms.find(m=>m.st!=="libre")||cur.ms[0]).k;
+  const ocup=a=>a.ms.filter(m=>m.st!=="libre").length;
+  const q=PL_Q.toLowerCase(), okQ=z=>!q||[z.o.marca,z.o.modelo,z.o.cliente,z.o.tipo].join(" ").toLowerCase().includes(q);
+  const trab=all.flatMap(a=>a.ms.flatMap(m=>m.lista.filter(okQ).map(z=>({...z,m}))));
+  const usadas=new Set(trab.map(z=>String(z.f)));
+  const prox=state.ordenes.filter(o=>o.abierta && !usadas.has(String(o.fila)) && (!q||[o.marca,o.modelo,o.cliente,o.tipo].join(" ").toLowerCase().includes(q))).sort((a,b)=>(a.compromiso||"9").localeCompare(b.compromiso||"9")).slice(0,6);
+  const a=agg(lsDia), stTxt={trab:"Trabajando",venc:"Con OT vencida",term:"Terminada",libre:"Libre"};
+  const chairs=n=>`<span class="pl-chs">${Array.from({length:Math.max(3,Math.min(Math.ceil(n/2),6))},(_,i)=>`<i class="${i<Math.ceil(n/2)?"p":""}"></i>`).join("")}</span>`;
+  const chairsB=n=>{ const t=Math.ceil(n/2), b=n-t; return `<span class="pl-chs">${Array.from({length:Math.max(3,Math.min(t,6))},(_,i)=>`<i class="${i<b?"p":""}"></i>`).join("")}</span>`; };
+  const m=cur.ms.find(x=>x.k===PL_SEL), z=m&&m.lista[0], o=z&&z.o, p=o&&o.cantidad?Math.min(o.retrabajadas/o.cantidad,1):0;
+  const it=(z,tag,cls)=>`<button type="button" class="pl-it" data-plf="${esc(z.o?z.o.fila:z.fila)}"><span class="pl-t">${tag}</span><span class="pl-tx"><b>${esc((z.o||z).marca)} · ${esc((z.o||z).modelo||"—")}</b><small>${esc((z.o||z).tipo||"")} · ${esc((z.o||z).cliente||"Sin tienda")}</small></span><span class="pl-tag ${cls||""}">${z.m?esc(z.m.mb.replace(/^Mesa\s*/i,"M")):(z.compromiso?fmtD(z.compromiso).slice(0,5):"—")}</span></button>`;
+  box.innerHTML = `<div class="pl">
+    <aside class="pl-l">
+      <div class="pl-sw">${["",...TO.filter(t=>turnosDia.includes(t))].map(t=>`<button type="button" data-plt="${t}" class="${(PF.turno||"")===t?"on":""}">${t||"Todos"}</button>`).join("")}</div>
+      <label class="pl-q">${ecoSvg("search")}<input type="search" id="plQ" placeholder="Buscar OT, marca, tienda" value="${esc(PL_Q)}"></label>
+      <div class="pl-sec"><span>Trabajando</span><span>${ecoSvg("user")} ${fmtN(sum(all.flatMap(a=>a.ms),m=>m.pp.tot))}</span></div>
+      ${trab.map(z=>it(z,`${esc([...z.turnos].join("·"))}<small>${fmtN(z.pz)} pz</small>`)).join("") || `<small class="pl-none">Sin OT reportadas este día.</small>`}
+      <div class="pl-sec pr"><span>Próximas sin mesa</span><span>${fmtN(prox.length)}</span></div>
+      ${prox.map(o=>it({o,fila:o.fila,compromiso:o.compromiso},`${o.vencida?"!":"·"}<small>${o.compromiso?fmtD(o.compromiso).slice(0,5):"s/c"}</small>`,o.vencida?"v":"a")).join("") || `<small class="pl-none">Sin órdenes abiertas pendientes.</small>`}
+    </aside>
+    <div class="pl-r">
+      <div class="pl-top"><span class="pl-pill">${ecoSvg("cal")}${fmtDL(dia)}</span><span class="pl-pill">${PF.turno?`Turno ${esc(PF.turno)}`:"Todos los turnos"}</span><span class="lm-sp"></span>
+        <span class="pl-pill k">${ecoSvg("clock")}<span><small>Productividad</small>${a.phh.toFixed(1)} pz/HH</span></span><span class="pl-pill k">${ecoSvg("pie")}<span><small>Mesas ocupadas</small>${Math.round(ocup(cur)/MESAS.length*100)}%</span></span></div>
+      <div class="pl-rooms">${all.map(x=>`<button type="button" data-plw="${x.w}" class="${x.w===cur.w?"on":""}">Almacén ${x.w}<i class="${ocup(x)===MESAS.length?"full":""}">${ocup(x)}/${MESAS.length}</i></button>`).join("")}</div>
+      <div class="pl-fl">${cur.ms.map(x=>{ const zz=x.lista[0];
+        return `<button type="button" class="pl-m ${x.k===PL_SEL?"sel":""} ${x.st}" data-plm="${esc(x.k)}">${chairs(x.pp.tot)}
+          <span class="pl-tb"><span><b>${esc(x.mb)}</b><em>${zz?`${esc(zz.o.marca)} · ${esc(zz.o.modelo||"")}`:"&nbsp;"}</em><small>${stTxt[x.st]}${x.pp.tot?` · ${fmtN(x.pp.tot)} personas`:""}${x.lista.length>1?` · ${x.lista.length} OT`:""}</small></span><i></i></span>${chairsB(x.pp.tot)}</button>`; }).join("")}</div>
+      <div class="pl-leg"><span><i class="trab"></i>Trabajando</span><span><i class="venc"></i>Con OT vencida</span><span><i class="term"></i>Terminada</span><span><i class="libre"></i>Libre</span></div>
+      <div class="pl-det">${o?`<div class="pl-d1"><small>${esc(m.k)} · ${esc(o.tipo||"")}</small><b>${esc(o.marca)} · ${esc(o.modelo||"")}</b>${m.lista.length>1?`<span>+${m.lista.length-1} OT más en la mesa</span>`:""}</div>
+          <div class="pl-dest"><small>Tienda destino</small><b>${esc(o.cliente||"Sin tienda")}</b></div>
+          <div><small>Piezas</small><b>${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)}</b></div>
+          <div><small>Avance</small><b>${fmtP(p)}</b><span class="pl-pb"><i style="width:${p*100}%"></i></span></div>
+          <button type="button" class="pl-go" data-plo="${esc(o.fila)}">Ver detalle ${ecoSvg("arrow")}</button>`
+        : `<div class="pl-d1"><small>${esc(PL_SEL||"")}</small><b>Libre</b></div><div class="pl-none" style="grid-column:span 4">Sin OT reportada en esta mesa con el día y turno elegidos.</div>`}</div>
+    </div></div>`;
+}
+document.addEventListener("click", e=>{
+  if(!e.target.closest("#prPlano, #prMesaSeg")) return; const t=e.target; let b;
+  if((b=t.closest("[data-mv]"))){ PR_VISTA=b.dataset.mv; try{ localStorage.setItem("trw_mesavista",PR_VISTA); }catch(_){} renderProdInd(); return; }
+  if((b=t.closest("[data-plt]"))){ PF.turno=b.dataset.plt; renderProdInd(); return; }
+  if((b=t.closest("[data-plw]"))){ PL_WH=b.dataset.plw; PL_SEL=null; renderProdInd(); return; }
+  if((b=t.closest("[data-plm]"))){ PL_SEL=b.dataset.plm; renderProdInd(); return; }
+  if((b=t.closest("[data-plo]")) || (b=t.closest("[data-plf]"))){ const f=b.dataset.plo||b.dataset.plf; if(typeof odOpen==="function") odOpen(f); return; }
+});
+document.addEventListener("input", e=>{ if(e.target.id==="plQ"){ PL_Q=e.target.value; const p=e.target.selectionStart; renderProdInd(); const i=$("#plQ"); if(i){ i.focus(); i.setSelectionRange(p,p); } } });
+
 /* Mesas de trabajo: clic en una mesa despliega las OT trabajadas por turno */
 let PR_MESA=null, PR_MZ={};
 function mzPanel(){
@@ -6017,6 +6141,7 @@ function renderProdInd(){
       ${kbar("Participación en las piezas", a.pz?x.pz/sum(mesasLs.filter(isRw),l=>l.piezas):0, fmtP(sum(mesasLs.filter(isRw),l=>l.piezas)?x.pz/sum(mesasLs.filter(isRw),l=>l.piezas):0), "#52796F")}
     </div>`; }).join("")}</div>` : '<div class="empty">Sin datos.</div>';
   mzPanel();
+  planoMesas(mesasLs, personasDe);
 
   // 4. mapa mesa × turno (filas por almacén + mesa)
   const hl = all.filter(l=>prPass(l,"turno"));

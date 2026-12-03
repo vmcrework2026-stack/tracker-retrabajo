@@ -3101,6 +3101,66 @@
   .pl-go{display:flex;align-items:center;gap:6px;border:0;background:#0F5A46;color:#fff;border-radius:999px;padding:11px 16px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap;box-shadow:0 8px 18px rgba(15,90,70,.28)}.pl-go svg{width:14px;height:14px}
   @media (max-width:1100px){ .pl{grid-template-columns:1fr} .pl-l{max-height:300px;border-right:0} .pl-det{grid-template-columns:1fr 1fr} }
   @media (max-width:640px){ .pl-fl{grid-template-columns:1fr 1fr} }
+
+  /* ===== Ventana de la mesa (blanco + esmeralda + vidrio) ===== */
+  body dialog#mzDlg{width:min(1240px,96vw)!important;max-width:none!important;max-height:94vh;padding:0!important;border:0!important;border-radius:30px!important;color:#161A19!important;overflow:auto;
+    background:radial-gradient(520px 380px at 0% 0%,rgba(47,124,103,.30),transparent 70%),radial-gradient(520px 380px at 100% 30%,rgba(143,195,177,.35),transparent 70%),#F3F5F4!important;box-shadow:0 40px 100px rgba(10,40,32,.35)!important}
+  #mzDlg::backdrop{background:rgba(20,30,27,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .mzd{font-family:Outfit,"Inter Tight",system-ui,sans-serif}
+  .mzd-top{display:grid;grid-template-columns:auto 220px minmax(0,1fr);gap:16px;align-items:center;padding:22px 24px 8px}
+  .mzd-ic{width:44px;height:44px;border-radius:50%;border:1px solid #fff;background:rgba(255,255,255,.75);font-size:18px;cursor:pointer}
+  .mzd-ti b{display:block;font-size:30px;font-weight:600;letter-spacing:-.6px}.mzd-ti small{font-size:12.5px;color:#5B605E}
+  .mzd-ts{display:flex;gap:12px;overflow-x:auto;padding:4px 2px}
+  .mzd-t{flex:1 0 200px;text-align:left;border:1px solid #fff;background:rgba(255,255,255,.72);border-radius:18px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 20px rgba(15,60,48,.06);display:grid;gap:3px}
+  .mzd-th{display:flex;justify-content:space-between;align-items:center}.mzd-th b{font-size:15px}.mzd-th i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#161A19;color:#fff;display:grid;place-items:center;font-size:13px}
+  .mzd-t small{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#5B605E}.mzd-t small svg{width:13px;height:13px}
+  .mzd-tp{display:flex;justify-content:space-between;align-items:flex-end;margin-top:2px}.mzd-tp em{font-style:normal;font-size:10.5px;color:#8A8F8D}.mzd-tp strong{font-size:24px;font-weight:600}
+  .mzd-t.on{background:radial-gradient(140px 90px at 85% 100%,rgba(207,230,221,.9),transparent 70%),linear-gradient(130deg,#0F5A46,#2F7C67 60%,#8FC3B1);color:#fff;border-color:rgba(255,255,255,.5)}
+  .mzd-t.on small,.mzd-t.on .mzd-tp em{color:rgba(255,255,255,.85)}.mzd-t.on .mzd-th i{background:#fff;color:#0F5A46}
+  .mzd-mid{display:grid;grid-template-columns:220px minmax(0,1fr) 250px 250px;gap:14px;padding:12px 24px 20px}
+  .mzd-box{background:rgba(255,255,255,.72);border:1px solid #fff;border-radius:20px;padding:14px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 20px rgba(15,60,48,.05)}
+  .mzd-info,.mzd-side{display:flex;flex-direction:column;gap:12px}
+  .mzd-bh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.mzd-bh > svg{width:34px;height:34px;padding:8px;border-radius:50%;background:#EEF5F2;color:#0F5A46;flex:none}
+  .mzd-bh b{display:block;font-size:13.5px}.mzd-bh small{display:block;font-size:11px;color:#8A8F8D}
+  .mzd-k2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mzd-k2 > div{border-radius:14px;padding:10px;background:#F1F3F2}.mzd-k2 .hl{background:linear-gradient(140deg,#0F5A46,#2F7C67);color:#fff}
+  .mzd-k2 small{display:block;font-size:10.5px;opacity:.8}.mzd-k2 b{font-size:20px;font-weight:600}
+  .mzd-box dl{margin:0;display:grid;gap:6px}.mzd-box dl div{display:flex;justify-content:space-between;border:1px solid #EEF0EF;border-radius:10px;padding:7px 10px;background:#fff}
+  .mzd-box dt{font-size:11.5px;color:#5B605E}.mzd-box dd{margin:0;font-size:13px;font-weight:600}
+  .mzd-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:380px}
+  .mz-map{width:100%;max-width:520px;height:auto}
+  .mz-seat rect{fill:#fff;stroke:#DDE3E0;stroke-width:1.5}.mz-seat text{font-size:13px;font-weight:600;fill:#5B605E;font-family:Outfit,sans-serif}
+  .mz-seat.on rect{fill:#0F5A46;stroke:#CFE6DD;stroke-width:3}.mz-seat.on text{fill:#fff}
+  .mz-mt{font-size:22px;font-weight:600;fill:#0F5A46;font-family:Outfit,sans-serif}.mz-ms{font-size:12px;fill:#5B605E;font-family:Outfit,sans-serif}
+  .mzd-lbl{font-size:11px;background:rgba(255,255,255,.85);border:1px solid #fff;border-radius:999px;padding:4px 12px;color:#5B605E}
+  .mzd-leg{display:flex;gap:16px;font-size:11.5px;color:#5B605E;margin-top:8px}.mzd-leg i{display:inline-block;width:12px;height:12px;border-radius:4px;background:#fff;border:1px solid #DDE3E0;margin-right:6px;vertical-align:-2px}.mzd-leg i.on{background:#0F5A46;border-color:#0F5A46}
+  .mzd-cls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mzd-c{position:relative;text-align:left;border:1px solid #EEF0EF;background:#F7F8F8;border-radius:14px;padding:10px 10px 10px 34px;font:inherit;color:inherit;cursor:pointer;min-width:0}
+  .mzd-c i{position:absolute;left:9px;top:11px;width:17px;height:17px;border-radius:50%;background:#E1E5E3;font-style:normal;font-size:10px;display:grid;place-items:center;color:#fff}
+  .mzd-c b{display:block;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mzd-c small{font-size:11px;color:#8A8F8D}
+  .mzd-c.on{background:linear-gradient(130deg,#CFE6DD,#F4FAF7 70%);border-color:#8FC3B1}.mzd-c.on i{background:#0F5A46}
+  .mzd-more{display:block;font-size:11px;color:#2F7C67;margin-top:8px}
+  .mzd-seats{display:flex;justify-content:space-between;align-items:center}.mzd-seats .mzd-bh{margin:0}
+  .mzd-cnt{display:flex;align-items:center;gap:14px}.mzd-cnt i{font-style:normal;width:30px;height:30px;border-radius:50%;border:1px solid #E1E5E3;display:grid;place-items:center;color:#A3A3A3}.mzd-cnt strong{font-size:22px;font-weight:600}.mzd-cnt small{font-size:11px;color:#8A8F8D;margin-left:-8px}
+  .mzd-sum{border-radius:24px;padding:18px;color:#fff;display:flex;flex-direction:column;gap:6px;
+    background:radial-gradient(180px 140px at 80% 0%,rgba(143,195,177,.55),transparent 70%),radial-gradient(200px 160px at 0% 100%,rgba(47,124,103,.7),transparent 70%),linear-gradient(160deg,#1E2B27,#0B3F32);box-shadow:0 18px 40px rgba(10,40,32,.3)}
+  .mzd-sum > small{font-size:12px;opacity:.75}.mzd-sum > b{font-size:20px;font-weight:600;line-height:1.2}
+  .mzd-sum > span{display:flex;align-items:center;gap:8px;font-size:12px;opacity:.9}.mzd-sum > span svg{width:14px;height:14px}
+  .mzd-sum dl{margin:10px 0 0;border-top:1px solid rgba(255,255,255,.18);padding-top:8px}.mzd-sum dl div{display:flex;justify-content:space-between;padding:5px 0;font-size:12.5px}.mzd-sum dt{opacity:.8}.mzd-sum dd{margin:0;font-weight:600}
+  .mzd-tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.18);padding-top:10px;margin-top:auto}.mzd-tot span{font-size:14px}.mzd-tot strong{font-size:30px;font-weight:600}.mzd-tot small{font-size:13px;opacity:.7}
+  .mzd-go{border:0;background:#fff;color:#0F5A46;border-radius:999px;padding:12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;margin-top:8px}
+  .mzd-bot{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center;padding:18px 24px 22px;background:#0F1F1A;color:#fff;border-radius:0 0 30px 30px}
+  .mzd-bt b{display:block;font-size:22px;font-weight:600}.mzd-bt small{font-size:12px;opacity:.7}
+  .mzd-oth{display:flex;gap:12px;overflow-x:auto;padding:2px}
+  .mzd-o{flex:0 0 230px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:6px 8px;text-align:left;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:12px 14px;font:inherit;color:#fff;cursor:pointer;
+    background:radial-gradient(140px 100px at 90% 100%,rgba(143,195,177,.35),transparent 70%),linear-gradient(140deg,#0F5A46,#163C33)}
+  .mzd-o:hover{border-color:rgba(255,255,255,.4)}
+  .mzd-o b{display:block;font-size:16px}.mzd-o small{font-size:11px;opacity:.75;display:flex;align-items:center;gap:5px}.mzd-o small svg{width:12px;height:12px}
+  .mzd-o > i{font-style:normal;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.3);display:grid;place-items:center;grid-row:1}
+  .mzd-op{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end}.mzd-op strong{font-size:22px;font-weight:600}.mzd-op em{font-style:normal;font-size:12px;opacity:.7}
+  .mzd-none{font-size:12px;color:#8A8F8D;padding:8px}
+  @media (max-width:1200px){ .mzd-mid{grid-template-columns:1fr 1fr} .mzd-stage{grid-column:1/-1;order:-1} .mzd-top{grid-template-columns:auto 1fr} .mzd-ts{grid-column:1/-1} }
+  @media (max-width:700px){ .mzd-mid{grid-template-columns:1fr} .mzd-bot{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -3475,7 +3535,7 @@
         </div>
         <div class="card chart span12">
           <div class="chart-head"><div><h3>Mesas de trabajo</h3><div class="cap">Del día y turno elegidos · clic en una mesa para ver sus OT</div></div>
-            <div class="pl-seg" id="prMesaSeg"><button type="button" data-mv="plano">Plano</button><button type="button" data-mv="tarjetas">Tarjetas</button></div></div>
+            <div class="pl-seg" id="prMesaSeg"><button type="button" data-mv="tarjetas">Tarjetas</button><button type="button" data-mv="plano">Plano</button></div></div>
           <div id="prPlano"></div>
           <div id="prMesas"></div>
         </div>
@@ -5982,7 +6042,7 @@ function renderPrTl(all){
 }
 
 /* ===== Plano de mesas (referencia de reservaciones) con OT por turno ===== */
-let PR_VISTA = (()=>{ try{ return localStorage.getItem("trw_mesavista")||"plano"; }catch(e){ return "plano"; } })(), PL_WH="C4", PL_SEL=null, PL_Q="";
+let PR_VISTA = (()=>{ try{ return localStorage.getItem("trw_mesavista2")||"tarjetas"; }catch(e){ return "tarjetas"; } })(), PL_WH="C4", PL_SEL=null, PL_Q="";
 function planoMesas(ls, personasDe){
   const box=$("#prPlano"), cards=$("#prMesas"); if(!box) return;
   $$("#prMesaSeg button").forEach(b=>b.classList.toggle("on", b.dataset.mv===PR_VISTA));
@@ -6038,13 +6098,89 @@ function planoMesas(ls, personasDe){
 }
 document.addEventListener("click", e=>{
   if(!e.target.closest("#prPlano, #prMesaSeg")) return; const t=e.target; let b;
-  if((b=t.closest("[data-mv]"))){ PR_VISTA=b.dataset.mv; try{ localStorage.setItem("trw_mesavista",PR_VISTA); }catch(_){} renderProdInd(); return; }
+  if((b=t.closest("[data-mv]"))){ PR_VISTA=b.dataset.mv; try{ localStorage.setItem("trw_mesavista2",PR_VISTA); }catch(_){} renderProdInd(); return; }
   if((b=t.closest("[data-plt]"))){ PF.turno=b.dataset.plt; renderProdInd(); return; }
   if((b=t.closest("[data-plw]"))){ PL_WH=b.dataset.plw; PL_SEL=null; renderProdInd(); return; }
   if((b=t.closest("[data-plm]"))){ PL_SEL=b.dataset.plm; renderProdInd(); return; }
   if((b=t.closest("[data-plo]")) || (b=t.closest("[data-plf]"))){ const f=b.dataset.plo||b.dataset.plf; if(typeof odOpen==="function") odOpen(f); return; }
 });
 document.addEventListener("input", e=>{ if(e.target.id==="plQ"){ PL_Q=e.target.value; const p=e.target.selectionStart; renderProdInd(); const i=$("#plQ"); if(i){ i.focus(); i.setSelectionRange(p,p); } } });
+
+/* ===== Ventana de la mesa: turnos, headcount, OT y piezas (referencias estadio, dental y ProHealth) ===== */
+const MZ = { k:null, t:null, f:null };
+function mzLines(k){ const [w,mb]=k.split(" · "); return prodLines().filter(l=>prPass(l,"turno") && l.bloque===mb && whDe(l)===w); }
+function mzHc(g){ const ult={}; g.forEach(l=>{ const x=ult[l.turno]; if(!x || (l.fecha||"")>x.fecha) ult[l.turno]={fecha:l.fecha||"", hc:+l.hcJ||0}; }); return ult; }
+function mzOpen(k){
+  MZ.k=k; const g=mzLines(k), TO=["1RO","2DO","3ER","MIXTO"];
+  const turnos=[...new Set(g.map(l=>l.turno))].sort((a,b)=>TO.indexOf(a)-TO.indexOf(b));
+  if(!turnos.includes(MZ.t)) MZ.t = (PF.turno && turnos.includes(PF.turno)) ? PF.turno : turnos[0];
+  const hcT=mzHc(g), gt=g.filter(l=>l.turno===MZ.t), a=agg(g), at=agg(gt), hc=(hcT[MZ.t]||{}).hc||0, maxHc=Math.max(hc,...Object.values(hcT).map(x=>x.hc),6);
+  const ti=t=>(PRODS.turnos||[]).find(x=>x.turno===t)||{};
+  const byOt={}; gt.forEach(l=>{ const key=(l.fila!=null&&l.fila!=="")?String(l.fila):`${l.marca}|${l.modelo}|${l.tipo||l.actividad}`; const x=byOt[key]||(byOt[key]={key,l,pz:0,hh:0,dias:new Set()}); x.pz+=+l.piezas||0; x.hh+=+l.hh||0; if(l.fecha) x.dias.add(l.fecha); });
+  const ots=Object.values(byOt).map(x=>({...x,o:state.ordenes.find(z=>String(z.fila)===String(x.l.fila))})).sort((a,b)=>b.pz-a.pz);
+  if(!ots.some(x=>x.key===MZ.f)) MZ.f = ots[0] && ots[0].key;
+  const sel=ots.find(x=>x.key===MZ.f);
+  const rango = PF.desde||PF.hasta ? `${PF.desde?fmtD(PF.desde):"Inicio"} – ${PF.hasta?fmtD(PF.hasta):"Hoy"}` : "Todo el periodo";
+  // mesa con asientos numerados (vista de planta)
+  const N=Math.min(Math.max(maxHc,6),16), lado=Math.ceil((N-2)/2), seats=[];
+  for(let i=0;i<lado;i++) seats.push({x:110+i*(300/Math.max(lado-1,1)), y:92});
+  seats.push({x:430,y:190});
+  for(let i=lado-1;i>=0 && seats.length<N-1;i--) seats.push({x:110+i*(300/Math.max(lado-1,1)), y:288});
+  seats.push({x:-10+60,y:190});
+  const mapa = `<svg viewBox="0 0 480 380" class="mz-map" aria-hidden="true">
+      <defs><radialGradient id="mzGlow"><stop offset="0" stop-color="#2F7C67" stop-opacity=".22"/><stop offset="1" stop-color="#2F7C67" stop-opacity="0"/></radialGradient>
+        <linearGradient id="mzTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDEEE7"/></linearGradient></defs>
+      <ellipse cx="240" cy="190" rx="230" ry="170" fill="url(#mzGlow)"/>
+      <rect x="92" y="128" width="296" height="124" rx="18" fill="url(#mzTop)" stroke="#2F7C67" stroke-width="2"/>
+      <rect x="104" y="140" width="272" height="100" rx="12" fill="none" stroke="#8FC3B1" stroke-dasharray="5 6"/>
+      <text x="240" y="186" text-anchor="middle" class="mz-mt">${esc(k.split(" · ")[1])}</text>
+      <text x="240" y="210" text-anchor="middle" class="mz-ms">${fmtN(at.pz)} piezas · turno ${esc(MZ.t||"—")}</text>
+      ${seats.map((s,i)=>`<g class="mz-seat ${i<hc?"on":""}"><rect x="${s.x-19}" y="${s.y-17}" width="38" height="34" rx="12"/><text x="${s.x}" y="${s.y+5}" text-anchor="middle">${i+1}</text></g>`).join("")}
+    </svg>`;
+  const TOP=ots.slice(0,6);
+  $("#mzDlg").innerHTML = `<div class="mzd">
+    <div class="mzd-top"><button type="button" class="mzd-ic" data-mzc="1" aria-label="Cerrar">←</button><div class="mzd-ti"><b>${esc(k.split(" · ")[1])}</b><small>Almacén ${esc(k.split(" · ")[0])} · ${rango}</small></div>
+      <div class="mzd-ts">${turnos.map(t=>{ const gg=g.filter(l=>l.turno===t), x=agg(gg), h=(hcT[t]||{}).hc||0, nOt=new Set(gg.map(l=>l.fila).filter(f=>f!=null&&f!=="")).size;
+        return `<button type="button" class="mzd-t ${t===MZ.t?"on":""}" data-mzt="${esc(t)}"><span class="mzd-th"><b>Turno ${esc(t)}</b><i>›</i></span>
+          <small>${ecoSvg("clock")}${ti(t).inicio?`${ti(t).inicio} – ${ti(t).fin}`:"Sin horario"}</small><small>${ecoSvg("user")}${fmtN(h)} personas · ${fmtN(nOt)} OT</small>
+          <span class="mzd-tp"><em>Piezas</em><strong>${fmtN(x.pz)}</strong></span></button>`; }).join("") || `<div class="mzd-none">Sin reportes de turno en el periodo.</div>`}</div></div>
+    <div class="mzd-mid">
+      <aside class="mzd-info">
+        <div class="mzd-box"><span class="mzd-bh">${ecoSvg("pie")}<span><b>Turno ${esc(MZ.t||"—")}</b><small>Indicadores del turno</small></span></span>
+          <div class="mzd-k2"><div class="hl"><small>Pz por hora-hombre</small><b>${at.phh.toFixed(1)}</b></div><div><small>Eficiencia</small><b>${at.efic!=null?fmtP(at.efic):"—"}</b></div></div></div>
+        <div class="mzd-box"><span class="mzd-bh">${ecoSvg("layers")}<span><b>Información de la mesa</b><small>Todo el periodo, todos los turnos</small></span></span>
+          <dl><div><dt>Piezas</dt><dd>${fmtN(a.pz)}</dd></div><div><dt>Horas-hombre</dt><dd>${fmtN(Math.round(a.hh))}</dd></div><div><dt>Costo por pieza</dt><dd>${a.pz?fmtM(a.cpp,2):"—"}</dd></div><div><dt>Turnos reportados</dt><dd>${fmtN(a.turnos)}</dd></div></dl></div>
+      </aside>
+      <div class="mzd-stage"><span class="mzd-lbl t">Cabecera</span>${mapa}<span class="mzd-lbl b">Pasillo</span>
+        <div class="mzd-leg"><span><i class="on"></i>Ocupado en el turno (${fmtN(hc)})</span><span><i></i>Libre</span></div></div>
+      <aside class="mzd-side">
+        <div class="mzd-box"><span class="mzd-bh">${ecoSvg("box")}<span><b>OT trabajadas</b><small>${fmtN(ots.length)} en el turno ${esc(MZ.t||"")}</small></span></span>
+          <div class="mzd-cls">${TOP.map(x=>{ const o=x.o, nm=o?`${o.marca} · ${o.modelo||""}`:`${x.l.marca||x.l.actividad||"Actividad"} · ${x.l.modelo||""}`;
+            return `<button type="button" class="mzd-c ${x.key===MZ.f?"on":""}" data-mzf="${esc(x.key)}"><i>${x.key===MZ.f?"✓":""}</i><b>${esc(nm)}</b><small>${fmtN(x.pz)} pzs</small></button>`; }).join("") || `<small class="mzd-none">Sin OT en el turno.</small>`}</div>
+          ${ots.length>6?`<small class="mzd-more">+${fmtN(ots.length-6)} OT más en este turno</small>`:""}</div>
+        <div class="mzd-box mzd-seats"><span class="mzd-bh">${ecoSvg("user")}<b>Headcount</b></span><span class="mzd-cnt"><strong>${fmtN(hc)}</strong><small>personas</small></span></div>
+      </aside>
+      <div class="mzd-sum">${sel?(()=>{ const o=sel.o, p=o&&o.cantidad?Math.min(o.retrabajadas/o.cantidad,1):0, ds=[...sel.dias].sort();
+        return `<small>Orden de trabajo</small><b>${esc(o?`${o.marca} · ${o.modelo||""}`:(sel.l.marca||sel.l.actividad||"Actividad"))}</b>
+          <span>${ecoSvg("cal")}${ds.length?`${fmtD(ds[0])}${ds.length>1?` – ${fmtD(ds[ds.length-1])}`:""}`:"—"}</span><span>${ecoSvg("store")}${esc((o&&o.cliente)||"Sin tienda")}</span>
+          <dl><div><dt>Piezas en el turno</dt><dd>${fmtN(sel.pz)}</dd></div><div><dt>Horas-hombre</dt><dd>${fmtN(Math.round(sel.hh*10)/10)}</dd></div><div><dt>Pz por hora-hombre</dt><dd>${sel.hh?(sel.pz/sel.hh).toFixed(1):"—"}</dd></div>${o?`<div><dt>Avance de la OT</dt><dd>${fmtP(p)}</dd></div>`:""}</dl>
+          <div class="mzd-tot"><span>Total del turno</span><strong>${fmtN(at.pz)} <small>pzs</small></strong></div>
+          ${o?`<button type="button" class="mzd-go" data-mzo="${esc(o.fila)}">Ver detalle de la OT</button>`:""}`; })():`<small>Orden de trabajo</small><b>Sin OT</b><span>Elige un turno con reporte.</span>`}</div>
+    </div>
+    <div class="mzd-bot"><div class="mzd-bt"><b>Otras mesas</b><small>Con el periodo elegido en Productividad</small></div>
+      <div class="mzd-oth">${Object.keys(PR_MZ).filter(x=>x!==k).map(x=>{ const gg=mzLines(x), xa=agg(gg), hh=Object.values(mzHc(gg)).reduce((s,v)=>s+v.hc,0);
+        return `<button type="button" class="mzd-o" data-mzk="${esc(x)}"><span><b>${esc(x.split(" · ")[1])}</b><small>Almacén ${esc(x.split(" · ")[0])}</small></span><span class="mzd-op"><small>${ecoSvg("user")}${fmtN(hh)} personas</small><strong>${fmtN(xa.pz)}<em> pzs</em></strong></span><i>›</i></button>`; }).join("")}</div></div>
+  </div>`;
+  const d=$("#mzDlg"); if(!d.open) d.showModal();
+}
+document.addEventListener("click", e=>{
+  const d=$("#mzDlg"); if(!d || !e.target.closest("#mzDlg")) return; const t=e.target; let b;
+  if(t===d || t.closest("[data-mzc]")){ d.close(); return; }
+  if((b=t.closest("[data-mzt]"))){ MZ.t=b.dataset.mzt; MZ.f=null; mzOpen(MZ.k); return; }
+  if((b=t.closest("[data-mzf]"))){ MZ.f=b.dataset.mzf; mzOpen(MZ.k); return; }
+  if((b=t.closest("[data-mzk]"))){ MZ.t=null; MZ.f=null; mzOpen(b.dataset.mzk); d.scrollTop=0; return; }
+  if((b=t.closest("[data-mzo]"))){ d.close(); odOpen(b.dataset.mzo); return; }
+});
 
 /* Mesas de trabajo: clic en una mesa despliega las OT trabajadas por turno */
 let PR_MESA=null, PR_MZ={};
@@ -6072,8 +6208,7 @@ document.addEventListener("click", e=>{
   if(!e.target.closest("#prMesas")) return; const t=e.target; let b;
   if(t.closest("[data-mzx]")){ PR_MESA=null; $$("#prMesas .bcard.on").forEach(x=>x.classList.remove("on")); mzPanel(); return; }
   if((b=t.closest("[data-mzf]"))){ hideTip(); const f=b.dataset.mzf; if(soloVista()){ c4Sel=f; setC4Lock(true); $$("nav.tabs button").find(x=>x.dataset.tab==="c4").click(); } else openAvance(f); return; }
-  if((b=t.closest(".bcard[data-mesa]"))){ const m=b.dataset.mesa; PR_MESA = PR_MESA===m ? null : m; $$("#prMesas .bcard").forEach(x=>x.classList.toggle("on", x.dataset.mesa===PR_MESA)); mzPanel();
-    const p=$("#prMesas .mz"); if(p) setTimeout(()=>p.scrollIntoView({behavior:"smooth",block:"nearest"}),40); }
+  if((b=t.closest(".bcard[data-mesa]"))){ hideTip(); MZ.t=null; MZ.f=null; mzOpen(b.dataset.mesa); }
 });
 function renderProdInd(){
   const all = prodLines();
@@ -7096,6 +7231,7 @@ load();
     <div class="bm-low"><div class="bm-left" id="bmLeft"></div><div class="bm-right" id="bmRight"></div></div>
   </div>
 </dialog>
+<dialog id="mzDlg" aria-label="Detalle de la mesa"></dialog>
 <dialog id="odDlg" aria-label="Detalle de la orden"></dialog>
 <dialog id="ecoHist" class="eco-hist" aria-label="Línea de tiempo de órdenes"><div id="tlRoot"></div></dialog>
 </body>

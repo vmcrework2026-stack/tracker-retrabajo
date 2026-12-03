@@ -121,3 +121,4 @@ En **Opciones → Apariencia → Ecosistema** el Dashboard cambia a una distribu
 1. En tu Apps Script crea un archivo nuevo **Incidencias** y pega `apps-script/Incidencias.gs`.
 2. En `doPost`, debajo de `const body = JSON.parse(...)`, agrega: `if (body.action === 'incid') return incidRoute_(body);`
 3. Guarda y publica una **Nueva versión**. Solo se leen las incidencias del área **Rework**; sin conexión se muestran incidencias ficticias de ejemplo.
+4. El recuadro **Incidencias Rework** aparece en el Dashboard de todos los estilos (en Ecosistema, junto a la tendencia). Se vuelve a leer en cada carga y con el botón **↻ Actualizar**; si falla, el recuadro dice el motivo (falta la línea en doPost, falta Incidencias.gs o falta el permiso).

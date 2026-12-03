@@ -1510,6 +1510,42 @@
   .side-col{display:flex;flex-direction:column;gap:16px;min-width:0}
   .side-col .calside{position:static;max-height:none}
   body.cal-closed .side-col{display:none}
+  /* --- Incidencias Rework en el tablero (todos los estilos) --- */
+  .inc-panel{padding:16px 16px 14px}
+  .inc-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .inc-acts a.btn{text-decoration:none}
+  .inc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+  .inc-kpis>div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+  .inc-kpis b{display:block;font-size:22px;font-weight:700;letter-spacing:-.3px;line-height:1.15}
+  .inc-kpis small{display:block;font-size:11px;color:var(--muted)}
+  .inc-bar{display:block;height:5px;border-radius:3px;background:var(--track);margin-top:7px;overflow:hidden}
+  .inc-bar i{display:block;height:100%;border-radius:3px;background:var(--c-ret)}
+  .inc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .inc-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;grid-template-areas:"av tx pz dt" "av tx st st";column-gap:12px;row-gap:4px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
+  .inc-row .inc-av{grid-area:av;width:34px;height:34px;border-radius:50%;background:#1C1C1C;color:#fff;display:grid;place-items:center;overflow:hidden}
+  .inc-row .inc-av{position:relative}.inc-av img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:contain}
+  .inc-av i{font-style:normal;font-weight:700;font-size:12px}.inc-av img + i{visibility:hidden}
+  .inc-tx{grid-area:tx;min-width:0}
+  .inc-tx b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .inc-tx p{margin:2px 0 0;font-size:11.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .inc-pz{grid-area:pz;text-align:right}.inc-pz b{font-size:15px}.inc-pz small,.inc-dt small{display:block;font-size:10.5px;color:var(--muted)}
+  .inc-dt{grid-area:dt;text-align:right;font-size:11.5px;font-weight:600;white-space:nowrap}
+  .inc-st{grid-area:st;justify-self:end;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--c-pen) 22%,transparent);color:var(--ink)}
+  .inc-st.ok{background:color-mix(in srgb,var(--c-ret) 24%,transparent)}
+  .inc-empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:12.5px;padding:22px 0}
+  .inc-err{font-size:12.5px;line-height:1.45;border:1px dashed var(--c-pen);border-radius:12px;padding:10px 12px;margin-top:6px}
+  .inc-pg{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px;font-size:12px;color:var(--muted)}
+  .inc-load{display:flex;gap:6px;justify-content:center;padding:26px 0}
+  .inc-load i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:incB 1s infinite ease-in-out}
+  .inc-load i:nth-child(2){animation-delay:.15s}.inc-load i:nth-child(3){animation-delay:.3s}
+  @keyframes incB{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+  .lm-retry{border:0;background:#111;color:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:11px;cursor:pointer;margin-left:6px}
+  body.nothing .inc-kpis b,body.nothing .inc-pz b{font-family:Doto,"Space Mono",monospace;font-weight:900}
+  body.nothing .inc-st,body.nothing .inc-kpis small{font-family:"Space Mono",monospace;letter-spacing:.4px}
+  body.nothing .inc-kpis>div,body.nothing .inc-row{border-radius:0}
+  body.lumio .inc-kpis b{font-family:Outfit,Manrope,sans-serif;font-weight:400}
+  body.glow .inc-kpis b{font-family:Unbounded,Sora,sans-serif;font-weight:500}
+  @media(max-width:900px){.inc-list{grid-template-columns:1fr}.inc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .anal{--an-trk:var(--track);--an-row:rgba(127,127,127,.1);--an-pill:var(--track);--an-pillt:var(--ink);--an-ink:var(--ink);position:relative;overflow:hidden;color:var(--an-ink)}
   .side-col .anal.card{padding:18px 18px 0;margin:0}
   .anal2{padding-bottom:18px}
@@ -2696,6 +2732,8 @@
         </div>
       </section>
 
+      <div class="card inc-panel" id="dInc"></div>
+
       <div class="card" style="padding:14px 14px 4px">
         <div class="chart-head">
           <div><h3>Detalle de órdenes</h3><div class="cap">Con los filtros actuales · clic en una fila para actualizar su avance · clic en un encabezado para ordenar</div></div>
@@ -3379,6 +3417,7 @@ function setData(d){
 let firstLoad = true;
 async function load(){
   const badge = $("#modo");
+  INC.rows=null; INC.cargando=false;   // las incidencias se vuelven a leer con cada carga (y al cambiar la conexión)
   if(!live()){
     setData(window.DATOS_DEMO || DEMO_MIN);
     badge.className="badge demo"; badge.textContent = window.DATOS_DEMO ? "Modo demostración · copia local" : "Modo demostración";
@@ -4002,14 +4041,58 @@ function ecoHistRender(scroll){
 }
 
 /* --- Incidencias de Rework (AppSheet) --- */
-const INC = { rows:null, cargando:false, error:"", appUrl:"" };
+const INC = { rows:null, cargando:false, error:"", appUrl:"", page:0, cuando:"" };
 async function ecoIncLoad(){
-  if(INC.cargando) return; INC.cargando=true;
+  if(INC.cargando) return; INC.cargando=true; incRender();
   try{
     if(!live()){ INC.rows = INC_DEMO; INC.error=""; }
     else { const j = await api("GET","incid"); INC.rows = j.incidencias||[]; INC.appUrl=j.appUrl||""; INC.error=""; }
-  }catch(e){ INC.rows=[]; INC.error = /no válida|acción/i.test(e.message) ? "Para ver las incidencias agrega el bloque de incidencias al Apps Script (ver README)." : e.message; }
-  INC.cargando=false; if(esEco()) ecoInc();
+    INC.cuando = new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
+  }catch(e){
+    INC.rows=[];
+    const m=String(e.message||"");
+    INC.error = /no válida|acción/i.test(m) ? "Tu Apps Script todavía no responde a las incidencias: falta la línea de incidencias en doPost o publicar una Nueva versión."
+      : /incidRoute_|is not defined|no está definid/i.test(m) ? "Falta el archivo Incidencias.gs en tu Apps Script (o no se guardó)."
+      : /permiso|permission|autoriz|access/i.test(m) ? "El Apps Script no tiene permiso para leer la BD de incidencias: en el editor ejecuta probarIncidencias una vez y acepta el permiso."
+      : m;
+  }
+  INC.cargando=false; incRender();
+}
+const incReload = () => { INC.rows=null; INC.cargando=false; incRender(); };
+function incRender(){ if(esEco()) ecoInc(); renderIncDash(); }
+// lista filtrada por fecha y marca del tablero
+function incFiltradas(){
+  const d1=F.desde, d2=F.hasta, selM=F.sel.marca;
+  return (INC.rows||[]).filter(r=>(!d1||r.fecha>=d1)&&(!d2||r.fecha<=d2)&&(!selM||String(r.marca).toLowerCase()===String(selM).toLowerCase())).sort((a,b)=>b.fecha<a.fecha?-1:1);
+}
+/* --- Incidencias en el tablero de todos los estilos --- */
+document.addEventListener("click", e=>{
+  const r=e.target.closest("[data-incre]"); if(r){ incReload(); return; }
+  const b=e.target.closest("[data-incp]"); if(b){ INC.page=Math.max(0,INC.page+(+b.dataset.incp)); renderIncDash(); }
+});
+function renderIncDash(){
+  const el=$("#dInc"); if(!el) return;
+  const head=(cap,extra="")=>`<div class="chart-head"><div><h3>Incidencias Rework</h3><div class="cap">${cap}</div></div>
+    <div class="inc-acts">${extra}<button type="button" class="btn light sm" data-incre="1" title="Volver a leer la app de incidencias">↻ Actualizar</button>${INC.appUrl?`<a class="btn sm" href="${esc(INC.appUrl)}" target="_blank" rel="noopener">Abrir app ➤</a>`:""}</div></div>`;
+  if(INC.rows===null || (INC.cargando && !INC.rows.length && !INC.error)){
+    el.innerHTML = head("Leyendo la app de incidencias…")+`<div class="inc-load"><i></i><i></i><i></i></div>`;
+    if(INC.rows===null) ecoIncLoad(); return; }
+  const rs=incFiltradas(), PER=6, pages=Math.max(1,Math.ceil(rs.length/PER)); INC.page=Math.min(INC.page,pages-1);
+  const vis=rs.slice(INC.page*PER, INC.page*PER+PER), corr=rs.filter(r=>r.corregida).length, pz=sum(rs,r=>+r.piezas||0), aud=sum(rs,r=>+r.auditadas||0);
+  const pc=rs.length?corr/rs.length:0;
+  const cap = INC.error ? "No se pudo leer la app de incidencias" : `Área Rework · con los filtros de fecha y marca${INC.cuando?` · leído ${INC.cuando}`:""}${live()?"":" · datos de ejemplo"}`;
+  el.innerHTML = head(cap) + (INC.error ? `<div class="inc-err"><b>Sin conexión con las incidencias.</b> ${esc(INC.error)}</div>` : `
+    <div class="inc-kpis">
+      <div><b>${fmtN(rs.length)}</b><small>registros</small></div>
+      <div><b>${fmtN(pz)}</b><small>piezas con incidencia${aud?` de ${short(aud)} auditadas`:""}</small></div>
+      <div><b>${fmtN(corr)}</b><small>con corrección</small><span class="inc-bar"><i style="width:${(pc*100).toFixed(1)}%"></i></span></div>
+      <div><b>${fmtN(rs.length-corr)}</b><small>sin corrección</small></div></div>
+    <div class="inc-list">${vis.map(r=>`<div class="inc-row">${marcaLogo(r.marca,"inc-av")}
+        <div class="inc-tx"><b>${esc(r.marca)} · ${esc(r.modelo)}</b><p>${esc(String(r.desc||"").replace(/^\d+\s*/,""))}</p></div>
+        <div class="inc-pz"><b>${fmtN(+r.piezas||0)}</b><small>de ${fmtN(+r.auditadas||0)}</small></div>
+        <div class="inc-dt">${r.fecha?fmtD(r.fecha):"—"}<small>${esc(r.turno||"")}</small></div>
+        <span class="inc-st ${r.corregida?"ok":""}">${r.corregida?"✓ Corregida":"! Sin corrección"}</span></div>`).join("") || `<div class="inc-empty">Sin incidencias de Rework en el periodo.</div>`}</div>
+    ${pages>1?`<div class="inc-pg"><button type="button" class="btn light sm" data-incp="-1" ${INC.page?"":"disabled"}>‹ Anteriores</button><span>Página ${INC.page+1} de ${pages}</span><button type="button" class="btn light sm" data-incp="1" ${INC.page<pages-1?"":"disabled"}>Siguientes ›</button></div>`:""}`);
 }
 // Incidencias de ejemplo (ficticias) para el modo demostración
 const INC_DEMO = (()=>{ const t=todayISO(), D=["01 Etiqueta con daño","01 Posición incorrecta de la etiqueta","03 Proceso incompleto","01 Equipo sin etiquetar","03 No se cambió UPC","02 Celofán dañado"], M=[["Xiaomi","MODELO X1"],["ZTE","MODELO Z2"],["Oppo","MODELO O3"],["Realme","MODELO R4"]];
@@ -4089,14 +4172,13 @@ function lmRates(rows){
 function ecoInc(){
   const el=$("#ecoInc"); if(!el) return;
   if(INC.rows===null){ el.innerHTML=`<div class="lm-h"><div><b>Incidencias Rework</b><small>Cargando…</small></div></div>`; ecoIncLoad(); return; }
-  const d1=F.desde, d2=F.hasta, selM=F.sel.marca;
-  const rs = INC.rows.filter(r=>(!d1||r.fecha>=d1)&&(!d2||r.fecha<=d2)&&(!selM||String(r.marca).toLowerCase()===String(selM).toLowerCase())).sort((a,b)=>b.fecha<a.fecha?-1:1);
+  const rs = incFiltradas();
   const PER=4, pages=Math.max(1,Math.ceil(rs.length/PER)); ECO.incPage=Math.min(ECO.incPage,pages-1);
   const vis=rs.slice(ECO.incPage*PER, ECO.incPage*PER+PER), corr=rs.filter(r=>r.corregida).length, pz=sum(rs,r=>+r.piezas||0);
   const marcas=[...new Set(rs.map(r=>r.marca))].slice(0,3);
   el.innerHTML = `<div class="lm-h"><div><b>Incidencias Rework</b><small>${fmtN(rs.length)} registros · ${fmtN(pz)} piezas · ${fmtN(corr)} corregidas <span class="lm-avs">${marcas.map(m=>marcaLogo(m,"lm-av")).join("")}</span></small></div>
       ${INC.appUrl?`<a class="lm-ib" href="${esc(INC.appUrl)}" target="_blank" rel="noopener" title="Abrir en AppSheet">${ecoSvg("arrow")}</a>`:lmIb("arrow","inc","Incidencias")}</div>
-    ${INC.error?`<div class="ei-err">${esc(INC.error)}</div>`:""}
+    ${INC.error?`<div class="ei-err">${esc(INC.error)} <button type="button" class="lm-retry" data-incre="1">Reintentar</button></div>`:""}
     <div class="lm-msgs">${vis.map(r=>`<div class="lm-msg">${marcaLogo(r.marca,"lm-mav")}<div class="lm-mb"><b>${esc(r.marca)} · ${esc(r.modelo)}</b><p>${esc(String(r.desc||"").replace(/^\d+\s*/,""))} — ${fmtN(+r.piezas||0)} de ${fmtN(+r.auditadas||0)} piezas</p></div>
         <span class="lm-mm">${fmtD(r.fecha).slice(0,5)}<small>${esc(r.turno||"")}</small><i class="${r.corregida?"ok":""}" title="${r.corregida?"Con corrección":"Sin corrección"}">${r.corregida?"✓":"!"}</i></span></div>`).join("") || `<div class="ea-empty">Sin incidencias de Rework en el periodo.</div>`}</div>
     <div class="lm-compose"><button type="button" data-ip="-1" ${ECO.incPage?"":"disabled"} aria-label="Anteriores">‹</button><span>Página ${ECO.incPage+1} de ${pages}</span><button type="button" data-ip="1" ${ECO.incPage<pages-1?"":"disabled"} aria-label="Siguientes">›</button>
@@ -4320,6 +4402,7 @@ function renderDash(){
 
   renderDetail();
   renderCal();
+  renderIncDash();
   renderEco(rows);
 }
 function statusChart(el, arr){

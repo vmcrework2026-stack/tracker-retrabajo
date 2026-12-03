@@ -2769,6 +2769,40 @@
   @media (max-width:1250px){ .x-r3{grid-template-columns:1fr 1fr} .x-r3 > :last-child{grid-column:1/-1} .x-main{grid-template-columns:1fr} }
   @media (max-width:980px){ .x-r2,.x-r4{grid-template-columns:1fr} .x-kpis{grid-template-columns:1fr 1fr} }
   @media (max-width:640px){ .x-r3,.x-kpis{grid-template-columns:1fr} .x-hi h2{font-size:32px} .x-meters{flex-direction:column;min-width:0} .xot-pill button{padding:8px 10px} }
+
+  /* Consulta en Ecosistema: Time Tracker y Projects time */
+  body.eco .card.c4-tt{background:radial-gradient(220px 180px at 18% 80%, rgba(190,226,170,.75), transparent 70%),radial-gradient(200px 160px at 85% 20%, rgba(160,205,150,.55), transparent 70%),linear-gradient(150deg,#4F7F45,#2F6B4F 45%,#0F5A46)!important;color:#fff;border-color:rgba(255,255,255,.35)!important;padding:20px 22px!important}
+  body.eco .c4-tt .big-pct{display:flex;flex-direction:column;height:100%;gap:6px;text-align:left}
+  .tt-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .tt-h b{display:block;font-size:14px;font-weight:600;letter-spacing:.3px;white-space:nowrap}.tt-h > div{min-width:0}.tt-h small{font-size:12px;opacity:.85}.tt-h em{font-style:normal;font-weight:700}
+  .tt-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(15,60,40,.35);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:12px;white-space:nowrap}.tt-pill svg{width:14px;height:14px}
+  .tt-ring{position:relative;width:min(200px,100%);aspect-ratio:1;margin:0 auto;flex:1;max-height:200px}.tt-ring svg{width:100%;height:100%;display:block}
+  .tt-v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .tt-v b{font-family:Outfit,sans-serif;font-weight:500;font-size:32px;letter-spacing:-.5px}.tt-v small{font-size:11px;opacity:.8;letter-spacing:.5px}
+  .tt-f{display:flex;align-items:flex-end;gap:8px}
+  .tt-c{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;height:48px;border-radius:14px;background:rgba(255,255,255,.22);padding:0 8px}
+  .tt-c.w{background:#fff;color:#16301F}.tt-c b{font-size:16px;font-weight:600;line-height:1}.tt-c small{font-size:9.5px;opacity:.8}
+  .tt-d{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+  .tt-d small{font-size:10.5px;background:#fff;color:#16301F;border-radius:6px;padding:2px 7px}.tt-d small:last-child{background:rgba(15,60,40,.5);color:#fff}
+  body.eco .card.c4-pt{display:flex;flex-direction:column}
+  body.eco .c4-pt .chart-head h3{text-transform:uppercase;letter-spacing:.4px;font-size:15px;font-weight:600}
+  body.eco .c4-pt #c4Lines{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+  .pt-g{position:relative;margin-top:6px}
+  .pt-r{display:grid;grid-template-columns:70px 1fr;align-items:center;height:54px}
+  .pt-l{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
+  .pt-t{position:relative;height:100%;border-left:1.5px solid #D6D9D7;display:flex;align-items:center;
+    background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),rgba(15,90,70,.0) calc(25% - 1px),transparent 25%)}
+  .pt-t::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(15,90,70,.14) 1px,transparent 1px);background-size:25% 100%;background-position:-1px 0;-webkit-mask:repeating-linear-gradient(180deg,#000 0 3px,transparent 3px 6px);mask:repeating-linear-gradient(180deg,#000 0 3px,transparent 3px 6px)}
+  .pt-b{position:relative;display:block;height:18px;border-radius:999px;max-width:100%}
+  .pt-b u{position:absolute;left:4px;top:4px;width:10px;height:10px;border-radius:50%;background:#fff}
+  .pt-b.g{background:linear-gradient(90deg,#6E9B3E,#A8CC7A)}.pt-b.m{background:linear-gradient(90deg,#2F7C67,#8FC3B1)}.pt-b.d{background:linear-gradient(90deg,#0F5A46,#2F7C67)}
+  .pt-t em{position:absolute;transform:translateX(-100%);margin-left:-6px;font-style:normal;font-size:10.5px;font-weight:600;color:#fff;pointer-events:none}
+  .pt-t em.out{transform:none;margin-left:8px;color:var(--ink)}
+  .pt-ax{display:grid;grid-template-columns:70px 1fr;margin-top:4px}.pt-ax div{position:relative;height:14px}
+  .pt-ax small{position:absolute;transform:translateX(-50%);font-size:10px;color:var(--muted)}
+  .pt-lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:11px;color:#3D4643}
+  .pt-lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.pt-lg i.g{background:#8AB35A}.pt-lg i.m{background:#5FA38C}.pt-lg i.d{background:#0F5A46}
+  .pt-lg b{font-weight:600}
 </style>
 </head>
 <body>
@@ -5196,6 +5230,38 @@ function c4Agregado(rows){
     fecha:fechas[0]||"", fechaFin:fechas[fechas.length-1]||"", cantidad:cant, retrabajadas:ret, pendientes:Math.max(cant-ret,0), avance:cant?ret/cant:0,
     estatusCalc: term===rows.length ? "Terminado" : "En proceso", vencida: venc>0 };
 }
+/* Consulta en Ecosistema: "Avance" como Time Tracker y "Seguimiento" como Projects time */
+function c4Eco(o, agr, rows, venceTxt){
+  const big=$("#c4Big").closest(".card"), seg=$("#c4Lines").closest(".card");
+  big.classList.toggle("c4-tt", esEco()); seg.classList.toggle("c4-pt", esEco());
+  if(!esEco()) return;
+  const p=Math.min(o.avance||0,1), R=86, C=2*Math.PI*R, a=-Math.PI/2+p*2*Math.PI;
+  const ticks=[...Array(12)].map((_,i)=>{ const t=i/12*2*Math.PI; return `<circle cx="${110+58*Math.cos(t)}" cy="${110+58*Math.sin(t)}" r="1.2" fill="rgba(255,255,255,.55)"/>`; }).join("");
+  const st = o.vencida ? "Vencida" : o.estatusCalc;
+  const chips = agr ? [["Abiertas",fmtN(o.abiertas)],["Vencidas",fmtN(o.venc)]] : [["Retrab.",fmtN(o.retrabajadas)],["Pend.",fmtN(o.pendientes)]];
+  $("#c4Big").innerHTML = `<div class="tt-h"><div><b>${agr?"AVANCE DEL FILTRO":"AVANCE DE LA ORDEN"}</b><small>${agr?`<em>${fmtN(o.n)}</em> órdenes · <em>${fmtN(o.term)}</em> terminadas`:`${esc(o.marca)} · <em>${esc(o.modelo)}</em>`}</small></div><span class="tt-pill">${ecoSvg("cal")}${esc(st)}</span></div>
+    <div class="tt-ring"><svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="${R}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3"/>
+      <circle cx="110" cy="110" r="${R}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 110 110)"/>
+      <circle cx="110" cy="110" r="66" fill="rgba(15,60,40,.38)"/>${ticks}
+      <circle cx="${110+R*Math.cos(a)}" cy="${110+R*Math.sin(a)}" r="6" fill="#fff"/></svg>
+      <div class="tt-v"><b>${fmtP(o.avance)}</b><small>AVANCE</small></div></div>
+    <div class="tt-f">${chips.map(([l,v],i)=>`<span class="tt-c ${i?"":"w"}"><b>${v}</b><small>${l}</small></span>`).join("")}
+      <span class="tt-d"><small>${agr?"Del":"Orden"} <b>${fmtD(agr?o.fecha:o.fecha)||"—"}</b></small><small>${agr?"al":"Comp."} <b>${fmtD(agr?o.fechaFin:o.compromiso)||"—"}</b></small></span></div>`;
+  // Seguimiento como líneas de tiempo
+  const rk = agr ? rows : rows.filter(x=>x.marca===o.marca), rkp=sum(rk,x=>x.cantidad), rkr=sum(rk,x=>x.retrabajadas);
+  const filas=[["Piezas",`${fmtN(o.retrabajadas)} / ${fmtN(o.cantidad)}`,o.avance,"g","Piezas retrabajadas"]];
+  if(agr) filas.push(["Órdenes",`${fmtN(o.term)} / ${fmtN(o.n)}`,o.n?o.term/o.n:0,"m","Órdenes terminadas"+(o.venc?` · ${fmtN(o.venc)} vencida(s)`:"")]);
+  else if(o.fecha&&o.compromiso){ const plazo=Math.max(daysBetween(o.fecha,o.compromiso),1), pas=Math.max(daysBetween(o.fecha,todayISO()),0); filas.push(["Plazo",`${fmtN(Math.min(pas,plazo))} de ${fmtN(plazo)} d`,Math.min(pas/plazo,1),"m","Tiempo usado del plazo"]); }
+  else filas.push(["Plazo","sin compromiso",0,"m","Tiempo usado del plazo"]);
+  const al100=rows.filter(x=>x.avance>=1).length;
+  filas.push(agr?["Al 100 %",`${fmtN(al100)} / ${fmtN(o.n)}`,o.n?al100/o.n:0,"d","Órdenes con todas sus piezas"]:[esc(o.marca),fmtP(rkp?rkr/rkp:0),rkp?rkr/rkp:0,"d",`Avance de ${esc(o.marca)} en el filtro`]);
+  $("#c4Lines").innerHTML = `<div class="pt-g">${filas.map(([l,v,q,c,t])=>{ q=Math.min(Math.max(q||0,0),1);
+      return `<div class="pt-r" data-tip="${esc(`<b>${t}</b><br>${v} · ${fmtP(q)}`)}"><span class="pt-l">${l}</span><div class="pt-t"><i class="pt-b ${c}" style="width:max(${q*100}%,22px)"><u></u></i><em class="${q<.22?"out":""}" style="left:max(${q*100}%,22px)">${fmtP(q)}</em></div></div>`; }).join("")}
+      <div class="pt-ax"><span></span><div>${[0,25,50,75,100].map(x=>`<small style="left:${x}%">${x}%</small>`).join("")}</div></div></div>
+    <div class="pt-lg">${filas.map(([l,v,q,c,t])=>`<span><i class="${c}"></i>${t.split(" · ")[0]} <b>${v}</b></span>`).join("")}</div>`;
+  bindTips($("#c4Lines"));
+}
+
 function renderC4(){
   if(!$("#p-c4").classList.contains("active")) { c4Dirty = true; return; }
   c4Dirty = false;
@@ -5269,6 +5335,7 @@ function renderC4(){
   const rk = agr ? rows : rows.filter(x=>x.marca===o.marca), rkp=sum(rk,x=>x.cantidad), rkr=sum(rk,x=>x.retrabajadas);
   lines += `<div class="gl"><div class="top"><span style="color:${HL}">${agr?"Órdenes al 100 %":`Avance de ${esc(o.marca)} en el filtro`}</span><span>${fmtP(rkp?rkr/rkp:0)}</span></div>${gradBar(agr?(o.n?rows.filter(x=>x.avance>=1).length/o.n:0):(rkp?rkr/rkp:0), ["#354F52","#84A98C",HL])}<div class="note">${agr?`${fmtN(rows.filter(x=>x.avance>=1).length)} de ${fmtN(o.n)} órdenes con todas sus piezas retrabajadas.`:`${fmtN(rk.length)} órdenes de la misma marca con los filtros actuales.`}</div></div>`;
   $("#c4Lines").innerHTML = lines;
+  c4Eco(o, agr, rows, venceTxt);
 
   // 4. Área por día (órdenes filtradas)
   const tr = trendRows(rows, G.desde, G.hasta, "dia", 31);

@@ -122,3 +122,11 @@ En **Opciones → Apariencia → Ecosistema** el Dashboard cambia a una distribu
 2. En `doPost`, debajo de `const body = JSON.parse(...)`, agrega: `if (body.action === 'incid') return incidRoute_(body);`
 3. Guarda y publica una **Nueva versión**. Solo se leen las incidencias del área **Rework**; sin conexión se muestran incidencias ficticias de ejemplo.
 4. El recuadro **Incidencias Rework** aparece en el Dashboard de todos los estilos (en Ecosistema, junto a la tendencia). Se vuelve a leer en cada carga y con el botón **↻ Actualizar**; si falla, el recuadro dice el motivo (falta la línea en doPost, falta Incidencias.gs o falta el permiso).
+
+### Ecosistema v3 (blanco + verde esmeralda, efecto vidrio)
+- Paleta #0F5A46 · #2F7C67 · #A3A3A3 · #E5E5E5 · #FAFAFA; tarjetas blancas de vidrio con acento esmeralda.
+- Cabecera con saludo, aviso de órdenes abiertas/vencidas y dos medidores (piezas retrabajadas y órdenes terminadas).
+- Cifras: órdenes, piezas totales, retrabajadas y pendientes (con cambio vs. periodo anterior).
+- Tendencia de avance (7d/14d/1 mes/3 meses), Estatus de órdenes (pastel con agujas), Órdenes a tiempo (índice 0–100), Desglose por día, Reporte de piezas mensual (flujo) e Incidencias.
+- Avance por marca: tarjeta con anillo de avance y barras por pasos; clic despliega las OT de la marca (Abiertas, Vencidas, Terminadas, Todas); clic en una OT abre Actualizar avance.
+- En todos los estilos: Registrar orden usa el formato "Tickets" y el Dashboard muestra la tarjeta de Incidencias Rework.

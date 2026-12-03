@@ -3195,32 +3195,33 @@
   .pce-n{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 16px;color:#fff}
   /* ===== Tarjetas por marca (vidrio esmeralda oscuro) ===== */
   body.eco .eco-brands{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))!important}
-  .xb2{position:relative;border-radius:30px;padding:18px 18px 16px;color:#fff;cursor:pointer;outline:none;overflow:hidden;
-    background:radial-gradient(180px 160px at 50% 42%,rgba(0,0,0,.35),transparent 70%),radial-gradient(220px 180px at 0% 100%,rgba(47,124,103,.85),transparent 70%),radial-gradient(200px 170px at 100% 0%,rgba(143,195,177,.45),transparent 70%),linear-gradient(170deg,#1B2A25,#0E3B30 55%,#2F6B56);
-    border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 22px 44px rgba(10,40,32,.22);transition:transform .2s,box-shadow .2s}
-  .xb2:hover,.xb2:focus-visible{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 30px 54px rgba(10,40,32,.3)}
-  .xb2.on{box-shadow:0 0 0 2px #8FC3B1,0 30px 54px rgba(10,40,32,.3)}
-  .xb2.v{background:radial-gradient(180px 160px at 50% 42%,rgba(0,0,0,.35),transparent 70%),radial-gradient(220px 180px at 0% 100%,rgba(180,90,60,.6),transparent 70%),radial-gradient(200px 170px at 100% 0%,rgba(143,195,177,.4),transparent 70%),linear-gradient(170deg,#1B2A25,#0E3B30 55%,#2F6B56)}
+  .xb2{position:relative;border-radius:30px;padding:18px 18px 16px;color:#161A19;cursor:pointer;outline:none;overflow:hidden;
+    background:radial-gradient(200px 160px at 50% 38%,rgba(143,195,177,.28),transparent 70%),radial-gradient(180px 150px at 100% 0%,rgba(207,230,221,.55),transparent 70%),linear-gradient(170deg,rgba(255,255,255,.72),rgba(255,255,255,.42));
+    border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 22px 44px rgba(15,60,48,.10);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);transition:transform .2s,box-shadow .2s}
+  .xb2:hover,.xb2:focus-visible{transform:translateY(-3px);box-shadow:inset 0 1px 0 #fff,0 30px 54px rgba(15,60,48,.16)}
+  .xb2.on{box-shadow:0 0 0 2px #2F7C67,0 30px 54px rgba(15,60,48,.16)}
+  .xb2.v{background:radial-gradient(200px 160px at 50% 38%,rgba(201,87,63,.14),transparent 70%),radial-gradient(180px 150px at 100% 0%,rgba(207,230,221,.55),transparent 70%),linear-gradient(170deg,rgba(255,255,255,.72),rgba(255,255,255,.42))}
   .xb2-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-  .xb2-h small{font-size:11.5px;color:rgba(255,255,255,.65)}.xb2-h b{display:block;font-family:Outfit,sans-serif;font-size:28px;font-weight:400;letter-spacing:-.5px;margin-top:2px}
-  .xb2-logo{position:relative;width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff}
-  .xb2-logo img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain}.xb2-logo i{font-style:normal;font-weight:700}.xb2-logo img + i{visibility:hidden}
-  .xb2-logo.sm{width:34px;height:34px;background:#13201C}.xb2-logo.sm img{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+  .xb2-h small{font-size:11.5px;color:#8A8F8D}.xb2-h b{display:block;font-family:Outfit,sans-serif;font-size:28px;font-weight:400;letter-spacing:-.5px;margin-top:2px}
+  .xb2-logo{position:relative;width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;background:#13201C;border:3px solid rgba(255,255,255,.9);color:#fff;box-shadow:0 6px 14px rgba(15,60,48,.18)}
+  .xb2-logo img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain}.xb2-logo i{font-style:normal;font-weight:700}.xb2-logo img + i{visibility:hidden}
+  .xb2-logo.sm{width:34px;height:34px;border-width:0}.xb2-logo.sm img{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
   .xb2-g{position:relative;width:190px;margin:4px auto 0}.xg{width:100%;display:block}
+  .xg .xg-tr{stroke:rgba(15,90,70,.10)}.xg .xg-kn{fill:#0F5A46}
   .xb2-v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .xb2-v strong{font-family:Doto,"Space Mono",monospace;font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1}.xb2-v strong small{font-size:18px}
-  .xb2-v span{font-size:12px;color:rgba(255,255,255,.75);margin-top:4px}
+  .xb2-v strong{font-family:Outfit,sans-serif;font-size:44px;font-weight:300;letter-spacing:-1.5px;line-height:1}.xb2-v strong small{font-size:18px;font-weight:400;color:#8A8F8D;margin-left:1px}
+  .xb2-v span{font-size:12px;color:#2F7C67;margin-top:4px;font-weight:500}
   .xb2-t{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 12px}
-  .xb2-t > div{border-radius:16px;padding:9px 10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-  .xb2-t small{display:block;font-size:10.5px;color:rgba(255,255,255,.65)}.xb2-t b{display:block;font-size:20px;font-weight:500}.xb2-t em{font-style:normal;font-size:10px;color:rgba(255,255,255,.55)}
-  .xb2-t .bad b{color:#FFB59E}
-  .xbp{position:relative;display:flex;align-items:center;height:44px;border-radius:999px;margin-top:8px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
-  .xbp-f{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,rgba(143,195,177,.35),rgba(207,230,221,.55));border-right:2px solid #fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-  .xbp.inv .xbp-f{background:linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.3))}
-  .xbp-l{position:relative;padding-left:16px;font-size:13px;width:96px;flex:none}
-  .xbp-d{position:relative;flex:1;display:flex;justify-content:space-around}.xbp-d i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.4)}
-  .xbp-v{position:relative;padding:0 16px 0 10px;text-shadow:0 1px 4px rgba(0,0,0,.35);font-size:13px;font-weight:500;white-space:nowrap}
-  .xb2-more{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:12px;color:rgba(255,255,255,.75)}.xb2-more svg{width:13px;height:13px}
+  .xb2-t > div{border-radius:16px;padding:9px 10px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9)}
+  .xb2-t small{display:block;font-size:10.5px;color:#8A8F8D}.xb2-t b{display:block;font-size:20px;font-weight:500}.xb2-t em{font-style:normal;font-size:10px;color:#A3A3A3}
+  .xb2-t .bad b{color:#C9573F}
+  .xbp{position:relative;display:flex;align-items:center;height:44px;border-radius:999px;margin-top:8px;overflow:hidden;background:rgba(229,229,229,.55);border:1px solid rgba(255,255,255,.9)}
+  .xbp-f{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,rgba(143,195,177,.45),rgba(47,124,103,.35));box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+  .xbp.inv .xbp-f{background:linear-gradient(90deg,rgba(163,163,163,.25),rgba(163,163,163,.4))}
+  .xbp-l{position:relative;padding-left:16px;font-size:13px;width:96px;flex:none;color:#3D4643}
+  .xbp-d{position:relative;flex:1;display:flex;justify-content:space-around}.xbp-d i{width:4px;height:4px;border-radius:50%;background:rgba(22,26,25,.22)}
+  .xbp-v{position:relative;padding:0 16px 0 10px;font-size:13px;font-weight:600;white-space:nowrap}
+  .xb2-more{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:12px;color:#2F7C67;font-weight:500}.xb2-more svg{width:13px;height:13px}
   /* ===== Órdenes de la marca como tabla "Orders" ===== */
   body.eco .xot{background:rgba(255,255,255,.82)!important;padding:18px 20px 14px!important}
   .xo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -5398,10 +5399,10 @@ document.addEventListener("click", e=>{
 function xbGauge(p){ const R=74, a0=Math.PI*0.75, span=Math.PI*1.5, q=Math.min(Math.max(p,0),1), pt=a=>[100+R*Math.cos(a),100+R*Math.sin(a)];
   const arc=(f0,f1)=>{ const [x0,y0]=pt(a0+span*f0),[x1,y1]=pt(a0+span*f1); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 ${span*(f1-f0)>Math.PI?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
   const [kx,ky]=pt(a0+span*q);
-  return `<svg viewBox="0 0 200 200" class="xg" aria-hidden="true"><defs><linearGradient id="xgG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2F7C67"/><stop offset=".6" stop-color="#8FC3B1"/><stop offset="1" stop-color="#E9FFF6"/></linearGradient></defs>
-    <path d="${arc(0,1)}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="12" stroke-linecap="round"/>
+  return `<svg viewBox="0 0 200 200" class="xg" aria-hidden="true"><defs><linearGradient id="xgG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#CFE6DD"/><stop offset=".55" stop-color="#2F7C67"/><stop offset="1" stop-color="#0F5A46"/></linearGradient></defs>
+    <path d="${arc(0,1)}" fill="none" class="xg-tr" stroke-width="12" stroke-linecap="round"/>
     ${q>0?`<path d="${arc(0,Math.max(q,.01))}" fill="none" stroke="url(#xgG)" stroke-width="12" stroke-linecap="round"/>`:""}
-    <rect x="${(kx-4).toFixed(1)}" y="${(ky-9).toFixed(1)}" width="8" height="18" rx="4" fill="#fff" transform="rotate(${((a0+span*q)*180/Math.PI+90).toFixed(1)} ${kx.toFixed(1)} ${ky.toFixed(1)})"/></svg>`; }
+    <rect x="${(kx-4).toFixed(1)}" y="${(ky-9).toFixed(1)}" width="8" height="18" rx="4" class="xg-kn" transform="rotate(${((a0+span*q)*180/Math.PI+90).toFixed(1)} ${kx.toFixed(1)} ${ky.toFixed(1)})"/></svg>`; }
 function xbPill(lbl, val, p, inv){ const q=Math.min(Math.max(p||0,0),1);
   return `<div class="xbp ${inv?"inv":""}"><span class="xbp-f" style="width:max(${q*100}%,64px)"></span><span class="xbp-l">${lbl}</span><span class="xbp-d">${[...Array(6)].map(()=>"<i></i>").join("")}</span><span class="xbp-v">${val}</span></div>`; }
 function xbCard(m, ECOxb){
@@ -5409,7 +5410,7 @@ function xbCard(m, ECOxb){
   const txt=av>=1?"Completo":av>=.9?"Casi listo":av>=.5?"En curso":av>0?"Arrancando":"Sin avance";
   return `<div class="xb2 ${ECOxb===m.k?"on":""} ${ven?"v":""}" data-xb="${esc(m.k)}" tabindex="0" role="button" aria-expanded="${ECOxb===m.k}" aria-label="Ver órdenes de ${esc(m.k)}">
     <div class="xb2-h"><div><small>${fmtN(m.os.length)} órdenes · ${fmtN(m.pz)} piezas</small><b>${esc(m.k)}</b></div>${marcaLogo(m.k,"xb2-logo")}</div>
-    <div class="xb2-g">${xbGauge(av)}<div class="xb2-v"><strong>${Math.floor(av*1000)/10}<small>%</small></strong><span>${txt}</span></div></div>
+    <div class="xb2-g">${xbGauge(av)}<div class="xb2-v"><strong>${(Math.floor(av*1000)/10).toLocaleString("es-MX")}<small>%</small></strong><span>${txt}</span></div></div>
     <div class="xb2-t"><div><small>Abiertas</small><b>${fmtN(ab)}</b><em>${ab?`${fmtN(ab)} en curso`:"al día"}</em></div><div class="${ven?"bad":""}"><small>Vencidas</small><b>${fmtN(ven)}</b><em>${ven?"atender":"ninguna"}</em></div><div><small>Faltan</small><b>${short(pen)}</b><em>piezas</em></div></div>
     ${xbPill("Retrabajadas",`${short(m.ret)}/${short(m.pz)}`,av)}${xbPill("Terminadas",`${fmtN(term)}/${fmtN(m.os.length)}`,m.os.length?term/m.os.length:0)}
     <span class="xb2-more">${ECOxb===m.k?"Ocultar órdenes":"Ver órdenes"} ${ecoSvg("arrow")}</span></div>`;

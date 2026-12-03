@@ -1367,7 +1367,7 @@
   /* personas por mesa */
   .bc-pp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;margin:3px 0 4px;color:var(--ink)}
   .bc-pp em{font-style:normal;color:var(--muted)}
-  .pp-ic{display:inline-flex;gap:2px;align-items:center}
+  .pp-ic{display:inline-flex;gap:2px;align-items:center;cursor:help}
   .pp-ic svg{width:13px;height:13px;fill:currentColor;opacity:.85}
   .pp-ic small{font-size:11px;margin-left:2px}
 
@@ -4844,6 +4844,14 @@ function agg(ls){
   return { pz, hh, costo, hhAll, costoAll, phh: hh?pz/hh:0, cpp: pz?costo/pz:0, efic: hhMeta?hhStd/hhMeta:null, util: hhAll?hh/hhAll:0, turnos:new Set(ls.map(l=>l.id)).size };
 }
 
+function numLetra(n){
+  n=Math.round(+n||0); if(n===0) return "cero";
+  const U=["","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve"];
+  const D=["","","","treinta","cuarenta","cincuenta","sesenta","setenta","ochenta","noventa"], C=["","ciento","doscientos","trescientos","cuatrocientos","quinientos","seiscientos","setecientos","ochocientos","novecientos"];
+  const c999=x=>{ if(x===100) return "cien"; const c=Math.floor(x/100), r=x%100; let t=c?C[c]:""; if(r) t+=(t?" ":"")+(r<30?U[r]:D[Math.floor(r/10)]+(r%10?" y "+U[r%10]:"")); return t; };
+  const m=Math.floor(n/1000), r=n%1000; let t=m?(m===1?"mil":c999(m)+" mil"):""; if(r) t+=(t?" ":"")+c999(r);
+  return t.replace(/uno$/,"una");
+}
 function renderProd(){
   if(!$("#p-prod").classList.contains("active")){ prDirty = true; return; }
   prDirty = false;
@@ -4970,15 +4978,17 @@ function renderProdInd(){
   const personasDe = g => { const ult={}; g.forEach(l=>{ const t=l.turno, x=ult[t]; if(!x || (l.fecha||"")>x.fecha) ult[t]={fecha:l.fecha||"", hc:+l.hcJ||0}; });
     const porT={}; Object.keys(ult).forEach(t=>porT[t]=ult[t].hc);
     const tot=Object.values(porT).reduce((a,b)=>a+b,0), ts=Object.keys(porT);
-    return { tot, txt: ts.length>1 ? ts.map(t=>`${esc(t)} ${fmtN(porT[t])}`).join(" · ") : "" }; };
-  const personIc = n => `<span class="pp-ic">${Array.from({length:Math.min(n,12)},()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg>`).join("")}${n>12?`<small>+${n-12}</small>`:""}</span>`;
+    return { tot, porT, txt: ts.length>1 ? ts.map(t=>`${esc(t)} ${fmtN(porT[t])}`).join(" · ") : "" }; };
+  const ppTip = pp => { const L=n=>`${numLetra(n)} (${fmtN(n)}) ${n===1?"persona":"personas"}`, cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+    return `<b>${cap(L(pp.tot))} asignada${pp.tot===1?"":"s"}</b>` + Object.entries(pp.porT||{}).map(([t,n])=>`<br>${esc(t)}: ${L(n)}`).join(""); };
+  const personIc = (n, pp) => `<span class="pp-ic" ${pp?`data-tip="${esc(ppTip(pp))}"`:""}>${Array.from({length:Math.min(n,12)},()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg>`).join("")}${n>12?`<small>+${n-12}</small>`:""}</span>`;
   // C4 y C5 tienen sus propias mesas: una tarjeta por almacén + mesa que tenga datos.
   const mesasWh = WHS.flatMap(w=>MESAS.map(m=>({w, m, g: mesasLs.filter(l=>l.bloque===m && whDe(l)===w)}))).filter(x=>x.g.length);
   $("#prMesas").innerHTML = mesasWh.length ? `<div class="bcards">${mesasWh.map(({w,m:mb,g})=>{ const m=`${w} · ${mb}`, x=agg(g), pp=personasDe(g);
     const ring = x.efic!=null ? x.efic : null;
     return `<div class="bcard" style="cursor:default" data-k="${m}">
       <div class="bc-top">${ring!=null?bRing(Math.min(ring,1)).replace(/>[\d.,]+%<\/text>/, `>${Math.round(ring*100)}%</text>`):`<svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" fill="none" stroke="var(--track)" stroke-width="13"/><text x="46" y="44" text-anchor="middle" font-size="17" font-weight="800" class="svgt">${x.phh.toFixed(1)}</text><text x="46" y="60" text-anchor="middle" font-size="10" class="svgm">pz/HH</text></svg>`}
-      <div><div class="bc-name">${m}</div><div class="bc-pp" title="Personas asignadas a la mesa">${personIc(pp.tot)}<span><b>${fmtN(pp.tot)}</b> ${pp.tot===1?"persona asignada":"personas asignadas"}${pp.txt?` <em>(${pp.txt})</em>`:""}</span></div><div class="bc-txt"><b>${fmtN(x.pz)}</b> piezas · <b>${fmtN(x.turnos)}</b> turnos<br><b>${x.phh.toFixed(1)}</b> piezas por hora-hombre<br>Costo por pieza <b>${fmtM(x.cpp,2)}</b></div></div></div>
+      <div><div class="bc-name">${m}</div><div class="bc-pp">${personIc(pp.tot, pp)}<span><b>${fmtN(pp.tot)}</b> ${pp.tot===1?"persona asignada":"personas asignadas"}${pp.txt?` <em>(${pp.txt})</em>`:""}</span></div><div class="bc-txt"><b>${fmtN(x.pz)}</b> piezas · <b>${fmtN(x.turnos)}</b> turnos<br><b>${x.phh.toFixed(1)}</b> piezas por hora-hombre<br>Costo por pieza <b>${fmtM(x.cpp,2)}</b></div></div></div>
       ${kbar("Horas-hombre en retrabajo", x.hhAll?x.hh/x.hhAll:0, `${fmtN(x.hh)} HH`, C_RET)}
       ${kbar("Participación en las piezas", a.pz?x.pz/sum(mesasLs.filter(isRw),l=>l.piezas):0, fmtP(sum(mesasLs.filter(isRw),l=>l.piezas)?x.pz/sum(mesasLs.filter(isRw),l=>l.piezas):0), "#52796F")}
     </div>`; }).join("")}</div>` : '<div class="empty">Sin datos.</div>';
@@ -4993,7 +5003,7 @@ function renderProdInd(){
       const al = .12 + .78*c.phh/maxP, dark = al>.55;
       return `<td data-m="${m}" data-t="${t}" class="${PF.turno===t?"sel":""}" style="background:rgba(82,121,111,${al.toFixed(2)});color:${dark?"#fff":"var(--ink)"}" data-tip="${esc(`<b>${m} · ${t}</b><br>${fmtN(c.pz)} piezas · ${fmtN(c.hh)} HH<br>${c.phh.toFixed(1)} pz/HH · ${fmtM(c.cpp,2)} por pieza`)}">${c.phh.toFixed(1)}<small>${short(c.pz)} pzs</small></td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
   $$("#prHeat td[data-m]").forEach(td=>td.onclick=()=>{ hideTip(); PF.turno = PF.turno===td.dataset.t?"":td.dataset.t; renderProdInd(); });
-  bindTips($("#prHeat"));
+  bindTips($("#prHeat")); bindTips($("#prMesas"));
 
   // 5. C4 vs C5
   const wl = ls, whs = ["C4","C5"].map(w=>({w, x:agg(wl.filter(l=>l.wh===w))}));

@@ -4965,7 +4965,10 @@ function renderProdInd(){
   // 3. mesas
   const mesasLs = ls;
   // personas asignadas: cada turno de la mesa se cuenta una vez (un turno puede tener varias órdenes)
-  const personasDe = g => { const porT={}, vistos=new Set(); g.forEach(l=>{ if(vistos.has(l.id)) return; vistos.add(l.id); porT[l.turno]=(porT[l.turno]||0)+(+l.hcJ||0); });
+  // Personas asignadas a la mesa: cada turno cuenta UNA sola vez (la plantilla del reporte más reciente de ese turno),
+  // y el total es 1RO + 2DO (+ los demás turnos). No se suman días repetidos ni varias órdenes del mismo turno.
+  const personasDe = g => { const ult={}; g.forEach(l=>{ const t=l.turno, x=ult[t]; if(!x || (l.fecha||"")>x.fecha) ult[t]={fecha:l.fecha||"", hc:+l.hcJ||0}; });
+    const porT={}; Object.keys(ult).forEach(t=>porT[t]=ult[t].hc);
     const tot=Object.values(porT).reduce((a,b)=>a+b,0), ts=Object.keys(porT);
     return { tot, txt: ts.length>1 ? ts.map(t=>`${esc(t)} ${fmtN(porT[t])}`).join(" · ") : "" }; };
   const personIc = n => `<span class="pp-ic">${Array.from({length:Math.min(n,12)},()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg>`).join("")}${n>12?`<small>+${n-12}</small>`:""}</span>`;

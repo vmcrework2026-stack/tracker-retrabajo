@@ -3246,6 +3246,149 @@
   .xq-num sup{position:absolute;margin-left:4px;margin-top:6px;font-size:15px;letter-spacing:0;font-weight:500;-webkit-text-fill-color:#8A8F8D;color:#8A8F8D;vertical-align:top}
   .xq-cap{display:block;text-align:center;margin-bottom:10px}
   .xq-cap a{color:inherit;text-decoration:underline}
+  /* ===================== Estilo Nido lima (ref. CryptoNest): vidrio oscuro flotante sobre cuarto oscuro, acento lima ===================== */
+  .nest-room,.nestd,.nest-sbx,.nest-logo{display:none}
+  body.glass.nest{background:#0B0B0C;--lime:#D4F01E;font-family:Outfit,system-ui,sans-serif}
+  body.glass.nest::before,body.glass.nest::after{display:none}
+  body.nest .nest-room{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+    background:radial-gradient(60% 40% at 50% 0%,rgba(255,236,210,.10),transparent 70%),linear-gradient(180deg,#1A1A1C 0%,#141415 55%,#0E0E0F 56%,#151312 100%)}
+  .nest-room::before{content:"";position:absolute;inset:0 0 44% 0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 46px),linear-gradient(90deg,rgba(0,0,0,.65),transparent 18%,transparent 82%,rgba(0,0,0,.7))}
+  .nest-room::after{content:"";position:absolute;left:-20%;right:-20%;bottom:0;height:44%;transform:perspective(500px) rotateX(58deg);transform-origin:50% 0;
+    background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 90px),linear-gradient(180deg,#2A2522,#120F0E);opacity:.9}
+  .nest-room i{position:absolute;top:0;left:22%;right:22%;height:6px;background:rgba(255,230,190,.5);filter:blur(10px)}
+  .nest-room b{position:absolute;right:5%;top:30%;width:140px;height:260px;border-radius:70px;border:6px solid #1C1C1D;background:radial-gradient(#161617,#0B0B0C)}
+  .nest-room u{position:absolute;left:3%;top:12%;bottom:44%;width:9%;background:repeating-linear-gradient(90deg,#141414 0 10px,#1B1B1C 10px 22px);opacity:.85}
+  /* vidrio de todas las secciones */
+  body.glass.nest .card,body.glass.nest .table-wrap,body.glass.nest .rt-b,body.glass.nest .filt-btn,body.glass.nest .drawer,body.glass.nest dialog,body.glass.nest .calside,body.glass.nest .menu-btn,body.glass.nest .gk,body.glass.nest nav.tabs{
+    background:rgba(118,120,122,.26);-webkit-backdrop-filter:blur(30px) saturate(1.25);backdrop-filter:blur(30px) saturate(1.25);border:1px solid rgba(255,255,255,.2);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 30px 60px rgba(0,0,0,.35);border-radius:22px}
+  body.glass.nest dialog{background:rgba(52,54,56,.82)}
+  body.glass.nest .btn:not(.light):not(.ghost),body.glass.nest .seg button.on,body.glass.nest .tabsmini button.on,body.glass.nest .quick button.on,body.glass.nest .btn.ghost.on,
+  body.glass.nest .dr-btn.on,body.glass.nest .fab,body.glass.nest .day.sel,body.glass.nest .pc-d.sel{background:#D4F01E;color:#141414;border:1px solid #D4F01E;box-shadow:0 0 18px rgba(212,240,30,.3)}
+  body.glass.nest .bigbar .fill{background:linear-gradient(90deg,#A9C40F,#D4F01E)}
+  body.glass.nest header{background:transparent;border:0;box-shadow:none}
+  /* menú lateral: el dock se vuelve la barra lateral */
+  @media (min-width:821px){
+    body.nest nav.tabs.dock{left:18px;top:18px;bottom:18px;transform:none;width:224px;border-radius:22px!important;padding:18px 14px!important;gap:6px!important;align-items:stretch;justify-content:flex-start;overflow-y:auto;scrollbar-width:none}
+    body.nest nav.tabs.dock::-webkit-scrollbar{display:none}
+    body.nest nav.tabs.dock button{width:100%;height:auto;border-radius:999px!important;display:flex;align-items:center;gap:12px;padding:6px 10px 6px 6px!important;
+      background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);color:#E9EAE6;font-family:inherit;flex:none}
+    body.nest nav.tabs.dock button:hover{background:rgba(255,255,255,.13);color:#fff}
+    body.nest nav.tabs.dock button svg{width:30px;height:30px;padding:7px;border-radius:50%;background:rgba(255,255,255,.14);flex:none}
+    body.nest nav.tabs.dock button.active{color:#fff;background:rgba(255,255,255,.1)}
+    body.nest nav.tabs.dock button.active svg{background:#D4F01E;color:#111;box-shadow:0 0 16px rgba(212,240,30,.45)}
+    body.nest nav.tabs.dock button .lbl{position:static;opacity:1;transform:none;background:none!important;box-shadow:none;padding:0;color:inherit;font-size:14px;letter-spacing:0;text-transform:lowercase;display:block;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none}
+    body.nest nav.tabs.dock button .lbl::first-letter{text-transform:uppercase}
+    body.nest .nest-logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:600;letter-spacing:-.3px;padding:2px 6px 14px;color:#fff}
+    body.nest .nest-logo span{width:34px;height:34px;border-radius:50%;background:#D4F01E;color:#121212;display:grid;place-items:center;font-size:13px;font-weight:700;box-shadow:0 0 18px rgba(212,240,30,.35)}
+    body.nest .nest-sbx{display:flex;flex-direction:column;gap:4px;flex:1}
+    body.nest main{padding-left:262px!important}
+    body.nest header{padding-left:262px}
+  }
+  .nest-sbx .nsh{font-size:12.5px;color:rgba(255,255,255,.55);padding:12px 6px 4px}
+  .nest-sbx .nas{display:flex;align-items:center;gap:10px;padding:6px;border-radius:14px;cursor:pointer;color:#fff;transition:background .2s}
+  .nest-sbx .nas:hover,.nest-sbx .nas.on{background:rgba(255,255,255,.08)}.nest-sbx .nas.on{box-shadow:inset 0 0 0 1px rgba(212,240,30,.5)}
+  .nest-sbx .nas b{display:block;font-size:13.5px;font-weight:500}.nest-sbx .nas small{font-size:11px;color:rgba(255,255,255,.4)}
+  .nest-sbx .nout{margin-top:auto;display:flex;align-items:center;gap:12px;padding:6px 10px 6px 6px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);color:#E9EAE6;font-size:14px;cursor:pointer}
+  .nest-sbx .nout svg{width:30px;height:30px;padding:7px;border-radius:50%;background:rgba(255,255,255,.14)}
+  .nlogo{position:relative;width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;background:#141516;border:1px solid rgba(255,255,255,.18);color:#fff;font-size:12px}
+  .nlogo img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:contain}.nlogo i{font-style:normal;font-weight:600}.nlogo img + i{visibility:hidden}
+  .nlogo.w{background:#fff;color:#111}.nlogo.w img{filter:invert(1)}
+  /* dashboard */
+  body.nest #p-dash .dash-layout,body.nest #p-dash .ecod{display:none!important}
+  body.nest .nestd{display:block;color:#F4F5F2}
+  .nestd .nfs .fbar{display:none}.nestd .nfs .fpanel{margin:0 0 14px}
+  .nestd .ng{position:relative;background:rgba(118,120,122,.26);border:1px solid rgba(255,255,255,.2);border-radius:22px;-webkit-backdrop-filter:blur(30px) saturate(1.25);backdrop-filter:blur(30px) saturate(1.25);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 30px 60px rgba(0,0,0,.35)}
+  .nestd .nsub{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:16px}
+  .nestd .ngrid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1.06fr) minmax(0,.98fr);gap:14px;align-content:start}
+  .nestd .ntop{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+  .nestd .nsearch{display:flex;align-items:center;gap:10px;width:320px;padding:9px 8px 9px 14px;font-size:13.5px;color:rgba(255,255,255,.6);cursor:text;font-family:inherit;text-align:left}
+  .nestd .nsearch > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .nestd .nsearch kbd{margin-left:auto;font:inherit;font-size:11px;background:rgba(255,255,255,.18);border-radius:8px;padding:4px 7px;color:#fff}
+  .nestd .nsp{flex:1}.nestd .nhi{font-size:13px;color:rgba(255,255,255,.6)}.nestd .nhi b{color:#fff;font-weight:500}
+  .nestd .nib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;padding:0}.nestd .nib svg{width:17px;height:17px}
+  .nestd .nib.nact{box-shadow:0 0 0 2px #D4F01E}
+  .nestd .nct{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500;color:#fff}
+  .nestd .nci{width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.16);display:grid;place-items:center}.nestd .nci svg{width:15px;height:15px}
+  .nestd .npill{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12.5px;color:#E9EAE6;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);cursor:pointer;font-family:inherit}
+  .nestd .nr1{grid-column:1/3;grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .nestd .npz{padding:12px;display:grid;gap:10px}.nestd .npz .a{padding:14px 14px 16px}
+  .nestd .npz .h{display:flex;align-items:center;gap:8px;font-size:14px;color:#ECEDEA}.nestd .npz .h .nlogo{width:28px;height:28px}
+  .nestd .npz .tg{margin-left:auto;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.85);color:#222;display:grid;place-items:center;cursor:pointer;border:0}.nestd .npz .tg svg{width:14px;height:14px}
+  .nestd .npz .big{font-size:34px;font-weight:500;letter-spacing:-.6px;margin-top:10px;font-variant-numeric:tabular-nums}
+  .nestd .npz .bt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}.nestd .npz .bt > div{padding:14px}
+  .nestd .npz .bt .l b{font-size:19px;font-weight:500;display:block}.nestd .npz .bt .l small{display:block;margin-top:22px;font-size:13px;color:#DADBD7}
+  .nestd .npz .bt .rr{background:rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:10px;border-radius:0 16px 16px 0}
+  .nestd .npz .bt .rr b{font-size:18px;font-weight:500;padding-top:2px}.nestd .npz .bt .rr span{background:rgba(255,255,255,.28);border-radius:12px;padding:8px 14px;font-size:13px;width:100%;text-align:center}
+  .nestd .nov{padding:14px 12px 10px 14px;overflow:hidden}.nestd .nov .nct{font-size:16px}
+  .nestd .nov > svg{display:block;width:100%;height:138px;margin-top:24px;overflow:visible;cursor:crosshair}
+  .nestd .ntip{position:absolute;transform:translate(-50%,-130%);background:#fff;color:#111;font-size:11.5px;font-weight:500;padding:4px 9px;border-radius:8px;white-space:nowrap;pointer-events:none}
+  .nestd .ntip::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:#fff;transform:translateX(-50%) rotate(45deg)}
+  .nestd .ndt{position:absolute;bottom:14px;transform:translateX(-50%);font-size:10.5px;color:#E5E6E2;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 9px;background:rgba(0,0,0,.25);pointer-events:none}
+  .nestd .nwal{grid-column:3;grid-row:3;padding:14px}
+  .nestd .nwal .nct{font-size:15px;white-space:nowrap}
+  .nestd .nbs{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:12px}
+  .nestd .nbs button{background:none;border:0;color:#EDEEEA;font:inherit;cursor:pointer;opacity:.75}.nestd .nbs button.on{opacity:1;text-decoration:underline;text-underline-offset:4px}
+  .nestd .nbs .ex{background:#D4F01E;color:#141414;opacity:1;border-radius:9px;padding:6px 11px;font-weight:500;box-shadow:0 0 18px rgba(212,240,30,.35)}
+  .nestd .nbox{margin-top:12px;padding:12px 14px 6px}
+  .nestd .nrw{display:flex;align-items:center;gap:10px}.nestd .nrw .nlogo{width:38px;height:38px}
+  .nestd .nrw small{font-size:11px;color:rgba(255,255,255,.58);display:block}
+  .nestd .nrw select{background:none;border:0;color:#fff;font:inherit;font-size:13.5px;font-weight:500;outline:none;cursor:pointer;max-width:170px;padding:0}
+  .nestd .nrw select option{color:#111}
+  .nestd .nbal{margin-left:auto;text-align:right;white-space:nowrap}.nestd .nbal small{font-size:11px;color:rgba(255,255,255,.58)}.nestd .nbal b{display:block;font-size:15px;font-weight:500;margin-top:3px}
+  .nestd .nticks{position:relative;height:36px;margin:14px 4px 0;display:flex;justify-content:space-between;align-items:center}
+  .nestd .nticks i{width:2px;height:14px;border-radius:2px;background:rgba(255,255,255,.28)}.nestd .nticks i.nf{background:#D4F01E;height:18px}
+  .nestd .nticks .kn{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#D4F01E;transform:translate(-50%,-50%);box-shadow:0 0 0 5px rgba(212,240,30,.18),0 0 16px rgba(212,240,30,.7);transition:left .8s cubic-bezier(.22,.9,.24,1)}
+  .nestd .nscale{display:flex;justify-content:space-between;font-size:10.5px;color:rgba(255,255,255,.38);padding:2px 4px 6px}
+  .nestd .nswap{display:flex;justify-content:center;margin-top:-6px;position:relative;z-index:2}
+  .nestd .nswap span{width:30px;height:30px;border-radius:50%;background:#101112;border:2px solid #D4F01E;display:grid;place-items:center;color:#D4F01E;font-size:13px}
+  .nestd .nrw2{display:flex;align-items:center;gap:10px;padding:2px 6px 0}.nestd .nrw2 small{font-size:11px;color:rgba(255,255,255,.58);display:block}.nestd .nrw2 b{font-size:13.5px;font-weight:500}
+  .nestd .nrw2 .dot{width:22px;height:22px;border-radius:50%;background:#2775CA;display:grid;place-items:center;font-size:11px}
+  .nestd .nempty{padding:24px 6px;color:rgba(255,255,255,.6);font-size:13px;text-align:center}
+  .nestd .ngs{grid-column:1/3;padding:16px 16px 12px}
+  .nestd .nleg{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 4px;font-size:13px;color:#E6E7E3}
+  .nestd .nleg span{display:flex;align-items:center;gap:7px}.nestd .nleg i{width:12px;height:12px;border-radius:50%}.nestd .nleg b{font-weight:500}
+  .nestd .ngs > svg{width:100%;height:210px;display:block;overflow:visible}
+  .nestd .ndom{grid-column:3;padding:16px;overflow:hidden}.nestd .ndom > svg{width:100%;height:250px;display:block;overflow:visible;margin-top:4px}
+  .nestd .ndom .sl{cursor:pointer}.nestd .ndom .sl.dim{opacity:.3}
+  .nestd .nhist{grid-column:1/-1;padding:14px 12px 8px}
+  .nestd .nhh{display:flex;align-items:center;gap:12px;padding:0 4px;flex-wrap:wrap}
+  .nestd .ntabs{margin:0 auto;display:flex;gap:4px;padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
+  .nestd .ntabs button{border:0;background:none;color:#D9DAD6;font:inherit;font-size:13px;padding:6px 16px;border-radius:999px;cursor:pointer}
+  .nestd .ntabs button.on{background:#fff;color:#111;font-weight:500}
+  .nestd .npg{display:flex;align-items:center;gap:10px;font-size:12px;color:#E5E6E2}
+  .nestd .npg button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer;padding:0 4px}.nestd .npg button:disabled{opacity:.3;cursor:default}
+  .nestd .ntw{overflow-x:auto}
+  .nestd table.nt{width:100%;border-collapse:separate;border-spacing:0 7px;margin-top:6px;font-size:12.5px;color:#F4F5F2}
+  .nestd .nt th{font-weight:400!important;color:rgba(255,255,255,.58)!important;text-align:left;padding:6px 10px!important;font-size:12px!important;background:none!important;border:0!important;text-transform:none!important;letter-spacing:0!important;position:static!important;box-shadow:none!important}
+  .nestd .nt th.n{text-align:right}
+  .nestd .nt td{padding:11px 10px!important;background:rgba(255,255,255,.12)!important;white-space:nowrap;border:0!important;color:#F4F5F2}
+  .nestd .nt tr td:first-child{border-radius:12px 0 0 12px}.nestd .nt tr td:last-child{border-radius:0 12px 12px 0}
+  .nestd .nt .n{text-align:right;font-variant-numeric:tabular-nums}
+  .nestd .nt .st{display:inline-flex;align-items:center;gap:6px;font-size:11.5px}.nestd .nt .st i{width:7px;height:7px;border-radius:50%;background:#fff}
+  .nestd .nt .st.ok i{background:#D4F01E}.nestd .nt .st.pr i{background:#6EC1E4}.nestd .nt .st.pe i{background:#F2A65A}.nestd .nt .st.v i{background:#F26D6D}.nestd .nt .st.pa i{background:#A3A3A3}
+  .nestd .nt .ac{display:flex;gap:6px;justify-content:flex-end}.nestd .nt .ac button{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.85);color:#111;display:grid;place-items:center;border:0;cursor:pointer;padding:0}.nestd .nt .ac svg{width:13px;height:13px}
+  .nestd .nt .bar{display:inline-block;width:54px;height:5px;border-radius:5px;background:rgba(255,255,255,.18);vertical-align:middle;margin-right:6px;overflow:hidden}.nestd .nt .bar b{display:block;height:100%;background:#D4F01E}
+  .nestd .nt tbody tr{cursor:pointer}.nestd .nt tbody tr:hover td{background:rgba(255,255,255,.18)!important}
+  /* animación de entrada (al activar el estilo) */
+  .nestd.anim .ngrid{animation:ncam 2.2s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 30%}
+  @keyframes ncam{0%{transform:scale(.9) translateY(14px);opacity:0;filter:blur(6px)}25%{opacity:1;filter:blur(0)}100%{transform:none}}
+  .nestd.anim .ng{animation:npan .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.15s + var(--d,0) * .09s)}
+  @keyframes npan{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+  .nestd.anim .rv{animation:nrv .9s ease both;animation-delay:calc(.7s + var(--d,0) * .09s)}
+  @keyframes nrv{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:blur(0)}}
+  .nestd.anim .draw{stroke-dasharray:900;stroke-dashoffset:900;animation:ndraw 1.6s cubic-bezier(.4,0,.2,1) forwards;animation-delay:1.2s}
+  @keyframes ndraw{to{stroke-dashoffset:0}}
+  .nestd.anim .wipe{animation:nwipe 1.6s cubic-bezier(.4,0,.2,1) both;animation-delay:1.5s}
+  @keyframes nwipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  .nestd.anim .sl{transform-box:view-box;transform-origin:var(--o);animation:ngrow .9s cubic-bezier(.2,.9,.25,1.15) both;animation-delay:calc(1.4s + var(--k) * .12s)}
+  @keyframes ngrow{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+  .nestd.anim .nt tbody tr{animation:nrow .5s ease both;animation-delay:calc(1.8s + var(--k) * .06s)}
+  @keyframes nrow{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (max-width:1100px){ .nestd .ngrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .nestd .nr1,.nestd .nwal{grid-row:auto!important} .nestd .nr1,.nestd .ngs,.nestd .nhist{grid-column:1/-1} .nestd .nwal{grid-column:1;grid-row:auto} .nestd .ndom{grid-column:2} }
+  @media (max-width:760px){ .nestd .ngrid{grid-template-columns:minmax(0,1fr)} .nestd .nr1,.nestd .nwal,.nestd .ngs,.nestd .ndom,.nestd .nhist{grid-column:1!important} .nestd .nr1{grid-template-columns:1fr} .nestd .nsearch{width:auto;flex:1} .nestd .nhi{display:none} }
+  @media (prefers-reduced-motion:reduce){ .nestd.anim *{animation:none!important} }
   /* ===== Avance por marca: zona compartida tipo carrusel (cover flow) ===== */
   body.eco .eco-brands.xcf-on{display:block!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
   .xcf{position:relative;height:640px;perspective:1600px;perspective-origin:50% 40%;overflow:hidden;border-radius:34px;outline:none;touch-action:pan-y;user-select:none;cursor:grab;
@@ -3328,6 +3471,7 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="lmHatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="#2C7189"/><rect width="2.6" height="7" fill="#0B3A4A"/></pattern></defs></svg>
+<div class="nest-room" aria-hidden="true"><i></i><u></u><b></b></div>
 <header>
   <div class="brand">
     <a href="#" class="logo-link" id="logoHome" title="Ir al inicio" aria-label="Ir al inicio"><img class="logo-img" src="assets/logo-vmc.png" alt="VMC Project Management"></a>
@@ -3364,7 +3508,7 @@
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
     </label>
     <div class="dr-lbl" style="margin-top:6px">Estilo de interfaz</div>
-    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button><button type="button" data-st="celeste">Celeste</button><button type="button" data-st="glow-ocaso">Halo Ocaso</button><button type="button" data-st="glow-obsidiana">Halo Obsidiana</button><button type="button" data-st="glow-azur">Halo Azur</button><button type="button" data-st="glow-brasa">Halo Brasa</button><button type="button" data-st="nocturno">Nocturno</button><button type="button" data-st="lumio">Brisa</button><button type="button" data-st="nothing">Nothing</button><button type="button" data-st="nothingl">Nothing claro</button><button type="button" data-st="eco">Ecosistema</button><button type="button" data-st="ecoarena">Arena</button><button type="button" data-st="ecotorre">Torre</button></span>
+    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button><button type="button" data-st="celeste">Celeste</button><button type="button" data-st="glow-ocaso">Halo Ocaso</button><button type="button" data-st="glow-obsidiana">Halo Obsidiana</button><button type="button" data-st="glow-azur">Halo Azur</button><button type="button" data-st="glow-brasa">Halo Brasa</button><button type="button" data-st="nocturno">Nocturno</button><button type="button" data-st="lumio">Brisa</button><button type="button" data-st="nothing">Nothing</button><button type="button" data-st="nothingl">Nothing claro</button><button type="button" data-st="eco">Ecosistema</button><button type="button" data-st="ecoarena">Arena</button><button type="button" data-st="ecotorre">Torre</button><button type="button" data-st="nest">Nido lima</button></span>
     <div class="mono-colors" id="monoColors"><label>Color principal <input type="color" id="monoA"></label><label>Color secundario <input type="color" id="monoS"></label><button type="button" class="btn light sm" id="monoReset">Restablecer</button></div>
     <div class="cap sty-note" id="styleNote"></div>
     <details class="logo-up" id="logoUp"><summary>Logotipos de marcas (tarjetas por marca)</summary>
@@ -3424,6 +3568,7 @@
   <!-- ================= DASHBOARD GENERAL ================= -->
   <section class="panel active" id="p-dash">
    <!-- ================= Dashboard del estilo Ecosistema ================= -->
+   <div class="nestd" id="nest" aria-label="Dashboard Nido lima"></div>
    <div class="ecod" id="eco" aria-label="Dashboard Ecosistema">
      <div class="x-top">
        <div class="x-hi"><small class="x-org" id="xOrg"></small><h2><b id="xHey">Hola</b> <span>equipo Rework</span></h2><p class="x-note" id="xNote"></p></div>
@@ -4044,6 +4189,7 @@ const PALETAS = {
   PALETAS.vcrema   = acc("#E9E3CF","#F3EFDF","#FFFFFF","#8E8A82","#6E6A62","#FF8A7A");
   PALETAS.vnaranja = acc("#F07B22","#F58B3A","#FFC48A","#D8D2CA","#9A948C","#FF5A5A");
   PALETAS.vazul    = acc("#3D8EF0","#4A9BF5","#BFD9FB","#D4D7DD","#9EA3AD","#FF6B6B");
+  PALETAS.nest     = acc("#D4F01E","#C6E21A","#EAF79A","#D8D2CA","#9A948C","#F26D6D");
   // Mono: colores editables (principal y secundario)
   const rgb = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
   const shade = (h,f) => "#"+rgb(h).map(v=>Math.max(0,Math.min(255,Math.round(f<0?v*(1+f):v+(255-v)*f))).toString(16).padStart(2,"0")).join("");
@@ -5709,6 +5855,7 @@ function renderDash(){
   renderCal();
   renderIncDash();
   renderEco(rows);
+  renderNest(rows);
 }
 function statusChart(el, arr){
   const val = o => metric==="piezas" ? o.cantidad : 1;
@@ -5749,6 +5896,172 @@ function kbar(label, p, txt, color, attrs){
 const slugM = k => String(k||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function logoGuardado(k){ try{ return localStorage.getItem("trw_logo_"+slugM(k)); }catch(e){ return null; } }
 function marcaHue(k){ const H=[215,330,165,270,22,190,350,45,125,295], all=[...new Set((state.ordenes||[]).map(o=>o.marca).filter(Boolean))].sort(); const i=all.indexOf(k); return H[(i<0?0:i)%H.length]; }
+/* ===================== Estilo Nido lima (ref. CryptoNest) ===================== */
+const esNest = () => document.body.classList.contains("nest");
+const NI = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const NIC = { search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', filter:'<path d="M4 5h16l-6 8v5l-4 2v-7z"/>', bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+  ud:'<path d="M8 9l4-4 4 4M8 15l4 4 4-4"/>', bars:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>', eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', pie:'<path d="M12 3v9h9A9 9 0 1 1 12 3z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
+  plug:'<path d="M9 7V3M15 7V3M6 7h12v4a6 6 0 0 1-12 0zM12 17v4"/>', cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>', cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>' };
+const NEST = { bi:0, wMode:"ab", wSel:0, per:3, hT:"all", hP:0, im:null };
+function nestMontar(on){
+  const dock=$("nav.tabs.dock"); if(dock && !$(".nest-logo")){
+    dock.insertAdjacentHTML("afterbegin", `<div class="nest-logo"><span>RW</span>Tracker RW</div>`);
+    dock.insertAdjacentHTML("beforeend", `<div class="nest-sbx" id="nestSb"></div>`); }
+  const fb=$("#p-dash .fbar"), fp=$("#fPanel"), slot=$("#nestFs");
+  if(on && slot && fb && fb.parentNode!==slot){ slot.appendChild(fb); slot.appendChild(fp); }
+  if(!on && slot && fb && fb.parentNode===slot){ const home=$("#p-dash .dash-main .hello"); home.after(fb); fb.after(fp); }
+  if(on){ const n=$("#nest"); n.classList.add("anim"); clearTimeout(NEST.t); NEST.t=setTimeout(()=>n.classList.remove("anim"),3600); }
+}
+function nestSide(rows){
+  const g={}; rows.forEach(o=>{ const k=o.marca||"—"; (g[k]=g[k]||{k,pz:0,n:0}); g[k].pz+=+o.cantidad||0; g[k].n++; });
+  const top=Object.values(g).sort((a,b)=>b.pz-a.pz).slice(0,5), sel=F.sel.marca;
+  $("#nestSb").innerHTML = `<div class="nsh">Marcas</div>${top.map(m=>`<div class="nas ${sel===m.k?"on":""}" data-nmk="${esc(m.k)}" title="Filtrar por ${esc(m.k)}">${marcaLogo(m.k,"nlogo")}<div><b>${esc(m.k)}</b><small>${fmtN(m.pz)} pzs · ${fmtN(m.n)} OT</small></div></div>`).join("")}
+    <div class="nout" data-ncfg="1">${NI(NIC.plug)}Conexión</div>`;
+}
+function renderNest(rows){
+  if(!esNest()) return; const el=$("#nest"); if(!el) return;
+  nestSide(state.ordenes.filter(o=>passes(o,"marca")));
+  const A=rows, pz=sum(A,o=>+o.cantidad||0), ret=sum(A,o=>+o.retrabajadas||0), ab=A.filter(o=>o.abierta).length, ven=A.filter(o=>o.vencida).length;
+  const g={}; A.forEach(o=>{ const k=o.marca||"—"; (g[k]=g[k]||{k,pz:0,ret:0,n:0}); g[k].pz+=+o.cantidad||0; g[k].ret+=+o.retrabajadas||0; g[k].n++; });
+  const BR=Object.values(g).sort((a,b)=>b.pz-a.pz); NEST.BR=BR; NEST.rows=A;
+  if(!$("#nestG")){
+    el.innerHTML = `<div class="ngrid" id="nestG">
+      <div class="ntop"><button type="button" class="ng nsearch" data-nsr="1" style="--d:1"><span class="rv">Buscar orden, modelo, tienda…</span><kbd>⌘K</kbd></button>
+        <span class="nhi rv" id="nHi"></span><div class="nsp"></div>
+        <button type="button" class="ng nib" data-nfl="1" title="Filtros" style="--d:2">${NI(NIC.filter)}</button>
+        <button type="button" class="ng nib" data-ninc="1" title="Ver órdenes vencidas" style="--d:2">${NI(NIC.bell)}</button>
+        <button type="button" class="ng nib" data-nhis="1" title="Opciones y estilos" style="--d:3">${NI(NIC.cog)}</button></div>
+      <div class="nfs" id="nestFs" style="grid-column:1/-1;grid-row:2"></div>
+      <section class="nr1">
+        <div class="ng npz" style="--d:2"><div class="nsub a rv" style="--d:3"><div class="h" id="nPzH"></div><div class="big" id="nPzBig">0</div></div>
+          <div class="nsub bt rv" style="--d:4"><div class="l"><b id="nPzRec">0</b><small>Piezas recibidas</small></div><div class="rr"><b id="nPzAv">0%</b><span>Avance total</span></div></div></div>
+        <div class="ng nov" style="--d:3"><div class="nct rv" style="--d:4">Entradas diarias<span class="npill" style="font-size:11px;padding:4px 10px">30 días</span></div>
+          <svg id="nOv" viewBox="0 0 300 150" preserveAspectRatio="none"></svg><div class="ntip" id="nOvTip"></div><div class="ndt" id="nOvDt"></div></div>
+      </section>
+      <section class="ng nwal" style="--d:4" id="nWal"></section>
+      <section class="ng ngs" style="--d:5"><div class="nct rv" style="--d:6"><span class="nci">${NI(NIC.bars)}</span>Estadística general<button type="button" class="npill" id="nPer"></button></div>
+        <div class="nleg rv" id="nLeg" style="--d:7"></div><svg id="nGs" viewBox="0 0 640 210" preserveAspectRatio="none"></svg></section>
+      <section class="ng ndom" style="--d:6"><div class="nct rv" style="--d:7"><span class="nci" style="border-radius:50%">${NI(NIC.pie)}</span>Participación por marca</div><svg id="nDom" viewBox="0 0 300 240"></svg></section>
+      <section class="ng nhist" style="--d:7"><div class="nhh rv" style="--d:8"><div class="nct"><span class="nci">${NI(NIC.list)}</span>Historial de órdenes</div>
+        <div class="ntabs" id="nTabs">${[["all","Todas"],["ab","Abiertas"],["ven","Vencidas"],["7","7D"],["30","30D"],["ter","Terminadas"]].map(([k,t])=>`<button type="button" data-nt="${k}">${t}</button>`).join("")}</div>
+        <div class="npg"><span id="nPg"></span><button type="button" id="nPrev" aria-label="Anterior">‹</button><button type="button" id="nNext" aria-label="Siguiente">›</button></div></div>
+        <div class="ntw"><table class="nt"><thead><tr><th>Fecha</th><th>Marca</th><th>Modelo</th><th>Tipo</th><th class="n">Cantidad</th><th class="n">Retrabajadas</th><th>Tienda</th><th>Avance</th><th>Estatus</th><th class="n">Acción</th></tr></thead><tbody id="nBody"></tbody></table></div></section>
+    </div>`;
+    nestMontar(true);
+  }
+  $("#nHi").innerHTML = `${fmtN(A.length)} órdenes · <b>${fmtN(ab)}</b> abiertas · <b style="color:${ven?"#F28B82":"inherit"}">${fmtN(ven)}</b> vencidas`;
+  $("[data-nfl]").classList.toggle("nact", Object.keys(F.sel).length>0 || !!F.desde || !!F.hasta);
+  nPz(BR, pz, ret); nOv(A); nWal(); nGs(A, BR, pz); nDom(BR, pz); nHist();
+}
+function nCount(el,to,suf="",dec=0){ if(!el) return; const anim=$("#nest").classList.contains("anim"), t0=performance.now()+(anim?900:0), dur=anim?1300:500;
+  const f=t=>{ const k=Math.min(Math.max((t-t0)/dur,0),1), e=1-Math.pow(1-k,3), v=to*e; el.textContent=(dec?v.toLocaleString("es-MX",{minimumFractionDigits:dec,maximumFractionDigits:dec}):fmtN(Math.round(v)))+suf; if(k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+function nPz(BR,pz,ret){
+  const L=[{k:F.sel.marca||"Todas las marcas",pz,ret,all:!F.sel.marca}, ...(F.sel.marca?[]:BR)]; NEST.bi%=L.length; const m=L[NEST.bi];
+  $("#nPzH").innerHTML = `${m.all?`<span class="nlogo w" style="width:28px;height:28px;font-size:10px">RW</span>`:marcaLogo(m.k,"nlogo w")}<span>${esc(m.k)}</span><button type="button" class="tg" data-npz="1" title="Cambiar marca">${NI(NIC.ud)}</button>`;
+  nCount($("#nPzBig"),m.ret); nCount($("#nPzRec"),m.pz); nCount($("#nPzAv"),m.pz?Math.floor(m.ret/m.pz*1000)/10:0,"%",1);
+}
+function nOv(A){
+  const s=$("#nOv"), fin=todayISO(), P=[...Array(30)].map((_,i)=>{ const d=addD(fin,i-29); return [d, sum(A.filter(o=>o.fecha===d),o=>+o.cantidad||0)]; });
+  const n=P.length,W=300,H=150,mx=Math.max(...P.map(p=>p[1]),1),x=i=>i/(n-1)*W,y=v=>H-14-v/mx*(H-34), pts=P.map((p,i)=>[x(i),y(p[1])]);
+  let d=`M${pts[0][0]},${pts[0][1]}`; for(let i=1;i<n;i++){ const a=pts[i-1],b=pts[i],cx=(a[0]+b[0])/2; d+=` C${cx},${a[1]} ${cx},${b[1]} ${b[0]},${b[1]}`; }
+  s.innerHTML=`<defs><filter id="nGl"><feGaussianBlur stdDeviation="3"/></filter><linearGradient id="nShd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a3b52" stop-opacity=".55"/><stop offset="1" stop-color="#2a2a2c" stop-opacity=".2"/></linearGradient></defs>
+    ${[1,.75,.5,.25,0].map(k=>`<text x="0" y="${y(mx*k)+3}" font-size="7.5" fill="rgba(255,255,255,.55)">${short(Math.round(mx*k))}</text>`).join("")}
+    <rect id="nOvS" x="${W}" y="0" width="0" height="${H}" fill="url(#nShd)"/>
+    <path d="${d}" fill="none" stroke="#D4F01E" stroke-width="5" opacity=".35" filter="url(#nGl)" class="draw"/>
+    <path d="${d}" fill="none" stroke="#D4F01E" stroke-width="2" class="draw" vector-effect="non-scaling-stroke"/>
+    <line id="nOvL" x1="0" x2="0" y1="0" y2="${H}" stroke="rgba(255,255,255,.5)" stroke-width="1" vector-effect="non-scaling-stroke"/><circle id="nOvC" r="4" fill="#111" stroke="#D4F01E" stroke-width="2"/>`;
+  const tip=$("#nOvTip"), dt=$("#nOvDt");
+  const at=i=>{ const r=s.getBoundingClientRect(), pr=s.parentElement.getBoundingClientRect(); if(!r.width) return; const px=pts[i][0]/W*r.width+r.left-pr.left, py=pts[i][1]/H*r.height+r.top-pr.top;
+    $("#nOvC").setAttribute("cx",pts[i][0]); $("#nOvC").setAttribute("cy",pts[i][1]); ["x1","x2"].forEach(a=>$("#nOvL").setAttribute(a,pts[i][0]));
+    $("#nOvS").setAttribute("x",pts[i][0]); $("#nOvS").setAttribute("width",W-pts[i][0]);
+    tip.textContent=`${fmtN(P[i][1])} pzs`; tip.style.left=px+"px"; tip.style.top=py+"px"; dt.textContent=fmtD(P[i][0]); dt.style.left=px+"px"; };
+  const im=P.reduce((b,p,i)=>p[1]>P[b][1]?i:b,n-1); requestAnimationFrame(()=>at(im));
+  s.onmousemove=e=>{ const r=s.getBoundingClientRect(); at(Math.max(0,Math.min(n-1,Math.round((e.clientX-r.left)/r.width*(n-1))))); };
+  s.onmouseleave=()=>at(im); s.onclick=e=>{ const r=s.getBoundingClientRect(), i=Math.round((e.clientX-r.left)/r.width*(n-1)), d=P[i]&&P[i][0]; if(!d) return; if(F.desde===d&&F.hasta===d){F.desde="";F.hasta="";} else {F.desde=d;F.hasta=d;} $$("#dQuick button[data-q]").forEach(x=>x.classList.remove("on")); renderDash(); };
+}
+function nWal(){
+  const L=state.ordenes.filter(o=>passes(o,"estatusCalc")).filter(o=>NEST.wMode==="ab"?o.abierta:o.vencida).sort((a,b)=>(a.compromiso||"9").localeCompare(b.compromiso||"9"));
+  NEST.wL=L; NEST.wSel=Math.min(NEST.wSel,Math.max(0,L.length-1)); const o=L[NEST.wSel];
+  const head=`<div class="nct rv" style="--d:5">En curso<div class="nbs"><button type="button" data-nw="ab" class="${NEST.wMode==="ab"?"on":""}">Abiertas</button><button type="button" data-nw="ve" class="${NEST.wMode==="ve"?"on":""}">Vencidas</button>${o&&!document.body.classList.contains("solo-vista")?`<button type="button" class="ex" data-nav="${esc(o.fila)}">Actualizar</button>`:""}</div></div>`;
+  if(!o){ $("#nWal").innerHTML=head+`<div class="nsub nbox nempty">${NEST.wMode==="ab"?"Sin órdenes abiertas con los filtros.":"Sin órdenes vencidas."}</div>`; return; }
+  const p=o.cantidad?Math.min(o.retrabajadas/o.cantidad,1):0;
+  $("#nWal").innerHTML=head+`<div class="nsub nbox rv" style="--d:6"><div class="nrw">${marcaLogo(o.marca,"nlogo w")}<div><small>Marca · modelo (${fmtN(L.length)})</small><select id="nWSel">${L.map((x,i)=>`<option value="${i}" ${i===NEST.wSel?"selected":""}>${esc(x.marca)} · ${esc(x.modelo)}${x.color?" "+esc(x.color):""}</option>`).join("")}</select></div>
+      <div class="nbal"><small>Retrabajadas de ${fmtN(o.cantidad)}</small><b id="nWRet">${fmtN(o.retrabajadas)}</b></div></div>
+      <div class="nticks">${[...Array(41)].map((_,i)=>`<i class="${i/40<=p&&p>0?"nf":""}"></i>`).join("")}<span class="kn" style="left:${p*100}%"></span></div>
+      <div class="nscale"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
+    <div class="nswap"><span>⇅</span></div>
+    <div class="nrw2 rv" style="--d:7"><span class="dot">⧗</span><div><small>Pendiente · ${esc(o.cliente||"sin tienda")}</small><b>${fmtN(Math.max(o.cantidad-o.retrabajadas,0))} pzs</b></div>
+      <div class="nbal"><small>${o.vencida?"Compromiso · vencida":"Compromiso"}</small><b style="font-size:14px;${o.vencida?"color:#F28B82":""}">${o.compromiso?fmtD(o.compromiso):"—"}</b></div></div>`;
+}
+function nGs(A,BR,pz){
+  const per=NEST.per, n=12, fin=todayISO(), B=[]; for(let k=n-1;k>=0;k--){ const e=addD(fin,-k*per), a=addD(e,-per+1), os=A.filter(o=>o.fecha>=a&&o.fecha<=e); B.push({a,e,c:sum(os,o=>+o.cantidad||0),r:sum(os,o=>+o.retrabajadas||0),n:os.length}); }
+  const W=640,H=210,mx=Math.max(...B.map(b=>b.c),1)*1.1,L=38,x=i=>L+i/(n-1)*(W-L-10),y=v=>H-26-v/mx*(H-40), up=B.map((b,i)=>[x(i),y(b.c)]), im=B.reduce((b,v,i)=>v.c>B[b].c?i:b,0);
+  const band=`M${up.map(p=>p.join(",")).join(" L")} L${x(n-1)},${y(0)} L${x(0)},${y(0)}Z`, lbl=b=>{ const[,m,d]=b.e.split("-"); return `${+d}/${+m}`; };
+  $("#nGs").innerHTML=`<defs><pattern id="nHz" patternUnits="userSpaceOnUse" width="11" height="11" patternTransform="rotate(-50)"><rect width="5" height="11" fill="#D4F01E"/></pattern><clipPath id="nGc"><path d="${band}"/></clipPath></defs>
+    ${[1,.8,.6,.4,.2,0].map(k=>`<text x="0" y="${y(mx/1.1*k)+3}" font-size="10" fill="rgba(255,255,255,.6)">${short(Math.round(mx/1.1*k))}</text>`).join("")}
+    <g class="wipe"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#nHz)" clip-path="url(#nGc)"/><polyline points="${up.map(p=>p.join(",")).join(" ")}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1"/>
+    ${up.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.4" fill="#D4F01E"/>`).join("")}
+    ${B[im].c?`<g transform="translate(${up[im][0]},${up[im][1]+22})"><rect x="-26" y="-11" width="52" height="22" rx="5" fill="#fff"/><text text-anchor="middle" y="4" font-size="11" font-weight="600" fill="#111">${short(B[im].c)}</text></g>`:""}</g>
+    ${B.map((b,i)=>`<rect x="${x(i)-18}" y="0" width="36" height="${H-20}" fill="transparent" data-ngd="${b.a}|${b.e}" style="cursor:pointer"><title>${fmtD(b.a)} – ${fmtD(b.e)}\n${fmtN(b.c)} pzs recibidas · ${fmtN(b.r)} retrabajadas · ${b.n} órdenes\nClic: filtrar este periodo</title></rect>`).join("")}
+    ${B.map((b,i)=>`<text x="${x(i)}" y="${H-4}" font-size="10" text-anchor="middle" fill="rgba(255,255,255,.6)">${lbl(b)}</text>`).join("")}`;
+  const c3=["#D4F01E","#F28B82","#C0504D"];
+  $("#nLeg").innerHTML=BR.slice(0,3).map((m,i)=>`<span><i style="background:${c3[i]}"></i>${esc(m.k)} <b>${pz?Math.round(m.pz/pz*100):0}%</b></span>`).join("");
+  $("#nPer").textContent=(per===3?"Cada 3 días":"Semanal")+" ⌄";
+}
+function nDom(BR,pz){
+  const svg=$("#nDom"), cx=150, cy=112, ry=.52, dep=18, tot=pz||1, sel=F.sel.marca;
+  if(!BR.length){ svg.innerHTML=`<text x="150" y="120" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="12">Sin datos</text>`; return; }
+  let br=BR.filter(m=>m.pz/tot>=.012).slice(0,6); const rest=BR.filter(m=>!br.includes(m)).reduce((s,m)=>s+m.pz,0); if(rest) br=br.concat([{k:"Otras",pz:rest,otras:1}]);
+  const C=["#1F4A2E","#3E3168","#2B6F82","#6A6E70","#B7C61A","#8A5A2B","#4C4F52"], S=["#163A23","#2C2350","#1F5363","#4F5254","#8E9A12","#6B4520","#3A3C3E"];
+  const ws=br.map(m=>Math.max(m.pz/tot,.06)), Wt=ws.reduce((a,b)=>a+b,0); let a=-Math.PI*.62; const parts=[];
+  br.forEach((m,i)=>{ const sw=ws[i]/Wt*2*Math.PI, mid=a+sw/2, ex=i===0?12:i<3?5:10; parts.push({m,a0:a,a1:a+sw,mid,r:br.length===1?110:78+Math.sqrt(m.pz/tot)*62,ox:Math.cos(mid)*ex,oy:Math.sin(mid)*ex*ry,c:C[i%7],s:S[i%7],k:i}); a+=sw; });
+  const P=(t,r,ox,oy,dz=0)=>[cx+ox+r*Math.cos(t),cy+oy+r*Math.sin(t)*ry+dz], j=q=>q.map(v=>v.toFixed(1)).join(",");
+  const arc=(p,dz)=>{ const o=[]; for(let i=0;i<=24;i++) o.push(P(p.a0+(p.a1-p.a0)*i/24,p.r,p.ox,p.oy,dz)); return o; };
+  let g=`<ellipse cx="${cx}" cy="${cy+dep}" rx="146" ry="${146*ry}" fill="none" stroke="rgba(255,255,255,.18)" stroke-dasharray="2 3"/><ellipse cx="${cx}" cy="${cy}" rx="120" ry="${120*ry}" fill="rgba(255,255,255,.05)" stroke="rgba(212,240,30,.7)" stroke-width="1"/>`;
+  [...parts].sort((x,y)=>Math.sin(x.mid)-Math.sin(y.mid)).forEach(p=>{ const top=arc(p,0), bot=arc(p,dep), c0=P(0,0,p.ox,p.oy,0), c1=[c0[0],c0[1]+dep];
+    const one=parts.length===1, side=`M${top.map(j).join(" L")} L${bot.slice().reverse().map(j).join(" L")}Z`, w1=`M${j(c0)} L${j(top[0])} L${j(bot[0])} L${j(c1)}Z`, w2=`M${j(c0)} L${j(top[24])} L${j(bot[24])} L${j(c1)}Z`;
+    const lp=P(p.mid,p.r+16,p.ox,p.oy), pc=p.m.pz/tot*100, an=Math.cos(p.mid)>.2?"start":Math.cos(p.mid)<-.2?"end":"middle";
+    g+=`<g class="sl ${sel&&!p.m.otras&&sel!==p.m.k?"dim":""}" style="--o:${cx}px ${cy}px;--k:${p.k}" ${p.m.otras?"":`data-nmk="${esc(p.m.k)}"`}><title>${esc(p.m.k)}: ${fmtN(p.m.pz)} pzs (${pc.toFixed(1)}%)${p.m.otras?"":"\nClic: filtrar esta marca"}</title>
+      ${one?"":`<path d="${w1}" fill="${p.s}"/><path d="${w2}" fill="${p.s}"/>`}<path d="${side}" fill="${p.s}"/><path d="${one?`M${top.map(j).join(" L")}Z`:`M${j(c0)} L${top.map(j).join(" L")}Z`}" fill="${p.c}" fill-opacity=".92" stroke="rgba(255,255,255,.35)" stroke-width=".6"/>
+      <text x="${lp[0].toFixed(1)}" y="${lp[1].toFixed(1)}" text-anchor="${an}" font-size="9" font-weight="500" fill="#E7E8E4">${esc(p.m.k.toUpperCase())}<tspan x="${lp[0].toFixed(1)}" dy="10" fill="rgba(255,255,255,.55)">${pc.toFixed(1)}%</tspan></text></g>`; });
+  svg.innerHTML=g;
+}
+function nHist(){
+  const t=NEST.hT, A=NEST.rows, desde=t==="7"||t==="30"?addD(todayISO(),-(+t-1)):"";
+  const L=A.filter(o=>t==="all"?1:t==="ab"?o.abierta:t==="ven"?o.vencida:t==="ter"?o.estatusCalc==="Terminado":o.fecha>=desde).sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")||(b.fila-a.fila));
+  const PS=8; NEST.hP=Math.min(NEST.hP,Math.max(0,Math.ceil(L.length/PS)-1)); const pg=L.slice(NEST.hP*PS,NEST.hP*PS+PS);
+  $$("#nTabs button").forEach(b=>b.classList.toggle("on",b.dataset.nt===t));
+  $("#nPg").textContent=`${L.length?NEST.hP*PS+1:0}-${Math.min(L.length,NEST.hP*PS+PS)} de ${fmtN(L.length)}`; $("#nPrev").disabled=NEST.hP===0; $("#nNext").disabled=(NEST.hP+1)*PS>=L.length;
+  const sc=o=>o.vencida?["v","Vencida"]:({"Terminado":["ok","Terminado"],"En proceso":["pr","En proceso"],"Pendiente":["pe","Pendiente"],"En pausa":["pa","En pausa"],"Cancelado":["pa","Cancelado"]})[o.estatusCalc]||["",o.estatusCalc||"—"];
+  const sv=document.body.classList.contains("solo-vista");
+  $("#nBody").innerHTML=pg.map((o,k)=>{ const p=o.cantidad?Math.min(o.retrabajadas/o.cantidad,1):0, [c,tx]=sc(o);
+    return `<tr style="--k:${k}" data-nod="${esc(o.fila)}" title="Fila ${esc(o.fila)}${o.responsable?" · "+esc(o.responsable):""}"><td>${fmtD(o.fecha)||"—"}</td><td>${esc(o.marca||"—")}</td><td>${esc(o.modelo||"—")}${o.color?` <span style="color:rgba(255,255,255,.45)">${esc(o.color)}</span>`:""}</td><td>${esc(o.tipo||"")}</td>
+      <td class="n">${fmtN(o.cantidad)}</td><td class="n">${fmtN(o.retrabajadas)}</td><td>${esc(o.cliente||"—")}</td><td><span class="bar"><b style="width:${p*100}%"></b></span>${Math.floor(p*100)}%</td><td><span class="st ${c}"><i></i>${tx}</span></td>
+      <td class="n"><div class="ac">${sv?"":`<button type="button" data-nav="${esc(o.fila)}" title="Actualizar avance">${NI(NIC.edit)}</button>`}<button type="button" data-nod="${esc(o.fila)}" title="Ver detalle">${NI(NIC.eye)}</button></div></td></tr>`; }).join("")
+    || `<tr><td colspan="10" style="text-align:center;color:rgba(255,255,255,.6)">Sin órdenes</td></tr>`;
+}
+document.addEventListener("click", e=>{
+  if(!esNest()) return; const t=e.target; let b;
+  if((b=t.closest("[data-nmk]"))){ setSel("marca", b.dataset.nmk); return; }
+  if(t.closest("[data-ncfg]")){ $("#btnConfig").click(); return; }
+  if(!t.closest("#nest")) return;
+  if((b=t.closest("[data-nav]"))){ e.stopPropagation(); openAvance(b.dataset.nav); return; }
+  if((b=t.closest("[data-nod]"))){ odOpen(b.dataset.nod); return; }
+  if(t.closest("[data-npz]")){ NEST.bi++; nPz(NEST.BR, sum(NEST.rows,o=>+o.cantidad||0), sum(NEST.rows,o=>+o.retrabajadas||0)); return; }
+  if((b=t.closest("[data-nw]"))){ NEST.wMode=b.dataset.nw; NEST.wSel=0; nWal(); return; }
+  if(t.closest("#nPer")){ NEST.per=NEST.per===3?7:3; nGs(NEST.rows, NEST.BR, sum(NEST.rows,o=>+o.cantidad||0)); return; }
+  if((b=t.closest("[data-ngd]"))){ const [a,z]=b.dataset.ngd.split("|"); if(F.desde===a&&F.hasta===z){F.desde="";F.hasta="";} else {F.desde=a;F.hasta=z;} $$("#dQuick button[data-q]").forEach(x=>x.classList.remove("on")); renderDash(); return; }
+  if((b=t.closest("[data-nt]"))){ NEST.hT=b.dataset.nt; NEST.hP=0; nHist(); return; }
+  if(t.closest("#nPrev")){ NEST.hP--; nHist(); return; } if(t.closest("#nNext")){ NEST.hP++; nHist(); return; }
+  if(t.closest("[data-nfl]")){ $("#btnFiltros").click(); return; }
+  if(t.closest("[data-nsr]")){ if(!$("#fPanel").classList.contains("open")) $("#btnFiltros").click(); setTimeout(()=>{ const i=$("#fBuscar"); if(i) i.focus(); },60); return; }
+  if(t.closest("[data-ninc]")){ NEST.wMode="ve"; NEST.wSel=0; nWal(); $("#nWal").scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  if(t.closest("[data-nhis]")){ $("#btnMenu").click(); return; }
+});
+document.addEventListener("change", e=>{ if(e.target.id==="nWSel"){ NEST.wSel=+e.target.value; nWal(); } });
+document.addEventListener("keydown", e=>{ if(esNest() && (e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="k" && $("#nest") && $("#nest").offsetParent){ e.preventDefault(); $("[data-nsr]").click(); } });
+
 function marcaLogo(k, cls){ const ini = esc(String(k||"?").trim().slice(0,1).toUpperCase()), src = logoGuardado(k) || `assets/marcas/${slugM(k)}.png`;
   return `<span class="${cls}"><img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()"><i>${ini}</i></span>`; }
 function renderLogoList(){ const box=$("#logoList"); if(!box) return;
@@ -7455,6 +7768,7 @@ const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su pro
   "glow-ocaso":{pal:"glow-ocaso", theme:"dark", nota:"Halo Ocaso: tarjetas con halo bronce y pizarra"}, "glow-obsidiana":{pal:"glow-obsidiana", theme:"dark", nota:"Halo Obsidiana: halo azul pizarra y alabastro"},
   eco:{pal:"eco", theme:"light", nota:"Ecosistema: blanco y verde esmeralda con efecto vidrio; dashboard reorganizado"},
   ecoarena:{pal:"ecoarena", theme:"light", nota:"Arena: interfaz Ecosistema con azul profundo, avena, flama y trufa"},
+  nest:{pal:"nest", theme:"dark", nota:"Nido lima: vidrio oscuro flotante con acento lima y menú lateral; dashboard reorganizado"},
   ecotorre:{pal:"ecotorre", theme:"light", nota:"Torre: interfaz Ecosistema con negro jet, naranja y piedra luna"},
   nothing:{pal:"nothingD", theme:"dark", nota:"Nothing: monocromo con rojo, matriz de puntos y tipografía de puntos"},
   nothingl:{pal:"nothingL", theme:"light", nota:"Nothing claro: gris claro, negro y rojo con gráficas de puntos"},
@@ -7462,7 +7776,7 @@ const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su pro
   nocturno:{pal:"nocturno", theme:"dark", nota:"Nocturno: azul eléctrico con brillos y tarjetas de marca con su logotipo difuminado"},
   "glow-azur":{pal:"glow-azur", theme:"dark", nota:"Halo Azur: halo azul oscuro y azul claro"}, "glow-brasa":{pal:"glow-brasa", theme:"dark", nota:"Halo Brasa: halo rojo y naranja"},
   mono:{pal:"mono", theme:"dark", nota:"Mono usa sus colores principal y secundario (puedes cambiarlos abajo)"} };
-const VISION = ["vcrema","vnaranja","vazul"];
+const VISION = ["vcrema","vnaranja","vazul","nest"];
 const GLOW = ["glow-ocaso","glow-obsidiana","glow-azur","glow-brasa"];
 function setEstilo(st){
   st = ["glass","aurora","frost","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...VISION,...GLOW].includes(st) ? st : "std";
@@ -7484,6 +7798,7 @@ function setEstilo(st){
   document.body.classList.toggle("frost", st==="frost");
   document.body.classList.toggle("vision", VISION.includes(st));
   VISION.forEach(v=>document.body.classList.toggle(v, st===v));
+  { const was=document.body.dataset.nest==="1"; document.body.dataset.nest=st==="nest"?"1":""; if(st==="nest"){ nestMontar(true); if(!was && typeof renderDash==="function" && state.ordenes) renderDash(); } else if(was) nestMontar(false); }
   $$("#styleSeg button").forEach(b=>b.classList.toggle("on", b.dataset.st===st));
   // Estilos con colores propios: la paleta y el modo elegidos se guardan para cuando se regrese.
   const savedPal = (()=>{ try{ return localStorage.getItem("trw_pal")||"verde"; }catch(e){ return "verde"; } })();
@@ -7505,6 +7820,7 @@ const FUENTES = {
   mono: ["JetBrains+Mono:wght@300;400;500;600"],
   celeste: ["Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400"],
   nocturno: ["Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400"],
+  nest: ["Outfit:wght@300;400;500;600"],
   lumio: ["Manrope:wght@300;400;500;600;700", "Outfit:wght@200;300;400;500"],
   nothing: ["Doto:wght@500;700;900", "Space+Mono:wght@400;700", "Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400"],
   glow: ["Unbounded:wght@400;500;600", "Sora:wght@300;400;500;600"],

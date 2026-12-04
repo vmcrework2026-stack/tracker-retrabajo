@@ -3256,7 +3256,7 @@
   @keyframes voReveal{from{opacity:0;filter:blur(18px)}to{opacity:1;filter:none}}
   @keyframes voRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   /* vidrio de todas las secciones */
-  body.glass.vidrio .card,body.glass.vidrio .table-wrap,body.glass.vidrio .rt-b,body.glass.vidrio .filt-btn,body.glass.vidrio .calside,body.glass.vidrio .menu-btn,body.glass.vidrio .gk,body.glass.vidrio nav.tabs,body.glass.vidrio .fpanel,body.glass.vidrio .fbar{
+  body.glass.vidrio .card,body.glass.vidrio .table-wrap,body.glass.vidrio .rt-b,body.glass.vidrio .filt-btn,body.glass.vidrio .menu-btn,body.glass.vidrio .gk,body.glass.vidrio nav.tabs,body.glass.vidrio .fpanel,body.glass.vidrio .fbar{
     background:rgba(24,27,27,.46);-webkit-backdrop-filter:blur(26px) saturate(1.15);backdrop-filter:blur(26px) saturate(1.15);border:1px solid rgba(255,255,255,.10);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 50px rgba(0,0,0,.22);border-radius:26px}
   body.glass.vidrio dialog,body.glass.vidrio .drawer{background:rgba(30,34,33,.92);border:1px solid rgba(255,255,255,.12)}
@@ -3264,17 +3264,13 @@
   body.glass.vidrio .dr-btn.on,body.glass.vidrio .fab,body.glass.vidrio .day.sel,body.glass.vidrio .pc-d.sel{background:rgba(255,255,255,.9);color:#111;border:1px solid #fff;box-shadow:none}
   body.glass.vidrio .bigbar .fill{background:linear-gradient(90deg,#8FC3B1,#fff)}
   body.glass.vidrio header{background:transparent;border:0;box-shadow:none}
-  @media (min-width:821px){
-    body.vidrio nav.tabs.dock{position:absolute!important;left:50%;top:22px;transform:translateX(-50%);flex-direction:row!important;flex-wrap:nowrap!important;white-space:nowrap;gap:22px!important;padding:8px 22px!important;border-radius:999px!important}
-    body.vidrio nav.tabs.dock button{width:auto;height:38px;padding:0 2px!important;border-radius:0!important;background:none!important;display:flex;align-items:center;color:#C9D1CE;border-bottom:1.5px solid transparent;box-shadow:none!important}
-    body.vidrio nav.tabs.dock button svg{display:none}
-    body.vidrio nav.tabs.dock button .lbl{position:static;opacity:1;transform:none;background:none!important;box-shadow:none;padding:0;color:inherit;font-size:14.5px;font-weight:400;letter-spacing:0;text-transform:lowercase;display:inline-block;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
-    body.vidrio nav.tabs.dock button .lbl::first-letter{text-transform:uppercase}
-    body.vidrio nav.tabs.dock button.active{color:#fff;border-bottom-color:#fff}
-    body.vidrio nav.tabs.dock button:hover{color:#fff}
-    body.vidrio main{padding-left:28px!important}
-    body.vidrio header .sub{display:none}
-  }
+  /* dock flotante de íconos en vidrio */
+  body.vidrio nav.tabs.dock{background:rgba(24,27,27,.5)!important;-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);border:1px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 20px 40px rgba(0,0,0,.3)!important}
+  body.vidrio nav.tabs.dock button{color:#C9D1CE;background:transparent}
+  body.vidrio nav.tabs.dock button:hover{color:#fff;background:rgba(255,255,255,.08)}
+  body.vidrio nav.tabs.dock button.active{color:#111;background:rgba(255,255,255,.9);box-shadow:0 0 18px rgba(184,245,214,.25)}
+  body.vidrio nav.tabs.dock button .lbl{background:rgba(24,27,27,.9)!important;border:1px solid rgba(255,255,255,.12);color:#fff}
+  body.glass.vidrio header{position:relative!important;top:auto}
   /* dashboard */
   body.vidrio #p-dash .dash-layout,body.vidrio #p-dash .ecod,body.vidrio #p-dash .nestd{display:none!important}
   body.vidrio .vod{display:block;color:#F1F4F3;--gl:rgba(24,27,27,.46);--ln:rgba(255,255,255,.10);--mut:#A3ACA9;--dim:#6E7774;--hi:#B8F5D6;--bad:#F2A08F}
@@ -3390,6 +3386,68 @@
   @media (max-width:1100px){ .vod .tr,.vod .es,.vod .kp,.vod .ag,.vod .inc,.vod .act{grid-column:1/-1;grid-row:auto} .vod .es{padding-bottom:24px} .vod .pay{position:static;width:auto;margin-top:18px} .vod .vh{flex-direction:column;align-items:flex-start} }
   @media (max-width:640px){ .vod .vh h2{font-size:42px} .vod .dk{width:280px} .vod .ctl{gap:6px;padding:8px 10px} .vod .ctl .opt{display:none} .vod .bigs > div b{font-size:38px} .vod .srow{grid-template-columns:1fr 1fr} .vod .meta{min-width:0;width:100%} }
   @media (prefers-reduced-motion:reduce){ .vod *,body.vidrio .vo-bg{animation:none!important;transition:none!important} }
+  /* desglose por día (barras luminosas) */
+  .vod .dsg{grid-column:span 4}
+  .vod .dsh{display:flex;align-items:flex-end;gap:14px;margin-top:16px}.vod .dsh b{font-size:52px;font-weight:300;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}
+  .vod .dsh em{display:block;font-style:normal;font-size:13px;color:var(--hi);font-weight:500}.vod .dsh em.dn{color:var(--bad)}.vod .dsh span{display:block;font-size:12.5px;color:var(--mut)}
+  .vod .dsp,.vod .dst{display:flex;gap:6px;margin-top:16px}
+  .vod .dsp button{flex:1;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#C9D1CE;border-radius:999px;padding:8px 0;font:inherit;font-size:13px;cursor:pointer}
+  .vod .dsp button.on{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.2)}
+  .vod .dsf{margin-top:18px}
+  .vod .dsb{position:relative;height:150px;display:flex;align-items:flex-end;gap:10px}
+  .vod .dsb button{flex:1;height:100%;display:flex;align-items:flex-end;border:0;background:none;padding:0;cursor:pointer}
+  .vod .dsb button i{display:block;width:100%;border-radius:18px 18px 8px 8px;background:linear-gradient(180deg,rgba(220,226,224,.55),rgba(160,168,165,.18) 55%,rgba(160,168,165,0));filter:blur(.3px);transition:height .9s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
+  .vod .dsb button:hover i{background:linear-gradient(180deg,rgba(240,244,243,.75),rgba(180,188,185,.25) 55%,rgba(180,188,185,0))}
+  .vod .dsb button.on i{background:linear-gradient(180deg,#E9FFF4,#8FE7BC 25%,#2F9C77 65%,rgba(15,90,70,.0));box-shadow:0 -6px 26px rgba(143,231,188,.45)}
+  .vod .dsavg{position:absolute;left:0;right:0;border-top:1px dotted rgba(255,255,255,.55);pointer-events:none}
+  .vod .dsavg span{position:absolute;right:0;top:-12px;background:rgba(60,66,64,.9);border-radius:6px;padding:3px 9px;font-size:11.5px;color:#fff}
+  .vod .dsx{display:flex;gap:10px;margin-top:10px}.vod .dsx span{flex:1;text-align:center;font-size:12.5px;color:var(--mut)}.vod .dsx span.on{color:#fff;font-weight:500}
+  .vod .dst{gap:0;border-bottom:1px solid rgba(255,255,255,.08);margin-top:18px}
+  .vod .dst button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:13.5px;padding:10px 0;cursor:pointer;border-bottom:2px solid transparent}
+  .vod .dst button.on{color:#fff;border-bottom-color:#8FE7BC}
+  .vod .dsr > div{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:baseline;padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.05);font-size:13.5px}
+  .vod .dsr span small{display:block;font-size:11px;color:var(--dim)}.vod .dsr b{font-weight:500}.vod .dsr b small{font-size:11px;color:var(--mut);font-weight:400}.vod .dsr em{font-style:normal;font-size:12px;color:var(--hi);min-width:84px;text-align:right}
+  /* avance por marca: mazo + puntos + órdenes */
+  .vod .mz{grid-column:1/-1;padding-bottom:20px}
+  .vod .mzh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.vod .mzh span{font-size:13px;color:var(--mut)}
+  .vod .mz .deck{height:480px;margin-top:4px}
+  .vod .dk.op .bc{box-shadow:inset 0 0 0 2px #B8F5D6,inset 0 2px 22px rgba(170,255,226,.35),0 34px 70px rgba(0,0,0,.45),0 0 80px rgba(110,220,185,.35)}
+  .vod .vdots{display:flex;justify-content:center;gap:8px;margin-top:2px}
+  .vod .vdots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.28);cursor:pointer;transition:width .35s cubic-bezier(.2,.8,.2,1),background .3s}
+  .vod .vdots button.on{width:26px;background:#fff}.vod .vdots button:hover{background:rgba(255,255,255,.6)}
+  .vod .vop.show{margin-top:20px;border-top:1px solid rgba(255,255,255,.08);padding-top:18px}
+  .vod .vop.in{animation:voRise .45s cubic-bezier(.2,.8,.2,1)}
+  .vod .voph{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.vod .voph b{display:block;font-size:17px;font-weight:500}.vod .voph small{font-size:12.5px;color:var(--mut)}
+  .vod .voph .chips{margin-left:auto}
+  .vod .voph input{height:38px;border-radius:999px;border:1px solid var(--ln);background:rgba(0,0,0,.25);color:#fff;padding:0 16px;font:inherit;font-size:13.5px;outline:none;width:220px}
+  .vod .vbar{display:inline-block;width:60px;height:4px;border-radius:4px;background:rgba(255,255,255,.14);vertical-align:middle;margin-right:8px;overflow:hidden}.vod .vbar b{display:block;height:100%;background:#fff}
+  .vod .vmore{margin:12px auto 0}
+  @media (max-width:1100px){ .vod .dsg{grid-column:1/-1} }
+  /* calendario de Productividad: igual que Ecosistema */
+  body.vidrio #pcEco{display:block;height:100%}
+  body.vidrio .pr-cal > :not(#pcEco){display:none!important}
+  body.glass.vidrio .calside{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0!important}
+  /* ventanas de detalle de OT y de mesa en vidrio oscuro */
+  body.vidrio dialog#odDlg,body.vidrio dialog#mzDlg{background:radial-gradient(600px 400px at 0% 0%,rgba(47,124,103,.28),transparent 70%),radial-gradient(600px 400px at 100% 100%,rgba(143,195,177,.16),transparent 70%),rgba(20,24,23,.9)!important;color:#F1F4F3!important;border:1px solid rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
+  body.vidrio #odDlg::backdrop,body.vidrio #mzDlg::backdrop{background:rgba(5,10,9,.55)}
+  body.vidrio #odDlg :is(.od-c,.od-pillbar,.od-ic,.od-zoom span,.od-chip,.od-spo,.od-ic2,.od-tag),
+  body.vidrio #mzDlg :is(.mzd-box,.mzd-t:not(.on),.mzd-ic,.mzd-lbl,.mzd-k2 > div:not(.hl),.mzd-c,.mzd-box dl div){background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.1)!important;color:#F1F4F3!important;box-shadow:none!important}
+  body.vidrio #odDlg :is(.od-store,.od-bars,.od-who,.od-tabs button){background:rgba(255,255,255,.06)!important;color:#E6ECEA!important}
+  body.vidrio #odDlg .od-tabs button.on{background:rgba(255,255,255,.9)!important;color:#111!important}
+  body.vidrio #odDlg .od-store{color:#B8F5D6!important}
+  body.vidrio #odDlg :is(.od-pl,.od-mh small,.od-will dt,.od-spo small,.od-spo span,.od-bn small,.od-scale span,.od-scan sup),
+  body.vidrio #mzDlg :is(.mzd-ti small,.mzd-t:not(.on) small,.mzd-t:not(.on) .mzd-tp em,.mzd-bh small,.mzd-box dt,.mzd-leg,.mzd-c small,.mzd-none){color:#A3ACA9!important}
+  body.vidrio #odDlg .od-bb i{background:rgba(255,255,255,.16)}body.vidrio #odDlg .od-bb i.on{background:#B8F5D6}
+  body.vidrio #odDlg .od-ms,body.vidrio #mzDlg .mz-ms,body.vidrio #mzDlg .mz-seat text{fill:#A3ACA9}
+  body.vidrio #odDlg .od-mt,body.vidrio #mzDlg .mz-mt{fill:#B8F5D6}
+  body.vidrio #mzDlg .mz-seat:not(.on) rect{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.2)}
+  body.vidrio #mzDlg .mzd-bh > svg,body.vidrio #odDlg .od-chip span{background:rgba(255,255,255,.1)!important;color:#B8F5D6!important}
+  body.vidrio #mzDlg .mzd-c.on{background:rgba(143,195,177,.22)!important;border-color:#8FC3B1!important}
+  body.vidrio #mzDlg .mzd-bot{background:rgba(0,0,0,.35)}
+  body.vidrio #odDlg .od-scale{border-right-color:rgba(255,255,255,.15)}
+  body.vidrio #odDlg .od-scale i,body.vidrio #odDlg .od-scale i b{border-top-color:#B8F5D6;color:#B8F5D6}
+  body.vidrio #mzDlg .mzd-t.on{border-color:rgba(255,255,255,.2)!important}
+  body.vidrio #mzDlg .mz-map rect[fill="url(#mzTop)"],body.vidrio #odDlg .od-mesa [fill="url(#odTop)"]{fill:rgba(143,195,177,.10)}
   /* ===================== Estilo Nido lima (ref. CryptoNest): vidrio oscuro flotante sobre cuarto oscuro, acento lima ===================== */
   .nest-room,.nestd,.nest-sbx,.nest-logo{display:none}
   body.glass.nest{background:#0B0B0C;--lime:#D4F01E;font-family:Outfit,system-ui,sans-serif}
@@ -5820,7 +5878,7 @@ document.addEventListener("keydown", e=>{ if(esEco() && e.key==="Enter" && e.tar
 /* ===== Calendario de Productividad (Ecosistema): tarjeta de vidrio semanal / mensual ===== */
 let PC_MODO = "sem";
 function prCalEco(all){
-  const el=$("#pcEco"); if(!el) return; if(!esEco()){ el.innerHTML=""; return; }
+  const el=$("#pcEco"); if(!el) return; if(!esEco() && !document.body.classList.contains("vidrio")){ el.innerHTML=""; return; }
   const [y,m]=prCalMonth.split("-").map(Number), dim=new Date(y,m,0).getDate();
   const byDay=prDayStats(all.filter(l=>prPass(l,"fecha"))), sel=PF.desde&&PF.desde===PF.hasta?PF.desde:"", hoy=todayISO();
   const conRep=Object.keys(byDay).filter(k=>k.startsWith(prCalMonth)).sort();
@@ -6065,7 +6123,6 @@ function voMontar(on){
   if(on && slot && fb && fb.parentNode!==slot){ slot.appendChild(fb); slot.appendChild(fp); }
   if(!on && fb && slot && fb.parentNode===slot){ const home=$("#p-dash .dash-main .hello"); home.after(fb); fb.after(fp); }
   if(on){ const v=$("#vod"); if(v){ v.classList.add("anim"); clearTimeout(VO.ta); VO.ta=setTimeout(()=>v.classList.remove("anim"),3800); } }
-  else if(VO.tm){ clearInterval(VO.tm); VO.tm=null; }
 }
 function renderVO(rows){
   if(!esVO()) return; const el=$("#vod"); if(!el) return;
@@ -6075,10 +6132,6 @@ function renderVO(rows){
           <div class="rel"><span>Avance global</span><b id="voAv">0%</b></div><div class="bar"><i id="voBar"></i></div>
           <div class="vmb"><button type="button" data-vof="1">Filtros</button><button type="button" data-vocfg="1">Opciones</button></div></div></div>
       <div class="vo-fs" id="voFs"></div>
-      <div class="deck" id="voDeck" aria-roledescription="carrusel" aria-label="Marcas"></div>
-      <div class="ctl g" id="voCtl"><button type="button" data-voc="-1" aria-label="Marca anterior">${VIC.prev}</button><button type="button" id="voPlay" aria-label="Pasar marcas solas">${VIC.play}</button><button type="button" data-voc="1" aria-label="Marca siguiente">${VIC.next}</button>
-        <div class="now" id="voNow"></div>
-        <button type="button" class="opt" data-voall="1" title="Todas las marcas">${VIC.grid}</button><button type="button" class="opt" data-vof="1" title="Filtros">${VIC.sliders}</button><button type="button" class="opt" data-vogo="1" title="Ver órdenes">${VIC.list}</button></div>
       <div class="vg" id="voG">
         <section class="g card2 tr" style="--d:0"><h3><span class="lbm" style="font-size:13px;color:#D5DCDA">Piezas que entraron vs retrabajadas</span>
           <div class="chips" id="voTrP">${[[7,"7d"],[14,"14d"],[30,"1 mes"],[90,"3 meses"]].map(([p,t])=>`<button type="button" data-vop="${p}">${t}</button>`).join("")}</div></h3>
@@ -6092,9 +6145,15 @@ function renderVO(rows){
         <section class="g card2 ag" style="--d:4"><h3>Agenda</h3><div class="wk" id="voWk"></div><div class="agl" id="voAgl"></div><div class="foot2" id="voAgf"></div></section>
         <section class="g card2 inc" style="--d:5"><h3>Incidencias Rework<button type="button" class="ic2" data-voinc="1" title="Volver a leer">${VIC.ref}</button></h3><div class="sub" id="voIsub"></div><div class="il" id="voIl"></div>
           <div class="ipg"><button type="button" data-voip="-1" aria-label="Anterior">‹</button><span id="voIPg"></span><button type="button" data-voip="1" aria-label="Siguiente">›</button><span id="voIApp"></span></div></section>
-        <section class="g card2 act" style="--d:6"><h3>Actividad reciente</h3><div class="msgs" id="voMsgs"></div>
-          <form class="ask" id="voAsk"><input id="voQ" placeholder="Busca una orden, modelo o tienda" autocomplete="off"><button aria-label="Buscar">${VIC.send}</button></form></section>
-        <section class="g card2 ov" style="--d:7"><div class="ovh"><h3>Órdenes</h3><button type="button" class="pl on" data-vosort="1">Orden: <b id="voSortT">Recientes</b></button><button type="button" class="pl" data-vofl="ab">Abiertas</button><button type="button" class="pl" data-vofl="ven">Vencidas</button></div>
+        <section class="g card2 dsg" style="--d:6"><h3>Desglose por día<button type="button" class="ic2" data-vodsr="1" title="Cambiar rango">•••</button></h3>
+          <div class="dsh"><b id="voDsT">0</b><div><em id="voDsD"></em><span id="voDsL"></span></div></div>
+          <div class="dsp" id="voDsM">${[["c","Entraron"],["r","Retrabajadas"],["n","Órdenes"]].map(([k,t])=>`<button type="button" data-vodm="${k}">${t}</button>`).join("")}</div>
+          <div class="dsf" id="voDsF"></div>
+          <div class="dst" id="voDsTb">${[["all","Todas"],["ab","Abiertas"],["ter","Terminadas"]].map(([k,t])=>`<button type="button" data-vodt="${k}">${t}</button>`).join("")}</div>
+          <div class="dsr" id="voDsR"></div></section>
+        <section class="g card2 mz" style="--d:7"><div class="mzh"><h3>Avance por marca</h3><span>Desliza, usa los puntos o clic en una marca para desplegar sus órdenes</span></div>
+          <div class="deck" id="voDeck" tabindex="0" aria-roledescription="carrusel" aria-label="Marcas"></div><div class="vdots" id="voDots"></div><div class="vop" id="voOp"></div></section>
+        <section class="g card2 ov" style="--d:8"><div class="ovh"><h3>Órdenes</h3><button type="button" class="pl on" data-vosort="1">Orden: <b id="voSortT">Recientes</b></button><button type="button" class="pl" data-vofl="ab">Abiertas</button><button type="button" class="pl" data-vofl="ven">Vencidas</button></div>
           <div class="tw"><table class="vt"><thead><tr><th>Fila</th><th>Marca</th><th>Modelo</th><th>Fecha</th><th>Tienda</th><th class="n">Piezas</th><th>Avance</th><th>Estatus</th><th class="n">Acción</th></tr></thead><tbody id="voTb"></tbody></table></div></section>
       </div>`;
     voMontar(true); voDeckEv();
@@ -6103,23 +6162,24 @@ function renderVO(rows){
   const A0=state.ordenes.filter(o=>passes(o,"estatusCalc")).map(voM);
   // mazo con todas las marcas (sin el filtro de marca)
   const g={}; state.ordenes.filter(o=>passes(o,"marca")).forEach(o=>{ const k=o.marca||"—"; (g[k]=g[k]||[]).push(voM(o)); });
-  const all=Object.values(g).flat(), MB=[["Todas",all],...Object.entries(g).sort((a,b)=>voSum(b[1],"c")-voSum(a[1],"c"))];
+  const MB=Object.entries(g).sort((a,b)=>voSum(b[1],"c")-voSum(a[1],"c"));
   const sig=MB.map(b=>b[0]+b[1].length+voSum(b[1],"r")).join("|"); VO.MB=MB;
-  VO.ci=Math.max(0,MB.findIndex(b=>b[0]===(F.sel.marca||"Todas")));
-  if(sig!==VO.sig){ VO.sig=sig; $("#voDeck").innerHTML=MB.map((b,i)=>`<div class="dk" data-i="${i}">${voCard(b)}</div>`).join(""); voLay(0,true); } else voLay();
-  voNow();
+  { const k=VO.ck||F.sel.marca; const j=MB.findIndex(b=>b[0]===k); VO.ci=j<0?Math.min(VO.ci,Math.max(0,MB.length-1)):j; }
+  if(VO.op && !MB.some(b=>b[0]===VO.op)) VO.op=null;
+  if(sig!==VO.sig){ VO.sig=sig; $("#voDeck").innerHTML=MB.length?MB.map((b,i)=>`<div class="dk" data-i="${i}">${voCard(b)}</div>`).join(""):`<div class="foot2" style="text-align:center;padding:60px 0">Sin órdenes con los filtros.</div>`; voLay(0,true); } else voLay();
+  voDots(); voOp();
   const c=voSum(A,"c"), p=c?voSum(A,"r")/c*100:0, mk=F.sel.marca||"Todas";
   $("#voTtl").textContent=mk==="Todas"?"Hola, equipo Rework":mk; $("#voMar").textContent=mk; $("#voOrd").textContent=fmtN(A.length);
   $("#voAb").textContent=fmtN(A.filter(o=>o.ab).length); $("#voVe").textContent=fmtN(A.filter(o=>o.ven).length); $("#voAv").textContent=p.toFixed(1)+"%";
   requestAnimationFrame(()=>{ const b=$("#voBar"); if(b) b.style.width=p+"%"; });
   $$("#voTrP button").forEach(b=>b.classList.toggle("on",+b.dataset.vop===VO.per));
-  voTrend(A); voEst(A,A0); voKpi(A); voAgenda(A); voInc(); voAct(A); voTable();
+  voTrend(A); voEst(A,A0); voKpi(A); voAgenda(A); voInc(); voDsg(A); voTable();
 }
 function voCard([k,os]){ const c=voSum(os,"c"), r=voSum(os,"r"), p=c?r/c*100:0, ab=os.filter(o=>o.ab).length, ve=os.filter(o=>o.ven).length, te=os.filter(o=>o.st==="Terminado").length;
   const [bt,bc]=p>=99.95?["Completo",""]:p>=90?["Casi listo",""]:p>0?["En avance","w"]:["Sin avance","n"];
   return `<div class="bc"><div class="dots">•••</div><span class="badge ${bc}">${bt}</span>
-    <div class="hd"><div><b>${p>=99.95?"100":p.toFixed(1)}<small>%</small></b><div class="nm">${k==="Todas"?"Todas las marcas":esc(k)} · ${fmtN(os.length)} órdenes</div></div>
-      <div class="r">${voLogo(k)}<button type="button" class="go" data-vogo="${esc(k)}" title="Ver órdenes">${VIC.arrow}</button></div></div>
+    <div class="hd"><div><b>${p>=99.95?"100":p.toFixed(1)}<small>%</small></b><div class="nm">${esc(k)} · ${fmtN(os.length)} órdenes</div></div>
+      <div class="r">${marcaLogo(k,"vlg")}<button type="button" class="go" data-vopn="${esc(k)}" title="Ver órdenes">${VIC.arrow}</button></div></div>
     <div class="inn"><div class="pb">${short(r)} / ${short(c)} pzs<i><b style="width:${Math.min(p,100)}%"></b></i></div>
       <div class="rw"><span>Abiertas</span><em>${fmtN(ab)}<i>▶</i></em></div><div class="rw"><span>Vencidas</span><em class="${ve?"bad":""}">${fmtN(ve)}<i>▶</i></em></div>
       <div class="rw"><span>Faltan</span><em>${fmtN(Math.max(c-r,0))} pzs<i>▶</i></em></div><div class="rw"><span>Terminadas</span><em>${fmtN(te)}/${fmtN(os.length)}<i>▶</i></em></div></div></div>`; }
@@ -6128,15 +6188,31 @@ function voLay(drag=0, inst){ const dk=$("#voDeck"); if(!dk) return; const W=dk.
     el.style.transition=drag||inst?"none":""; el.style.transform=`translate3d(calc(-50% + ${x.toFixed(1)}px),${(Math.min(a,2)*16).toFixed(1)}px,${(-a*120).toFixed(0)}px) rotateY(${(-s*Math.min(a,1.6)*16).toFixed(1)}deg) scale(${(1-Math.min(a,3)*.1).toFixed(3)})`;
     el.style.opacity=a>2.8?0:(1-Math.max(0,a-1)*.35).toFixed(2); el.style.zIndex=100-Math.round(a*10); el.style.filter=a>1.1?`brightness(${(1-(a-1)*.25).toFixed(2)}) blur(${Math.min((a-1)*1.4,3).toFixed(1)}px)`:"";
     el.style.pointerEvents=a>2.4?"none":""; el.classList.toggle("c",Math.round(c)===j); }); }
-function voNow(){ const b=VO.MB[VO.ci]; if(!b) return; const [k,os]=b, c=voSum(os,"c"), r=voSum(os,"r");
-  $("#voNow").innerHTML=`${voLogo(k)}<div><b>${k==="Todas"?"Todas las marcas":esc(k)}</b><small>${fmtN(os.length)} órdenes · ${short(c)} pzs</small></div><span class="wv">${"<i></i>".repeat(7)}</span><span class="ix">${VO.ci+1} / ${VO.MB.length}</span><span class="pg" style="width:calc(${c?r/c*100:0}% - 28px)"></span>`; }
-function voGo(i){ const n=VO.MB.length; if(!n) return; i=(i+n)%n; const k=VO.MB[i][0]; VO.ci=i; voLay(); voNow();
-  clearTimeout(VO.tg); VO.tg=setTimeout(()=>{ if(k==="Todas") delete F.sel.marca; else F.sel.marca=k; VO.iP=0; renderDash(); },360); }
+function voDots(){ const d=$("#voDots"); if(!d) return; d.innerHTML=VO.MB.map((b,i)=>`<button type="button" class="${i===VO.ci?"on":""}" data-vodot="${i}" aria-label="${esc(b[0])}" title="${esc(b[0])}"></button>`).join(""); }
+function voGo(i){ const n=VO.MB.length; if(!n) return; i=Math.max(0,Math.min(n-1,i)); VO.ci=i; VO.ck=VO.MB[i][0]; voLay(); voDots();
+  if(VO.op && VO.op!==VO.ck){ VO.op=VO.ck; VO.opLim=8; voOp(); } }
+function voOp(){ const p=$("#voOp"); if(!p) return; const b=VO.MB.find(x=>x[0]===VO.op);
+  $$("#voDeck .dk").forEach(el=>el.classList.toggle("op", !!b && VO.MB[+el.dataset.i] && VO.MB[+el.dataset.i][0]===VO.op));
+  if(!b){ p.innerHTML=""; p.classList.remove("show"); return; }
+  const [k,os]=b, t=VO.opT||"all", q=(VO.opQ||"").toLowerCase(), key=o=>(o.fe||"0000")+String(o.f).padStart(5,"0"), sv=document.body.classList.contains("solo-vista");
+  const L=os.filter(o=>t==="all"?1:t==="ab"?o.ab:t==="ven"?o.ven:o.st==="Terminado").filter(o=>!q||[o.mo,o.co,o.ti,o.t,o.f].join(" ").toLowerCase().includes(q)).sort((a,b)=>key(b).localeCompare(key(a)));
+  const lim=VO.opLim||8, cnt=x=>os.filter(x).length;
+  const was=p.classList.contains("show");
+  p.innerHTML=`<div class="voph">${marcaLogo(k,"vlg")}<div><b>${esc(k)}</b><small>${fmtN(os.length)} órdenes · ${fmtN(voSum(os,"r"))} de ${fmtN(voSum(os,"c"))} piezas</small></div>
+      <div class="chips">${[["all","Todas",os.length],["ab","Abiertas",cnt(o=>o.ab)],["ven","Vencidas",cnt(o=>o.ven)],["ter","Terminadas",cnt(o=>o.st==="Terminado")]].map(([v,tx,n])=>`<button type="button" data-vopt="${v}" class="${t===v?"on":""}">${tx} ${n}</button>`).join("")}</div>
+      <input id="voOpQ" placeholder="Buscar modelo, tienda…" value="${esc(VO.opQ||"")}" autocomplete="off"><button type="button" class="ic2" data-vopx="1" title="Cerrar" style="margin-left:0">✕</button></div>
+    <div class="tw"><table class="vt"><thead><tr><th>Fila</th><th>Fecha</th><th>Modelo</th><th>Tipo</th><th>Tienda</th><th class="n">Piezas</th><th>Avance</th><th>Estatus</th><th class="n">Acción</th></tr></thead><tbody>
+    ${L.slice(0,lim).map(o=>{ const pc=o.c?Math.min(o.r/o.c,1):0; return `<tr data-vood="${esc(o.f)}"><td>${esc(o.f)}</td><td>${voFD(o.fe)}</td><td>${esc(o.mo)}${o.co?` <span style="color:var(--dim)">${esc(o.co)}</span>`:""}</td><td>${esc(o.t)}</td><td>${esc(o.ti)}</td><td class="n">${fmtN(o.c)}</td>
+      <td><span class="vbar"><b style="width:${pc*100}%"></b></span>${Math.floor(pc*100)}%</td><td>${o.ven?"Vencida":esc(o.st)}</td><td class="n"><div class="ac">${sv?"":`<button type="button" data-voav="${esc(o.f)}" title="Actualizar avance">${VIC.edit}</button>`}<button type="button" data-vood="${esc(o.f)}" title="Ver detalle">${VIC.eye}</button></div></td></tr>`; }).join("")
+      || `<tr><td colspan="9" style="color:var(--mut)">Sin órdenes</td></tr>`}</tbody></table></div>
+    ${L.length>lim?`<button type="button" class="pl vmore" data-vomore="1">Ver ${Math.min(8,L.length-lim)} más · ${fmtN(L.length-lim)} restantes</button>`:""}`;
+  p.classList.add("show"); if(!was){ p.classList.remove("in"); void p.offsetWidth; p.classList.add("in"); } }
 function voDeckEv(){ const dk=$("#voDeck"); let x0=null, mv=false;
   dk.addEventListener("pointerdown",e=>{ if(e.button) return; x0=e.clientX; mv=false; });
   addEventListener("pointermove",e=>{ if(x0==null) return; const dx=e.clientX-x0; if(Math.abs(dx)>6){ mv=true; dk.classList.add("drag"); voLay(dx); } });
   addEventListener("pointerup",e=>{ if(x0==null) return; const dx=e.clientX-x0; x0=null; dk.classList.remove("drag"); if(mv){ VO.lastDrag=Date.now(); const st=Math.min(250,dk.clientWidth*.2); const n=Math.round(-dx/st)||(Math.abs(dx)>40?-Math.sign(dx):0); n?voGo(VO.ci+n):voLay(); } });
   addEventListener("pointercancel",()=>{ if(x0!=null){ x0=null; voLay(); } });
+  let wl=0, acc=0; dk.addEventListener("wheel",e=>{ if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)) return; e.preventDefault(); acc+=e.deltaX; const now=Date.now(); if(now-wl<320 || Math.abs(acc)<24) return; wl=now; voGo(VO.ci+Math.sign(acc)); acc=0; },{passive:false});
   addEventListener("resize",()=>{ if(esVO() && $("#voDeck")){ voLay(0,true); voTrend(VO.A); } }); }
 function voTrend(A){ const fig=$("#voTrF"); if(!fig) return; const W=fig.clientWidth||700, H=fig.clientHeight||250, step=VO.per>30?7:1, n=Math.ceil(VO.per/step), T=todayISO();
   const B=[...Array(n)].map((_,i)=>{ const e=addD(T,-(n-1-i)*step), a=addD(e,-step+1), os=A.filter(o=>o.fe>=a&&o.fe<=e); return {a,e,c:voSum(os,"c"),r:voSum(os,"r"),k:os.length}; });
@@ -6200,9 +6276,21 @@ function voInc(){ const box=$("#voIl"); if(!box) return; if(INC.rows===null){ bo
   box.innerHTML=L.slice(VO.iP*PS,VO.iP*PS+PS).map(i=>`<div class="ii">${marcaLogo(i.marca,"vlg")}<div><b>${esc(i.marca)} · ${esc(i.modelo||"")}</b><span>${esc(String(i.desc||"").replace(/^\d+\s*/,""))} — ${fmtN(i.piezas)} de ${fmtN(i.auditadas)} piezas</span></div><div class="r">${voFD(i.fecha)}<br>${esc(i.turno||"")}<br><i class="${i.corregida?"ok":""}">${i.corregida?"✓":"!"}</i></div></div>`).join("")||`<div class="foot2" style="padding:18px 0">Sin incidencias con los filtros.</div>`;
   $("#voIPg").textContent=`Página ${VO.iP+1} de ${pg}`; $$("[data-voip]").forEach(b=>b.disabled=(+b.dataset.voip<0?VO.iP===0:VO.iP>=pg-1));
   $("#voIApp").innerHTML=INC.appUrl?`<a href="${esc(INC.appUrl)}" target="_blank" rel="noopener">App de incidencias</a>`:`<span class="off">App de incidencias</span>`; }
-function voAct(A){ const key=o=>(o.fe||"0000")+String(o.f).padStart(5,"0"), ab=A.filter(o=>o.ab), ve=A.filter(o=>o.ven), rec=[...A].sort((a,b)=>key(b).localeCompare(key(a))).slice(0,3), mk=F.sel.marca;
-  $("#voMsgs").innerHTML=`<div class="msg" data-vofl="ab"><span class="vlg">RW</span><p>Hay <b>${fmtN(ab.length)}</b> órdenes abiertas${ve.length?` y <b>${fmtN(ve.length)}</b> vencida${ve.length>1?"s":""}`:""}${mk?" de "+esc(mk):""}.</p><time>${voFD(todayISO())}</time></div>`
-    + rec.map(o=>`<div class="msg" data-vood="${esc(o.f)}">${marcaLogo(o.m,"vlg")}<p>${o.ab?"En curso":"Terminada"}: <b>${esc(o.mo)}</b>${o.co?" "+esc(o.co):""}<br><span class="chip2"><i>${fmtN(o.c)} pzs</i>${esc(o.ti)}</span></p><time>${voFD(o.fe)}</time></div>`).join(""); }
+function voDsg(A){ const f=$("#voDsF"); if(!f) return; const T=todayISO(), n=VO.dsN||7, m=VO.dsM||"c", tf=VO.dsT||"all";
+  const flt=o=>tf==="all"?1:tf==="ab"?o.ab:o.st==="Terminado", val=os=>m==="n"?os.length:voSum(os,m);
+  const D=[...Array(n)].map((_,i)=>{ const d=addD(T,i-n+1), os=A.filter(o=>o.fe===d&&flt(o)); return {d,os,v:val(os),c:voSum(os,"c"),r:voSum(os,"r")}; });
+  const prev=A.filter(o=>o.fe>=addD(T,-2*n+1)&&o.fe<=addD(T,-n)&&flt(o)), tot=D.reduce((s,x)=>s+x.v,0), pv=val(prev), ch=pv?(tot-pv)/pv*100:0;
+  voCount($("#voDsT"),tot); $("#voDsD").textContent=pv?`${ch>=0?"↑":"↓"} ${ch>=0?"+":""}${ch.toFixed(1)}%`:""; $("#voDsD").className=ch<0?"dn":"";
+  $("#voDsL").textContent=`${m==="c"?"piezas que entraron":m==="r"?"piezas retrabajadas":"órdenes registradas"} · vs ${n} días anteriores`;
+  $$("#voDsM button").forEach(b=>b.classList.toggle("on",b.dataset.vodm===m)); $$("#voDsTb button").forEach(b=>b.classList.toggle("on",b.dataset.vodt===tf));
+  const mx=Math.max(...D.map(x=>x.v),1), avg=tot/n, sel=VO.dsSel!=null&&VO.dsSel<n?VO.dsSel:D.reduce((b,x,i)=>x.v>D[b].v?i:b,n-1), DIA=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+  f.innerHTML=`<div class="dsb">${D.map((x,i)=>`<button type="button" class="${i===sel?"on":""}" data-vods="${i}" title="${voFD(x.d)}: ${fmtN(x.c)} entraron · ${fmtN(x.r)} retrabajadas · ${x.os.length} órdenes"><i style="height:${Math.max(x.v/mx*100,4)}%"></i></button>`).join("")}
+      <div class="dsavg" style="bottom:${Math.min(avg/mx*100,100)}%"><span>Promedio: ${short(Math.round(avg))}</span></div></div>
+    <div class="dsx">${D.map((x,i)=>`<span class="${i===sel?"on":""}">${n>7?+x.d.slice(8):DIA[new Date(x.d+"T12:00").getDay()]}</span>`).join("")}</div>`;
+  const s0=D[sel], best=D.reduce((b,x)=>x.v>b.v?x:b,D[0]), act=D.filter(x=>x.v>0).length||1;
+  $("#voDsR").innerHTML=`<div><span>${voFD(s0.d)}<small>Día seleccionado</small></span><b>${fmtN(s0.c)} <small>entraron</small></b><em>${fmtN(s0.r)} retrab. · ${s0.c?Math.round(s0.r/s0.c*100):0}%</em></div>
+    <div><span>Mejor día<small>${voFD(best.d)}</small></span><b>${fmtN(best.v)}</b><em>${avg?`↑ ${Math.round((best.v/avg-1)*100)}% vs prom.`:""}</em></div>
+    <div><span>Promedio diario<small>${act} de ${n} días con registros</small></span><b>${fmtN(Math.round(avg))}</b><em></em></div>`; }
 function voTable(){ const tb=$("#voTb"); if(!tb) return; const key=o=>(o.fe||"0000")+String(o.f).padStart(5,"0"), q=VO.q.toLowerCase(), sv=document.body.classList.contains("solo-vista");
   let L=VO.A.filter(o=>!VO.filt||(VO.filt==="ab"?o.ab:o.ven)).filter(o=>!q||[o.m,o.mo,o.co,o.ti,o.t,o.f].join(" ").toLowerCase().includes(q));
   L.sort((a,b)=>VO.sortK==="fe"?key(b).localeCompare(key(a)):VO.sortK==="av"?((a.r/a.c)||0)-((b.r/b.c)||0):String(a[VO.sortK]).localeCompare(String(b[VO.sortK])));
@@ -6214,11 +6302,16 @@ document.addEventListener("click", e=>{
   if(!esVO()) return; const t=e.target; if(!t.closest("#vod")) return; let b;
   if((b=t.closest("[data-voav]"))){ e.stopPropagation(); openAvance(b.dataset.voav); return; }
   if((b=t.closest("[data-vood]"))){ odOpen(b.dataset.vood); return; }
-  if((b=t.closest("[data-vogo]"))){ const k=b.dataset.vogo; if(k&&k!=="1"&&k!==(F.sel.marca||"Todas")){ voGo(VO.MB.findIndex(x=>x[0]===k)); } $(".vod .ov").scrollIntoView({behavior:"smooth",block:"start"}); return; }
-  if((b=t.closest(".dk"))){ if(Date.now()-(VO.lastDrag||0)<250) return; if(+b.dataset.i!==VO.ci) voGo(+b.dataset.i); return; }
-  if((b=t.closest("[data-voc]"))){ voGo(VO.ci+(+b.dataset.voc)); return; }
-  if(t.closest("[data-voall]")){ voGo(0); return; }
-  if(t.closest("#voPlay")){ const on=!VO.tm; $("#voCtl").classList.toggle("play",on); $("#voPlay").innerHTML=on?VIC.pause:VIC.play; if(on) VO.tm=setInterval(()=>{ if(!esVO()||!$("#voDeck")||!$("#voDeck").offsetParent){ return; } voGo(VO.ci+1); },4000); else { clearInterval(VO.tm); VO.tm=null; } return; }
+  if((b=t.closest(".dk"))){ if(Date.now()-(VO.lastDrag||0)<250) return; const i=+b.dataset.i; if(i!==VO.ci){ voGo(i); return; }
+    const k=VO.MB[i][0]; VO.op=VO.op===k?null:k; VO.opT="all"; VO.opQ=""; VO.opLim=8; voOp(); if(VO.op) setTimeout(()=>{ const p=$("#voOp"); if(p) p.scrollIntoView({behavior:"smooth",block:"nearest"}); },80); return; }
+  if((b=t.closest("[data-vodot]"))){ voGo(+b.dataset.vodot); return; }
+  if((b=t.closest("[data-vopt]"))){ VO.opT=b.dataset.vopt; VO.opLim=8; voOp(); return; }
+  if(t.closest("[data-vopx]")){ VO.op=null; voOp(); return; }
+  if(t.closest("[data-vomore]")){ VO.opLim=(VO.opLim||8)+8; voOp(); return; }
+  if((b=t.closest("[data-vodm]"))){ VO.dsM=b.dataset.vodm; voDsg(VO.A); return; }
+  if((b=t.closest("[data-vodt]"))){ VO.dsT=b.dataset.vodt; voDsg(VO.A); return; }
+  if((b=t.closest("[data-vods]"))){ VO.dsSel=+b.dataset.vods; voDsg(VO.A); return; }
+  if(t.closest("[data-vodsr]")){ VO.dsN=(VO.dsN||7)===7?14:7; VO.dsSel=null; voDsg(VO.A); return; }
   if(t.closest("[data-vof]")){ $("#btnFiltros").click(); return; }
   if(t.closest("[data-vocfg]")){ $("#btnMenu").click(); return; }
   if((b=t.closest("[data-vop]"))){ VO.per=+b.dataset.vop; $$("#voTrP button").forEach(x=>x.classList.toggle("on",x===b)); voTrend(VO.A); return; }
@@ -6229,9 +6322,9 @@ document.addEventListener("click", e=>{
   if((b=t.closest("[data-vofl]"))){ VO.filt=VO.filt===b.dataset.vofl?null:b.dataset.vofl; voTable(); if(!b.classList.contains("pl")) $(".vod .ov").scrollIntoView({behavior:"smooth",block:"start"}); return; }
   if(t.closest("[data-vosort]")){ VO.sortK={fe:"av",av:"mo",mo:"ti",ti:"fe"}[VO.sortK]; voTable(); return; }
 });
-document.addEventListener("submit", e=>{ if(e.target.id==="voAsk"){ e.preventDefault(); VO.q=$("#voQ").value; voTable(); $(".vod .ov").scrollIntoView({behavior:"smooth",block:"start"}); } });
-document.addEventListener("input", e=>{ if(e.target.id==="voQ"){ VO.q=e.target.value; voTable(); } });
-document.addEventListener("keydown", e=>{ if(!esVO()||!$("#voDeck")||!$("#voDeck").offsetParent) return; if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector("dialog[open]")) return;
+document.addEventListener("input", e=>{ if(e.target.id==="voQ"){ VO.q=e.target.value; voTable(); }
+  if(e.target.id==="voOpQ"){ VO.opQ=e.target.value; const c=e.target.selectionStart; voOp(); const i=$("#voOpQ"); if(i){ i.focus(); i.setSelectionRange(c,c); } } });
+document.addEventListener("keydown", e=>{ if(!esVO()||!e.target.closest||!e.target.closest("#voDeck")) return;
   if(e.key==="ArrowLeft") voGo(VO.ci-1); else if(e.key==="ArrowRight") voGo(VO.ci+1); });
 
 /* ===================== Estilo Nido lima (ref. CryptoNest) ===================== */

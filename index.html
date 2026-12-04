@@ -3222,6 +3222,30 @@
   .xbp-d{position:relative;flex:1;display:flex;justify-content:space-around}.xbp-d i{width:4px;height:4px;border-radius:50%;background:rgba(22,26,25,.22)}
   .xbp-v{position:relative;padding:0 16px 0 10px;font-size:13px;font-weight:600;white-space:nowrap}
   .xb2-more{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:12px;color:#2F7C67;font-weight:500}.xb2-more svg{width:13px;height:13px}
+  /* ===== Estatus de órdenes: placa oscura con dial (ref. plashka) ===== */
+  .xq{position:relative;height:318px;margin:12px 0 10px;border-radius:64px;overflow:hidden;isolation:isolate;
+    background:radial-gradient(120% 70% at 50% 0%,#1B2220,#0C100F 70%);border:1px solid rgba(255,255,255,.22);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 6px rgba(255,255,255,.025),0 24px 48px rgba(12,16,15,.22)}
+  .xq-glow{position:absolute;inset:auto 0 0 0;height:66%;z-index:0;pointer-events:none;
+    background:radial-gradient(78% 70% at 50% 112%,#CFE6DD 0%,#8FC3B1 24%,#2F7C67 50%,rgba(15,90,70,.45) 72%,transparent 88%);filter:blur(4px);opacity:.95}
+  .xq::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;box-shadow:inset 0 -18px 30px rgba(207,230,221,.18),inset 0 0 0 1px rgba(255,255,255,.06)}
+  .xq-grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .xq-dial{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%);z-index:1;overflow:visible}
+  .xq-ticks line{stroke-width:1.6;stroke-linecap:round}
+  .xq-g{cursor:pointer;transition:opacity .25s}.xq-g.dim{opacity:.18}.xq-g:hover{opacity:1;filter:drop-shadow(0 0 4px currentColor)}
+  .xq-g.on line{stroke-width:2.2}
+  .xq-dots circle{fill:rgba(255,255,255,.22)}
+  .xq-v{stroke:rgba(255,255,255,.8);stroke-width:1}
+  .xq-lbl{position:absolute;left:0;right:0;top:31%;z-index:2;text-align:center;font-family:Outfit,sans-serif;font-weight:500;font-size:23px;line-height:1.02;letter-spacing:-.6px;
+    background:linear-gradient(180deg,#E9ECEB 0%,#8A8F8D 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .xq-lbl span{font-size:23px}
+  .xq-num{position:absolute;left:0;right:0;bottom:-6px;z-index:2;text-align:center;font-family:Outfit,sans-serif;font-weight:600;line-height:.86;letter-spacing:-.06em;
+    background:linear-gradient(180deg,#FFFFFF 0%,#FAFAFA 50%,#CFE6DD 78%,#8FC3B1 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+  .xq-num sup{position:absolute;margin-left:4px;margin-top:6px;font-size:15px;letter-spacing:0;font-weight:500;-webkit-text-fill-color:#8A8F8D;color:#8A8F8D;vertical-align:top}
+  .xq-cap{display:block;text-align:center;margin-bottom:10px}
+  .xq-cap a{color:inherit;text-decoration:underline}
   /* ===== Avance por marca: zona compartida tipo carrusel (cover flow) ===== */
   body.eco .eco-brands.xcf-on{display:block!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
   .xcf{position:relative;height:640px;perspective:1600px;perspective-origin:50% 40%;overflow:hidden;border-radius:34px;outline:none;touch-action:pan-y;user-select:none;cursor:grab;
@@ -5335,28 +5359,36 @@ function xMain(rows){
   bindTips($("#xMain"));
 }
 
-/* --- estatus de órdenes (imagen 9) --- */
+/* --- estatus de órdenes: placa oscura con dial de marcas y número grande (ref. "plashka" Figma) --- */
+const XQD = {"Terminado":XC.s,"En proceso":XC.e2,"Pendiente":XC.m,"En pausa":XC.g,"Cancelado":"#4A4F4D"};
 function xFleet(arr){
   const sel=F.sel.estatusCalc, est=ESTATUS.map(st=>({st,n:arr.filter(o=>o.estatusCalc===st).length})), N=Math.max(1,sum(est,x=>x.n));
-  const cx=150,cy=150,R=100; let acc=-Math.PI/2, segs="", agujas="";
-  const pt=(a,r)=>[cx+r*Math.cos(a), cy+r*Math.sin(a)];
-  const vis=est.filter(x=>x.n), W=sum(vis,x=>Math.max(x.n/N,.08));
-  vis.forEach((x,i)=>{ const a0=acc, a1=acc+Math.max(x.n/N,.08)/W*2*Math.PI, [x0,y0]=pt(a0,R), [x1,y1]=pt(a1,R), big=a1-a0>Math.PI?1:0;
-    const d = x.n===N ? `M${cx-R},${cy} a${R},${R} 0 1,0 ${2*R},0 a${R},${R} 0 1,0 ${-2*R},0` : `M${cx},${cy} L${x0},${y0} A${R},${R} 0 ${big} 1 ${x1},${y1} Z`;
-    const hat = x.st==="Pendiente" || x.st==="En pausa";
-    segs += `<path d="${d}" fill="${hat?"url(#xHat)":XST[x.st]}" class="x-sg ${sel&&sel!==x.st?"dim":""}" data-st="${esc(x.st)}"/>`;
-    const am=(a0+a1)/2, L=R+14+(i%2)*12, [ex,ey]=pt(am,L), deg=am*180/Math.PI;
-    agujas += `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" class="x-ndl"/><rect x="${ex-3}" y="${ey-11}" width="6" height="22" rx="3" transform="rotate(${deg+90} ${ex} ${ey})" class="x-knob"/>`;
-    acc=a1; });
   const tot=arr.length, ab=arr.filter(o=>o.abierta).length, ven=arr.filter(o=>o.vencida).length;
+  // dial: 96 marcas en el arco superior, repartidas por estatus (mínimo 2 marcas si el estatus tiene órdenes)
+  const T=96, cx=170, cy=176, r0=118, r1=134, vis=est.filter(x=>x.n);
+  let cnt=vis.map(x=>Math.max(2,Math.round(x.n/N*T))); while(sum(cnt,c=>c)>T){ const k=cnt.indexOf(Math.max(...cnt)); cnt[k]--; } while(vis.length && sum(cnt,c=>c)<T){ const k=cnt.indexOf(Math.max(...cnt)); cnt[k]++; }
+  let t=0, ticks="";
+  vis.forEach((x,i)=>{ let g=""; for(let j=0;j<cnt[i];j++,t++){ const a=Math.PI+(t+.5)/T*Math.PI, c=Math.cos(a), sn=Math.sin(a), big=j===0;
+      const ra=big?r0-8:x.st==="Pendiente"&&j%2?r0+5:r0; g+=`<line x1="${(cx+ra*c).toFixed(1)}" y1="${(cy+ra*sn).toFixed(1)}" x2="${(cx+r1*c).toFixed(1)}" y2="${(cy+r1*sn).toFixed(1)}"/>`; }
+    ticks+=`<g class="x-sg xq-g ${sel&&sel!==x.st?"dim":""} ${sel===x.st?"on":""}" data-st="${esc(x.st)}" stroke="${XQD[x.st]}"><title>${esc(x.st)}: ${fmtN(x.n)}</title>${g}</g>`; });
+  if(!vis.length) for(let j=0;j<T;j++){ const a=Math.PI+(j+.5)/T*Math.PI; ticks+=`<line x1="${cx+r0*Math.cos(a)}" y1="${cy+r0*Math.sin(a)}" x2="${cx+r1*Math.cos(a)}" y2="${cy+r1*Math.sin(a)}" stroke="#3A3F3D"/>`; }
+  const dots=[...Array(60)].map((_,j)=>{ const a=Math.PI+(j+.5)/60*Math.PI; return `<circle cx="${(cx+104*Math.cos(a)).toFixed(1)}" cy="${(cy+104*Math.sin(a)).toFixed(1)}" r=".9"/>`; }).join("");
+  const sx=sel?est.find(x=>x.st===sel):null, num=sx?sx.n:tot, done=est.find(x=>x.st==="Terminado").n, pc=tot?Math.round(done/tot*100):0;
+  const lbl = sx ? `${esc(sel.toLowerCase())}<br><span>de ${fmtN(tot)} órdenes</span>` : `órdenes<br><span>con los filtros</span>`;
+  const fs = String(fmtN(num)).length>4?84:String(fmtN(num)).length>3?104:128;
   const tiles=[["Terminado"],["En proceso"],["Pendiente"],["En pausa","Cancelado"]];
   $("#xFleet").innerHTML = `<div class="x-h"><b>Estatus de órdenes</b><button type="button" class="x-sel" data-lm="filtros">${esc(F.sel.marca||"Todas las marcas")} <i>⌄</i></button></div>
-    <div class="x-pie"><svg viewBox="0 0 300 300" aria-hidden="true"><defs><filter id="xBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
-      <radialGradient id="xPieG"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-      <pattern id="xHat" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="#F3F5F4"/><rect width="2" height="7" fill="${XC.g}"/></pattern></defs>
-      <g filter="url(#xBlur)" opacity=".9">${segs.replace(/class="x-sg[^"]*"/g,"").replace(/url\(#xHat\)/g,XC.s)}</g><g class="x-crisp">${segs}</g><circle cx="${cx}" cy="${cy}" r="${R*.55}" fill="url(#xPieG)"/>${agujas}<circle cx="${cx}" cy="${cy}" r="4" fill="#1E1E1E"/></svg></div>
-    <div class="x-thin">${fmtN(tot)}</div><small class="x-cap">órdenes con los filtros · ${fmtN(ab)} abiertas · ${fmtN(ven)} vencidas</small>
-    <div class="x-tiles">${tiles.map(sts=>{ const v=sum(sts,s=>est.find(x=>x.st===s).n); return `<button type="button" class="x-tile ${sts.includes(sel)?"on":""}" data-st="${esc(sts[0])}"><i style="background:${sts[0]==="Pendiente"?"repeating-linear-gradient(135deg,#F3F5F4 0 2px,"+XC.g+" 2px 4px)":XST[sts[0]]}"></i><small>${sts.join(" / ")}</small><b>${fmtN(v)}</b></button>`; }).join("")}</div>`;
+    <div class="xq ${sel?"has":""}">
+      <div class="xq-glow"></div><div class="xq-grain"></div>
+      <svg class="xq-dial" viewBox="0 0 340 300" aria-hidden="true"><defs>
+        <linearGradient id="xqH" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff" stop-opacity=".75"/><stop offset=".78" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+        <g class="xq-dots">${dots}</g><g class="xq-ticks">${ticks}</g>
+        <line x1="${cx}" y1="24" x2="${cx}" y2="86" class="xq-v"/><line x1="0" y1="${cy}" x2="340" y2="${cy}" stroke="url(#xqH)" stroke-width="1"/></svg>
+      <div class="xq-lbl">${lbl}</div>
+      <div class="xq-num" style="font-size:${fs}px">${fmtN(num)}<sup title="${pc}% terminadas">${pc}%</sup></div>
+    </div>
+    <small class="x-cap xq-cap">${fmtN(ab)} abiertas · ${fmtN(ven)} vencidas · ${pc}% terminadas${sel?` · <a href="#" class="xq-clr" data-st="${esc(sel)}">quitar filtro</a>`:" · clic en el dial o en un estatus para filtrar"}</small>
+    <div class="x-tiles">${tiles.map(sts=>{ const v=sum(sts,s=>est.find(x=>x.st===s).n); return `<button type="button" class="x-tile ${sts.includes(sel)?"on":""}" data-st="${esc(sts[0])}"><i style="background:${sts[0]==="Pendiente"?"repeating-linear-gradient(135deg,#161B19 0 2px,"+XQD.Pendiente+" 2px 4px)":XQD[sts[0]]}"></i><small>${sts.join(" / ")}</small><b>${fmtN(v)}</b></button>`; }).join("")}</div>`;
 }
 
 /* --- a tiempo (imagen 14, izquierda) --- */
@@ -5486,7 +5518,7 @@ document.addEventListener("click", e=>{
     if(j!==XCF.i){ xcfGo(j); return; }
     ECO.xb = ECO.xb===k ? null : k; ECO.xbTab=null; ECO.xbLim=8; xcfPanel();
     const p=$("#xcfPan .xot"); if(p) setTimeout(()=>p.scrollIntoView({behavior:"smooth",block:"nearest"}),60); return; }
-  if((b=t.closest(".x-tile[data-st], .x-sg[data-st]"))){ setSel("estatusCalc", b.dataset.st||b.getAttribute("data-st")); return; }
+  if((b=t.closest(".x-tile[data-st], .x-sg[data-st], .xq-clr"))){ e.preventDefault(); setSel("estatusCalc", b.dataset.st||b.getAttribute("data-st")); return; }
   if((b=t.closest(".x-bc[data-d]"))){ ecoHistOpen(b.dataset.d); return; }
   if((b=t.closest("[data-vm='ven']"))){ ECO.oTab="vencidas"; ECO.oSel=null; ecoOrders(lastFiltered); $("#ecoOrders").scrollIntoView({behavior:"smooth"}); e.stopPropagation(); return; }
 }, true);

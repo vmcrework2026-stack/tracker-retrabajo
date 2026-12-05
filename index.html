@@ -3431,6 +3431,35 @@
   body.vidrio #pcEco{display:block;height:100%}
   body.vidrio .pr-cal > :not(#pcEco){display:none!important}
   body.glass.vidrio .calside{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0!important}
+  /* calendario de Productividad en Vidrio noche (rejilla de mosaicos) */
+  .pcv{height:100%;box-sizing:border-box;border-radius:26px;padding:20px;color:#F1F4F3;display:flex;flex-direction:column;gap:14px;
+    background:rgba(24,27,27,.5);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(26px) saturate(1.15);backdrop-filter:blur(26px) saturate(1.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 50px rgba(0,0,0,.25)}
+  .pcv-h{display:flex;align-items:center;gap:6px;min-width:0}
+  .pcv-h b{font-weight:400;font-size:clamp(18px,1.6vw,23px);letter-spacing:-.4px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .pcv-hoy{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font:inherit;font-size:12.5px;border-radius:999px;padding:5px 11px;cursor:pointer;flex:none}
+  .pcv-hoy:hover{background:rgba(255,255,255,.08)}
+  .pcv-ar{flex:none;border:0;background:none;color:#fff;font-size:22px;line-height:1;width:24px;height:30px;cursor:pointer;border-radius:8px}.pcv-ar:hover{background:rgba(255,255,255,.08)}
+  .pcv-add{flex:none;border:0;width:38px;height:30px;border-radius:999px;background:linear-gradient(180deg,#CFF7E2,#8FC3B1);color:#0F2A24;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(143,195,177,.35)}.pcv-add svg{width:16px;height:16px}
+  .pcv-c{display:flex;align-items:center;gap:6px}.pcv-c .pcv-ar{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);font-size:18px}
+  .pcv-seg{flex:1;display:flex;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:4px}
+  .pcv-seg button{flex:1;border:0;background:none;border-radius:10px;padding:8px 0;font:inherit;font-size:13.5px;color:rgba(255,255,255,.65);cursor:pointer}
+  .pcv-seg button.on{background:rgba(255,255,255,.9);color:#111}
+  .pcv-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:10px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+  .pcv-dl{font-size:10.5px;letter-spacing:.6px;text-align:center;color:rgba(255,255,255,.6);background:rgba(255,255,255,.07);border-radius:9px;padding:6px 0}
+  .pcv-d{position:relative;aspect-ratio:1/1;min-height:34px;border:1px solid rgba(255,255,255,.06);border-radius:10px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.78);font:inherit;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;transition:background .2s,border-color .2s,transform .15s}
+  .pcv-d span{font-size:11.5px;margin-top:6px}
+  .pcv-d small{position:absolute;left:0;right:0;bottom:5px;font-size:9.5px;color:rgba(184,245,214,.8);text-align:center}
+  .pcv-d i{position:absolute;top:6px;right:6px;width:5px;height:5px;border-radius:50%;background:#B8F5D6;box-shadow:0 0 8px rgba(184,245,214,.8)}
+  .pcv-d:hover{background:rgba(255,255,255,.13);transform:translateY(-1px)}
+  .pcv-d.out{background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 7px),rgba(255,255,255,.025);color:rgba(255,255,255,.35)}
+  .pcv-d.hoy{border-color:rgba(184,245,214,.55)}.pcv-d.hoy span{color:#B8F5D6;font-weight:600}
+  .pcv-d.on{background:rgba(143,195,177,.24);border-color:#B8F5D6;box-shadow:0 0 0 1px rgba(184,245,214,.35),0 8px 20px rgba(0,0,0,.25)}.pcv-d.on span{color:#fff;font-weight:600}
+  .pcv:not(.sem) .pcv-d small{display:none}
+  .pcv.sem .pcv-d{aspect-ratio:auto;min-height:92px}.pcv.sem .pcv-d span{font-size:18px;margin-top:12px}.pcv.sem .pcv-d small{font-size:11px;bottom:10px}
+  .pcv-f{display:flex;align-items:center;gap:14px;font-size:12.5px;color:rgba(255,255,255,.8);margin-top:auto;flex-wrap:wrap}
+  .pcv-f span{display:flex;align-items:center;gap:6px}.pcv-f i{width:6px;height:6px;border-radius:50%}.pcv-f i.a{background:#B8F5D6}.pcv-f i.b{background:#fff}
+  .pcv-f button{margin-left:auto;border:0;background:none;color:rgba(255,255,255,.75);font:inherit;font-size:12px;cursor:pointer}.pcv-f button b{color:#fff;font-weight:600}
+  .pcv-f button:hover{color:#fff;text-decoration:underline}
   /* ventanas de detalle de OT y de mesa en vidrio oscuro */
   body.vidrio dialog#odDlg,body.vidrio dialog#mzDlg{background:radial-gradient(600px 400px at 0% 0%,rgba(47,124,103,.28),transparent 70%),radial-gradient(600px 400px at 100% 100%,rgba(143,195,177,.16),transparent 70%),rgba(20,24,23,.9)!important;color:#F1F4F3!important;border:1px solid rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
   body.vidrio #odDlg::backdrop,body.vidrio #mzDlg::backdrop{background:rgba(5,10,9,.55)}
@@ -5896,6 +5925,22 @@ function prCalEco(all){
   else { const st=new Date(y,m-1,1).getDay();
     cuerpo=`<div class="pce-w pce-m">${DL.map(d=>`<span class="pce-dl">${d}</span>`).join("")}${"<span></span>".repeat(st)}${[...Array(dim)].map((_,i)=>dia(`${prCalMonth}-${pad(i+1)}`)).join("")}</div>`; }
   const big = sel ? +sel.slice(8) : (PF.desde||PF.hasta ? "·" : "—");
+  if(document.body.classList.contains("vidrio")){
+    const DV=["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"];
+    const cel=(iso,fuera)=>{ const g=byDay[iso], a=g?agg(g):null;
+      return `<button type="button" class="pcv-d ${iso===sel?"on":""} ${iso===hoy?"hoy":""} ${fuera?"out":""} ${a?"has":""}" data-pcd="${iso}" ${a?`data-tip="${esc(`<b>${fmtD(iso)}</b><br>${fmtN(a.pz)} piezas · ${a.phh.toFixed(1)} pz/HH`)}"`:""}><span>${+iso.slice(8)}</span>${a?`<i></i><small>${short(a.pz)}</small>`:""}</button>`; };
+    let dias;
+    if(PC_MODO==="sem"){ const f=new Date(ancla+"T12:00"), ini=addD(ancla,-f.getDay()); dias=[...Array(7)].map((_,i)=>addD(ini,i)); }
+    else { const st=new Date(y,m-1,1).getDay(), ini=addD(`${prCalMonth}-01`,-st), tot=Math.ceil((st+dim)/7)*7; dias=[...Array(tot)].map((_,i)=>addD(ini,i)); }
+    const nRep=Object.keys(byDay).filter(k=>k.startsWith(prCalMonth)).length;
+    el.innerHTML = `<div class="pcv ${PC_MODO==="sem"?"sem":""}">
+      <div class="pcv-h"><b>${cap(MESES[m-1])}, ${y}</b><button type="button" class="pcv-hoy" data-pch="1">Hoy</button><button type="button" class="pcv-add" data-pcr="1" title="Nuevo reporte de turno">${ecoSvg("plus")}</button></div>
+      <div class="pcv-c"><div class="pcv-seg"><button type="button" data-pcm="sem" class="${PC_MODO==="sem"?"on":""}">Semanal</button><button type="button" data-pcm="mes" class="${PC_MODO==="mes"?"on":""}">Mensual</button></div>
+        <button type="button" class="pcv-ar" data-pcn="-1" aria-label="Mes anterior">‹</button><button type="button" class="pcv-ar" data-pcn="1" aria-label="Mes siguiente">›</button></div>
+      <div class="pcv-g">${DV.map(d=>`<span class="pcv-dl">${d}</span>`).join("")}${dias.map(d=>cel(d,!d.startsWith(prCalMonth))).join("")}</div>
+      <div class="pcv-f"><span><i class="a"></i>Con reporte</span><span><i class="b"></i>Día elegido</span><button type="button" data-pct="1"><b>${nRep}</b> días con reporte · ver todo</button></div></div>`;
+    bindTips(el); return;
+  }
   el.innerHTML = `<div class="pce">
     <div class="pce-top"><div class="pce-seg"><button type="button" data-pcm="sem" class="${PC_MODO==="sem"?"on":""}">Semanal</button><button type="button" data-pcm="mes" class="${PC_MODO==="mes"?"on":""}">Mensual</button></div>
       <button type="button" class="pce-gear" data-pcn="-1" aria-label="Mes anterior">‹</button><button type="button" class="pce-gear" data-pcn="1" aria-label="Mes siguiente">›</button></div>
@@ -5909,6 +5954,7 @@ document.addEventListener("click", e=>{
   if((b=t.closest("[data-pcm]"))){ PC_MODO=b.dataset.pcm; renderProdInd(); return; }
   if((b=t.closest("[data-pcn]"))){ $(+b.dataset.pcn<0?"#pcPrev":"#pcNext").click(); return; }
   if((b=t.closest("[data-pct]"))){ $("#pcTodo").click(); return; }
+  if((b=t.closest("[data-pch]"))){ const k=todayISO(); PF.desde=k; PF.hasta=k; prCalMonth=k.slice(0,7); renderProdInd(); return; }
   if((b=t.closest("[data-pcr]"))){ const v=$('#prViews button[data-v="cap"]'); if(v) v.click(); return; }
   if((b=t.closest("[data-pcd]"))){ const k=b.dataset.pcd; if(PF.desde===k&&PF.hasta===k){PF.desde="";PF.hasta="";} else {PF.desde=k;PF.hasta=k; prCalMonth=k.slice(0,7);} renderProdInd(); return; }
 });
@@ -8234,7 +8280,7 @@ function setEstilo(st){
   document.body.classList.toggle("frost", st==="frost");
   document.body.classList.toggle("vision", VISION.includes(st));
   VISION.forEach(v=>document.body.classList.toggle(v, st===v));
-  { const was=document.body.dataset.vo==="1"; document.body.dataset.vo=st==="vidrio"?"1":""; if(st==="vidrio"){ voMontar(true); if(!was && typeof renderDash==="function" && state.ordenes) renderDash(); } else if(was) voMontar(false); }
+  { const was=document.body.dataset.vo==="1"; document.body.dataset.vo=st==="vidrio"?"1":""; if(st==="vidrio"){ voMontar(true); if(!was && typeof renderDash==="function" && state.ordenes) renderDash(); } else if(was) voMontar(false); if(was!==(st==="vidrio") && typeof renderProdInd==="function"){ try{ renderProdInd(); }catch(_){} } }
   { const was=document.body.dataset.nest==="1"; document.body.dataset.nest=st==="nest"?"1":""; if(st==="nest"){ nestMontar(true); if(!was && typeof renderDash==="function" && state.ordenes) renderDash(); } else if(was) nestMontar(false); }
   $$("#styleSeg button").forEach(b=>b.classList.toggle("on", b.dataset.st===st));
   // Estilos con colores propios: la paleta y el modo elegidos se guardan para cuando se regrese.

@@ -51,6 +51,7 @@ function doPost(e) {
       const rol = rolDe_(body.pin);
       return Object.assign(body.action === 'data' ? readAll_() : readProd_(), { rol: rol });
     }
+    if (body.action === 'catalogo') return Object.assign(readCatalogo_(), { rol: rolDe_(body.pin) });   // ver Catalogo.gs
     checkPin_(body.pin);
     if (body.action === 'add') return addOrden_(body.datos || {});
     if (body.action === 'update') return updateOrden_(body.datos || {});
@@ -58,6 +59,7 @@ function doPost(e) {
     if (body.action === 'delete') return deleteOrden_(body.datos || {});
     if (body.action === 'saveTurno') return saveTurno_(body.datos || {});
     if (body.action === 'saveMetas') return saveMetas_(body.datos || {});
+    if (body.action === 'savePrecios') return savePrecios_(body.datos || {});   // ver Catalogo.gs
     throw new Error('Acción no válida');
   });
 }

@@ -3845,6 +3845,140 @@
   .rt-fac small.ok{color:var(--c-ret)}.rt-fac small.bad{color:var(--bad)}
   .rt-c4 small{color:var(--muted)}.rt-c4 small.ok{color:var(--ink,inherit)}
   .rt-tda{font-weight:800;letter-spacing:.04em;color:var(--c-ret);background:color-mix(in srgb,var(--c-ret) 14%,transparent);padding:1px 7px;border-radius:6px;margin-right:2px}
+  /* ================= Catálogo de insumos ================= */
+  #catRoot{--ct-on:#fff;--ct-txt:#F3C596;--ct-r:28px;--ct-warm1:#F3C596;--ct-warm2:#CF8C59}
+  .ctw{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:34px;padding:22px 26px 26px;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+  .ctw::before{content:"";position:absolute;inset:14px -10px -10px 14px;border-radius:38px;background:var(--card);opacity:.35;z-index:-1}
+  .cttop{display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap;margin:-4px 0 16px}
+  .ctpill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:12px;background:var(--card2);border:1px solid var(--line);color:var(--ink);font:600 11.5px/1 inherit;letter-spacing:.06em;cursor:pointer}
+  .ctpill:hover{background:var(--soft)}
+  .ctpill em{font-style:normal;background:var(--c-pen);color:#1b1b1b;border-radius:99px;padding:3px 7px;font-size:10.5px;letter-spacing:0}
+  .ctsel{padding:0 10px 0 14px;color:var(--muted)}.ctsel select{background:transparent;border:0;color:var(--ink);font:inherit;letter-spacing:0;font-size:12.5px;outline:0;max-width:170px}
+  .ctsel select option{background:var(--card);color:var(--ink)}
+  .ctsrch{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:12px;background:var(--p3);color:var(--ct-on);min-width:280px;box-shadow:0 8px 22px rgba(82,121,111,.35)}
+  #catRoot .ctsrch input,#catRoot .ctsel select{height:auto;padding:0!important;box-shadow:none!important;border:0!important;background:transparent!important}#catRoot .ctsrch input{color:var(--ct-on)!important}
+  .ctsrch input{background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:13px;width:100%}.ctsrch input::placeholder{color:var(--ct-on);opacity:.7}
+  .ctbox{display:grid;grid-template-columns:104px 1fr;gap:26px;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:22px 24px 22px 22px}
+  .ctrail{position:relative;display:flex;border-radius:24px;background:var(--p4);min-height:520px;align-self:start;position:sticky;top:12px}
+  .ctr2{display:flex;flex-direction:column;width:44px;padding:14px 0;gap:6px}
+  .ctrt{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;gap:10px;background:transparent;color:rgba(255,255,255,.62);font:600 11.5px/1 inherit;padding:14px 0;border-radius:0 18px 18px 0;cursor:pointer;flex:0 0 auto}
+  .ctrt svg{transform:rotate(90deg)}.ctrt.on{color:#fff}.ctrt:hover{color:#fff}
+  .ctabc{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 0;border-radius:24px;background:var(--p3);box-shadow:-6px 0 18px rgba(0,0,0,.18)}
+  .ctabc button{width:34px;height:22px;border-radius:9px;background:transparent;color:var(--ct-on);opacity:.32;font:700 12px/1 inherit;cursor:default;border:1px solid transparent}
+  .ctabc button.h{opacity:1;cursor:pointer}.ctabc button.h:hover{background:rgba(255,255,255,.12)}
+  .ctabc button.on{border-color:var(--ct-on);background:rgba(255,255,255,.14);height:30px}
+  .ctmain{min-width:0}
+  .cthd{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:4px 0 12px}
+  .cthd h2{margin:0;font-size:19px;font-weight:600;color:var(--ink)}.cthd span{color:var(--muted);font-size:12.5px}
+  .ctx{background:transparent;color:var(--p2);font-size:12px;padding:0 4px;cursor:pointer}
+  .ctaviso{background:rgba(217,180,82,.14);color:var(--st-pend-fg);border-radius:12px;padding:9px 14px;font-size:12.5px;margin:0 0 10px}
+  .cttw{overflow-x:auto}
+  .cttb{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+  .cttb th{text-align:left;font-weight:600;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 12px 12px;white-space:nowrap;background:transparent;border:0}
+  .cttb td{padding:12px;border-top:1px solid var(--line);vertical-align:middle;background:transparent;color:var(--ink)}
+  .cttb tbody tr{cursor:pointer;transition:background .2s}
+  .cttb tbody tr:hover td{background:var(--card2);border-top-color:transparent}
+  .cttb tbody tr:hover td:first-child{border-radius:16px 0 0 16px}.cttb tbody tr:hover td:last-child{border-radius:0 16px 16px 0}
+  .cttb tbody tr:hover+tr td{border-top-color:transparent}
+  .cttb tr.cz td{opacity:.62}.cttb tr.cz:hover td{opacity:1}
+  .ctn{display:flex;align-items:center;gap:14px;min-width:240px}.ctn b{display:block;font-weight:600;font-size:13.5px}.ctn small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}
+  .ctsup{font-style:normal;color:var(--st-pend-fg)}
+  .ctav{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--line)}
+  .ctav0{background:var(--p3)}.ctav1{background:#7d6a9e}.ctav2{background:#b07a4f}.ctav3{background:#4f86a8}.ctav4{background:#8d5a5a}
+  .ctt{color:var(--muted);white-space:nowrap}
+  .ctst{white-space:nowrap}.ctst small,.ctc small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+  .ctc{white-space:nowrap}.ctc b{font-weight:600}
+  .ctgs{display:flex;flex-wrap:wrap;gap:5px;max-width:300px}
+  .ctg{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px;border:1px solid rgba(132,169,140,.55);color:var(--p1);white-space:nowrap}
+  .ctg.n{border-color:var(--line);color:var(--muted)}.ctg.w{white-space:normal;text-transform:none;letter-spacing:0;font-weight:500;font-size:11px;border:0;padding:0;line-height:1.35}.ctg.q{border-style:dashed;border-color:var(--c-pen);color:var(--st-pend-fg)}
+  tr:hover .ctg.a{background:var(--c-pen);border-color:var(--c-pen);color:#1d1d1d}tr:hover .ctg.b{background:var(--p2);border-color:var(--p2);color:#10201a}
+  .cta{white-space:nowrap}.cta button{display:inline-flex;align-items:center;gap:7px;background:transparent;color:var(--muted);font-size:12px;padding:7px 12px;border-radius:10px;border:1px solid transparent;margin-left:4px;cursor:pointer}
+  tr:hover .cta button{border-color:var(--line);color:var(--ink)}.cta button:hover{background:var(--soft)}
+  .ctempty{text-align:center;color:var(--muted);padding:30px!important}
+  .ctfav{margin:26px 4px 14px;font-size:17px;font-weight:600;color:var(--ink)}
+  .ctcards{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
+  .ctcd{flex:0 0 auto;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px 20px;text-align:left;color:var(--ink)}
+  .ctsum{display:flex;align-items:center;gap:16px;width:360px}
+  .ctqr{width:92px;height:92px;flex:0 0 auto;border-radius:14px;background:#f4f4f2;padding:9px}.ctqr svg{width:100%;height:100%;fill:#161616}
+  .ctsumt{flex:1;min-width:0}.ctsumt small{display:block;color:var(--muted);font-size:11.5px}.ctsumt b{display:block;font-size:22px;font-weight:600;margin:4px 0}.ctsumt span{font-size:11.5px;color:var(--muted)}
+  .ctsi{display:flex;flex-direction:column;gap:8px}.ctsi button{width:30px;height:30px;border-radius:9px;background:transparent;border:1px solid var(--line);color:var(--muted);display:grid;place-items:center;cursor:pointer}.ctsi button:hover{color:var(--ink);background:var(--soft)}
+  .ctmc{width:250px;cursor:pointer;transition:transform .25s,background .25s}.ctmc:hover{transform:translateY(-3px);background:var(--card2)}
+  .ctmh{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:12px}.ctmh b{display:block;font-size:15px;font-weight:600}.ctmh small{color:var(--muted);font-size:11.5px}
+  .ctmh .ctav{width:40px;height:40px}.ctstar{margin-left:auto;color:var(--p2);font-style:normal;align-self:flex-start;font-size:12px}
+  .ctml{display:flex;flex-direction:column;gap:8px}.ctml small{display:block;color:var(--muted);font-size:11px}.ctml span{font-size:12.5px;font-weight:600}
+  /* ---- vista por marca ---- */
+  .ctbw{padding-top:64px}
+  .ctb{display:grid;grid-template-columns:290px minmax(0,1fr) minmax(0,1fr);grid-template-areas:"l c r" "l t t";gap:0 34px;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:40px;padding:34px 36px 34px 38px;box-shadow:0 40px 70px rgba(0,0,0,.25);position:relative}
+  .ctbl{grid-area:l;display:flex;flex-direction:column;gap:0;min-height:560px}
+  .ctdots{display:flex;gap:6px;background:transparent;padding:4px 0;margin-bottom:34px;cursor:pointer;width:max-content}.ctdots i{width:9px;height:9px;border-radius:50%;border:1.6px solid var(--muted)}.ctdots:hover i{border-color:var(--ink)}
+  .ctlogo{display:flex;align-items:center;gap:16px;color:var(--muted);margin:0 0 48px 30px}.ctlogo b{display:block;font-size:24px;font-weight:300;color:var(--ink);letter-spacing:.01em}.ctlogo small{color:var(--muted);font-size:12.5px}
+  .ctvsec{position:relative;display:flex;align-items:center;gap:18px;padding-left:2px;margin-bottom:44px}
+  .ctvl{writing-mode:vertical-rl;transform:rotate(180deg);color:var(--muted);font-size:11.5px;letter-spacing:.04em;width:14px}
+  .ctvsec small{display:block;color:var(--muted);font-size:11.5px}
+  .ctbig{font-size:38px;font-weight:600;color:var(--ink);line-height:1.05;margin:6px 0 4px;letter-spacing:-.01em}
+  .ctvsec em{font-style:normal;color:var(--ct-txt);font-size:15px}
+  .ctacc{background:transparent;color:var(--ct-txt);font-size:19px;padding:4px 0 0;cursor:pointer;text-align:left}
+  .ctchev{position:absolute;right:0;color:var(--muted);font-size:22px}
+  .ctult b{display:block;font-size:16px;font-weight:600;color:var(--ink);margin:6px 0 3px}.ctult em{font-size:12.5px!important;font-weight:600}
+  .ctdv{display:flex;flex-direction:column;gap:5px;width:14px;align-items:center}.ctdv b{width:4px;height:4px;border-radius:50%;background:var(--muted)}.ctdv b:first-child{background:var(--ink)}
+  .ctbfoot{margin-top:auto;display:flex;align-items:center;gap:12px}
+  .ctsq{width:38px;height:38px;border-radius:11px;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+  .ctout{margin-left:auto;display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--muted);font-size:12.5px;cursor:pointer}.ctout:hover{color:var(--ink)}
+  .ctcalc{grid-area:c;align-self:start;margin-top:-108px;background:linear-gradient(170deg,var(--ct-warm1),var(--ct-warm2));color:#fff;border-radius:30px;padding:30px 34px 32px;box-shadow:0 34px 50px rgba(120,70,30,.32);text-shadow:0 1px 1px rgba(110,60,20,.18);z-index:1}
+  .ctct{display:flex;align-items:center;gap:12px;font-size:16px;margin-bottom:28px}.ctct b{font-weight:600}
+  .ctfld{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.18);border-radius:14px;padding:0 16px;height:56px;box-shadow:inset 0 2px 6px rgba(120,60,20,.18)}
+  #catRoot .ctfld select{height:auto;padding:0!important;box-shadow:none!important;color:#fff!important;background:transparent!important;border:0!important}
+  .ctfld select{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:13px;cursor:pointer}.ctfld select option{color:#222;background:#fff}
+  .ctpzr{display:flex;align-items:center;gap:10px;margin:28px 0 14px}
+  #catRoot .ctpzr input{width:110px;height:auto;background:transparent!important;border:0!important;box-shadow:none!important;outline:0;color:#fff!important;font-size:22px!important;font-weight:600;padding:0!important}
+  .ctpzr input::-webkit-inner-spin-button{opacity:.5}
+  .ctch{display:flex;gap:8px;margin-left:auto}.ctch button,.ctta button{background:transparent;border:1.4px solid rgba(255,255,255,.55);color:#fff;border-radius:11px;padding:6px 12px;font-size:12px;cursor:pointer}
+  .ctch button:hover,.ctta button:hover{background:rgba(255,255,255,.16)}
+  .ctpzr>span{font-weight:700;font-size:13px;margin-left:6px}
+  .ctta{display:flex;gap:8px;margin:0 0 12px}.ctta button.on{background:#fff;color:#9a5a2c;text-shadow:none;border-color:#fff}
+  .ctres{display:flex;justify-content:space-between;align-items:baseline;border-top:1.4px solid rgba(255,255,255,.35);padding-top:16px;margin-bottom:28px}.ctres span{font-size:20px;font-weight:600}.ctres em{font-style:normal;font-weight:700;font-size:13px}
+  .ctcf{display:flex;align-items:center;gap:26px}
+  .ctnext{flex:0 0 46%;height:52px;border-radius:12px;background:rgba(255,255,255,.22);color:#fff;font-size:14px;cursor:pointer;box-shadow:0 6px 14px rgba(120,60,20,.15)}.ctnext:hover{background:rgba(255,255,255,.32)}
+  .ctcf small{display:block;font-size:11.5px;opacity:.9}.ctcf b{font-size:13px}
+  .ctrec{grid-area:r;padding-top:6px;min-width:0}
+  .ctrt2{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--ink);margin-bottom:24px}.ctrt2 b{font-weight:600}
+  .ctlbl{display:block;color:var(--muted);font-size:12.5px;margin-bottom:12px}
+  .ctaddr{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--ink);margin-bottom:18px}
+  .ctsqi{width:28px;height:28px;border-radius:8px;background:linear-gradient(160deg,var(--ct-warm1),var(--ct-warm2));color:#fff;display:grid;place-items:center;flex:0 0 auto}
+  .ctbom{display:flex;flex-direction:column;gap:2px;max-height:250px;overflow:auto;padding-right:4px}
+  .ctbom>div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  .ctbom>div.off{opacity:.45}
+  .ctbn{font-size:12.5px;color:var(--ink)}.ctbn i{font-style:normal;font-size:10px;color:var(--ct-txt);margin-left:4px}
+  .ctbq{grid-column:1;font-size:11px;color:var(--muted)}.ctbom b{grid-column:2;grid-row:1/span 2;align-self:center;font-size:12.5px;font-weight:600;color:var(--ink)}
+  .ctmiss{font-style:normal;color:var(--ct-txt);font-weight:500;font-size:11.5px}
+  .ctnote{margin-top:14px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+  .ctnone{color:var(--muted);font-size:12.5px;margin:10px 4px}
+  .cttx{grid-area:t;margin-top:34px;min-width:0}
+  .cttxh{display:flex;align-items:baseline;gap:30px;margin:0 6px 18px}.cttxh b{font-size:17px;font-weight:600;color:var(--ink);margin-right:auto}.cttxh span{font-size:12px;color:var(--muted)}
+  .cttxr{display:grid;grid-template-columns:90px 92px minmax(150px,1.2fr) minmax(150px,1.4fr) 110px 20px;gap:14px;align-items:center;padding:15px 18px;border-radius:12px;background:color-mix(in srgb,var(--ink) 6%,transparent);margin-bottom:8px;font-size:12.5px;color:var(--ink);cursor:pointer}
+  .cttxr>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cttxr:hover{background:color-mix(in srgb,var(--ink) 11%,transparent)}.cttxr .mut{color:var(--muted)}.cttxr>span:nth-child(4){color:var(--muted)}
+  .cttxhd{background:transparent!important;cursor:default;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:0;padding-bottom:4px}
+  .ctk{color:var(--muted);text-align:center;font-weight:700}
+  .ctdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ct-warm1);margin-left:7px;vertical-align:2px}
+  .ctleg{font-size:11.5px;color:var(--muted);margin:12px 6px 0}.ctleg .ctdot{margin:0 4px 0 0}
+  .ctdlg{width:min(760px,94vw)}.ctdn{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+  .ctpl{display:flex;flex-direction:column;gap:6px;max-height:58vh;overflow:auto;padding-right:6px}
+  .ctpl label{display:grid;grid-template-columns:1fr auto 130px;gap:12px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+  .ctpl b{display:block;font-size:13px}.ctpl small{display:block;color:var(--muted);font-size:11.5px}.ctpl em{font-style:normal;color:var(--muted);font-size:11.5px}
+  .ctpl input{width:100%}
+  body.glass.vidrio .ctw,body.glass.vidrio .ctb{background:rgba(24,27,27,.46);-webkit-backdrop-filter:blur(26px) saturate(1.15);backdrop-filter:blur(26px) saturate(1.15);border:1px solid rgba(255,255,255,.10)}
+  body.glass.vidrio .ctbox,body.glass.vidrio .ctcd{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.09)}
+  @media (max-width:1100px){
+    .ctb{grid-template-columns:1fr;grid-template-areas:"l" "c" "r" "t";gap:26px;padding:28px}
+    .ctbl{min-height:0}.ctcalc{margin-top:0}.ctbw{padding-top:10px}
+    .ctvsec,.ctlogo{margin-bottom:22px}
+  }
+  @media (max-width:760px){
+    .ctbox{grid-template-columns:1fr;padding:16px}.ctrail{min-height:0;position:static;flex-direction:column}.ctr2{flex-direction:row;width:auto;padding:8px}
+    .ctrt{writing-mode:horizontal-tb;transform:none}.ctrt svg{transform:none}.ctabc{flex-direction:row;flex-wrap:wrap;justify-content:center}
+    .ctsrch{min-width:0;flex:1}.cttxr{grid-template-columns:70px 1fr 90px 16px}.cttxr>span:nth-child(2),.cttxr>span:nth-child(4){display:none}
+  }
 </style>
 </head>
 <body>
@@ -3939,6 +4073,7 @@
     <button data-tab="dash" class="active" title="Dashboard" aria-label="DASHBOARD"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">DASHBOARD</span></button>
     <button data-tab="c4" title="Consulta" aria-label="CONSULTA"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4M8 11h6M11 8v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">CONSULTA</span></button>
     <button data-tab="prod" title="Productividad" aria-label="PRODUCTIVIDAD"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">PRODUCTIVIDAD</span></button>
+    <button data-tab="cat" title="Catálogo de insumos" aria-label="CATÁLOGO"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">CATÁLOGO</span></button>
     <button data-tab="reg" title="Registrar orden" aria-label="REGISTRAR ORDEN"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">REGISTRAR ORDEN</span></button>
     <button data-tab="ord" title="Actualizar avance" aria-label="ACTUALIZAR AVANCE"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v5h-5M20 12a8 8 0 0 1-14 5.3M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">ACTUALIZAR AVANCE</span></button>
   </nav>
@@ -4360,6 +4495,8 @@
     </div>
     <div class="table-foot oe-old"><span id="oFoot"></span><button class="btn light sm" id="oMas" style="display:none">Mostrar más</button></div>
   </section>
+  <!-- ================= CATÁLOGO DE INSUMOS ================= -->
+  <section class="panel" id="p-cat"><div id="catRoot"></div></section>
 </main>
 
 <datalist id="dlModelo"></datalist><datalist id="dlColor"></datalist><datalist id="dlResp"></datalist><datalist id="dlCliente"></datalist>
@@ -4792,6 +4929,7 @@ let firstLoad = true;
 async function load(){
   const badge = $("#modo");
   INC.rows=null; INC.cargando=false;   // las incidencias se vuelven a leer con cada carga (y al cambiar la conexión)
+  CATP.pedido=false;                    // los precios del catálogo también
   if(!live()){
     setData(window.DATOS_DEMO || DEMO_MIN);
     badge.className="badge demo"; badge.textContent = window.DATOS_DEMO ? "Modo demostración · copia local" : "Modo demostración";
@@ -8278,9 +8416,360 @@ function flash(t){
   el.textContent=t; el.style.display="block"; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display="none",3500);
 }
 
+/* ================= Catálogo de insumos por marca ================= */
+// Insumos y procesos según las instrucciones VMC-CL-IN y lo que se usa en el área.
+// Los precios NO van aquí: se leen del Google Sheet (pestaña "INSUMOS PRECIOS", ver Catalogo.gs)
+// o, si el Apps Script aún no lo tiene, se guardan en este navegador.
+const CAT_CAJA = 10;           // piezas por caja master
+const CAT_RIBBON = 5000;       // etiquetas impresas por ribbon
+const CAT_INS = [
+  ["Etiqueta UPC","pieza","Estándar: se imprime según el carrier destino","UPC"],
+  ["Etiqueta UPC master","pieza","1 por caja master (1 por cada 10 equipos), se imprime","UPC master"],
+  ["Etiqueta de leyenda","pieza","Estándar: se imprime según el carrier destino","Leyenda"],
+  ["Etiqueta candado / blanca","pieza","Impresa = candado cerrado; sin imprimir = tapa candados / leyenda","Candado/blanca"],
+  ["Fajilla TELCEL","pieza","Cambios de carrier a TC","Fajilla"],
+  ["Sello blanco de seguridad","pieza","Cierre de cada caja master","Sello blanco"],
+  ["Cinta transparente","rollo","1 rollo alcanza para 80 cajas master (800 pz)","Cinta"],
+  ["Etiqueta master con QR","pieza","Solo bundles Telcel o ATT: liga todos los IMEI de la caja","QR master"],
+  ["Caja master corrugada","pieza","Corrugado según la medida del bundle","Caja master"],
+  ["Caja individual de bundle","pieza","Bundle Vivo (IN-07)","Caja indiv."],
+  ["Inserto de cartón (tacón)","pieza","Solo Oppo y Xiaomi","Tacón"],
+  ["Sello plata","pieza","Bundles Oppo y Xiaomi: 2 por kit","Sello plata"],
+  ["Sello de seguridad Vivo","pieza","Sello propio de Vivo: 2 por kit","Sello Vivo"],
+  ["Bolsa de celofán genérica","pieza","Encelofanado de todas las marcas menos DJI","Celofán"],
+  ["Bolsa de celofán DJI","pieza","Uso exclusivo DJI","Celofán DJI"],
+  ["Etiqueta NOM","pieza","Etiquetado NOM (1 por pieza) y encelofanado DJI","NOM"],
+  ["Resistencia de cortadora","pieza","Se cambia cada 300 pz encelofanadas","Resistencia"],
+  ["Empaque de cortadora","pieza","Se cambia cada 800 pz encelofanadas","Empaque"],
+  ["Ribbon de impresora","pieza","1 ribbon rinde 5,000 etiquetas impresas","Ribbon"],
+  ["Etiqueta EAN / UPC","pieza","Reetiquetado EAN cuando la imprimimos nosotros","EAN"],
+  ["Inserto de garantía","pieza","DJI","Garantía"]
+];
+const CAT_CORTO = Object.fromEntries(CAT_INS.map(r=>[r[0],r[3]]));
+// Renglón: [insumo, "P" por pieza | "M" por caja master, cantidad, se imprime (1), solo Telcel/ATT (1)]
+const CAT_PROC = {};
+const catP = (nombre, cod, rows, nota) => { const k = `${nombre} (${cod})`; CAT_PROC[k] = {k, nombre, cod, rows, nota:nota||""}; };
+const CAT_CIERRE = [["Sello blanco de seguridad","M",1],["Cinta transparente","M",1/80]];
+catP("Cambio de carrier ATT → OM","IN-01",[["Etiqueta UPC master","M",1,1],["Etiqueta candado / blanca","M",1],["Etiqueta candado / blanca","P",1],["Etiqueta UPC","P",1,1],...CAT_CIERRE]);
+catP("Cambio de carrier ATT → TC","IN-02",[["Etiqueta UPC master","M",1,1],["Etiqueta de leyenda","M",1,1],["Fajilla TELCEL","P",1],["Etiqueta candado / blanca","P",2],["Etiqueta UPC","P",1,1],...CAT_CIERRE]);
+catP("Cambio de carrier TC → ATT","IN-03",[["Etiqueta UPC master","M",1,1],["Etiqueta de leyenda","M",1,1],["Etiqueta candado / blanca","P",1,1],["Etiqueta UPC","P",1,1],...CAT_CIERRE]);
+catP("Cambio de carrier TC → OM","IN-04",[["Etiqueta UPC master","M",1,1],["Etiqueta candado / blanca","M",1],["Etiqueta UPC","P",1,1],...CAT_CIERRE]);
+catP("Cambio de carrier OM → ATT","IN-05",[["Etiqueta UPC master","M",1,1],["Etiqueta de leyenda","M",1,1],["Etiqueta candado / blanca","P",1,1],["Etiqueta UPC","P",1,1],...CAT_CIERRE]);
+catP("Cambio de carrier OM → TC","IN-06",[["Etiqueta UPC master","M",1,1],["Etiqueta de leyenda","M",1,1],["Etiqueta UPC","P",1,1],["Fajilla TELCEL","P",1],...CAT_CIERRE]);
+catP("Armado de bundle Vivo ATT","IN-07",[["Etiqueta master con QR","M",1,1,1],["Caja master corrugada","M",1],["Caja individual de bundle","P",1],["Sello de seguridad Vivo","P",2],...CAT_CIERRE],"El accesorio lo pone la marca");
+catP("Armado de bundle Oppo","2 pz",[["Sello plata","P",2],["Etiqueta master con QR","M",1,1,1],["Caja master corrugada","M",1],...CAT_CIERRE],"El bundle de 2 pz no suele llevar tacón");
+catP("Armado de bundle Oppo","3 pz",[["Inserto de cartón (tacón)","P",2],["Sello plata","P",2],["Etiqueta master con QR","M",1,1,1],["Caja master corrugada","M",1],...CAT_CIERRE]);
+["1 acc","2 acc","3 acc"].forEach(v=>catP("Armado de bundle Xiaomi",v,[["Inserto de cartón (tacón)","P",1],["Sello plata","P",2],["Caja master corrugada","M",1],...CAT_CIERRE],"Sin etiqueta master con QR"));
+catP("Encelofanado","genérico",[["Bolsa de celofán genérica","P",1],["Resistencia de cortadora","P",1/300],["Empaque de cortadora","P",1/800]]);
+catP("Encelofanado","DJI",[["Bolsa de celofán DJI","P",1],["Etiqueta NOM","P",1,1],["Resistencia de cortadora","P",1/300],["Empaque de cortadora","P",1/800]]);
+catP("Etiquetado","NOM",[["Etiqueta NOM","P",1,1]]);
+catP("Inserto de garantía","DJI",[["Inserto de garantía","P",1]],"Solo el inserto; no se encelofana");
+catP("Reetiquetado EAN","impresa",[["Etiqueta EAN / UPC","P",1,1]],"La etiqueta la imprimimos nosotros");
+catP("Reetiquetado EAN","de la marca",[],"La etiqueta la proporciona la marca: sin costo de insumo");
+// Qué retrabajos tiene cada marca (aunque todavía no haya OT registradas).
+const CAT_MAP = [
+  ["Xiaomi","Armado de bundle",["Armado de bundle Xiaomi (1 acc)","Armado de bundle Xiaomi (2 acc)","Armado de bundle Xiaomi (3 acc)"]],
+  ["Xiaomi","Encelofanado",["Encelofanado (genérico)"]],
+  ["Oppo","Cambio de carrier",["Cambio de carrier ATT → OM (IN-01)","Cambio de carrier ATT → TC (IN-02)","Cambio de carrier TC → ATT (IN-03)","Cambio de carrier TC → OM (IN-04)","Cambio de carrier OM → ATT (IN-05)","Cambio de carrier OM → TC (IN-06)"]],
+  ["Oppo","Armado de bundle",["Armado de bundle Oppo (2 pz)","Armado de bundle Oppo (3 pz)"]],
+  ["Oppo","Reetiquetado/ EAN",["Reetiquetado EAN (impresa)","Reetiquetado EAN (de la marca)"]],
+  ["Vivo","Armado de bundle",["Armado de bundle Vivo ATT (IN-07)"]],
+  ["Vivo","Encelofanado",["Encelofanado (genérico)"]],
+  ["Vivo","Reetiquetado/ EAN",["Reetiquetado EAN (impresa)","Reetiquetado EAN (de la marca)"]],
+  ["ZTE","Encelofanado",["Encelofanado (genérico)"]],
+  ["ZTE","Reetiquetado/ EAN",["Reetiquetado EAN (impresa)","Reetiquetado EAN (de la marca)"]],
+  ["DJI","Encelofanado",["Encelofanado (DJI)"]],
+  ["DJI","Inserto de garantia",["Inserto de garantía (DJI)"]],
+  ["Realme","Encelofanado",["Encelofanado (genérico)"]],
+  ["Realme","Reetiquetado/ EAN",["Reetiquetado EAN (impresa)","Reetiquetado EAN (de la marca)"]],
+  ["Gaabor","Etiquetado NOM",["Etiquetado (NOM)"]],
+  ["Insta","Encelofanado",["Encelofanado (genérico)"]],
+  ["Phone Bridge","Reetiquetado/ EAN",["Reetiquetado EAN (impresa)","Reetiquetado EAN (de la marca)"]]
+];
+const CATP = { precios:{}, origen:"local", pedido:false, aviso:"", vista:"list", marca:null, letra:"", q:"", tipo:"", orden:"az", calc:{k:"",pz:CAT_CAJA,ta:false} };
+const catNT = s => String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"");
+const catMx = (n,d) => { n=Number(n)||0; const dd = d!=null ? d : (n!==0 && Math.abs(n)<1 ? 4 : 2); return "$"+n.toLocaleString("es-MX",{minimumFractionDigits:Math.min(2,dd),maximumFractionDigits:dd}); };
+const catTA = c => /telcel|at\s*&\s*t|\batt\b/i.test(String(c||""));
+const catPrecio = n => { const v = CATP.precios[n]; return v==null || v==="" ? null : Number(v); };
+function catLocal(){ try{ return JSON.parse(localStorage.getItem("trw_cat_precios")||"{}")||{}; }catch(e){ return {}; } }
+function catMarca(m){
+  const l = catNT(m); const hit = CAT_MAP.map(r=>r[0]).find(x=>{ const y=catNT(x); return y===l || (l && (y.startsWith(l)||l.startsWith(y))); });
+  return hit || String(m||"").trim() || "(sin marca)";
+}
+// Qué proceso le toca a una OT del tracker. "sup" = variante supuesta (el tracker no guarda ese dato).
+function catRegla(o){
+  const m = catNT(catMarca(o.marca)), t = catNT(o.tipo), c = String(o.carrier||"");
+  if(t.startsWith("cambiodecarrier")){
+    if(/at\s*&\s*t|\batt\b/i.test(c)) return {k:"Cambio de carrier OM → ATT (IN-05)", sup:true, nota:"Origen supuesto: el tracker solo guarda el carrier destino"};
+    if(/telcel/i.test(c)) return {k:"Cambio de carrier ATT → TC (IN-02)", sup:true, nota:"Origen supuesto: el tracker solo guarda el carrier destino"};
+    if(/libera|abiert/i.test(c)) return {k:"Cambio de carrier ATT → OM (IN-01)", sup:true, nota:"Origen supuesto: el tracker solo guarda el carrier destino"};
+    return {k:null, nota:`Sin instrucción para carrier destino "${c||"sin carrier"}"`};
+  }
+  if(t.startsWith("armadodebundle")){
+    if(m==="oppo") return {k:"Armado de bundle Oppo (2 pz)", sup:true, nota:"Variante supuesta: 2 pz"};
+    if(m==="xiaomi") return {k:"Armado de bundle Xiaomi (1 acc)", sup:true, nota:"Variante supuesta: 1 accesorio"};
+    if(m==="vivo") return {k:"Armado de bundle Vivo ATT (IN-07)"};
+    if(m==="dji") return {k:null, nota:"DJI solo hace encelofanado e inserto de garantía: revisa el tipo de la OT"};
+    return {k:null, nota:"Bundle sin instrucción para esta marca"};
+  }
+  if(t.startsWith("encelofanado")) return {k: m==="dji" ? "Encelofanado (DJI)" : "Encelofanado (genérico)"};
+  if(t.startsWith("insertodegarantia")) return {k:"Inserto de garantía (DJI)"};
+  if(t.startsWith("reetiquetado") || t.startsWith("etiquetado")){
+    if(m==="gaabor" || t.includes("nom")) return {k:"Etiquetado (NOM)"};
+    if(m==="dji") return {k:null, nota:"DJI solo hace encelofanado e inserto de garantía: revisa el tipo de la OT"};
+    return {k:"Reetiquetado EAN (impresa)", sup:true, nota:"Supuesto: etiqueta impresa por nosotros"};
+  }
+  if(t.startsWith("escaneo")) return {k:null, nota:"El escaneo de series no usa insumo"};
+  return {k:null, nota:"Tipo sin insumos definidos"};
+}
+// Desglose de insumo por pieza de un proceso. ta = la OT es Telcel o ATT (para la etiqueta master con QR).
+function catCosto(k, ta){
+  const p = CAT_PROC[k]; if(!p) return null;
+  const rows = []; let imp = 0;
+  p.rows.forEach(([ins,ap,c,im,cond])=>{
+    const activo = !cond || !!ta, pz = ap==="M" ? c/CAT_CAJA : c;
+    if(activo && im) imp += pz;
+    const pr = catPrecio(ins);
+    rows.push({ins, ap, c, pz, im:!!im, cond:!!cond, activo, precio:pr, costo: activo && pr!=null ? pz*pr : 0});
+  });
+  if(imp>0){ const pr = catPrecio("Ribbon de impresora"); rows.push({ins:"Ribbon de impresora", ap:"P", c:imp/CAT_RIBBON, pz:imp/CAT_RIBBON, auto:true, activo:true, precio:pr, costo: pr!=null ? imp/CAT_RIBBON*pr : 0}); }
+  const total = rows.reduce((s,r)=>s+r.costo,0);
+  const faltan = [...new Set(rows.filter(r=>r.activo && r.pz>0 && r.precio==null).map(r=>r.ins))];
+  return {p, rows, total, faltan, cond: p.rows.some(r=>r[4])};
+}
+const catNomb = k => { const p=CAT_PROC[k]; return p ? `${p.nombre} · ${p.cod}` : ""; };
+function catFilas(){
+  const map = new Map();
+  const add = (marca, tipo, k) => {
+    const key = catNT(marca)+"|"+(k || "t:"+catNT(tipo));
+    if(!map.has(key)) map.set(key,{marca, tipo, k, ots:[], pz:0, costo:0, modelos:new Set(), sup:false, notas:new Set()});
+    return map.get(key);
+  };
+  CAT_MAP.forEach(([m,t,ks])=>ks.forEach(k=>add(m,t,k)));
+  (state.ordenes||[]).filter(o=>o.estatusCalc!=="Cancelado").forEach(o=>{
+    const r = catRegla(o), f = add(catMarca(o.marca), o.tipo, r.k);
+    f.ots.push(o); f.pz += o.cantidad; if(o.modelo) f.modelos.add(o.modelo);
+    if(r.sup) f.sup = true; if(r.nota) f.notas.add(r.nota);
+    if(r.k){ const c = catCosto(r.k, catTA(o.carrier)); f.costo += c.total*o.cantidad; }
+  });
+  return [...map.values()];
+}
+function catMarcas(filas){
+  const m = new Map();
+  filas.forEach(f=>{ const k=catNT(f.marca); if(!m.has(k)) m.set(k,{marca:f.marca, filas:[], ots:0, pz:0, costo:0, faltan:new Set()});
+    const b=m.get(k); b.filas.push(f); b.ots+=f.ots.length; b.pz+=f.pz; b.costo+=f.costo;
+    if(f.k && f.ots.length) catCosto(f.k,true).faltan.forEach(x=>b.faltan.add(x)); });
+  return [...m.values()].sort((a,b)=>a.marca.localeCompare(b.marca,"es"));
+}
+async function catCargarPrecios(){
+  CATP.pedido = true;
+  if(!live()){ CATP.precios = catLocal(); CATP.origen = "local"; CATP.aviso = "Modo demostración: los precios se guardan en este navegador."; return renderCat(); }
+  try{
+    const j = await api("GET","catalogo");
+    CATP.precios = j.precios || {}; CATP.origen = "sheet"; CATP.aviso = "";
+  }catch(e){
+    CATP.precios = catLocal(); CATP.origen = "local";
+    CATP.aviso = /no v[aá]lida/i.test(e.message) ? "Falta pegar Catalogo.gs en el Apps Script: por ahora los precios se guardan solo en este navegador." : "No se pudieron leer los precios del Sheet ("+e.message+"). Se usan los de este navegador.";
+  }
+  renderCat();
+}
+const CIC = {
+  srt:'<svg viewBox="0 0 24 24" width="15" height="15"><path d="M7 4v16M4 17l3 3 3-3M14 5h6M14 10h4M14 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  cash:'<svg viewBox="0 0 24 24" width="15" height="15"><rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  list:'<svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 5h14v10H9l-4 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  box:'<svg viewBox="0 0 24 24" width="14" height="14"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  flt:'<svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 7h16M7 12h10M10 17h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+  srch:'<svg viewBox="0 0 24 24" width="15" height="15"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ref:'<svg viewBox="0 0 24 24" width="15" height="15"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  up:'<svg viewBox="0 0 24 24" width="17" height="17"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  dn:'<svg viewBox="0 0 24 24" width="17" height="17"><path d="M17 7L7 17M15 17H7V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  back:'<svg viewBox="0 0 24 24" width="16" height="16"><path d="M10 6l-6 6 6 6M4 12h11a5 5 0 015 5v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  logo:'<svg viewBox="0 0 48 40" width="46" height="38"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 4l10 6-10 6L2 10z"/><path d="M36 4l10 6-10 6-10-6z"/><path d="M12 22l10 6-10 6-10-6z"/><path d="M36 22l10 6-10 6-10-6z"/><path d="M22 10v18M26 10v18"/></g></svg>'
+};
+const catIni = m => (String(m||"?").trim()[0]||"?").toUpperCase();
+function catAv(m){ const h=[...catNT(m)].reduce((s,c)=>s+c.charCodeAt(0),0)%5; return `<span class="ctav ctav${h}">${esc(catIni(m))}</span>`; }
+function renderCat(){
+  const root = $("#catRoot"); if(!root) return;
+  // Texto sobre el color principal: oscuro si el acento del tema es claro (vidrio, crema, lima…).
+  try{ const hx=getComputedStyle(root).getPropertyValue("--p3").trim(), m=hx.match(/^#?([0-9a-f]{6})$/i);
+    if(m){ const [r,g,bl]=[0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16)/255), L=.2126*r+.7152*g+.0722*bl; root.style.setProperty("--ct-on", L>.55 ? "#13201c" : "#fff"); }
+    const cd=getComputedStyle(root).getPropertyValue("--card").trim().match(/^#?([0-9a-f]{6})$/i);
+    if(cd){ const [r,g,bl]=[0,2,4].map(i=>parseInt(cd[1].slice(i,i+2),16)/255); root.style.setProperty("--ct-txt", (.2126*r+.7152*g+.0722*bl)>.5 ? "#B0672F" : "#F3C596"); } }catch(e){}
+  if(!CATP.pedido){ CATP.precios = catLocal(); catCargarPrecios(); }
+  const filas = catFilas(), marcas = catMarcas(filas);
+  if(CATP.vista==="marca"){ const b = marcas.find(x=>catNT(x.marca)===catNT(CATP.marca)); if(b) return catVistaMarca(root,b); CATP.vista="list"; }
+  catVistaLista(root, filas, marcas);
+}
+function catVistaLista(root, filas, marcas){
+  const q = catNT(CATP.q);
+  let fs = filas.filter(f=>{
+    if(CATP.letra && catIni(f.marca)!==CATP.letra) return false;
+    if(CATP.tipo && catNT(f.tipo)!==CATP.tipo) return false;
+    if(q){ const p=CAT_PROC[f.k]; const txt = catNT([f.marca,f.tipo,f.k,[...f.modelos].join(" "),p?p.rows.map(r=>r[0]).join(" "):""].join(" ")); if(!txt.includes(q)) return false; }
+    return true;
+  });
+  const cpz = f => f.k ? catCosto(f.k,false).total : -1;
+  fs.sort(CATP.orden==="costo" ? (a,b)=>cpz(b)-cpz(a) || b.pz-a.pz : (a,b)=>a.marca.localeCompare(b.marca,"es") || b.ots.length-a.ots.length || String(a.k).localeCompare(String(b.k),"es"));
+  const letras = new Set(filas.map(f=>catIni(f.marca)));
+  const tipos = [...new Map(filas.map(f=>[catNT(f.tipo), f.tipo])).entries()].sort((a,b)=>a[1].localeCompare(b[1],"es"));
+  const sinP = CAT_INS.filter(r=>catPrecio(r[0])==null).length;
+  const totCosto = marcas.reduce((s,b)=>s+b.costo,0), totPz = marcas.reduce((s,b)=>s+b.pz,0);
+  const az = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  const row = f => {
+    const c = f.k ? catCosto(f.k,false) : null, p = CAT_PROC[f.k];
+    const tags = c ? c.rows.filter(r=>r.pz>0) : [];
+    const uniq = [...new Map(tags.map(r=>[r.ins,r])).values()];
+    const chips = uniq.slice(0,3).map((r,i)=>`<span class="ctg${i===0?" a":i===1?" b":""}">${esc(CAT_CORTO[r.ins]||r.ins)}</span>`).join("") + (uniq.length>3?`<span class="ctg n">+${uniq.length-3}</span>`:"") + (c && c.cond ? `<span class="ctg q" title="La etiqueta master con QR solo se suma en OT Telcel o ATT">QR Telcel/ATT</span>`:"");
+    const mod = f.modelos.size ? `${f.modelos.size} modelo${f.modelos.size>1?"s":""}` : "sin OT registradas";
+    const nota = [...f.notas][0] || (p && p.nota) || "";
+    return `<tr class="${f.ots.length?"":"cz"}" data-ctm="${esc(f.marca)}" data-ctk="${esc(f.k||"")}">
+      <td><div class="ctn">${catAv(f.marca)}<div><b>${esc(p ? catNomb(f.k) : f.tipo)}</b><small>${esc(f.marca)} · ${esc(mod)}${f.sup?' · <i class="ctsup" title="'+esc(nota)+'">supuesto</i>':""}</small></div></div></td>
+      <td class="ctt">${esc(f.tipo)}</td>
+      <td class="ctst"><b>${fmtN(f.ots.length)}</b> OT<small>${fmtN(f.pz)} pz</small></td>
+      <td><div class="ctgs">${p ? (chips || '<span class="ctg n">sin insumo</span>') : `<span class="ctg n w">${esc(nota||"sin insumo")}</span>`}</div></td>
+      <td class="ctc">${c ? `<b>${c.faltan.length && !c.total ? "—" : catMx(c.total)}</b><small>${c.faltan.length ? `faltan ${c.faltan.length} precio${c.faltan.length>1?"s":""}` : "por pieza"}</small>` : '<b>—</b>'}</td>
+      <td class="cta"><button type="button" data-ctgo="ins">${CIC.list}<span>Ver insumos</span></button></td></tr>`;
+  };
+  root.innerHTML = `<div class="ctw">
+    <div class="cttop"><button type="button" class="ctpill" data-ctpre="1">PRECIOS DE INSUMOS${sinP?` <em>${sinP}</em>`:""}</button>
+      <label class="ctpill ctsel" title="Filtrar por tipo">${CIC.flt}<select id="ctTipo"><option value="">Todos los tipos</option>${tipos.map(([k,t])=>`<option value="${esc(k)}"${CATP.tipo===k?" selected":""}>${esc(t)}</option>`).join("")}</select></label>
+      <label class="ctsrch">${CIC.srch}<input id="ctQ" placeholder="Buscar marca, modelo o insumo" value="${esc(CATP.q)}"></label></div>
+    <div class="ctbox">
+      <aside class="ctrail"><div class="ctr2"><button type="button" class="ctrt${CATP.orden==="az"?" on":""}" data-ctord="az">${CIC.srt}<span>Orden alfabético</span></button><button type="button" class="ctrt${CATP.orden==="costo"?" on":""}" data-ctord="costo">${CIC.cash}<span>Por costo</span></button></div>
+        <div class="ctabc">${az.map(l=>`<button type="button" data-ctl="${l}" class="${letras.has(l)?"h":""}${CATP.letra===l?" on":""}"${letras.has(l)?"":" disabled"}>${l}</button>`).join("")}</div></aside>
+      <div class="ctmain">
+        <div class="cthd"><h2>Catálogo de retrabajos</h2><span>${fs.length} de ${filas.length} procesos${CATP.letra?` · marcas con <b>${CATP.letra}</b> <button type="button" class="ctx" data-ctl="${CATP.letra}">quitar</button>`:""}</span></div>
+        ${CATP.aviso?`<div class="ctaviso">${esc(CATP.aviso)}</div>`:""}
+        <div class="cttw"><table class="cttb"><thead><tr><th>Proceso</th><th>Tipo en el tracker</th><th>Órdenes</th><th>Insumos</th><th>Costo / pz</th><th>Acciones</th></tr></thead>
+        <tbody>${fs.map(row).join("") || '<tr><td colspan="6" class="ctempty">Nada coincide con el filtro.</td></tr>'}</tbody></table></div>
+      </div>
+    </div>
+    <h3 class="ctfav">Marcas</h3>
+    <div class="ctcards">
+      <div class="ctcd ctsum"><div class="ctqr">${catMosaico(marcas)}</div><div class="ctsumt"><small>Costo de insumo acumulado</small><b>${catMx(totCosto,2)}</b><span>${fmtN(totPz)} pz · ${sinP?sinP+" insumos sin precio":"todos con precio"}</span></div>
+        <div class="ctsi"><button type="button" title="Precios de insumos" data-ctpre="1">${CIC.cash}</button><button type="button" title="Volver a leer precios" data-ctref="1">${CIC.ref}</button><button type="button" title="Descargar costo por OT (CSV)" data-ctcsv="1">${CIC.dl}</button></div></div>
+      ${marcas.map(b=>`<button type="button" class="ctcd ctmc" data-ctb="${esc(b.marca)}"><div class="ctmh">${catAv(b.marca)}<div><b>${esc(b.marca)}</b><small>${b.filas.filter(f=>f.k).length} procesos</small></div>${b.ots?'<i class="ctstar">★</i>':""}</div>
+        <div class="ctml"><div><small>${b.ots?"Activa":"Sin OT"}</small><span>${fmtN(b.ots)} OT · ${fmtN(b.pz)} pz</span></div><div><small>Insumo</small><span>${b.faltan.size && !b.costo ? "faltan precios" : catMx(b.costo,2)}</span></div></div></button>`).join("")}
+    </div></div>`;
+}
+function catMosaico(marcas){
+  // Mosaico tipo "código": un cuadro por marca, más intenso entre más piezas.
+  const mx = Math.max(1,...marcas.map(b=>b.pz)); let s = "";
+  const cells = []; marcas.forEach(b=>cells.push(.25+.75*Math.sqrt(b.pz/mx)));
+  for(let i=0;i<49;i++){ const r=Math.floor(i/7), c=i%7; const corner=(r<2&&c<2)||(r<2&&c>4)||(r>4&&c<2);
+    const v = corner ? 1 : (cells[i%cells.length]||.2) * (((i*37)%11)>3?1:.15);
+    s += `<rect x="${c*10+1}" y="${r*10+1}" width="8" height="8" rx="1.6" opacity="${v.toFixed(2)}"/>`; }
+  return `<svg viewBox="0 0 70 70">${s}</svg>`;
+}
+function catVistaMarca(root, b){
+  const procs = b.filas.filter(f=>f.k);
+  if(!CATP.calc.k || !procs.some(f=>f.k===CATP.calc.k)) CATP.calc.k = (procs.find(f=>f.ots.length)||procs[0]||{}).k || "";
+  const C = CATP.calc, c = C.k ? catCosto(C.k, C.ta) : null;
+  const pzProc = (procs.find(f=>f.k===C.k)||{pz:0}).pz;
+  const ots = b.filas.flatMap(f=>f.ots.map(o=>({o, f}))).sort((x,y)=>String(y.o.fecha).localeCompare(String(x.o.fecha)));
+  const ult = ots[0];
+  root.innerHTML = `<div class="ctbw"><div class="ctb">
+    <aside class="ctbl">
+      <button type="button" class="ctdots" data-ctback="1" title="Volver al catálogo"><i></i><i></i><i></i></button>
+      <div class="ctlogo">${CIC.logo}<div><b>${esc(b.marca)}</b><small>catálogo de insumos</small></div></div>
+      <div class="ctvsec"><span class="ctvl">insumo</span><div><small>MXN · ${b.ots?"acumulado":"sin OT"}</small><div class="ctbig">${catMx(b.costo,2)}</div><em>${fmtN(b.pz)} pz · ${fmtN(b.ots)} OT</em></div></div>
+      <div class="ctvsec"><span class="ctvl">procesos</span><div><small>${procs.length} proceso${procs.length!==1?"s":""} en el catálogo</small><button type="button" class="ctacc" data-ctpre="1">${b.faltan.size?`Capturar ${b.faltan.size} precio${b.faltan.size>1?"s":""}`:"Ver precios"}</button></div><span class="ctchev">›</span></div>
+      ${ult?`<div class="ctvsec ctult"><i class="ctdv"><b></b><b></b><b></b></i><div><small>${esc(ult.o.fecha||"")}</small><b>OT ${esc(ult.o.orden||"fila "+ult.o.fila)}</b><em>${esc(ult.o.modelo)}</em></div></div>`:""}
+      <div class="ctbfoot"><button type="button" class="ctsq" data-ctpre="1" title="Precios">${CIC.cash}</button><button type="button" class="ctsq" data-ctcsv="1" title="Descargar CSV">${CIC.dl}</button><button type="button" class="ctout" data-ctback="1">Catálogo ${CIC.back}</button></div>
+    </aside>
+    <div class="ctcalc">
+      <div class="ctct">${CIC.up}<b>Calcular</b></div>
+      <label class="ctfld"><select id="ctProc">${procs.map(f=>`<option value="${esc(f.k)}"${f.k===C.k?" selected":""}>${esc(catNomb(f.k))}</option>`).join("")}</select>${CIC.box}</label>
+      <div class="ctpzr"><input id="ctPz" type="number" min="0" step="1" value="${C.pz}"><div class="ctch"><button type="button" data-ctpz="${CAT_CAJA}">1 caja</button><button type="button" data-ctpz="100">100</button><button type="button" data-ctpz="${pzProc||1000}" title="Piezas registradas de este proceso">${pzProc?"Todas":"1,000"}</button></div><span>PZ</span></div>
+      ${c && c.cond ? `<div class="ctta"><button type="button" data-ctta="0" class="${C.ta?"":"on"}">Otro carrier</button><button type="button" data-ctta="1" class="${C.ta?"on":""}">Telcel / ATT</button></div>`:""}
+      <div class="ctres"><span>${c ? catMx(c.total*C.pz,2) : "—"}</span><em>MXN</em></div>
+      <div class="ctcf"><button type="button" class="ctnext" data-ctpre="1">${c && c.faltan.length ? "Capturar precios" : "Precios"}</button><div><small>Por pieza</small><b>${c ? catMx(c.total) : "—"}</b></div></div>
+    </div>
+    <div class="ctrec">
+      <div class="ctrt2">${CIC.dn}<b>Insumos</b></div>
+      <small class="ctlbl">Proceso</small>
+      <div class="ctaddr"><span class="ctsqi">${CIC.box}</span><span>${esc(c ? catNomb(C.k) : "—")}</span></div>
+      <div class="ctbom">${c ? (c.rows.filter(r=>r.pz>0).map(r=>`<div class="${r.activo?"":"off"}"><span class="ctbn">${esc(r.ins)}${r.auto?' <i>auto</i>':""}${r.cond?' <i>solo Telcel/ATT</i>':""}</span><span class="ctbq">${catQ(r)}</span><b>${r.precio==null?'<i class="ctmiss">sin precio</i>':catMx(r.activo?r.pz*r.precio:0)}</b></div>`).join("") || '<p class="ctnone">'+esc(c.p.nota||"Sin insumo")+'</p>') : ""}</div>
+      ${c && c.p.nota ? `<div class="ctnote">${esc(c.p.nota)}</div>`:""}
+    </div>
+    <div class="cttx">
+      <div class="cttxh"><b>Órdenes</b><span>OT: ${fmtN(b.ots)}</span><span>Piezas: ${fmtN(b.pz)}</span></div>
+      <div class="cttxr cttxhd"><span>Piezas</span><span>Fecha</span><span>Proceso</span><span>OT / modelo</span><span>Costo</span><span></span></div>
+      ${ots.slice(0,60).map(({o,f})=>{ const r=catRegla(o), cc=r.k?catCosto(r.k,catTA(o.carrier)):null;
+        return `<div class="cttxr" data-ctot="${esc(r.k||"")}" data-ctotpz="${o.cantidad}" data-ctotta="${catTA(o.carrier)?1:0}"><span><b>${fmtN(o.cantidad)}</b> pz</span><span>${esc(o.fecha||"")}</span><span class="${r.k?"":"mut"}" title="${esc(r.nota||"")}">${esc(r.k?catNomb(r.k):(r.nota||"Sin insumo"))}${r.sup?'<i class="ctdot"></i>':""}</span><span>${esc(o.orden||"fila "+o.fila)} · ${esc(o.modelo)} · ${esc(o.carrier)}</span><span>${!cc?"—":cc.faltan.length&&!cc.total?'<i class="ctmiss">falta precio</i>':catMx(cc.total*o.cantidad,2)}</span><span class="ctk">⋮</span></div>`; }).join("") || '<p class="ctnone">Esta marca todavía no tiene OT registradas.</p>'}
+      ${ots.length>60?`<p class="ctnone">Se muestran las 60 OT más recientes de ${fmtN(ots.length)}.</p>`:""}
+      ${ots.some(x=>catRegla(x.o).sup)?'<p class="ctleg"><i class="ctdot"></i> Variante supuesta: el tracker no guarda ese dato (origen del carrier, piezas o accesorios del bundle). Clic en una OT para calcularla con otra variante.</p>':""}
+    </div>
+  </div></div>`;
+}
+function catQ(r){
+  const f = n => (+n.toFixed(5)).toLocaleString("es-MX",{maximumFractionDigits:5});
+  if(r.auto) return `${f(r.pz*CAT_RIBBON)} etiq. impresas ÷ ${fmtN(CAT_RIBBON)}`;
+  if(r.ins==="Cinta transparente") return `1 rollo / 80 cajas`;
+  if(r.ap==="M") return `${f(r.c)} por caja de ${CAT_CAJA}`;
+  if(r.pz<1) return `1 cada ${fmtN(Math.round(1/r.pz))} pz`;
+  return `${f(r.pz)} por pieza`;
+}
+function catDlgPrecios(){
+  let d = $("#dlgCatPre");
+  if(!d){ d = document.createElement("dialog"); d.id="dlgCatPre"; d.className="ctdlg"; document.body.appendChild(d); }
+  const ro = soloVista();
+  d.innerHTML = `<div class="dh">Precios de insumos</div><form class="db" id="ctPreF">
+    <p class="ctdn">${CATP.origen==="sheet" ? "Se guardan en el Google Sheet (pestaña <b>INSUMOS PRECIOS</b>)." : esc(CATP.aviso || "Se guardan en este navegador.")} Costo unitario en MXN, sin IVA. Deja vacío lo que no tengas.</p>
+    <div class="ctpl">${CAT_INS.map(([n,u,nota])=>`<label><span><b>${esc(n)}</b><small>${esc(nota)}</small></span><em>por ${esc(u)}</em><input type="number" min="0" step="any" name="${esc(n)}" value="${catPrecio(n)==null?"":catPrecio(n)}" ${ro?"disabled":""} placeholder="$ 0.00"></label>`).join("")}</div>
+    <div class="actions">${ro?"":'<button type="submit" class="btn">Guardar precios</button>'}<button type="button" class="btn light" id="ctPreX">Cerrar</button></div></form>`;
+  $("#ctPreX").onclick = () => d.close();
+  $("#ctPreF").onsubmit = async e => {
+    e.preventDefault(); const precios = {};
+    CAT_INS.forEach(([n])=>{ const v = e.target.elements[n].value.trim(); precios[n] = v==="" ? null : Number(v); });
+    const btn = e.target.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Guardando…";
+    try{
+      if(CATP.origen==="sheet"){ await api("POST","savePrecios",{datos:{precios:Object.fromEntries(Object.entries(precios).map(([k,v])=>[k,v==null?"":v]))}}); }
+      else{ try{ localStorage.setItem("trw_cat_precios", JSON.stringify(precios)); }catch(_){} }
+      CATP.precios = precios; d.close(); flash(CATP.origen==="sheet" ? "Precios guardados en el Sheet." : "Precios guardados en este navegador."); renderCat();
+    }catch(err){ flash("No se guardaron: "+err.message); btn.disabled=false; btn.textContent="Guardar precios"; }
+  };
+  d.showModal();
+}
+function catCSV(){
+  const rows = [["Fila","OT","Fecha","Marca","Modelo","Carrier","Tipo","Proceso","Variante supuesta","Piezas","Costo insumo por pieza","Costo insumo total","Precios faltantes"]];
+  (state.ordenes||[]).filter(o=>o.estatusCalc!=="Cancelado").forEach(o=>{ const r=catRegla(o), c=r.k?catCosto(r.k,catTA(o.carrier)):null;
+    rows.push([o.fila,o.orden,o.fecha,o.marca,o.modelo,o.carrier,o.tipo,r.k||r.nota||"",r.sup?"Sí":"",o.cantidad,c?c.total.toFixed(4):"",c?(c.total*o.cantidad).toFixed(2):"",c?c.faltan.join(" / "):""]); });
+  const csv = "﻿"+rows.map(r=>r.map(v=>{ const s=String(v??""); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }).join(",")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download = "costo-insumos-por-OT.csv"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function bindCat(){
+  const root = $("#catRoot"); if(!root) return;
+  root.addEventListener("click", e=>{
+    const t = e.target; let b;
+    if((b=t.closest("[data-ctpre]"))) return catDlgPrecios();
+    if((b=t.closest("[data-ctcsv]"))) return catCSV();
+    if((b=t.closest("[data-ctref]"))){ CATP.pedido=false; return renderCat(); }
+    if((b=t.closest("[data-ctord]"))){ CATP.orden=b.dataset.ctord; return renderCat(); }
+    if((b=t.closest("[data-ctl]"))){ CATP.letra = CATP.letra===b.dataset.ctl ? "" : b.dataset.ctl; return renderCat(); }
+    if((b=t.closest("[data-ctb]"))){ CATP.vista="marca"; CATP.marca=b.dataset.ctb; CATP.calc.k=""; renderCat(); return root.scrollIntoView({behavior:"smooth",block:"start"}); }
+    if((b=t.closest("[data-ctback]"))){ CATP.vista="list"; return renderCat(); }
+    if((b=t.closest("[data-ctpz]"))){ CATP.calc.pz=Number(b.dataset.ctpz)||0; return renderCat(); }
+    if((b=t.closest("[data-ctta]"))){ CATP.calc.ta=b.dataset.ctta==="1"; return renderCat(); }
+    if((b=t.closest("[data-ctot]"))){ if(!b.dataset.ctot) return; CATP.calc={k:b.dataset.ctot, pz:Number(b.dataset.ctotpz)||0, ta:b.dataset.ctotta==="1"}; renderCat(); const cc=$(".ctcalc"); if(cc) cc.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+    if((b=t.closest("tr[data-ctm]"))){ CATP.vista="marca"; CATP.marca=b.dataset.ctm; CATP.calc.k = t.closest('[data-ctgo="mar"]') ? "" : (b.dataset.ctk||""); if(CATP.calc.k) CATP.calc.ta=false; renderCat(); return root.scrollIntoView({behavior:"smooth",block:"start"}); }
+  });
+  root.addEventListener("input", e=>{
+    if(e.target.id==="ctQ"){ CATP.q=e.target.value; const pos=e.target.selectionStart; renderCat(); const i=$("#ctQ"); if(i){ i.focus(); i.setSelectionRange(pos,pos); } }
+  });
+  root.addEventListener("change", e=>{
+    if(e.target.id==="ctTipo"){ CATP.tipo=e.target.value; renderCat(); }
+    if(e.target.id==="ctProc"){ CATP.calc.k=e.target.value; renderCat(); }
+    if(e.target.id==="ctPz"){ CATP.calc.pz=Math.max(0,Number(e.target.value)||0); renderCat(); }
+  });
+}
+bindCat();
+
 /* ================= todo ================= */
 function renderAll(){
   fillFormLists(); renderDash(); renderC4(); renderRecent(); renderOrdenes();
+  if($("#p-cat").classList.contains("active")) renderCat();
 }
 
 /* ================= eventos ================= */
@@ -8291,6 +8780,7 @@ $$("nav.tabs button").forEach(b=>b.onclick=()=>{
   if(b.dataset.tab==="dash") renderDash();
   if(b.dataset.tab==="c4") renderC4();
   if(b.dataset.tab==="prod") renderProd();
+  if(b.dataset.tab==="cat") renderCat();
   $("#fab").classList.toggle("hide", b.dataset.tab==="reg");
   $("#prReporte").classList.toggle("hide", b.dataset.tab!=="prod");
 });

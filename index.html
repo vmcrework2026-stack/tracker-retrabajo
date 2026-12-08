@@ -7839,11 +7839,13 @@ function renderTurnoForm(){
   const marcasO = [...new Set(ords.map(o=>o.marca))];
   const optO = sel => `<option value="">Elige la orden…</option>` + marcasO.map(m=>`<optgroup label="${esc(m)}">${ords.filter(o=>o.marca===m).map(o=>`<option value="${esc(o.fila)}" ${String(o.fila)===String(sel)?"selected":""}>${esc(o.marca)} · ${esc(o.modelo)}${o.color?" "+esc(o.color):""} · ${esc(o.tipo)} · ${fmtD(o.fecha)} · ${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)}${o.abierta?"":" · terminada"}</option>`).join("")}</optgroup>`).join("")
     + (sel && !ords.some(o=>String(o.fila)===String(sel)) ? (()=>{ const o=ordDeFila(sel); return o?`<option value="${esc(o.fila)}" selected>${esc(o.marca)} · ${esc(o.modelo)} · ${fmtD(o.fecha)}</option>`:""; })() : "");
-  // C4: la orden se elige agrupada por tienda destino (tienda primero)
+  // C4: la orden se elige agrupada por marca, con la tienda destino al principio y resaltada
   const tdaDe = o => (o.cliente||"Sin tienda").toUpperCase();
-  const tiendasO = [...new Set(ords.map(tdaDe))].sort((a,b)=>a==="SIN TIENDA"?1:b==="SIN TIENDA"?-1:a.localeCompare(b));
-  const optT = sel => `<option value="">Elige la orden por tienda…</option>` + tiendasO.map(t=>`<optgroup label="▸ ${esc(t)}">${ords.filter(o=>tdaDe(o)===t).map(o=>`<option value="${esc(o.fila)}" ${String(o.fila)===String(sel)?"selected":""}>${esc(t)} ▸ ${esc(o.marca)} · ${esc(o.modelo)}${o.color?" "+esc(o.color):""} · ${esc(o.tipo)} · ${fmtD(o.fecha)} · ${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)}${o.abierta?"":" · terminada"}</option>`).join("")}</optgroup>`).join("")
-    + (sel && !ords.some(o=>String(o.fila)===String(sel)) ? (()=>{ const o=ordDeFila(sel); return o?`<option value="${esc(o.fila)}" selected>${esc(tdaDe(o))} ▸ ${esc(o.marca)} · ${esc(o.modelo)} · ${fmtD(o.fecha)}</option>`:""; })() : "");
+  const marcasT = [...new Set(ords.map(o=>o.marca||"Sin marca"))].sort((a,b)=>a.localeCompare(b,"es"));
+  const ordT = (a,b) => { const ta=tdaDe(a), tb=tdaDe(b); return (ta==="SIN TIENDA")-(tb==="SIN TIENDA") || ta.localeCompare(tb,"es") || String(b.fecha).localeCompare(String(a.fecha)); };
+  const txtT = o => `【${tdaDe(o)}】 ${o.modelo}${o.color?" "+o.color:""} · ${o.tipo} · ${fmtD(o.fecha)} · ${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)}${o.abierta?"":" · terminada"}`;
+  const optT = sel => `<option value="">Elige la orden por marca…</option>` + marcasT.map(m=>`<optgroup label="▸ ${esc(m.toUpperCase())}">${ords.filter(o=>(o.marca||"Sin marca")===m).sort(ordT).map(o=>`<option value="${esc(o.fila)}" ${String(o.fila)===String(sel)?"selected":""}>${esc(txtT(o))}</option>`).join("")}</optgroup>`).join("")
+    + (sel && !ords.some(o=>String(o.fila)===String(sel)) ? (()=>{ const o=ordDeFila(sel); return o?`<option value="${esc(o.fila)}" selected>${esc(o.marca)} · ${esc(txtT(o))}</option>`:""; })() : "");
   // C5: la orden se elige por factura (una factura puede traer varios modelos)
   const facDe = o => [...dupFacts(o.facturas)][0] || `FILA-${o.fila}`;
   const facIdx = {}; ords.forEach(o=>{ const fs=[...dupFacts(o.facturas)]; (fs.length?fs:[`FILA-${o.fila}`]).forEach(f=>{ (facIdx[f]=facIdx[f]||[]).push(o); }); });
@@ -7851,7 +7853,7 @@ function renderTurnoForm(){
   const selO = l => {
     if(W!=="C5"){ const o = l.fila ? ordDeFila(l.fila) : null;
       return `<span class="rt-fac rt-c4"><select data-l="fila">${optT(l.fila)}</select>
-      <small class="${o?"ok":""}">${o?`<b class="rt-tda">${esc((o.cliente||"Sin tienda").toUpperCase())}</b> · ${esc(o.marca)} · ${esc(o.modelo)}${o.color?" "+esc(o.color):""} · ${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)} pzs`:"Elige la orden: van agrupadas por tienda destino"}</small></span>`; }
+      <small class="${o?"ok":""}">${o?`<b class="rt-tda">${esc((o.cliente||"Sin tienda").toUpperCase())}</b> · ${esc(o.marca)} · ${esc(o.modelo)}${o.color?" "+esc(o.color):""} · ${fmtN(o.retrabajadas)}/${fmtN(o.cantidad)} pzs`:"Elige la orden: van agrupadas por marca, con la tienda destino al principio"}</small></span>`; }
     const fac = l.fac!=null ? l.fac : (l.fila ? (()=>{ const o=ordDeFila(l.fila); return o?facDe(o):""; })() : "");
     const ms = facIdx[dupN(fac)] || [], o = l.fila ? ordDeFila(l.fila) : null;
     return `<span class="rt-fac"><input list="rtFacs" data-l="fac" placeholder="Escribe o elige la factura…" value="${esc(fac)}" autocomplete="off">

@@ -3998,11 +3998,53 @@
     .ctrt{writing-mode:horizontal-tb;transform:none}.ctrt svg{transform:none}.ctabc{flex-direction:row;flex-wrap:wrap;justify-content:center}
     .ctsrch{min-width:0;flex:1}.cttxr{grid-template-columns:70px 1fr 90px 16px}.cttxr>span:nth-child(2),.cttxr>span:nth-child(4){display:none}
   }
+  /* ================= Vidrio roca: variante de Vidrio noche ================= */
+  .rk-bg{display:none}
+  body.roca .vo-bg{display:none!important}
+  body.roca .rk-bg{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#0E2550;animation:voReveal 1.6s ease both}
+  .rk-bg i{position:absolute;left:-7%;right:-7%;top:-9%;bottom:-9%;background-position:center;background-size:cover;background-repeat:no-repeat;will-change:transform;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .rk-bg .rk-sky{background-image:url(assets/roca-cielo.webp);animation:rkClouds 60s ease-in-out infinite alternate}
+  .rk-bg .rk-far{background-image:url(assets/roca-fondo.webp);filter:blur(1.5px) saturate(.9)}
+  .rk-bg .rk-near{background-image:url(assets/roca-frente.webp)}
+  .rk-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 20%,rgba(6,10,22,.10),rgba(8,6,5,.58)),linear-gradient(180deg,rgba(6,12,28,.18),rgba(12,8,5,.42))}
+  @keyframes rkClouds{from{background-position:48% 50%}to{background-position:56% 46%}}
+  body.roca{--rk-noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E")}
+  /* tarjetas: vidrio oscuro con grano y luz cálida (rojo, naranja y plata) */
+  body.roca .card,body.roca .table-wrap,body.roca .rt-b,body.roca .fpanel,body.roca .pcv,body.roca .pl,body.roca .ctbox,body.roca .ctcd,body.roca .ctb,body.roca .vod .g{
+    background:var(--rk-noise),
+      radial-gradient(52% 46% at var(--rx,80%) var(--ry,18%),rgba(186,48,32,.50),transparent 72%),
+      radial-gradient(46% 40% at calc(var(--rx,80%) - 22%) calc(var(--ry,18%) + 26%),rgba(226,138,58,.40),transparent 74%),
+      radial-gradient(70% 55% at calc(var(--rx,80%) - 6%) 100%,rgba(205,200,196,.22),transparent 72%),
+      linear-gradient(155deg,rgba(9,8,9,.74),rgba(26,21,20,.58))!important;
+    background-size:200px 200px,100% 100%,100% 100%,100% 100%,100% 100%!important;
+    -webkit-backdrop-filter:blur(26px) saturate(1.2)!important;backdrop-filter:blur(26px) saturate(1.2)!important;
+    border:1px solid rgba(255,236,220,.10)!important;box-shadow:inset 0 1px 0 rgba(255,240,225,.10),0 26px 54px rgba(0,0,0,.32)!important}
+  body.roca .card:nth-of-type(3n+2),body.roca .vod .g:nth-of-type(3n+2),body.roca .ctcd:nth-of-type(3n+2){--rx:24%;--ry:14%}
+  body.roca .card:nth-of-type(3n),body.roca .vod .g:nth-of-type(3n),body.roca .ctcd:nth-of-type(3n){--rx:96%;--ry:62%}
+  body.roca .ctw{background:rgba(12,10,10,.30)!important}
+  body.roca .ctbox .cttb tbody tr:hover td,body.roca .card .card{background:rgba(255,240,225,.05)!important}
+  body.roca nav.tabs.dock{background:var(--rk-noise),linear-gradient(160deg,rgba(14,11,11,.66),rgba(30,22,19,.52))!important;background-size:200px 200px,100% 100%!important}
+  body.roca nav.tabs.dock button.active{box-shadow:0 0 22px rgba(240,140,70,.35)}
+  body.roca dialog,body.roca .drawer{background:var(--rk-noise),radial-gradient(60% 40% at 90% 0%,rgba(186,48,32,.35),transparent 70%),rgba(22,18,17,.94)!important;background-size:200px 200px,100% 100%,auto!important}
+  body.roca .ctcalc{background:var(--rk-noise),radial-gradient(70% 60% at 85% 10%,rgba(200,60,36,.45),transparent 70%),radial-gradient(60% 50% at 40% 60%,rgba(232,150,70,.32),transparent 72%),linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04))!important;background-size:200px 200px,100% 100%,100% 100%,100% 100%!important}
+  body.roca .vod .pay{color:#2A170C;background:var(--rk-noise),linear-gradient(160deg,#F8E9D7,#E8B48A);background-size:200px 200px,100% 100%}
+  body.roca .vod .pay small,body.roca .vod .pay span{color:#6A4A33}body.roca .vod .pay i{background:rgba(42,23,12,.1)}
+  /* transición entre pestañas */
+  body.roca .panel.active.rk-in{animation:rkIn .62s cubic-bezier(.2,.8,.2,1) both}
+  body.roca .panel.active.rk-in[data-dir="l"]{animation-name:rkInL}
+  body.roca .panel.active.rk-in .card,body.roca .panel.active.rk-in .vod .g{animation:rkCard .7s cubic-bezier(.2,.8,.2,1) both}
+  body.roca .panel.active.rk-in .card:nth-child(2),body.roca .panel.active.rk-in .vod .g:nth-child(2){animation-delay:.05s}
+  body.roca .panel.active.rk-in .card:nth-child(3),body.roca .panel.active.rk-in .vod .g:nth-child(3){animation-delay:.1s}
+  body.roca .panel.active.rk-in .card:nth-child(n+4),body.roca .panel.active.rk-in .vod .g:nth-child(n+4){animation-delay:.15s}
+  @keyframes rkIn{from{opacity:0;transform:translateX(46px) scale(.985);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes rkInL{from{opacity:0;transform:translateX(-46px) scale(.985);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes rkCard{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){ .rk-bg i,body.roca .panel.active.rk-in,body.roca .panel.active.rk-in .card{animation:none!important;transition:none!important} }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="lmHatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="#2C7189"/><rect width="2.6" height="7" fill="#0B3A4A"/></pattern></defs></svg>
-<div class="vo-bg" aria-hidden="true"></div>
+<div class="vo-bg" aria-hidden="true"></div><div class="rk-bg" aria-hidden="true"><i class="rk-sky"></i><i class="rk-far"></i><i class="rk-near"></i></div>
 <div class="nest-room" aria-hidden="true"><i></i><u></u><b></b></div>
 <header>
   <div class="brand">
@@ -4040,7 +4082,7 @@
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
     </label>
     <div class="dr-lbl" style="margin-top:6px">Estilo de interfaz</div>
-    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button><button type="button" data-st="celeste">Celeste</button><button type="button" data-st="glow-ocaso">Halo Ocaso</button><button type="button" data-st="glow-obsidiana">Halo Obsidiana</button><button type="button" data-st="glow-azur">Halo Azur</button><button type="button" data-st="glow-brasa">Halo Brasa</button><button type="button" data-st="nocturno">Nocturno</button><button type="button" data-st="lumio">Brisa</button><button type="button" data-st="nothing">Nothing</button><button type="button" data-st="nothingl">Nothing claro</button><button type="button" data-st="eco">Ecosistema</button><button type="button" data-st="ecoarena">Arena</button><button type="button" data-st="ecotorre">Torre</button><button type="button" data-st="nest">Nido lima</button><button type="button" data-st="vidrio">Vidrio noche</button></span>
+    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button><button type="button" data-st="celeste">Celeste</button><button type="button" data-st="glow-ocaso">Halo Ocaso</button><button type="button" data-st="glow-obsidiana">Halo Obsidiana</button><button type="button" data-st="glow-azur">Halo Azur</button><button type="button" data-st="glow-brasa">Halo Brasa</button><button type="button" data-st="nocturno">Nocturno</button><button type="button" data-st="lumio">Brisa</button><button type="button" data-st="nothing">Nothing</button><button type="button" data-st="nothingl">Nothing claro</button><button type="button" data-st="eco">Ecosistema</button><button type="button" data-st="ecoarena">Arena</button><button type="button" data-st="ecotorre">Torre</button><button type="button" data-st="nest">Nido lima</button><button type="button" data-st="vidrio">Vidrio noche</button><button type="button" data-st="roca">Vidrio roca</button></span>
     <div class="mono-colors" id="monoColors"><label>Color principal <input type="color" id="monoA"></label><label>Color secundario <input type="color" id="monoS"></label><button type="button" class="btn light sm" id="monoReset">Restablecer</button></div>
     <div class="cap sty-note" id="styleNote"></div>
     <details class="logo-up" id="logoUp"><summary>Logotipos de marcas (tarjetas por marca)</summary>
@@ -4726,6 +4768,8 @@ const PALETAS = {
   PALETAS.vnaranja = acc("#F07B22","#F58B3A","#FFC48A","#D8D2CA","#9A948C","#FF5A5A");
   PALETAS.vazul    = acc("#3D8EF0","#4A9BF5","#BFD9FB","#D4D7DD","#9EA3AD","#FF6B6B");
   PALETAS.vidrio   = acc("#8FC3B1","#A6D9C7","#CFE6DD","#D8D2CA","#9A948C","#F2A08F");
+  PALETAS.roca     = acc("#E8873F","#F0A05C","#F4DCC0","#E3C9A3","#9C8C7A","#E8604C",{"#8FC3B1":"#E8873F","#A6D9C7":"#F0A05C","#CFE6DD":"#F4DCC0","#B8F5D6":"#FFD3A6","#F3E6B8":"#F1D9B5",
+    "rgba(143,195,177":"rgba(232,135,63","rgba(184,245,214":"rgba(255,211,166","rgba(207,230,221":"rgba(244,220,192","rgba(84,170,146":"rgba(196,84,44","rgba(20,46,40":"rgba(46,24,18","rgba(47,124,103":"rgba(178,60,36"});
   PALETAS.nest     = acc("#D4F01E","#C6E21A","#EAF79A","#D8D2CA","#9A948C","#F26D6D");
   // Mono: colores editables (principal y secundario)
   const rgb = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -8787,6 +8831,18 @@ function bindCat(){
 }
 bindCat();
 
+/* ================= Vidrio roca: parallax del fondo ================= */
+(()=>{ const L=[[".rk-sky",.012,10],[".rk-far",.035,22],[".rk-near",.07,40]]; let mx=0,my=0,raf=0;
+  const pinta=()=>{ raf=0; if(!document.body.classList.contains("roca")) return;
+    const h=innerHeight, sy=scrollY;
+    L.forEach(([sel,k,m])=>{ const el=document.querySelector(".rk-bg "+sel); if(!el) return;
+      const y=-Math.min(sy*k, h*.075) + my*m*.6, x=mx*m;
+      el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; }); };
+  const pide=()=>{ if(!raf) raf=requestAnimationFrame(pinta); };
+  addEventListener("scroll", pide, {passive:true}); addEventListener("resize", pide);
+  addEventListener("pointermove", e=>{ if(matchMedia("(prefers-reduced-motion:reduce)").matches) return; mx=(e.clientX/innerWidth-.5)*-1; my=(e.clientY/innerHeight-.5)*-1; pide(); }, {passive:true});
+  new MutationObserver(pide).observe(document.body,{attributes:true,attributeFilter:["class"]});
+})();
 /* ================= todo ================= */
 function renderAll(){
   fillFormLists(); renderDash(); renderC4(); renderRecent(); renderOrdenes();
@@ -8796,8 +8852,11 @@ function renderAll(){
 /* ================= eventos ================= */
 $$("nav.tabs button").forEach(b=>b.onclick=()=>{
   if(soloVista() && ["reg","ord"].includes(b.dataset.tab)) return;
+  const tabsAll=$$("nav.tabs button"), ant=tabsAll.findIndex(x=>x.classList.contains("active")), nue=tabsAll.indexOf(b);
   $$("nav.tabs button").forEach(x=>x.classList.toggle("active",x===b));
   $$(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+b.dataset.tab));
+  { const pn=$("#p-"+b.dataset.tab); if(pn && ant!==nue && document.body.classList.contains("roca")){ pn.dataset.dir = nue<ant ? "l" : "r"; pn.classList.remove("rk-in"); void pn.offsetWidth; pn.classList.add("rk-in");
+      clearTimeout(pn._rk); pn._rk=setTimeout(()=>pn.classList.remove("rk-in"),1100); } }
   if(b.dataset.tab==="dash") renderDash();
   if(b.dataset.tab==="c4") renderC4();
   if(b.dataset.tab==="prod") renderProd();
@@ -8949,6 +9008,7 @@ const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su pro
   eco:{pal:"eco", theme:"light", nota:"Ecosistema: blanco y verde esmeralda con efecto vidrio; dashboard reorganizado"},
   ecoarena:{pal:"ecoarena", theme:"light", nota:"Arena: interfaz Ecosistema con azul profundo, avena, flama y trufa"},
   vidrio:{pal:"vidrio", theme:"dark", nota:"Vidrio noche: vidrio ahumado sobre luz verde, mazo de marcas y gráficas de varillas"},
+  roca:{pal:"roca", theme:"dark", nota:"Vidrio roca: Vidrio noche sobre cielo y rocas en parallax, tarjetas con grano y luz cálida y transiciones entre pestañas"},
   nest:{pal:"nest", theme:"dark", nota:"Nido lima: vidrio oscuro flotante con acento lima y menú lateral; dashboard reorganizado"},
   ecotorre:{pal:"ecotorre", theme:"light", nota:"Torre: interfaz Ecosistema con negro jet, naranja y piedra luna"},
   nothing:{pal:"nothingD", theme:"dark", nota:"Nothing: monocromo con rojo, matriz de puntos y tipografía de puntos"},
@@ -8957,7 +9017,7 @@ const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su pro
   nocturno:{pal:"nocturno", theme:"dark", nota:"Nocturno: azul eléctrico con brillos y tarjetas de marca con su logotipo difuminado"},
   "glow-azur":{pal:"glow-azur", theme:"dark", nota:"Halo Azur: halo azul oscuro y azul claro"}, "glow-brasa":{pal:"glow-brasa", theme:"dark", nota:"Halo Brasa: halo rojo y naranja"},
   mono:{pal:"mono", theme:"dark", nota:"Mono usa sus colores principal y secundario (puedes cambiarlos abajo)"} };
-const VISION = ["vcrema","vnaranja","vazul","nest","vidrio"];
+const VISION = ["vcrema","vnaranja","vazul","nest","vidrio","roca"];
 const GLOW = ["glow-ocaso","glow-obsidiana","glow-azur","glow-brasa"];
 function setEstilo(st){
   st = ["glass","aurora","frost","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...VISION,...GLOW].includes(st) ? st : "std";
@@ -8979,7 +9039,8 @@ function setEstilo(st){
   document.body.classList.toggle("frost", st==="frost");
   document.body.classList.toggle("vision", VISION.includes(st));
   VISION.forEach(v=>document.body.classList.toggle(v, st===v));
-  { const was=document.body.dataset.vo==="1"; document.body.dataset.vo=st==="vidrio"?"1":""; if(st==="vidrio"){ voMontar(true); if(!was && typeof renderDash==="function" && state.ordenes) renderDash(); } else { if(was) voMontar(false); if(typeof renderDash==="function" && state.ordenes) setTimeout(renderDash,0); } if(was!==(st==="vidrio") && typeof renderProdInd==="function"){ try{ renderProdInd(); }catch(_){} } }
+  if(st==="roca") document.body.classList.add("vidrio");   // Vidrio roca usa todo el acomodo de Vidrio noche
+  { const esV = st==="vidrio"||st==="roca", was=document.body.dataset.vo==="1"; document.body.dataset.vo=esV?"1":""; if(esV){ voMontar(true); if(!was && typeof renderDash==="function" && state.ordenes) renderDash(); } else { if(was) voMontar(false); if(typeof renderDash==="function" && state.ordenes) setTimeout(renderDash,0); } if(was!==esV && typeof renderProdInd==="function"){ try{ renderProdInd(); }catch(_){} } }
   { const was=document.body.dataset.nest==="1"; document.body.dataset.nest=st==="nest"?"1":""; if(st==="nest"){ nestMontar(true); if(!was && typeof renderDash==="function" && state.ordenes) renderDash(); } else if(was) nestMontar(false); }
   $$("#styleSeg button").forEach(b=>b.classList.toggle("on", b.dataset.st===st));
   // Estilos con colores propios: la paleta y el modo elegidos se guardan para cuando se regrese.
@@ -9004,6 +9065,7 @@ const FUENTES = {
   nocturno: ["Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400"],
   nest: ["Outfit:wght@300;400;500;600"],
   vidrio: ["Inter Tight:wght@300;400;500","JetBrains Mono:wght@400"],
+  roca: ["Inter Tight:wght@300;400;500","JetBrains Mono:wght@400"],
   lumio: ["Manrope:wght@300;400;500;600;700", "Outfit:wght@200;300;400;500"],
   nothing: ["Doto:wght@500;700;900", "Space+Mono:wght@400;700", "Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400"],
   glow: ["Unbounded:wght@400;500;600", "Sora:wght@300;400;500;600"],

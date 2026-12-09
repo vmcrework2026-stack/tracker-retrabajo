@@ -4030,15 +4030,6 @@
   body.roca .vod .pay{color:#2A170C;background:var(--rk-noise),linear-gradient(160deg,#F8E9D7,#E8B48A);background-size:200px 200px,100% 100%}
   body.roca .vod .pay small,body.roca .vod .pay span{color:#6A4A33}body.roca .vod .pay i{background:rgba(42,23,12,.1)}
   /* transición entre pestañas */
-  body.roca .panel.active.rk-in{animation:rkIn .62s cubic-bezier(.2,.8,.2,1) both}
-  body.roca .panel.active.rk-in[data-dir="l"]{animation-name:rkInL}
-  body.roca .panel.active.rk-in .card,body.roca .panel.active.rk-in .vod .g{animation:rkCard .7s cubic-bezier(.2,.8,.2,1) both}
-  body.roca .panel.active.rk-in .card:nth-child(2),body.roca .panel.active.rk-in .vod .g:nth-child(2){animation-delay:.05s}
-  body.roca .panel.active.rk-in .card:nth-child(3),body.roca .panel.active.rk-in .vod .g:nth-child(3){animation-delay:.1s}
-  body.roca .panel.active.rk-in .card:nth-child(n+4),body.roca .panel.active.rk-in .vod .g:nth-child(n+4){animation-delay:.15s}
-  @keyframes rkIn{from{opacity:0;transform:translateX(46px) scale(.985);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
-  @keyframes rkInL{from{opacity:0;transform:translateX(-46px) scale(.985);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
-  @keyframes rkCard{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){ .rk-bg i,body.roca .panel.active.rk-in,body.roca .panel.active.rk-in .card{animation:none!important;transition:none!important} }
 
   /* ================= Vidrio balance: variante de Vidrio noche ================= */
@@ -4077,15 +4068,21 @@
   body.balance .vod .pay{color:#fff;background:linear-gradient(160deg,#F2622F,#C8381E)!important;box-shadow:0 18px 40px rgba(200,56,30,.35)}
   body.balance .vod .pay small,body.balance .vod .pay span{color:rgba(255,255,255,.8)}
   /* transición entre pestañas (igual que Vidrio roca) */
-  body.balance .panel.active.rk-in{animation:blIn .66s cubic-bezier(.2,.8,.2,1) both}
-  body.balance .panel.active.rk-in[data-dir="l"]{animation-name:blInL}
-  body.balance .panel.active.rk-in .card,body.balance .panel.active.rk-in .vod .g{animation:rkCard .72s cubic-bezier(.2,.8,.2,1) both}
-  body.balance .panel.active.rk-in .card:nth-child(2),body.balance .panel.active.rk-in .vod .g:nth-child(2){animation-delay:.05s}
-  body.balance .panel.active.rk-in .card:nth-child(3),body.balance .panel.active.rk-in .vod .g:nth-child(3){animation-delay:.1s}
-  body.balance .panel.active.rk-in .card:nth-child(n+4),body.balance .panel.active.rk-in .vod .g:nth-child(n+4){animation-delay:.15s}
-  @keyframes blIn{from{opacity:0;transform:translateX(40px) scale(.98);filter:blur(12px) saturate(1.4)}to{opacity:1;transform:none;filter:none}}
-  @keyframes blInL{from{opacity:0;transform:translateX(-40px) scale(.98);filter:blur(12px) saturate(1.4)}to{opacity:1;transform:none;filter:none}}
   @media (prefers-reduced-motion:reduce){ .bl-bg i,body.balance .panel.active.rk-in,body.balance .panel.active.rk-in .card{animation:none!important;transition:none!important} }
+  /* transición entre pestañas para Vidrio roca y Vidrio balance: una sola animación, sin desenfoque */
+  body.roca .panel.active,body.balance .panel.active,
+  body.roca .panel.active .card,body.balance .panel.active .card,body.roca .panel.active .gk,body.balance .panel.active .gk,
+  body.roca .panel.active .calside,body.balance .panel.active .calside,body.roca .panel.active .table-wrap,body.balance .panel.active .table-wrap{animation:none}
+  body.roca .panel.rk-pre,body.balance .panel.rk-pre{opacity:0}
+  body.roca .panel.active.rk-in,body.balance .panel.active.rk-in{animation:tabIn .42s cubic-bezier(.2,.8,.2,1) both}
+  body.roca .panel.active.rk-in[data-dir="l"],body.balance .panel.active.rk-in[data-dir="l"]{animation-name:tabInL}
+  body.roca .panel.active.rk-in .card,body.balance .panel.active.rk-in .card,body.roca .panel.active.rk-in .vod .g,body.balance .panel.active.rk-in .vod .g{animation:tabCard .5s cubic-bezier(.2,.8,.2,1) backwards}
+  body.roca .panel.active.rk-in .card:nth-child(2),body.balance .panel.active.rk-in .card:nth-child(2),body.roca .panel.active.rk-in .vod .g:nth-child(2),body.balance .panel.active.rk-in .vod .g:nth-child(2){animation-delay:.04s}
+  body.roca .panel.active.rk-in .card:nth-child(n+3),body.balance .panel.active.rk-in .card:nth-child(n+3),body.roca .panel.active.rk-in .vod .g:nth-child(n+3),body.balance .panel.active.rk-in .vod .g:nth-child(n+3){animation-delay:.08s}
+  @keyframes tabIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+  @keyframes tabInL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+  @keyframes tabCard{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){ body.roca .panel.active.rk-in,body.balance .panel.active.rk-in,body.roca .panel.active.rk-in .card,body.balance .panel.active.rk-in .card{animation:none!important} }
 </style>
 </head>
 <body>
@@ -8915,12 +8912,15 @@ $$("nav.tabs button").forEach(b=>b.onclick=()=>{
   const tabsAll=$$("nav.tabs button"), ant=tabsAll.findIndex(x=>x.classList.contains("active")), nue=tabsAll.indexOf(b);
   $$("nav.tabs button").forEach(x=>x.classList.toggle("active",x===b));
   $$(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+b.dataset.tab));
-  { const pn=$("#p-"+b.dataset.tab); if(pn && ant!==nue && (document.body.classList.contains("roca")||document.body.classList.contains("balance"))){ pn.dataset.dir = nue<ant ? "l" : "r"; pn.classList.remove("rk-in"); void pn.offsetWidth; pn.classList.add("rk-in");
-      clearTimeout(pn._rk); pn._rk=setTimeout(()=>pn.classList.remove("rk-in"),1100); } }
+  const pn=$("#p-"+b.dataset.tab), anima = pn && ant!==nue && (document.body.classList.contains("roca")||document.body.classList.contains("balance"));
+  $$(".panel.rk-in").forEach(x=>{ x.classList.remove("rk-in"); clearTimeout(x._rk); });
+  if(anima){ pn.dataset.dir = nue<ant ? "l" : "r"; pn.classList.add("rk-pre"); }   // oculto mientras se dibuja
   if(b.dataset.tab==="dash") renderDash();
   if(b.dataset.tab==="c4") renderC4();
   if(b.dataset.tab==="prod") renderProd();
   if(b.dataset.tab==="cat") renderCat();
+  // La animación arranca ya con el contenido dibujado, una sola vez (sin el desvanecido base del tema).
+  if(anima) requestAnimationFrame(()=>{ pn.classList.remove("rk-pre"); pn.classList.add("rk-in"); pn._rk=setTimeout(()=>pn.classList.remove("rk-in"),900); });
   $("#fab").classList.toggle("hide", b.dataset.tab==="reg");
   $("#prReporte").classList.toggle("hide", b.dataset.tab!=="prod");
 });

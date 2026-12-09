@@ -7522,7 +7522,7 @@ function planoMesas(ls, personasDe){
   const it=(z,tag,cls)=>`<button type="button" class="pl-it" data-plf="${esc(z.o?z.o.fila:z.fila)}"><span class="pl-t">${tag}</span><span class="pl-tx"><b>${esc((z.o||z).marca)} · ${esc((z.o||z).modelo||"—")}</b><small>${esc((z.o||z).tipo||"")} · ${esc((z.o||z).cliente||"Sin tienda")}</small></span><span class="pl-tag ${cls||""}">${z.m?esc(z.m.mb.replace(/^Mesa\s*/i,"M")):(z.compromiso?fmtD(z.compromiso).slice(0,5):"—")}</span></button>`;
   box.innerHTML = `<div class="pl">
     <aside class="pl-l">
-      <div class="pl-sw">${["",...TO.filter(t=>turnosDia.includes(t))].map(t=>`<button type="button" data-plt="${t}" class="${(PF.turno||"")===t?"on":""}">${t||"Todos"}</button>`).join("")}</div>
+      <div class="pl-sw">${["",...TO.filter(t=>t==="1RO"||t==="2DO"||turnosDia.includes(t)||PF.turno===t)].map(t=>`<button type="button" data-plt="${t}" class="${(PF.turno||"")===t?"on":""}">${t||"Todos"}</button>`).join("")}</div>
       <label class="pl-q">${ecoSvg("search")}<input type="search" id="plQ" placeholder="Buscar OT, marca, tienda" value="${esc(PL_Q)}"></label>
       <div class="pl-sec"><span>Trabajando</span><span>${ecoSvg("user")} ${fmtN(sum(all.flatMap(a=>a.ms),m=>m.pp.tot))}</span></div>
       ${trab.map(z=>it(z,`${esc([...z.turnos].join("·"))}<small>${fmtN(z.pz)} pz</small>`)).join("") || `<small class="pl-none">Sin OT reportadas este día.</small>`}

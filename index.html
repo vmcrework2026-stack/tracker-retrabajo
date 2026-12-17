@@ -4965,7 +4965,11 @@ $$(".lg-stack,.lg-stack2").forEach(el=>el.innerHTML=`<span><i style="background:
 
 /* ================= Supabase: reemplaza al Apps Script cuando estatus-config.js tiene la conexión ================= */
 const SBC = window.RW_SUPABASE || {};
-const SB_ON = !!(SBC.url && SBC.key);
+const SB_ON = (()=>{ if(!(SBC.url && SBC.key)) return false;
+  const q = new URLSearchParams(location.search).get("supabase");
+  try{ if(q==="1") localStorage.setItem("trw_sb","1"); if(q==="0") localStorage.removeItem("trw_sb"); }catch(e){}
+  let prueba=false; try{ prueba = localStorage.getItem("trw_sb")==="1"; }catch(e){}
+  return SBC.tracker===true || prueba; })();
 let sb = null, sbSes = null, sbPerfil = null, sbError = "";
 function sbLib(){ return new Promise((ok,ko)=>{ if(window.supabase && window.supabase.createClient) return ok();
   const s=document.createElement("script"); s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"; s.onload=()=>ok(); s.onerror=()=>ko(new Error("No se pudo cargar la librería de Supabase (revisa tu internet).")); document.head.appendChild(s); }); }

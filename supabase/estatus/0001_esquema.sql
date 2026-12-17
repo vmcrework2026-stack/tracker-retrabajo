@@ -632,5 +632,13 @@ create policy registros_ver on prod_registros for select using (puede_editar());
 create policy precios_ver on insumos_precios for select using (puede_editar());
 create policy precios_editar on insumos_precios for all using (puede_editar()) with check (puede_editar());
 
+-- Funciones internas: no se llaman desde la página. Las de la página, solo con sesión.
+revoke execute on function crear_perfil(), evento_inicial(), orden_antes_alta(), orden_antes_cambio(), orden_despues_cambio() from public, anon, authenticated;
+revoke execute on function cambiar_paso(uuid, rw_paso, rw_surtido, int, text), guardar_orden(jsonb), actualizar_orden(jsonb), eliminar_orden(bigint),
+  guardar_turno(jsonb), importar_sheet(jsonb), asignar_perfil(text, text, rw_rol, text[], boolean), lista_perfiles() from public, anon;
+revoke execute on function mi_rol(), mis_marcas(), quien(), puede_editar() from public, anon;
+revoke execute on function quien() from authenticated;
+grant execute on function mi_rol(), mis_marcas(), puede_editar() to authenticated;
+
 -- ---------- Avisos en vivo ----------
 alter publication supabase_realtime add table ordenes, eventos;

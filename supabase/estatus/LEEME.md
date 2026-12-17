@@ -11,13 +11,13 @@ Con Supabase conectado, el tracker (`index.html`) y la página de estatus (`esta
 ## Puesta en marcha (una vez)
 
 1. **Proyecto**: supabase.com → New project. Sin repositorio de GitHub. Genera y guarda la contraseña de la base. Deja marcadas las 3 casillas de *Acceso a datos*.
-2. **SQL Editor → New query**: pega todo `0001_esquema.sql` → **Run**.
+2. **Base**: `0001_esquema.sql` ya está aplicado en el proyecto (tres migraciones *tracker_01..03*).
 3. **Authentication → Sign In / Providers**: apaga *Allow new users to sign up*.
 4. **Authentication → Users → Add user**: crea a cada persona (correo + contraseña, *Auto Confirm User*).
 5. **SQL Editor**: corre `0003_usuarios.sql` con los correos reales (se entrega aparte; no va a GitHub).
-6. **Project Settings → API**: copia *Project URL* y la llave *publishable* / *anon public* en `estatus-config.js` (nunca la *secret* / *service_role*) y súbelo.
+6. **Conexión**: `estatus-config.js` ya trae la URL y la llave *publishable* del proyecto TRACKER REWORK.
 7. **Authentication → URL Configuration**: *Site URL* = `https://vmcrework2026-stack.github.io/tracker-retrabajo/` y agrégala en *Redirect URLs* (para “¿Olvidaste tu contraseña?”).
-8. **Día del cambio**: el Administrador entra al tracker → *Opciones* → **Usuario y conexión** → **Traer datos del Google Sheet** (URL y PIN del Apps Script) → **Importar**. Copia OT, productividad, metas, turnos, listas y precios. Solo funciona con la base vacía. Desde ese momento ya no se captura en el Sheet.
+8. **Día del cambio**: el Administrador abre el tracker con `?supabase=1` al final de la dirección, entra con su usuario → *Opciones* → **Usuario y conexión** → **Traer datos del Google Sheet** (URL y PIN del Apps Script) → **Importar**. Copia OT, productividad, metas, turnos, listas y precios (solo funciona con la base vacía). Luego en `estatus-config.js` se cambia `tracker: false` a `tracker: true` y desde ese momento todos usan Supabase y ya no se captura en el Sheet.
 
 ## Cómo se conectan tracker y estatus
 

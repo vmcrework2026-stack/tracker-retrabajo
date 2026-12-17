@@ -4684,6 +4684,7 @@
 </dialog>
 
 <!-- Datos de ejemplo opcionales (solo se usan sin conexión). Si el archivo no existe, la página usa un ejemplo mínimo. -->
+<script src="estatus-config.js"></script>
 <script src="datos-demo.js"></script>
 <script>
 /* ================= paletas de color =================
@@ -4962,9 +4963,125 @@ const pbar = p => { const v=Math.max(0,Math.min(1,p||0)); return `<div class="pb
 const sum = (arr, f) => arr.reduce((a,o)=>a+f(o),0);
 $$(".lg-stack,.lg-stack2").forEach(el=>el.innerHTML=`<span><i style="background:${C_RET}"></i>Retrabajadas</span><span><i style="background:${C_PEN}"></i>Pendientes</span>`);
 
+/* ================= Supabase: reemplaza al Apps Script cuando estatus-config.js tiene la conexión ================= */
+const SBC = window.RW_SUPABASE || {};
+const SB_ON = !!(SBC.url && SBC.key);
+let sb = null, sbSes = null, sbPerfil = null, sbError = "";
+function sbLib(){ return new Promise((ok,ko)=>{ if(window.supabase && window.supabase.createClient) return ok();
+  const s=document.createElement("script"); s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"; s.onload=()=>ok(); s.onerror=()=>ko(new Error("No se pudo cargar la librería de Supabase (revisa tu internet).")); document.head.appendChild(s); }); }
+async function sbIniciar(){
+  if(sb) return;
+  try{
+    await sbLib(); sb = window.supabase.createClient(SBC.url, SBC.key);
+    sbSes = (await sb.auth.getSession()).data.session;
+    if(sbSes) await sbLeerPerfil();
+    sb.auth.onAuthStateChange((ev, ses)=>{ const antes = sbSes && sbSes.user.id; sbSes = ses; if(ev==="SIGNED_OUT" || (ses && ses.user.id!==antes && ev==="SIGNED_IN")){ sbPerfil=null; } });
+  }catch(e){ sbError = e.message; }
+}
+async function sbLeerPerfil(){
+  const {data, error} = await sb.from("perfiles").select("*").eq("id", sbSes.user.id).maybeSingle();
+  if(error) throw new Error(error.message);
+  sbPerfil = data;
+  if(sbPerfil && sbPerfil.activo!==false && sbPerfil.rol==="cliente"){ location.href = "estatus.html"; }   // clientes: solo su vista de consulta
+}
+const sbPuede = () => !!(sbPerfil && sbPerfil.activo!==false && (sbPerfil.rol==="admin" || sbPerfil.rol==="editor"));
+const sbErr = e => new Error((e && (e.message || e.details)) || "Error de Supabase");
+async function sbTodo(tabla, cols, orden){
+  let all=[], from=0;
+  for(;;){ let q = sb.from(tabla).select(cols||"*"); if(orden) q = q.order(orden); const {data, error} = await q.range(from, from+999);
+    if(error) throw sbErr(error); all = all.concat(data); if(data.length<1000) break; from += 1000; }
+  return all;
+}
+async function sbRpc(fn, args){ const {data, error} = await sb.rpc(fn, args); if(error) throw sbErr(error); return data; }
+async function sbApi(method, action, payload){
+  if(!sbSes) throw new Error("Inicia sesión para ver y guardar los datos.");
+  if(!sbPuede()) throw new Error("Tu usuario no tiene perfil de edición en el tracker.");
+  const d = (payload && payload.datos) || {};
+  const rol = "editor";
+  if(action==="data"){
+    const [ords, ls] = await Promise.all([sbTodo("ordenes","fila,folio,formato,fecha,marca,modelo,color,upc,carrier,tipo,cantidad,retrabajadas,estatus_manual,responsable,fecha_compromiso,tienda,factura,observaciones,paso","fila"), sbTodo("listas","tipo,valor,orden","orden")]);
+    const listas = {marcas:[], carriers:[], tipos:[], estatus:[]}; ls.forEach(x=>{ if(listas[x.tipo]) listas[x.tipo].push(x.valor); });
+    return {ok:true, rol, dashC4:null, listas, ordenes: ords.map(o=>({fila:o.fila, folio:o.folio, paso:o.paso, orden:o.formato, fecha:o.fecha, marca:o.marca, modelo:o.modelo, color:o.color, upc:o.upc,
+      carrier:o.carrier, tipo:o.tipo, cantidad:o.cantidad, retrabajadas:o.retrabajadas, estatusManual:o.estatus_manual, estatus:"", responsable:o.responsable,
+      compromiso:o.fecha_compromiso||"", cliente:o.tienda, facturas:o.factura, observaciones:o.observaciones}))};
+  }
+  if(action==="prod"){
+    const [jo, re, tu, me] = await Promise.all([sbTodo("prod_jornadas",null,"id"), sbTodo("prod_registros",null,"id"), sbTodo("prod_turnos"), sbTodo("prod_metas")]);
+    return {ok:true, rol,
+      jornadas: jo.map(j=>({id:j.turno_id, fecha:j.fecha, turno:j.turno, bloque:j.bloque, wh:j.wh, headcount:+j.headcount, horas:+j.horas, hh:+j.hh, sueldo:+j.tarifa, costo:+j.costo, obs:j.obs, capturo:j.capturo})),
+      registros: re.map(r=>({id:r.turno_id, fecha:r.fecha, turno:r.turno, bloque:r.bloque, wh:r.wh, actividad:r.actividad, fila:r.fila==null?"":r.fila, marca:r.marca, modelo:r.modelo, color:r.color, tipo:r.tipo, piezas:+r.piezas, desc:r.descripcion, sumado:!!r.sumado})),
+      turnos: tu.map(t=>({turno:t.turno, inicio:t.inicio, fin:t.fin, horas:+t.horas, sueldo:t.sueldo==null?0:+t.sueldo, nota:t.nota})),
+      metas: me.map(m=>({tipo:m.tipo, meta:m.meta==null?"":+m.meta, nota:m.nota}))};
+  }
+  if(action==="catalogo"){ const ps = await sbTodo("insumos_precios","insumo,costo"); return {ok:true, rol, precios:Object.fromEntries(ps.map(x=>[x.insumo, x.costo==null?null:+x.costo]))}; }
+  if(action==="add") return {ok:true, fila: await sbRpc("guardar_orden",{p:d})};
+  if(action==="edit") return {ok:true, fila: await sbRpc("guardar_orden",{p:{...d, fila:d.fila}})};
+  if(action==="update") return {ok:true, fila: await sbRpc("actualizar_orden",{p:d})};
+  if(action==="delete") return {ok:true, fila: await sbRpc("eliminar_orden",{p_fila:Number(d.fila)}), eliminada:true};
+  if(action==="saveTurno") return {ok:true, ...(await sbRpc("guardar_turno",{p:d}))};
+  if(action==="saveMetas"){ const rows=(d.metas||[]).filter(m=>String(m.tipo||"").trim()).map(m=>{ const r={tipo:String(m.tipo).trim(), meta: m.meta===""||m.meta==null ? null : Number(m.meta)}; if(m.nota!=null) r.nota=String(m.nota); return r; });
+    if(rows.some(r=>r.meta!=null && !(r.meta>=0))) throw new Error("Meta no válida");
+    if(rows.length){ const {error} = await sb.from("prod_metas").upsert(rows,{onConflict:"tipo"}); if(error) throw sbErr(error); } return {ok:true}; }
+  if(action==="savePrecios"){ const rows=Object.entries(d.precios||{}).map(([k,v])=>({insumo:k, costo: v===""||v==null ? null : Number(v)}));
+    if(rows.some(r=>r.costo!=null && !(r.costo>=0))) throw new Error("Precio no válido");
+    if(rows.length){ const {error} = await sb.from("insumos_precios").upsert(rows,{onConflict:"insumo"}); if(error) throw sbErr(error); } return {ok:true}; }
+  if(action==="incid"){
+    // Las incidencias siguen viviendo en la base de la app de AppSheet: se leen con el Apps Script si está guardado.
+    if(!(cfg.url && cfg.pin)) throw new Error("Las incidencias siguen en la app de AppSheet. Para verlas aquí, en «Usuario y conexión» guarda la URL y el PIN del Apps Script.");
+    return apiScript(method, action, payload);
+  }
+  throw new Error("Acción no válida");
+}
+// Ventana de usuario: entrar / salir y, para el Administrador, traer los datos del Google Sheet una sola vez.
+function sbDialogo(){
+  const dl = $("#dlgConfig");
+  const dentro = !!sbSes, adm = sbPerfil && sbPerfil.rol==="admin";
+  dl.innerHTML = `<div class="dh">Usuario y conexión</div><div class="db">
+    ${sbError?`<p class="msg err">${esc(sbError)}</p>`:""}
+    ${dentro ? `<p style="margin:0 0 14px">Sesión iniciada como <b>${esc((sbPerfil&&sbPerfil.nombre)||sbSes.user.email)}</b> · ${esc(sbSes.user.email)}${sbPerfil&&sbPerfil.rol?` · <b>${sbPerfil.rol==="admin"?"Administrador":sbPerfil.rol==="editor"?"Edición":"Consulta"}</b>`:" · <b style='color:var(--c-pen)'>sin perfil asignado</b>"}</p>
+      <div class="actions" style="justify-content:flex-start"><a class="btn light" href="estatus.html" style="text-decoration:none">Estatus de órdenes</a><button type="button" class="btn light" id="sbSalir">Cerrar sesión</button></div>`
+    : `<form id="sbLogin" style="display:flex;flex-direction:column;gap:12px">
+        <div class="field"><label>Correo</label><input name="email" type="email" autocomplete="username" required></div>
+        <div class="field"><label>Contraseña</label><input name="pass" type="password" autocomplete="current-password" required></div>
+        <p class="msg" id="sbLMsg"></p>
+        <div class="actions"><button class="btn" type="submit">Entrar</button><button class="btn light" type="button" data-x>Seguir en modo demostración</button></div></form>`}
+    ${dentro && adm ? `<details style="margin-top:18px"${cfg.url?" open":""}><summary style="cursor:pointer;font-weight:600">Traer datos del Google Sheet (una sola vez)</summary>
+      <p class="cap" style="font-size:12px;color:var(--muted)">Copia a Supabase todas las OT, los reportes de productividad, metas, turnos, listas y precios que hoy están en el Sheet. Hazlo el día del cambio, cuando ya nadie capture en el Sheet. Solo funciona con la base vacía.</p>
+      <div class="field" style="margin-bottom:10px"><label>URL del Apps Script (termina en /exec)</label><input id="sbImpUrl" value="${esc(cfg.url||"")}"></div>
+      <div class="field"><label>PIN del Apps Script</label><input id="sbImpPin" type="password" value="${esc(cfg.pin||"")}"></div>
+      <p class="msg" id="sbImpMsg"></p><div class="actions" style="justify-content:flex-start"><button type="button" class="btn" id="sbImp">Importar</button></div></details>` : ""}
+    ${dentro ? `<div class="actions"><button class="btn light" type="button" data-x>Cerrar</button></div>` : ""}
+  </div>`;
+  dl.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>dl.close());
+  const f = $("#sbLogin");
+  if(f) f.onsubmit = async e => { e.preventDefault(); const m=$("#sbLMsg"), b=f.querySelector("[type=submit]"); b.disabled=true; m.className="msg"; m.textContent="Entrando…";
+    const {data, error} = await sb.auth.signInWithPassword({email:f.email.value.trim(), password:f.pass.value});
+    if(error){ m.className="msg err"; m.textContent = error.message==="Invalid login credentials" ? "Correo o contraseña incorrectos" : error.message; b.disabled=false; return; }
+    sbSes = data.session; try{ await sbLeerPerfil(); }catch(err){ m.className="msg err"; m.textContent=err.message; b.disabled=false; return; }
+    if(!sbPuede()){ m.className="msg err"; m.textContent = sbPerfil && sbPerfil.rol ? "Tu usuario es de consulta: usa la página de Estatus." : "Tu usuario todavía no tiene perfil. Pide al Administrador que te lo asigne."; b.disabled=false; return; }
+    dl.close(); load(); };
+  const so = $("#sbSalir"); if(so) so.onclick = async () => { await sb.auth.signOut(); sbSes=null; sbPerfil=null; dl.close(); load(); };
+  const im = $("#sbImp");
+  if(im) im.onclick = async () => { const m=$("#sbImpMsg"), url=$("#sbImpUrl").value.trim(), pin=$("#sbImpPin").value.trim();
+    if(!url || !pin){ m.className="msg err"; m.textContent="Pon la URL y el PIN del Apps Script."; return; }
+    if(!confirm("¿Copiar ahora todos los datos del Google Sheet a Supabase? Solo se hace una vez.")) return;
+    im.disabled=true; m.className="msg";
+    try{
+      const pide = async action => { m.textContent = "Leyendo del Sheet: " + action + "…"; const r = await fetch(url,{method:"POST",body:JSON.stringify({pin, action})}); const j = await r.json(); if(!j.ok) throw new Error(j.error||"Error del Apps Script"); return j; };
+      const dat = await pide("data"), pro = await pide("prod"); let pre = {};
+      try{ pre = (await pide("catalogo")).precios || {}; }catch(_){ try{ pre = JSON.parse(localStorage.getItem("trw_cat_precios")||"{}"); }catch(__){} }
+      m.textContent = `Guardando ${fmtN((dat.ordenes||[]).length)} OT en Supabase…`;
+      const r = await sbRpc("importar_sheet",{p:{ordenes:dat.ordenes||[], listas:dat.listas||{}, jornadas:pro.jornadas||[], registros:pro.registros||[], turnos:pro.turnos||[], metas:pro.metas||[], precios:pre}});
+      m.className="msg ok"; m.textContent = `Listo: ${fmtN(r.ordenes)} OT, ${fmtN(r.jornadas)} jornadas y ${fmtN(r.registros)} registros de productividad copiados.`;
+      load();
+    }catch(err){ m.className="msg err"; m.textContent = "No se importó: " + err.message; im.disabled=false; }
+  };
+  if(!dl.open) dl.showModal();
+}
+if(SB_ON){ const bc=$("#btnConfig"); if(bc && bc.lastChild) bc.lastChild.textContent=" Usuario y conexión"; const c4=$("#c4Sheet"); if(c4) c4.style.display="none"; const br=$("#btnRefresh"); if(br) br.title="Volver a cargar los datos"; }
 /* ================= conexión ================= */
 let cfg = { url: store.get("trw_url") || DEFAULT_URL, pin: store.get("trw_pin") || "" };
-const live = () => !!(cfg.url && cfg.pin);
+const live = () => SB_ON ? !!(sbSes && sbPuede()) : !!(cfg.url && cfg.pin);
 /* ================= perfil: edición o solo vista ================= */
 let ROL = "editor";
 const soloVista = () => document.body.classList.contains("solo-vista");
@@ -4980,6 +5097,10 @@ function aplicarVista(){
 }
 async function api(method, action, payload){
   if(method==="POST" && soloVista()) throw new Error("Modo solo vista: no se pueden hacer cambios.");
+  if(SB_ON){ const j = await sbApi(method, action, payload||{}); if(j.rol && j.rol!==ROL){ ROL=j.rol; aplicarVista(); } return j; }
+  return apiScript(method, action, payload);
+}
+async function apiScript(method, action, payload){
   let r;
   try{
     // Siempre POST: así el PIN va en el cuerpo y no queda escrito en la URL (historial, registros).
@@ -5037,17 +5158,19 @@ function setData(d){
 let firstLoad = true;
 async function load(){
   const badge = $("#modo");
+  if(SB_ON && !sb){ badge.className="badge live"; badge.textContent="Conectando…"; await sbIniciar(); }
   INC.rows=null; INC.cargando=false;   // las incidencias se vuelven a leer con cada carga (y al cambiar la conexión)
   CATP.pedido=false;                    // los precios del catálogo también
   if(!live()){
     setData(window.DATOS_DEMO || DEMO_MIN);
-    badge.className="badge demo"; badge.textContent = window.DATOS_DEMO ? "Modo demostración · copia local" : "Modo demostración";
+    badge.className="badge demo"; badge.textContent = SB_ON ? (sbSes ? "Sin perfil de edición · datos de ejemplo" : "Inicia sesión · datos de ejemplo") : window.DATOS_DEMO ? "Modo demostración · copia local" : "Modo demostración";
+    if(SB_ON && !sbSes && firstLoad) setTimeout(sbDialogo, 300);
   }else{
     badge.className="badge live"; badge.textContent="Cargando…";
     try{
       const j = await api("GET","data");
       setData(j);
-      badge.textContent = "Conectado al Sheet · " + new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
+      badge.textContent = (SB_ON ? "Conectado · " + ((sbPerfil&&sbPerfil.nombre)||"") + " · " : "Conectado al Sheet · ") + new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
     }catch(e){
       badge.className="badge demo"; badge.textContent="Sin conexión: " + e.message;
       setData(window.DATOS_DEMO || DEMO_MIN);
@@ -8471,7 +8594,7 @@ fa.addEventListener("submit", async e=>{
       await api("POST","update",{datos});
       // Refleja el cambio enseguida y luego vuelve a leer el Sheet.
       Object.assign(o, canon({...o.raw, cantidad:cant, retrabajadas:ret, estatusManual:datos.estatusManual, observaciones:datos.observaciones, raw:{...o.raw, cantidad:cant, retrabajadas:ret, estatusManual:datos.estatusManual, observaciones:datos.observaciones}}));
-      $("#dlgAvance").close(); renderAll(); flash(`Avance guardado en la fila ${o.fila} del Sheet.`);
+      $("#dlgAvance").close(); renderAll(); flash(`Avance guardado en la fila ${o.fila}${SB_ON?"":" del Sheet"}.`);
       if(antes!=="Terminado" && o.estatusCalc==="Terminado") evidenciaOT(o.fila, true);
       load();
     }else{
@@ -8488,7 +8611,7 @@ const feo=$("#formEditOT");
 const eoOpts=(sel, lista, cur, vacio)=>{ const v=[...new Set([...(lista||[]), cur].filter(Boolean))]; sel.innerHTML=(vacio?`<option value="">${vacio}</option>`:"")+v.map(x=>`<option ${x===cur?"selected":""}>${esc(x)}</option>`).join(""); };
 $("#btnAvEditar").onclick=()=>{
   const o=editing; if(!o) return; $("#dlgAvance").close();
-  $("#eoMeta").innerHTML=`Fila <b>${o.fila}</b> del Sheet · ${esc(o.marca)} · ${esc(o.modelo)}`;
+  $("#eoMeta").innerHTML=`Fila <b>${o.fila}</b>${SB_ON?"":" del Sheet"} · ${esc(o.marca)} · ${esc(o.modelo)}`;
   eoOpts(feo.marca, state.listas.marcas, o.marca); eoOpts(feo.carrier, state.listas.carriers, o.carrier, "—"); eoOpts(feo.tipo, state.listas.tipos, o.tipo);
   eoOpts(feo.estatusManual, state.listas.estatus, state.listas.estatus.includes(o.estatusManual)?o.estatusManual:"", "Automático (según piezas)");
   ["fecha","orden","compromiso","modelo","color","upc","cantidad","retrabajadas","responsable","cliente","facturas","observaciones"].forEach(k=>{ feo[k].value = o[k]==null?"":o[k]; });
@@ -8514,7 +8637,7 @@ feo.addEventListener("submit", async e=>{
 $("#btnAvEliminar").onclick=async ()=>{
   const o=editing, msg=$("#avMsg"); if(!o) return;
   const desc=`${o.marca} · ${o.modelo}${o.color?" "+o.color:""} · ${fmtN(o.cantidad)} pzs · ${o.cliente||"sin tienda"}${o.facturas?" · factura "+o.facturas:""}`;
-  if(!confirm(`¿Eliminar la orden de la fila ${o.fila}?\n\n${desc}\n\nSe borra la fila del Sheet y no se puede deshacer desde la página.`)) return;
+  if(!confirm(`¿Eliminar la orden de la fila ${o.fila}?\n\n${desc}\n\n${SB_ON?"Se borra de la base de datos":"Se borra la fila del Sheet"} y no se puede deshacer desde la página.`)) return;
   const t=prompt('Para confirmar escribe ELIMINAR'); if(String(t||"").trim().toUpperCase()!=="ELIMINAR"){ msg.className="msg err"; msg.textContent="No se eliminó."; return; }
   msg.className="msg"; msg.textContent="Eliminando…";
   try{
@@ -8838,7 +8961,7 @@ function catDlgPrecios(){
     try{
       if(CATP.origen==="sheet"){ await api("POST","savePrecios",{datos:{precios:Object.fromEntries(Object.entries(precios).map(([k,v])=>[k,v==null?"":v]))}}); }
       else{ try{ localStorage.setItem("trw_cat_precios", JSON.stringify(precios)); }catch(_){} }
-      CATP.precios = precios; d.close(); flash(CATP.origen==="sheet" ? "Precios guardados en el Sheet." : "Precios guardados en este navegador."); renderCat();
+      CATP.precios = precios; d.close(); flash(CATP.origen==="sheet" ? (SB_ON ? "Precios guardados." : "Precios guardados en el Sheet.") : "Precios guardados en este navegador."); renderCat();
     }catch(err){ flash("No se guardaron: "+err.message); btn.disabled=false; btn.textContent="Guardar precios"; }
   };
   d.showModal();
@@ -9009,7 +9132,7 @@ fo.addEventListener("submit", async e=>{
   try{
     if(live()){
       const r = await api("POST","add",{datos:d});
-      msg.className="msg ok"; msg.textContent=`Orden registrada en la fila ${r.fila} del Sheet.`;
+      msg.className="msg ok"; msg.textContent=`Orden registrada${SB_ON?" con el número":" en la fila"} ${r.fila}${SB_ON?"":" del Sheet"}.`;
       await load();
     }else{
       state.ordenes.push(canon({...d, fila: Date.now()}));
@@ -9219,9 +9342,9 @@ $("#calDay").onclick=e=>{
   const it=e.target.closest(".cal-item"); if(it) openAvance(it.dataset.fila);
 };
 $("#catTabs").onclick=e=>{ const b=e.target.closest("button[data-d]"); if(!b) return; catDim=b.dataset.d; renderDash(); };
-$("#btnConfig").onclick=()=>{ setDrawer(false); const f=$("#formConfig"); f.url.value=cfg.url; f.pin.value=cfg.pin; $("#dlgConfig").showModal(); };
+$("#btnConfig").onclick=()=>{ setDrawer(false); if(SB_ON) return sbDialogo(); const f=$("#formConfig"); f.url.value=cfg.url; f.pin.value=cfg.pin; $("#dlgConfig").showModal(); };
 $("#dlgConfig").addEventListener("close",()=>{
-  if($("#dlgConfig").returnValue!=="save") return;
+  if(SB_ON || $("#dlgConfig").returnValue!=="save") return;
   const f=$("#formConfig"); cfg={url:f.url.value.trim(), pin:f.pin.value.trim()};
   if(cfg.url) store.set("trw_url",cfg.url); else store.del("trw_url");
   if(cfg.pin) store.set("trw_pin",cfg.pin); else store.del("trw_pin");

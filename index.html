@@ -3847,6 +3847,14 @@
   .rt-tda{font-weight:800;letter-spacing:.04em;color:var(--c-ret);background:color-mix(in srgb,var(--c-ret) 14%,transparent);padding:1px 7px;border-radius:6px;margin-right:2px}
   /* ================= Catálogo de insumos ================= */
   /* Cliente (solo consulta): únicamente la pestaña Estatus */
+  .av-wrap{position:relative}.av-btn{padding:8px 11px}.av-btn[hidden],.av-panel[hidden]{display:none!important}
+  .av-n{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#ef7d6b;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid var(--head)}
+  .av-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(380px,92vw);max-height:70vh;overflow:auto;z-index:60;padding:10px;color:var(--ink);text-align:left}
+  .av-h{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+  .av-it{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:0;border-radius:10px;padding:9px 10px 9px 18px;position:relative}
+  .av-it:hover{background:var(--soft)}.av-it b{display:block;font-size:13px}.av-it span{display:block;font-size:12px;color:var(--muted);margin-top:2px}.av-it small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+  .av-it.nueva::before{content:"";position:absolute;left:6px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--p2)}
+  .av-vacio{padding:18px 10px;color:var(--muted);font-size:12.5px;text-align:center}
   body.es-cliente nav.tabs button:not([data-tab="estatus"]), body.es-cliente #fab, body.es-cliente .no-cli, body.es-cliente #btnRefresh{display:none!important}
   /* ===== Estatus (dentro del tracker; usa los colores del tema activo) ===== */
   #estRoot{--es-ok:var(--p3)}
@@ -4173,6 +4181,10 @@
     <div><h1>Tracker de Retrabajo <span class="sv-badge" title="Solo puedes consultar: registrar y actualizar están desactivados">Solo vista</span></h1><div class="sub">VMC Project Management · órdenes, avance de piezas y estatus</div></div>
   </div>
   <div class="hdr-actions">
+    <div class="av-wrap"><button class="menu-btn av-btn" id="btnAvisos" hidden title="Avisos" aria-label="Avisos">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.6 2H4.4zM10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span class="av-n" id="avCount" hidden>0</span></button>
+      <div class="av-panel card" id="avPanel" hidden><div class="av-h"><b>Avisos</b><button type="button" class="btn light sm" data-avtodas>Marcar leídos</button></div><div id="avList"></div></div></div>
     <button class="menu-btn" id="btnMenu" aria-label="Abrir opciones" aria-controls="drawer" aria-expanded="false" title="Opciones">
       <span class="dot" id="menuDot"></span>
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -5144,7 +5156,7 @@ function sbDialogo(){
     sbSes = data.session; try{ await sbLeerPerfil(); }catch(err){ m.className="msg err"; m.textContent=err.message; b.disabled=false; return; }
     if(!sbPuede() && !esCliente()){ m.className="msg err"; m.textContent = sbPerfil && sbPerfil.activo===false ? "Tu usuario está desactivado. Pide ayuda al Administrador." : "Tu usuario todavía no tiene perfil. Pide al Administrador que te lo asigne."; b.disabled=false; return; }
     dl.close(); load(); };
-  const so = $("#sbSalir"); if(so) so.onclick = async () => { await sb.auth.signOut(); sbSes=null; sbPerfil=null; document.body.classList.remove("es-cliente"); ES.cargado=false; dl.close(); load(); };
+  const so = $("#sbSalir"); if(so) so.onclick = async () => { await sb.auth.signOut(); sbSes=null; sbPerfil=null; document.body.classList.remove("es-cliente"); ES.cargado=false; if(AV.canal){ sb.removeChannel(AV.canal); AV.canal=null; } AV.lista=[]; dl.close(); load(); };
   const im = $("#sbImp");
   if(im) im.onclick = async () => { const m=$("#sbImpMsg"), url=$("#sbImpUrl").value.trim(), pin=$("#sbImpPin").value.trim();
     if(!url || !pin){ m.className="msg err"; m.textContent="Pon la URL y el PIN del Apps Script."; return; }
@@ -5265,6 +5277,7 @@ async function load(){
   if(firstLoad){ firstLoad=false; }
   renderAll();
   if(irEst) esIr();
+  avCargar();
   await loadProd();
 }
 const esCliente = () => document.body.classList.contains("es-cliente");
@@ -5272,7 +5285,7 @@ function esIr(){ const q=new URLSearchParams(location.search).get("marca"); if(q
   const b=$$("nav.tabs button").find(x=>x.dataset.tab==="estatus"); if(b && !b.classList.contains("active")) b.click(); else renderEst(); }
 async function cargarCliente(){   // cliente: solo consulta de sus marcas; no se lee productividad ni lo demás
   const badge=$("#modo"); badge.className="badge live"; badge.textContent="Conectado · "+((sbPerfil&&sbPerfil.nombre)||"")+" · consulta";
-  setData({ordenes:[]}); ES.cargado=false; if(firstLoad) firstLoad=false; esIr(); }
+  setData({ordenes:[]}); ES.cargado=false; if(firstLoad) firstLoad=false; esIr(); avCargar(); }
 
 /* ================= gráficas (SVG propio) ================= */
 const tip = $("#tip");
@@ -9302,6 +9315,34 @@ $("#estRoot").addEventListener("click", async e=>{ const t=e.target; let b;
   if(t.closest("[data-esliga]")){ const url=location.origin+location.pathname.replace(/[^/]*$/,"")+"?vista=estatus&marca="+encodeURIComponent(ES.marca); try{ await navigator.clipboard.writeText(url); flash("Liga copiada: "+url); }catch(_){ prompt("Copia la liga de consulta:", url); } return; }
   if((b=t.closest("[data-esid]"))) esAbrirOT(b.dataset.esid);
 });
+/* ================= Avisos (OT terminadas para el comercial de la marca) ================= */
+const AV = { lista:[], canal:null, pidioPermiso:false };
+async function avCargar(){
+  const btn=$("#btnAvisos"); if(!esSB()){ btn.hidden=true; $("#avPanel").hidden=true; return; }
+  btn.hidden=false;
+  try{ const {data,error} = await sb.from("notificaciones").select("id,orden_id,titulo,cuerpo,leida,creado").order("creado",{ascending:false}).limit(40);
+    if(error) throw error; AV.lista=data||[]; }catch(e){ AV.lista=[]; }
+  avPintar();
+  if(!AV.canal){ AV.canal = sb.channel("rw-avisos").on("postgres_changes",{event:"INSERT",schema:"public",table:"notificaciones",filter:"usuario=eq."+sbSes.user.id},p=>{
+      AV.lista.unshift(p.new); avPintar(); flash(p.new.titulo);
+      try{ if("Notification" in window && Notification.permission==="granted") new Notification(p.new.titulo,{body:p.new.cuerpo, icon:"assets/logo-vmc.png"}); }catch(_){}
+    }).subscribe(); }
+}
+function avPintar(){
+  const n = AV.lista.filter(x=>!x.leida).length, c=$("#avCount");
+  c.textContent = n>99?"99+":n; c.hidden = !n;
+  $("#avList").innerHTML = AV.lista.length ? AV.lista.map(a=>`<button type="button" class="av-it${a.leida?"":" nueva"}" data-av="${a.id}"><b>${esc(a.titulo)}</b><span>${esc(a.cuerpo)}</span><small>${esc(esFDT(a.creado))}</small></button>`).join("")
+    : `<div class="av-vacio">Aquí te avisamos cuando se termine una OT de tus marcas.</div>`;
+}
+async function avMarcar(ids){ if(!ids.length) return; AV.lista.forEach(a=>{ if(ids.includes(a.id)) a.leida=true; }); avPintar();
+  try{ await sb.from("notificaciones").update({leida:true}).in("id",ids); }catch(_){} }
+$("#btnAvisos").onclick = e => { e.stopPropagation(); const p=$("#avPanel"); p.hidden=!p.hidden;
+  if(!p.hidden && !AV.pidioPermiso && "Notification" in window && Notification.permission==="default"){ AV.pidioPermiso=true; try{ Notification.requestPermission(); }catch(_){} } };
+$("#avPanel").addEventListener("click", async e=>{ e.stopPropagation();
+  if(e.target.closest("[data-avtodas]")) return avMarcar(AV.lista.filter(a=>!a.leida).map(a=>a.id));
+  const b=e.target.closest("[data-av]"); if(!b) return; const a=AV.lista.find(x=>String(x.id)===b.dataset.av); $("#avPanel").hidden=true;
+  avMarcar([a.id]); esIr(); if(a.orden_id){ if(!ES.cargado) await esCargar(); esAbrirOT(a.orden_id); } });
+document.addEventListener("click", ()=>{ const p=$("#avPanel"); if(p && !p.hidden) p.hidden=true; });
 /* ================= todo ================= */
 function renderAll(){
   fillFormLists(); renderDash(); renderC4(); renderRecent(); renderOrdenes();

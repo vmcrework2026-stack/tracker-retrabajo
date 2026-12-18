@@ -26,6 +26,6 @@ Con Supabase conectado, el tracker (`index.html`) y la página de estatus (`esta
 
 ## Liga por marca
 
-`estatus.html?marca=OPPO` abre el login con la marca. La base solo entrega a cada cliente las OT de sus marcas (reglas RLS), aunque cambie la liga.
+`?vista=estatus&marca=OPPO` abre el login con la marca. La base solo entrega a cada cliente las OT de sus marcas (reglas RLS), aunque cambie la liga.
 
 > El plan Free pausa el proyecto tras 7 días sin uso y no tiene respaldos automáticos.

@@ -3846,6 +3846,8 @@
   .rt-c4 small{color:var(--muted)}.rt-c4 small.ok{color:var(--ink,inherit)}
   .rt-tda{font-weight:800;letter-spacing:.04em;color:var(--c-ret);background:color-mix(in srgb,var(--c-ret) 14%,transparent);padding:1px 7px;border-radius:6px;margin-right:2px}
   /* ================= Catálogo de insumos ================= */
+  /* Cliente (solo consulta): únicamente la pestaña Estatus */
+  body.es-cliente nav.tabs button:not([data-tab="estatus"]), body.es-cliente #fab, body.es-cliente .no-cli, body.es-cliente #btnRefresh{display:none!important}
   /* ===== Estatus (dentro del tracker; usa los colores del tema activo) ===== */
   #estRoot{--es-ok:var(--p3)}
   #estRoot .es-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:2px 0 14px}
@@ -4218,13 +4220,13 @@
     </div>
     </div>
   </details>
-  <div class="dr-sec">
+  <div class="dr-sec no-cli">
     <div class="dr-lbl">Perfil</div>
     <label class="lock-sw sv-sw" title="Oculta registrar, actualizar avance, reporte de turno y guardar metas">
       <input type="checkbox" id="vistaSw"><span class="track"><span class="knob"></span></span>
       <span class="lock-t"><b>Modo solo vista</b><small id="vistaNote">para consultar sin editar</small></span></label>
   </div>
-  <div class="dr-sec">
+  <div class="dr-sec no-cli">
     <div class="dr-lbl">Vista</div>
     <button class="btn ghost on dr-btn" id="btnCal" title="Mostrar u ocultar el calendario de progreso">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -5064,7 +5066,7 @@ async function sbLeerPerfil(){
   const {data, error} = await sb.from("perfiles").select("*").eq("id", sbSes.user.id).maybeSingle();
   if(error) throw new Error(error.message);
   sbPerfil = data;
-  if(sbPerfil && sbPerfil.activo!==false && sbPerfil.rol==="cliente"){ location.href = "estatus.html"; }   // clientes: solo su vista de consulta
+  document.body.classList.toggle("es-cliente", !!(sbPerfil && sbPerfil.activo!==false && sbPerfil.rol==="cliente"));   // clientes: solo la pestaña Estatus
 }
 const sbPuede = () => !!(sbPerfil && sbPerfil.activo!==false && (sbPerfil.rol==="admin" || sbPerfil.rol==="editor"));
 const sbErr = e => new Error((e && (e.message || e.details)) || "Error de Supabase");
@@ -5140,9 +5142,9 @@ function sbDialogo(){
     const {data, error} = await sb.auth.signInWithPassword({email:aCorreo(f.email.value), password:f.pass.value});
     if(error){ m.className="msg err"; m.textContent = error.message==="Invalid login credentials" ? "Usuario o contraseña incorrectos" : error.message; b.disabled=false; return; }
     sbSes = data.session; try{ await sbLeerPerfil(); }catch(err){ m.className="msg err"; m.textContent=err.message; b.disabled=false; return; }
-    if(!sbPuede()){ m.className="msg err"; m.textContent = sbPerfil && sbPerfil.rol ? "Tu usuario es de consulta: usa la página de Estatus." : "Tu usuario todavía no tiene perfil. Pide al Administrador que te lo asigne."; b.disabled=false; return; }
+    if(!sbPuede() && !esCliente()){ m.className="msg err"; m.textContent = sbPerfil && sbPerfil.activo===false ? "Tu usuario está desactivado. Pide ayuda al Administrador." : "Tu usuario todavía no tiene perfil. Pide al Administrador que te lo asigne."; b.disabled=false; return; }
     dl.close(); load(); };
-  const so = $("#sbSalir"); if(so) so.onclick = async () => { await sb.auth.signOut(); sbSes=null; sbPerfil=null; dl.close(); load(); };
+  const so = $("#sbSalir"); if(so) so.onclick = async () => { await sb.auth.signOut(); sbSes=null; sbPerfil=null; document.body.classList.remove("es-cliente"); ES.cargado=false; dl.close(); load(); };
   const im = $("#sbImp");
   if(im) im.onclick = async () => { const m=$("#sbImpMsg"), url=$("#sbImpUrl").value.trim(), pin=$("#sbImpPin").value.trim();
     if(!url || !pin){ m.className="msg err"; m.textContent="Pon la URL y el PIN del Apps Script."; return; }
@@ -5241,6 +5243,7 @@ let firstLoad = true;
 async function load(){
   const badge = $("#modo");
   if(SB_ON && !sb){ badge.className="badge live"; badge.textContent="Conectando…"; await sbIniciar(); }
+  if(esCliente()){ return cargarCliente(); }
   INC.rows=null; INC.cargando=false;   // las incidencias se vuelven a leer con cada carga (y al cambiar la conexión)
   CATP.pedido=false;                    // los precios del catálogo también
   if(!live()){
@@ -5258,10 +5261,18 @@ async function load(){
       setData(window.DATOS_DEMO || DEMO_MIN);
     }
   }
+  const irEst = firstLoad && new URLSearchParams(location.search).get("vista")==="estatus";
   if(firstLoad){ firstLoad=false; }
   renderAll();
+  if(irEst) esIr();
   await loadProd();
 }
+const esCliente = () => document.body.classList.contains("es-cliente");
+function esIr(){ const q=new URLSearchParams(location.search).get("marca"); if(q) ES.marca=q.trim().toUpperCase();
+  const b=$$("nav.tabs button").find(x=>x.dataset.tab==="estatus"); if(b && !b.classList.contains("active")) b.click(); else renderEst(); }
+async function cargarCliente(){   // cliente: solo consulta de sus marcas; no se lee productividad ni lo demás
+  const badge=$("#modo"); badge.className="badge live"; badge.textContent="Conectado · "+((sbPerfil&&sbPerfil.nombre)||"")+" · consulta";
+  setData({ordenes:[]}); ES.cargado=false; if(firstLoad) firstLoad=false; esIr(); }
 
 /* ================= gráficas (SVG propio) ================= */
 const tip = $("#tip");
@@ -9189,7 +9200,7 @@ async function renderEst(){
   const admin = esSB() && sbPerfil && sbPerfil.rol==="admin";
   const yo = esSB() && sbPerfil ? `${esc(sbPerfil.nombre||"")} · ${esc(ES_ROL[sbPerfil.rol]||"")}` : "Vista de ejemplo";
   root.innerHTML = `
-    <div class="es-head"><div><h2>Estatus de órdenes</h2><div class="cap">${ES.origen==="sb" ? "Seguimiento por marca · lo que ven los clientes en su liga" : "Inicia sesión (Opciones › Usuario y conexión) para ver y mover el estatus real."}</div></div>
+    <div class="es-head"><div><h2>Estatus de órdenes</h2><div class="cap">${ES.origen==="sb" ? (esCliente() ? "Seguimiento de tus órdenes de retrabajo, en vivo" : "Seguimiento por marca · lo que ven los clientes en su liga") : "Inicia sesión (Opciones › Usuario y conexión) para ver y mover el estatus real."}</div></div>
       <div class="es-acts"><span class="es-live${ES.vivo?"":" off"}" id="esLive"><i></i>${yo}</span>
         ${admin?`<button class="btn light sm" data-esus>Usuarios</button>`:""}
         ${esEdita() && ES.marca?`<button class="btn light sm" data-esliga>Copiar liga del cliente</button>`:""}
@@ -9288,7 +9299,7 @@ $("#estRoot").addEventListener("click", async e=>{ const t=e.target; let b;
   if(t.closest("[data-esr]")){ ES.cargado=false; return renderEst(); }
   if(t.closest("[data-esus]")) return esUsuarios();
   if(t.closest("[data-esnueva]")){ const r=$$("nav.tabs button").find(x=>x.dataset.tab==="reg"); if(r) r.click(); return; }
-  if(t.closest("[data-esliga]")){ const url=location.origin+location.pathname.replace(/[^/]*$/,"")+"estatus.html?marca="+encodeURIComponent(ES.marca); try{ await navigator.clipboard.writeText(url); flash("Liga copiada: "+url); }catch(_){ prompt("Copia la liga de consulta:", url); } return; }
+  if(t.closest("[data-esliga]")){ const url=location.origin+location.pathname.replace(/[^/]*$/,"")+"?vista=estatus&marca="+encodeURIComponent(ES.marca); try{ await navigator.clipboard.writeText(url); flash("Liga copiada: "+url); }catch(_){ prompt("Copia la liga de consulta:", url); } return; }
   if((b=t.closest("[data-esid]"))) esAbrirOT(b.dataset.esid);
 });
 /* ================= todo ================= */

@@ -1,12 +1,12 @@
 # Tracker de Retrabajo en Supabase
 
-Con Supabase conectado, el tracker (`index.html`) y la página de estatus (`estatus.html`) leen y guardan en la misma base, con usuario y contraseña. El Apps Script del Google Sheet ya no se usa (solo, si quieres, para ver las incidencias de la app de AppSheet).
+Con Supabase conectado, el tracker (`index.html`, con su pestaña Estatus) lee y guardan en la misma base, con usuario y contraseña. El Apps Script del Google Sheet ya no se usa (solo, si quieres, para ver las incidencias de la app de AppSheet).
 
 | Perfil | Qué puede hacer |
 |---|---|
 | Administrador | Todo, da perfil a los usuarios y hace la importación inicial del Sheet |
 | Edición | Registra y actualiza OT, reportes de turno, metas, precios y estatus |
-| Consulta (cliente / comercial) | Solo `estatus.html`, con las OT de sus marcas, sin editar |
+| Consulta (cliente / comercial) | Solo la pestaña Estatus del tracker, con las OT de sus marcas, sin editar |
 
 ## Puesta en marcha (una vez)
 
@@ -22,7 +22,7 @@ Con Supabase conectado, el tracker (`index.html`) y la página de estatus (`esta
 ## Cómo se conectan tracker y estatus
 
 - Registrar o editar una OT en el tracker la deja en *Orden recibida*; al capturar avance pasa sola a *En proceso*; al completar las piezas, a *Pendiente por validación de calidad*; marcar *Cancelado* la cancela. Cada cambio automático queda en el historial.
-- En `estatus.html`, *Entregado a almacén* deja la OT al 100 % y *Cancelar* la marca *Cancelado* en el tracker.
+- En la pestaña Estatus, *Entregado a almacén* deja la OT al 100 % y *Cancelar* la marca *Cancelado* en el tracker.
 
 ## Liga por marca
 

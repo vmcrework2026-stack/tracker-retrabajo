@@ -3846,6 +3846,82 @@
   .rt-c4 small{color:var(--muted)}.rt-c4 small.ok{color:var(--ink,inherit)}
   .rt-tda{font-weight:800;letter-spacing:.04em;color:var(--c-ret);background:color-mix(in srgb,var(--c-ret) 14%,transparent);padding:1px 7px;border-radius:6px;margin-right:2px}
   /* ================= Catálogo de insumos ================= */
+  /* ===== Estatus (dentro del tracker; usa los colores del tema activo) ===== */
+  #estRoot{--es-ok:var(--p3)}
+  #estRoot .es-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:2px 0 14px}
+  #estRoot .es-head h2{margin:0;font-size:22px}#estRoot .es-head .cap{color:var(--muted);font-size:13px;margin-top:3px}
+  #estRoot .es-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  #estRoot .es-live{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
+  #estRoot .es-live i{width:8px;height:8px;border-radius:50%;background:var(--p2);box-shadow:0 0 0 4px color-mix(in srgb,var(--p2) 25%,transparent)}
+  #estRoot .es-live.off i{background:var(--muted);box-shadow:none}
+  #estRoot .es-mk{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:thin}
+  #estRoot .es-mk button{flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-align:left}
+  #estRoot .es-mk button:hover{background:var(--soft)}
+  #estRoot .es-mk button.on{background:var(--p3);border-color:var(--p3);color:#fff}
+  #estRoot .es-mk b{display:block;font-size:13px}#estRoot .es-mk small{display:block;font-size:11px;opacity:.75}
+  #estRoot .es-lo{width:32px;height:32px;border-radius:10px;background:linear-gradient(150deg,var(--p4),var(--p5));display:grid;place-items:center;position:relative;overflow:hidden;flex:0 0 auto;color:#fff;font-weight:700}
+  #estRoot .es-lo img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:contain}#estRoot .es-lo img+i{visibility:hidden}#estRoot .es-lo i{font-style:normal}
+  #estRoot .es-pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:14px}
+  #estRoot .es-st{text-align:left;cursor:pointer;position:relative;color:var(--ink);transition:transform .15s}
+  #estRoot .es-st:hover{transform:translateY(-2px)}
+  #estRoot .es-st .val{font-size:24px}
+  #estRoot .es-st .n{position:absolute;right:12px;top:10px;font-size:11px;color:var(--muted);font-weight:700}
+  #estRoot .es-st.on{border-top-color:var(--p3);outline:2px solid var(--p3);outline-offset:-1px}
+  #estRoot .es-st .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--soft);color:var(--p2);margin-bottom:6px}
+  #estRoot .es-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  #estRoot .es-bar .f{flex:1;min-width:220px}
+  #estRoot .es-bar .seg em{font-style:normal;opacity:.7;margin-left:4px}
+  #estRoot .es-list{display:flex;flex-direction:column;gap:10px}
+  #estRoot .es-ot{display:grid;grid-template-columns:minmax(230px,1.1fr) minmax(320px,1.7fr) 180px;gap:22px;align-items:center;cursor:pointer;transition:transform .15s}
+  #estRoot .es-ot:hover{transform:translateY(-1px)}
+  #estRoot .es-ot .t{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  #estRoot .es-tag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:7px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+  #estRoot .es-ot .m{font-size:13.5px;margin-top:4px}#estRoot .es-ot .s{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}
+  #estRoot .es-ch,.es-dlg .es-ch{display:inline-flex;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;margin:6px 6px 0 0}
+  .es-ch.com{background:var(--st-term-bg);color:var(--st-term-fg)}.es-ch.par{background:var(--st-pend-bg);color:var(--st-pend-fg)}
+  .es-ch.inc,.es-ch.ven{background:var(--st-canc-bg);color:var(--st-canc-fg)}.es-ch.can{background:var(--st-pausa-bg);color:var(--st-pausa-fg)}
+  .es-stp{display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+  .es-stp::before{content:"";position:absolute;left:8%;right:8%;top:12px;height:3px;border-radius:3px;background:var(--track)}
+  .es-stp .fl{position:absolute;left:8%;top:12px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--p3),var(--p2));transition:width .5s}
+  .es-stp>div{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;z-index:1}
+  .es-stp .d{width:27px;height:27px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+  .es-stp .ok .d{background:var(--p3);border-color:var(--p3);color:#fff}
+  .es-stp .cur .d{border-color:var(--p2);color:var(--p2);box-shadow:0 0 0 5px color-mix(in srgb,var(--p2) 22%,transparent)}
+  .es-stp .cur.fin .d{background:var(--p3);border-color:var(--p3);color:#fff}
+  .es-stp .cur.warn .d{border-color:#d9b452;color:#d9b452;box-shadow:0 0 0 5px rgba(217,180,82,.2)}
+  .es-stp small{font-size:10.5px;color:var(--muted);line-height:1.2;max-width:92px}.es-stp .cur small{color:var(--ink);font-weight:600}
+  .es-stp em{font-style:normal;font-size:10px;color:var(--p2);font-weight:600;min-height:12px}
+  .es-stp.cancel{opacity:.45}
+  #estRoot .es-av b{font-size:20px}#estRoot .es-av span{color:var(--muted);font-size:12.5px}
+  #estRoot .es-av .tr{height:6px;border-radius:6px;background:var(--track);margin:8px 0;overflow:hidden}#estRoot .es-av .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--p3),var(--p2))}
+  #estRoot .es-av small{display:block;font-size:11.5px;color:var(--muted)}
+  #estRoot .es-empty{text-align:center;padding:40px 20px;color:var(--muted)}
+  #estRoot .es-more{align-self:center}
+  dialog.es-dlg{max-width:900px;width:95%}
+  .es-dlg .hide,#estRoot .hide{display:none!important}
+  .es-dlg .dh{display:flex;align-items:flex-start;gap:12px;background:transparent;color:var(--ink);border-bottom:1px solid var(--line);font-size:16px}.es-dlg .dh small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:3px}
+  .es-dlg .dh .x{margin-left:auto;background:transparent;color:inherit;font-size:20px;line-height:1;padding:0 6px}
+  .es-dlg .db{max-height:calc(90vh - 70px);overflow:auto}
+  .es-kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+  .es-kv div{padding:9px 11px;border-radius:11px;background:var(--bg2);border:1px solid var(--line)}
+  .es-kv small{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:700}.es-kv b{font-size:13px;word-break:break-word}
+  .es-two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .es-two h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 10px}
+  .es-tl{position:relative;padding-left:22px}.es-tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .es-tl .e{position:relative;margin-bottom:13px}.es-tl .e::before{content:"";position:absolute;left:-20px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--p3);box-shadow:0 0 0 3px var(--card)}
+  .es-tl .e.cancel::before{background:var(--muted)}.es-tl b{font-size:13px}.es-tl small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}.es-tl p{margin:4px 0 0;font-size:12.5px}
+  .es-form{display:flex;flex-direction:column;gap:12px}.es-form .f{min-width:0}
+  .es-form textarea{padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg2);color:var(--ink);font:inherit;font-size:13px;min-height:64px;resize:vertical}
+  .es-opts{display:flex;gap:8px;flex-wrap:wrap}.es-opts label{flex:1;min-width:130px;display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:var(--bg2);font-size:12.5px;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink)}
+  .es-opts label:has(input:checked){border-color:var(--p2);box-shadow:0 0 0 3px color-mix(in srgb,var(--p2) 20%,transparent)}
+  .es-err{color:var(--bad);font-size:12.5px;min-height:16px}
+  .es-ro{padding:11px 13px;border-radius:11px;background:var(--soft);font-size:12.5px}
+  .es-acts2{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+  .es-us{width:100%;border-collapse:collapse;font-size:12.5px}.es-us th{text-align:left;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;padding:7px}.es-us td{padding:8px 7px;border-top:1px solid var(--line)}
+  .es-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.es-grid .w3{grid-column:1/-1}
+  .es-mchk{display:flex;flex-wrap:wrap;gap:6px}.es-mchk label{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);font-size:12px;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:500}
+  @media (max-width:1100px){ #estRoot .es-pipe{grid-template-columns:repeat(3,minmax(0,1fr))} #estRoot .es-ot{grid-template-columns:1fr} .es-two{grid-template-columns:1fr} .es-kv{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:600px){ #estRoot .es-pipe{grid-template-columns:repeat(2,minmax(0,1fr))} .es-stp small{font-size:9.5px} .es-grid{grid-template-columns:1fr} }
   #catRoot{--ct-on:#fff;--ct-txt:var(--p1);--ct-r:28px;--ct-warm1:#F3C596;--ct-warm2:#CF8C59}
   .ctw{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:34px;padding:22px 26px 26px;box-shadow:0 30px 60px rgba(0,0,0,.18)}
   .ctw::before{content:"";position:absolute;inset:14px -10px -10px 14px;border-radius:38px;background:var(--card);opacity:.35;z-index:-1}
@@ -4178,7 +4254,7 @@
     <button data-tab="c4" title="Consulta" aria-label="CONSULTA"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4M8 11h6M11 8v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">CONSULTA</span></button>
     <button data-tab="prod" title="Productividad" aria-label="PRODUCTIVIDAD"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">PRODUCTIVIDAD</span></button>
     <button data-tab="cat" title="Catálogo de insumos" aria-label="CATÁLOGO"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">CATÁLOGO</span></button>
-    <button data-tab="estatus" data-href="estatus.html" title="Estatus de órdenes (con usuario)" aria-label="ESTATUS"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="5" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="19" cy="12" r="2.2" fill="currentColor"/><path d="M7.2 12h2.6M14.2 12h2.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span class="lbl">ESTATUS</span></button>
+    <button data-tab="estatus" title="Estatus de órdenes" aria-label="ESTATUS"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="5" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="19" cy="12" r="2.2" fill="currentColor"/><path d="M7.2 12h2.6M14.2 12h2.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span class="lbl">ESTATUS</span></button>
     <button data-tab="reg" title="Registrar orden" aria-label="REGISTRAR ORDEN"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">REGISTRAR ORDEN</span></button>
     <button data-tab="ord" title="Actualizar avance" aria-label="ACTUALIZAR AVANCE"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v5h-5M20 12a8 8 0 0 1-14 5.3M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">ACTUALIZAR AVANCE</span></button>
   </nav>
@@ -4602,6 +4678,7 @@
   </section>
   <!-- ================= CATÁLOGO DE INSUMOS ================= -->
   <section class="panel" id="p-cat"><div id="catRoot"></div></section>
+  <section class="panel" id="p-estatus"><div id="estRoot"></div></section>
 </main>
 
 <datalist id="dlModelo"></datalist><datalist id="dlColor"></datalist><datalist id="dlResp"></datalist><datalist id="dlCliente"></datalist>
@@ -5044,7 +5121,7 @@ function sbDialogo(){
   dl.innerHTML = `<div class="dh">Usuario y conexión</div><div class="db">
     ${sbError?`<p class="msg err">${esc(sbError)}</p>`:""}
     ${dentro ? `<p style="margin:0 0 14px">Sesión iniciada como <b>${esc((sbPerfil&&sbPerfil.nombre)||sbSes.user.email)}</b> · ${esc(sbSes.user.email)}${sbPerfil&&sbPerfil.rol?` · <b>${sbPerfil.rol==="admin"?"Administrador":sbPerfil.rol==="editor"?"Edición":"Consulta"}</b>`:" · <b style='color:var(--c-pen)'>sin perfil asignado</b>"}</p>
-      <div class="actions" style="justify-content:flex-start"><a class="btn light" href="estatus.html" style="text-decoration:none">Estatus de órdenes</a><button type="button" class="btn light" id="sbSalir">Cerrar sesión</button></div>`
+      <div class="actions" style="justify-content:flex-start"><button type="button" class="btn light" id="sbSalir">Cerrar sesión</button></div>`
     : `<form id="sbLogin" style="display:flex;flex-direction:column;gap:12px">
         <div class="field"><label>Usuario</label><input name="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Ej. kevin" required></div>
         <div class="field"><label>Contraseña</label><input name="pass" type="password" autocomplete="current-password" required></div>
@@ -9029,15 +9106,200 @@ bindCat();
   addEventListener("pointermove", e=>{ if(matchMedia("(prefers-reduced-motion:reduce)").matches) return; mx=(e.clientX/innerWidth-.5)*-1; my=(e.clientY/innerHeight-.5)*-1; pide(); }, {passive:true});
   new MutationObserver(pide).observe(document.body,{attributes:true,attributeFilter:["class"]});
 })();
+/* ================= Estatus de órdenes (pestaña dentro del tracker) ================= */
+const ES_PASOS = [
+  {k:"recibida",          t:"Orden recibida",        l:"Orden de retrabajo recibida (correo)", ic:"mail"},
+  {k:"material_surtido",  t:"Material surtido",      l:"Material surtido por almacén",           ic:"box"},
+  {k:"insumo_surtido",    t:"Insumo surtido",        l:"Insumo surtido por almacén",             ic:"tag"},
+  {k:"en_proceso",        t:"En retrabajo",          l:"Material en proceso de retrabajo",       ic:"gear"},
+  {k:"pendiente_calidad", t:"Validación de calidad", l:"Material pendiente por validación de calidad", ic:"check"},
+  {k:"entregada",         t:"Entregado a almacén",   l:"Material entregado a almacén",           ic:"truck"}
+];
+const ES_IDX = Object.fromEntries(ES_PASOS.map((p,i)=>[p.k,i]));
+const ES_SURT = {completo:"Completo", parcial:"Pendiente una parcialidad", incompleto:"Incompleto"};
+const ES_ROL = {admin:"Administrador", editor:"Edición", cliente:"Consulta"};
+const ES_IC = {
+  mail:'<path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  tag:'<path d="M4 12V5h7l9 9-7 7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="9" r="1.4" fill="currentColor"/>',
+  gear:'<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  check:'<path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  truck:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.6" fill="currentColor"/><circle cx="17" cy="17.5" r="1.6" fill="currentColor"/>'
+};
+const esSvg = (k,s=15) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true">${ES_IC[k]}</svg>`;
+const esMN = s => String(s||"").trim().toUpperCase();
+const esSlug = k => String(k||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esFD = s => { if(!s) return "—"; const [y,m,d]=String(s).slice(0,10).split("-"); return d?`${d}/${m}/${y.slice(2)}`:"—"; };
+const esFDT = s => { if(!s) return ""; const d=new Date(s); return d.toLocaleDateString("es-MX",{day:"2-digit",month:"short"})+" · "+d.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"}); };
+const esPasoTxt = k => k==="cancelada" ? "Cancelada" : (ES_PASOS[ES_IDX[k]]||{}).l || k;
+const esLogo = m => `<span class="es-lo"><img src="assets/marcas/${esSlug(m)}.png" alt="" onerror="this.remove()"><i>${esc(String(m||"?").trim()[0]||"?")}</i></span>`;
+const ES = { ordenes:[], ev:{}, marca:"", vista:"abiertas", paso:"", q:"", limite:60, cargado:false, cargando:false, canal:null, vivo:false, origen:"", error:"" };
+const esSB = () => !!(SB_ON && sb && sbSes);
+const esEdita = () => esSB() && sbPuede();
+const esAbierta = o => o.paso!=="entregada" && o.paso!=="cancelada";
+const esVencida = o => esAbierta(o) && o.fecha_compromiso && o.fecha_compromiso < todayISO();
+
+async function esCargar(){
+  if(ES.cargando) return; ES.cargando = true; ES.error = "";
+  try{
+    if(esSB()){
+      const [ords, evs] = await Promise.all([
+        sbTodo("ordenes","id,fila,folio,fecha,marca,modelo,color,upc,carrier,tipo,cantidad,retrabajadas,responsable,fecha_compromiso,tienda,factura,correo,paso,surtido,piezas_surtidas,actualizado"),
+        sbTodo("eventos","id,orden_id,paso,surtido,piezas,nota,usuario_nombre,creado","creado")]);
+      ES.ordenes = ords.sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)) || (b.fila-a.fila));
+      ES.ev = {}; evs.forEach(e=>{ (ES.ev[e.orden_id] ||= []).push(e); });
+      ES.origen = "sb";
+      if(!ES.canal){ let t=0;
+        ES.canal = sb.channel("rw-estatus").on("postgres_changes",{event:"*",schema:"public",table:"ordenes"},()=>{ clearTimeout(t); t=setTimeout(esRecargar,700); })
+          .on("postgres_changes",{event:"*",schema:"public",table:"eventos"},()=>{ clearTimeout(t); t=setTimeout(esRecargar,700); })
+          .subscribe(st=>{ ES.vivo = st==="SUBSCRIBED"; const l=$("#esLive"); if(l) l.classList.toggle("off",!ES.vivo); }); }
+    }else{
+      // Sin sesión de Supabase: vista de ejemplo armada con las órdenes que ya muestra el tracker (solo lectura).
+      const mapa = {"Terminado":"entregada","Cancelado":"cancelada","En proceso":"en_proceso"};
+      ES.ordenes = (state.ordenes||[]).map(o=>{ const paso = o.paso || mapa[o.estatusCalc] || "recibida";
+        return {id:"f"+o.fila, fila:o.fila, folio:o.folio||("Fila "+o.fila), fecha:o.fecha, marca:o.marca, modelo:o.modelo, color:o.color, upc:o.upc, carrier:o.carrier, tipo:o.tipo,
+          cantidad:Number(o.cantidad)||0, retrabajadas:Number(o.retrabajadas)||0, responsable:o.responsable, fecha_compromiso:o.compromiso||null, tienda:o.cliente||o.tienda||"",
+          factura:o.facturas||o.factura||"", correo:"", paso, surtido:null, piezas_surtidas:0}; })
+        .sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)) || (b.fila-a.fila));
+      ES.ev = {}; ES.origen = "demo";
+    }
+    ES.cargado = true;
+  }catch(e){ ES.error = e.message || String(e); }
+  ES.cargando = false;
+}
+async function esRecargar(){ await esCargar(); if($("#p-estatus").classList.contains("active")) renderEst(); const d=$("#esDOT"); if(d && d.open && d.dataset.id) esAbrirOT(d.dataset.id, true); }
+
+async function renderEst(){
+  const root = $("#estRoot"); if(!root) return;
+  if(!ES.cargado || (ES.origen==="sb") !== esSB()){ root.innerHTML = `<div class="card es-empty">Cargando estatus…</div>`; await esCargar(); }
+  if(ES.error){ root.innerHTML = `<div class="card es-empty">No se pudo leer el estatus: ${esc(ES.error)} <div style="margin-top:12px"><button class="btn sm" data-esr>Reintentar</button></div></div>`; return; }
+  const base = ES.ordenes.filter(o=>!ES.marca || esMN(o.marca)===ES.marca);
+  const marcas = [...new Set(ES.ordenes.map(o=>esMN(o.marca)))].filter(Boolean).sort();
+  const nom = m => (ES.ordenes.find(o=>esMN(o.marca)===m)||{}).marca || m;
+  const ab = m => ES.ordenes.filter(o=>(!m || esMN(o.marca)===m) && esAbierta(o)).length;
+  const cnt = v => base.filter(o=> v==="abiertas"?esAbierta(o) : v==="entregadas"?o.paso==="entregada" : v==="canceladas"?o.paso==="cancelada" : true).length;
+  const q = esSlug(ES.q).replace(/-/g," ");
+  const fs = base.filter(o=>{
+    if(ES.vista==="abiertas" && !esAbierta(o)) return false;
+    if(ES.vista==="entregadas" && o.paso!=="entregada") return false;
+    if(ES.vista==="canceladas" && o.paso!=="cancelada") return false;
+    if(ES.paso && o.paso!==ES.paso) return false;
+    if(q){ const t=esSlug([o.folio,o.fila,o.tienda,o.marca,o.modelo,o.color,o.tipo,o.carrier,o.factura,o.upc,o.correo].join(" ")).replace(/-/g," "); if(!q.split(" ").every(w=>t.includes(w))) return false; }
+    return true; });
+  const admin = esSB() && sbPerfil && sbPerfil.rol==="admin";
+  const yo = esSB() && sbPerfil ? `${esc(sbPerfil.nombre||"")} · ${esc(ES_ROL[sbPerfil.rol]||"")}` : "Vista de ejemplo";
+  root.innerHTML = `
+    <div class="es-head"><div><h2>Estatus de órdenes</h2><div class="cap">${ES.origen==="sb" ? "Seguimiento por marca · lo que ven los clientes en su liga" : "Inicia sesión (Opciones › Usuario y conexión) para ver y mover el estatus real."}</div></div>
+      <div class="es-acts"><span class="es-live${ES.vivo?"":" off"}" id="esLive"><i></i>${yo}</span>
+        ${admin?`<button class="btn light sm" data-esus>Usuarios</button>`:""}
+        ${esEdita() && ES.marca?`<button class="btn light sm" data-esliga>Copiar liga del cliente</button>`:""}
+        ${esEdita()?`<button class="btn sm" data-esnueva>+ Nueva OT</button>`:""}</div></div>
+    <div class="es-mk">${["",...marcas].map(m=>`<button type="button" class="${ES.marca===m?"on":""}" data-esm="${esc(m)}">${m?esLogo(nom(m)):'<span class="es-lo"><i>★</i></span>'}<span><b>${esc(m?nom(m):"Todas")}</b><small>${fmtN(ab(m))} abiertas</small></span></button>`).join("")}</div>
+    <div class="es-pipe">${ES_PASOS.map((p,i)=>`<button type="button" class="kpi es-st${ES.paso===p.k?" on":""}" data-esp="${p.k}"><span class="n">${i+1}</span><span class="ic">${esSvg(p.ic,15)}</span><div class="val">${fmtN(base.filter(o=>o.paso===p.k).length)}</div><div class="ft">${esc(p.l)}</div></button>`).join("")}</div>
+    <div class="es-bar"><div class="f"><input id="esQ" placeholder="Buscar tienda, modelo, factura, folio…" value="${esc(ES.q)}"></div>
+      <div class="seg">${[["abiertas","Abiertas"],["entregadas","Entregadas"],["canceladas","Canceladas"],["todas","Todas"]].map(([k,t])=>`<button type="button" data-esv="${k}" class="${ES.vista===k?"on":""}">${t}<em>${fmtN(cnt(k))}</em></button>`).join("")}</div></div>
+    <div class="es-list">${fs.length ? fs.slice(0,ES.limite).map(esTarjeta).join("") + (fs.length>ES.limite?`<button class="btn light es-more" data-esmas>Ver más (${fmtN(fs.length-ES.limite)} restantes)</button>`:"")
+      : `<div class="card es-empty">No hay órdenes${ES.vista==="abiertas"?" abiertas":""}${ES.paso?` en «${esc(esPasoTxt(ES.paso))}»`:""}${ES.q?" que coincidan con la búsqueda":""}.</div>`}</div>`;
+  const qi=$("#esQ"); qi.oninput = () => { ES.q=qi.value; ES.limite=60; clearTimeout(qi._t); qi._t=setTimeout(()=>{ renderEst().then(()=>{ const n=$("#esQ"); n.focus(); n.setSelectionRange(n.value.length,n.value.length); }); },250); };
+}
+function esStepper(o){
+  const can=o.paso==="cancelada", i=can?-1:ES_IDX[o.paso], fe={}; (ES.ev[o.id]||[]).forEach(e=>{ fe[e.paso]=e.creado; });
+  const warn = o.paso==="material_surtido" && o.surtido && o.surtido!=="completo";
+  const w = i<=0 ? 0 : (i/(ES_PASOS.length-1))*84;
+  return `<div class="es-stp${can?" cancel":""}"><span class="fl" style="width:${w}%"></span>${ES_PASOS.map((p,k)=>{ const c = k<i?"ok":k===i?"cur"+(k===ES_PASOS.length-1?" fin":"")+(warn&&k===1?" warn":""):"";
+    return `<div class="${c}"><span class="d">${k<i||(k===i&&k===ES_PASOS.length-1)?esSvg("check",13):esSvg(p.ic,13)}</span><small>${esc(p.t)}</small><em>${fe[p.k]&&k<=i?esc(new Date(fe[p.k]).toLocaleDateString("es-MX",{day:"2-digit",month:"short"})):""}</em></div>`; }).join("")}</div>`;
+}
+function esChips(o){ let c="";
+  if(o.surtido) c+=`<span class="es-ch ${o.surtido==="completo"?"com":o.surtido==="parcial"?"par":"inc"}">Material ${esc(ES_SURT[o.surtido].toLowerCase())}${o.surtido!=="completo"?` · ${fmtN(o.piezas_surtidas)}/${fmtN(o.cantidad)} pz`:""}</span>`;
+  if(esVencida(o)) c+=`<span class="es-ch ven">Compromiso vencido</span>`;
+  if(o.paso==="cancelada") c+=`<span class="es-ch can">Cancelada</span>`;
+  return c; }
+function esTarjeta(o){ const pct = o.cantidad ? Math.round(o.retrabajadas/o.cantidad*100) : 0;
+  return `<article class="card es-ot" data-esid="${esc(o.id)}">
+    <div><div class="t">${esc(o.tienda||"Sin tienda")}<span class="es-tag">${esc(o.marca)}</span></div>
+      <div class="m">${esc(o.modelo||"")}${o.color?` · ${esc(o.color)}`:""}</div>
+      <div class="s">${esc(o.tipo||"")}${o.carrier?` · ${esc(o.carrier)}`:""}<br>${esc(o.folio)} · OT ${esc(o.fila)} · ${esFD(o.fecha)}${o.factura?` · Fact. ${esc(o.factura)}`:""}</div>${esChips(o)}</div>
+    ${esStepper(o)}
+    <div class="es-av"><b>${fmtN(o.retrabajadas)}</b><span> / ${fmtN(o.cantidad)} pz</span><div class="tr"><i style="width:${Math.min(100,pct)}%"></i></div><small>${pct}% retrabajado${o.fecha_compromiso?` · compromiso ${esFD(o.fecha_compromiso)}`:""}</small></div></article>`; }
+
+function esDialogo(id){ let d=$("#"+id); if(!d){ d=document.createElement("dialog"); d.id=id; d.className="es-dlg"; document.body.appendChild(d);
+  d.addEventListener("click", e=>{ if(e.target.closest("[data-escerrar]")) d.close(); }); } return d; }
+function esAbrirOT(id, refrescar){
+  const o = ES.ordenes.find(x=>String(x.id)===String(id)), d=esDialogo("esDOT"); if(!o){ if(d.open) d.close(); return; }
+  d.dataset.id = o.id;
+  const evs = (ES.ev[o.id]||[]).slice().sort((a,b)=>String(b.creado).localeCompare(String(a.creado)));
+  const sig = o.paso==="cancelada" ? "recibida" : ES_PASOS[Math.min(ES_IDX[o.paso]+1, ES_PASOS.length-1)].k;
+  const form = esEdita() ? `<form id="esFPaso" class="es-form">
+      <div class="f"><label>Nuevo estatus</label><select name="paso">${ES_PASOS.map(p=>`<option value="${p.k}"${p.k===sig?" selected":""}>${esc(p.l)}</option>`).join("")}<option value="cancelada">Cancelar la orden</option></select></div>
+      <div class="hide" data-si="material_surtido"><div class="f"><label>¿Cómo se surtió?</label></div><div class="es-opts">${Object.entries(ES_SURT).map(([k,t])=>`<label><input type="radio" name="surtido" value="${k}"${(o.surtido||"completo")===k?" checked":""}>${esc(t)}</label>`).join("")}</div>
+        <div class="f" style="margin-top:10px"><label>Piezas que llegaron en esta entrega</label><input type="number" name="pzs" min="0" step="1" placeholder="Surtidas: ${fmtN(o.piezas_surtidas)} de ${fmtN(o.cantidad)}"></div></div>
+      <div class="f hide" data-si="en_proceso pendiente_calidad"><label>Piezas retrabajadas (acumulado)</label><input type="number" name="pzr" min="0" max="${o.cantidad}" step="1" value="${o.retrabajadas||""}"></div>
+      <div class="f"><label>Nota (opcional)</label><textarea name="nota" placeholder="Ej. llegó la segunda parcialidad, faltan 200 pz"></textarea></div>
+      <div class="es-err" id="esPErr"></div><div class="es-acts2"><button class="btn" type="submit">Guardar estatus</button></div></form>`
+    : `<div class="es-ro">${esSB() ? "Consulta de solo lectura." : "Vista de ejemplo: inicia sesión para mover el estatus."}</div>`;
+  d.innerHTML = `<div class="dh"><div>${esc(o.tienda||"Sin tienda")} · ${esc(o.marca)}<small>${esc(o.folio)} · OT ${esc(o.fila)} · ${esc(o.modelo||"")}${o.color?` · ${esc(o.color)}`:""} · ${esc(o.tipo||"")}</small></div><button class="x" type="button" data-escerrar aria-label="Cerrar">×</button></div>
+    <div class="db">${esStepper(o)}
+      <div class="es-kv">
+        <div><small>Estatus</small><b>${esc(esPasoTxt(o.paso))}</b></div><div><small>Avance</small><b>${fmtN(o.retrabajadas)} / ${fmtN(o.cantidad)} pz</b></div>
+        <div><small>Material surtido</small><b>${o.surtido?esc(ES_SURT[o.surtido])+` · ${fmtN(o.piezas_surtidas)} pz`:"—"}</b></div><div><small>Compromiso</small><b>${esFD(o.fecha_compromiso)}${esVencida(o)?" · vencida":""}</b></div>
+        <div><small>Fecha de orden</small><b>${esFD(o.fecha)}</b></div><div><small>Carrier</small><b>${esc(o.carrier||"—")}</b></div>
+        <div><small>Factura(s)</small><b>${esc(o.factura||"—")}</b></div><div><small>UPC</small><b>${esc(o.upc||"—")}</b></div>
+        ${o.responsable?`<div><small>Responsable</small><b>${esc(o.responsable)}</b></div>`:""}${o.correo?`<div style="grid-column:span 3"><small>Correo</small><b>${esc(o.correo)}</b></div>`:""}</div>
+      <div class="es-two"><div><h3>Historial</h3><div class="es-tl">${evs.map(e=>`<div class="e${e.paso==="cancelada"?" cancel":""}"><b>${esc(esPasoTxt(e.paso))}</b>${e.surtido?` · ${esc(ES_SURT[e.surtido])}`:""}${e.piezas!=null?` · ${fmtN(e.piezas)} pz`:""}<small>${esc(esFDT(e.creado))}${e.usuario_nombre?" · "+esc(e.usuario_nombre):""}</small>${e.nota?`<p>${esc(e.nota)}</p>`:""}</div>`).join("") || '<small style="color:var(--muted)">Sin movimientos.</small>'}</div></div>
+      <div>${esEdita()?"<h3>Actualizar estatus</h3>":""}${form}</div></div></div>`;
+  if(!refrescar || !d.open) d.showModal();
+  const f = $("#esFPaso"); if(!f) return;
+  const sync = () => { const v=f.paso.value; f.querySelectorAll("[data-si]").forEach(x=>x.classList.toggle("hide", !x.dataset.si.split(" ").includes(v))); };
+  f.paso.onchange = sync; sync();
+  f.onsubmit = async e => { e.preventDefault(); const v=f.paso.value, b=f.querySelector("[type=submit]");
+    const surt = v==="material_surtido" ? (f.querySelector("[name=surtido]:checked")||{}).value : null;
+    const pzv = v==="material_surtido" ? f.pzs.value : (v==="en_proceso"||v==="pendiente_calidad") ? f.pzr.value : "";
+    if(v==="cancelada" && !confirm("¿Cancelar esta orden? Queda en el historial.")) return;
+    b.disabled=true; b.textContent="Guardando…"; $("#esPErr").textContent="";
+    try{ await sbRpc("cambiar_paso",{p_orden:o.id, p_paso:v, p_surtido:surt||null, p_piezas:pzv===""?null:Number(pzv), p_nota:f.nota.value.trim()});
+      flash("Estatus actualizado: "+esPasoTxt(v)); await esRecargar(); if(typeof load==="function") load(); }
+    catch(err){ $("#esPErr").textContent=err.message; b.disabled=false; b.textContent="Guardar estatus"; } };
+}
+async function esUsuarios(){
+  const d=esDialogo("esDUs");
+  d.innerHTML = `<div class="dh"><div>Usuarios<small>Crea el usuario en Supabase › Authentication › Users (ej. nombre@tracker.rw) y dale aquí su perfil.</small></div><button class="x" type="button" data-escerrar aria-label="Cerrar">×</button></div><div class="db" id="esUsB">Cargando…</div>`;
+  if(!d.open) d.showModal();
+  let us=[]; try{ us = await sbRpc("lista_perfiles"); }catch(e){ $("#esUsB").innerHTML=`<div class="es-err">${esc(e.message)}</div>`; return; }
+  const corto = m => String(m||"").replace(/@tracker\.rw$/,"");
+  const marcas=[...new Set(["XIAOMI","OPPO","VIVO","ZTE","DJI","REALME","PHONE BRIDGE","INSTA","GAABOR"].concat(ES.ordenes.map(o=>esMN(o.marca))))].filter(Boolean).sort();
+  $("#esUsB").innerHTML = `<table class="es-us"><thead><tr><th>Nombre</th><th>Usuario</th><th>Perfil</th><th>Marcas</th><th>Último acceso</th><th></th></tr></thead><tbody>${us.map((u,i)=>`<tr><td>${esc(u.nombre)}${u.activo===false?' <small style="color:var(--bad)">(desactivado)</small>':""}</td><td>${esc(corto(u.email))}</td><td>${u.rol?esc(ES_ROL[u.rol]):'<b style="color:#d9b452">Sin perfil</b>'}</td><td>${esc((u.marcas||[]).join(", ")||"—")}</td><td>${u.ultimo_acceso?esc(esFDT(u.ultimo_acceso)):"—"}</td><td><button class="btn light sm" data-u="${i}">Editar</button></td></tr>`).join("")}</tbody></table>
+    <h3 style="margin:22px 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)">Dar perfil a un usuario</h3>
+    <form id="esFUs" class="es-grid"><div class="f"><label>Usuario o correo</label><input name="email" required placeholder="Ej. brandon"></div><div class="f"><label>Nombre</label><input name="nombre" required></div>
+      <div class="f"><label>Perfil</label><select name="rol"><option value="cliente">Consulta (cliente)</option><option value="editor">Edición</option><option value="admin">Administrador</option></select></div>
+      <div class="f w3" id="esUsM"><label>Marcas que puede consultar</label><div class="es-mchk">${marcas.map(m=>`<label><input type="checkbox" name="m" value="${esc(m)}">${esc(m)}</label>`).join("")}</div></div>
+      <label class="w3" style="display:flex;align-items:center;gap:8px;font-size:13px"><input type="checkbox" name="activo" checked> Activo</label>
+      <div class="es-err w3" id="esUsErr"></div><div class="es-acts2 w3"><button class="btn" type="submit">Guardar perfil</button></div></form>`;
+  const f=$("#esFUs"), sync=()=>$("#esUsM").classList.toggle("hide", f.rol.value!=="cliente"); f.rol.onchange=sync; sync();
+  d.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{ const u=us[+b.dataset.u]; f.email.value=corto(u.email); f.nombre.value=u.nombre||""; f.rol.value=u.rol||"cliente"; f.activo.checked=u.activo!==false; f.querySelectorAll("[name=m]").forEach(c=>c.checked=(u.marcas||[]).includes(c.value)); sync(); f.nombre.focus(); });
+  f.onsubmit = async e => { e.preventDefault(); const b=f.querySelector("[type=submit]"); b.disabled=true; $("#esUsErr").textContent="";
+    try{ await sbRpc("asignar_perfil",{p_email:aCorreo(f.email.value), p_nombre:f.nombre.value.trim(), p_rol:f.rol.value, p_marcas:f.rol.value==="cliente"?[...f.querySelectorAll("[name=m]:checked")].map(c=>c.value):[], p_activo:f.activo.checked}); flash("Perfil guardado"); esUsuarios(); }
+    catch(err){ $("#esUsErr").textContent=err.message; b.disabled=false; } };
+}
+$("#estRoot").addEventListener("click", async e=>{ const t=e.target; let b;
+  if((b=t.closest("[data-esm]"))){ ES.marca=b.dataset.esm; ES.paso=""; ES.limite=60; return renderEst(); }
+  if((b=t.closest("[data-esp]"))){ ES.paso = ES.paso===b.dataset.esp ? "" : b.dataset.esp; if(ES.paso==="entregada") ES.vista="entregadas"; else if(ES.paso && ES.vista!=="todas") ES.vista="abiertas"; ES.limite=60; return renderEst(); }
+  if((b=t.closest("[data-esv]"))){ ES.vista=b.dataset.esv; if(ES.vista!=="todas" && ES.paso && ((ES.vista==="entregadas")!==(ES.paso==="entregada"))) ES.paso=""; ES.limite=60; return renderEst(); }
+  if(t.closest("[data-esmas]")){ ES.limite+=60; return renderEst(); }
+  if(t.closest("[data-esr]")){ ES.cargado=false; return renderEst(); }
+  if(t.closest("[data-esus]")) return esUsuarios();
+  if(t.closest("[data-esnueva]")){ const r=$$("nav.tabs button").find(x=>x.dataset.tab==="reg"); if(r) r.click(); return; }
+  if(t.closest("[data-esliga]")){ const url=location.origin+location.pathname.replace(/[^/]*$/,"")+"estatus.html?marca="+encodeURIComponent(ES.marca); try{ await navigator.clipboard.writeText(url); flash("Liga copiada: "+url); }catch(_){ prompt("Copia la liga de consulta:", url); } return; }
+  if((b=t.closest("[data-esid]"))) esAbrirOT(b.dataset.esid);
+});
 /* ================= todo ================= */
 function renderAll(){
   fillFormLists(); renderDash(); renderC4(); renderRecent(); renderOrdenes();
   if($("#p-cat").classList.contains("active")) renderCat();
+  if($("#p-estatus").classList.contains("active")){ if(ES.origen!=="sb") ES.cargado=false; renderEst(); }
 }
 
 /* ================= eventos ================= */
 $$("nav.tabs button").forEach(b=>b.onclick=()=>{
-  if(b.dataset.href){ location.href=b.dataset.href; return; }   // Estatus: página aparte con login (Supabase)
   if(soloVista() && ["reg","ord"].includes(b.dataset.tab)) return;
   const tabsAll=$$("nav.tabs button"), ant=tabsAll.findIndex(x=>x.classList.contains("active")), nue=tabsAll.indexOf(b);
   $$("nav.tabs button").forEach(x=>x.classList.toggle("active",x===b));
@@ -9049,6 +9311,7 @@ $$("nav.tabs button").forEach(b=>b.onclick=()=>{
   if(b.dataset.tab==="c4") renderC4();
   if(b.dataset.tab==="prod") renderProd();
   if(b.dataset.tab==="cat") renderCat();
+  if(b.dataset.tab==="estatus") renderEst();
   // La animación arranca ya con el contenido dibujado, una sola vez (sin el desvanecido base del tema).
   if(anima) requestAnimationFrame(()=>{ pn.classList.remove("rk-pre"); pn.classList.add("rk-in"); pn._rk=setTimeout(()=>pn.classList.remove("rk-in"),900); });
   $("#fab").classList.toggle("hide", b.dataset.tab==="reg");

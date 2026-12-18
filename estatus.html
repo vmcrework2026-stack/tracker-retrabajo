@@ -241,6 +241,7 @@ const ROL = {admin:"Administrador", editor:"Edición", cliente:"Consulta"};
 const pasoTxt = k => k==="cancelada" ? "Cancelada" : (PASOS[IDX[k]]||{}).l || k;
 
 /* ===================== Datos: Supabase o demo ===================== */
+const aCorreo = u => { u=String(u||"").trim().toLowerCase(); return u.includes("@") ? u : u+"@tracker.rw"; };
 const CFG = window.RW_SUPABASE || {};
 const DEMO = !(CFG.url && CFG.key);
 let sb = null;
@@ -248,7 +249,6 @@ const DB = {};
 if(!DEMO){
   DB.cargar = () => new Promise((ok,ko)=>{ const s=document.createElement("script"); s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"; s.onload=()=>{ sb=window.supabase.createClient(CFG.url,CFG.key); ok(); }; s.onerror=()=>ko(new Error("No se pudo cargar la librería de Supabase")); document.head.appendChild(s); });
   DB.sesion = async () => (await sb.auth.getSession()).data.session;
-  const aCorreo = u => { u=String(u||"").trim().toLowerCase(); return u.includes("@") ? u : u+"@tracker.rw"; };
   DB.entrar = async (email,pass) => { const {data,error}=await sb.auth.signInWithPassword({email:aCorreo(email),password:pass}); if(error) throw new Error(error.message==="Invalid login credentials"?"Usuario o contraseña incorrectos":error.message); return data.session; };
   DB.salir = () => sb.auth.signOut();
   DB.olvido = async email => { const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname}); if(error) throw error; };

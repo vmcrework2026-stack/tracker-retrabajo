@@ -7,5 +7,5 @@ window.RW_SUPABASE = {
   // Tracker principal (index.html): mientras sea false sigue usando el Google Sheet (Apps Script).
   // Para probarlo con Supabase antes del cambio, abre la página con ?supabase=1 (y ?supabase=0 para regresar).
   // El día del cambio, después de importar, cámbialo a true.
-  tracker: false
+  tracker: true
 };

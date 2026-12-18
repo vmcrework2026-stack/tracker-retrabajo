@@ -156,7 +156,7 @@
     <div id="lgForm">
       <h1>Iniciar sesión</h1><p>Entra con el correo y la contraseña que te dio VMC.</p>
       <form id="fLogin" autocomplete="on">
-        <label class="f">Correo<input type="email" name="email" autocomplete="username" required></label>
+        <label class="f">Usuario<input type="text" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Ej. brandon" required></label>
         <label class="f">Contraseña<input type="password" name="pass" autocomplete="current-password" required></label>
         <div class="err" id="lgErr"></div>
         <button class="btn" type="submit">Entrar</button>
@@ -248,7 +248,8 @@ const DB = {};
 if(!DEMO){
   DB.cargar = () => new Promise((ok,ko)=>{ const s=document.createElement("script"); s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"; s.onload=()=>{ sb=window.supabase.createClient(CFG.url,CFG.key); ok(); }; s.onerror=()=>ko(new Error("No se pudo cargar la librería de Supabase")); document.head.appendChild(s); });
   DB.sesion = async () => (await sb.auth.getSession()).data.session;
-  DB.entrar = async (email,pass) => { const {data,error}=await sb.auth.signInWithPassword({email,password:pass}); if(error) throw new Error(error.message==="Invalid login credentials"?"Correo o contraseña incorrectos":error.message); return data.session; };
+  const aCorreo = u => { u=String(u||"").trim().toLowerCase(); return u.includes("@") ? u : u+"@tracker.rw"; };
+  DB.entrar = async (email,pass) => { const {data,error}=await sb.auth.signInWithPassword({email:aCorreo(email),password:pass}); if(error) throw new Error(error.message==="Invalid login credentials"?"Usuario o contraseña incorrectos":error.message); return data.session; };
   DB.salir = () => sb.auth.signOut();
   DB.olvido = async email => { const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname}); if(error) throw error; };
   DB.nuevaClave = async pass => { const {error}=await sb.auth.updateUser({password:pass}); if(error) throw error; };
@@ -512,17 +513,17 @@ async function abrirUsuarios(){
   d.showModal();
   let us=[]; try{ us = await DB.usuarios(); }catch(e){ $("#usB").innerHTML = `<div class="err">${esc(e.message)}</div>`; return; }
   const marcas=[...new Set(MARCAS_BASE.map(MN).concat(S.ordenes.map(o=>MN(o.marca))))].filter(Boolean).sort();
-  $("#usB").innerHTML = `<table class="us"><thead><tr><th>Nombre</th><th>Correo</th><th>Perfil</th><th>Marcas</th><th>Último acceso</th><th></th></tr></thead><tbody>${us.map((u,i)=>`<tr><td>${esc(u.nombre)}${u.activo===false?' <small style="color:var(--bad)">(desactivado)</small>':""}</td><td>${esc(u.email)}</td><td>${u.rol?esc(ROL[u.rol]):'<b style="color:var(--warn)">Sin perfil</b>'}</td><td>${esc((u.marcas||[]).join(", ")||"—")}</td><td>${u.ultimo_acceso?esc(fDT(u.ultimo_acceso)):"—"}</td><td><button class="btn light sm" data-u="${i}">Editar</button></td></tr>`).join("")}</tbody></table>
+  $("#usB").innerHTML = `<table class="us"><thead><tr><th>Nombre</th><th>Usuario</th><th>Perfil</th><th>Marcas</th><th>Último acceso</th><th></th></tr></thead><tbody>${us.map((u,i)=>`<tr><td>${esc(u.nombre)}${u.activo===false?' <small style="color:var(--bad)">(desactivado)</small>':""}</td><td>${esc(String(u.email||"").replace(/@tracker\.rw$/,""))}</td><td>${u.rol?esc(ROL[u.rol]):'<b style="color:var(--warn)">Sin perfil</b>'}</td><td>${esc((u.marcas||[]).join(", ")||"—")}</td><td>${u.ultimo_acceso?esc(fDT(u.ultimo_acceso)):"—"}</td><td><button class="btn light sm" data-u="${i}">Editar</button></td></tr>`).join("")}</tbody></table>
     <h3 style="margin-top:24px">Dar perfil a un usuario</h3>
-    <form id="fUs" class="grid"><label class="f">Correo<input name="email" type="email" required></label><label class="f">Nombre<input name="nombre" required></label>
+    <form id="fUs" class="grid"><label class="f">Usuario o correo<input name="email" required placeholder="Ej. brandon"></label><label class="f">Nombre<input name="nombre" required></label>
       <label class="f">Perfil<select name="rol"><option value="cliente">Consulta (cliente / comercial)</option><option value="editor">Edición</option><option value="admin">Administrador</option></select></label>
       <div class="f w3" id="usM">Marcas que puede consultar<div class="mchk">${marcas.map(m=>`<label><input type="checkbox" name="m" value="${esc(m)}">${esc(m)}</label>`).join("")}</div></div>
       <label class="f" style="flex-direction:row;align-items:center"><input type="checkbox" name="activo" checked style="width:auto;height:auto"> Activo</label>
       <div class="err w3" id="usErr"></div><div class="actions w3"><button class="btn" type="submit">Guardar perfil</button></div></form>`;
   const f=$("#fUs"); const sync=()=>$("#usM").classList.toggle("hide", f.rol.value!=="cliente"); f.rol.onchange=sync; sync();
-  $$("#usB [data-u]").forEach(b=>b.onclick=()=>{ const u=us[+b.dataset.u]; f.email.value=u.email; f.nombre.value=u.nombre||""; f.rol.value=u.rol||"cliente"; f.activo.checked=u.activo!==false; f.querySelectorAll("[name=m]").forEach(c=>c.checked=(u.marcas||[]).includes(c.value)); sync(); f.nombre.focus(); });
+  $$("#usB [data-u]").forEach(b=>b.onclick=()=>{ const u=us[+b.dataset.u]; f.email.value=String(u.email||"").replace(/@tracker\.rw$/,""); f.nombre.value=u.nombre||""; f.rol.value=u.rol||"cliente"; f.activo.checked=u.activo!==false; f.querySelectorAll("[name=m]").forEach(c=>c.checked=(u.marcas||[]).includes(c.value)); sync(); f.nombre.focus(); });
   f.onsubmit = async e => { e.preventDefault(); const b=f.querySelector("[type=submit]"); b.disabled=true; $("#usErr").textContent="";
-    try{ await DB.asignar({email:f.email.value.trim(), nombre:f.nombre.value.trim(), rol:f.rol.value, marcas:f.rol.value==="cliente"?[...f.querySelectorAll("[name=m]:checked")].map(c=>c.value):[], activo:f.activo.checked}); toast("Perfil guardado"); abrirUsuarios(); }
+    try{ await DB.asignar({email:aCorreo(f.email.value), nombre:f.nombre.value.trim(), rol:f.rol.value, marcas:f.rol.value==="cliente"?[...f.querySelectorAll("[name=m]:checked")].map(c=>c.value):[], activo:f.activo.checked}); toast("Perfil guardado"); abrirUsuarios(); }
     catch(err){ $("#usErr").textContent=err.message; b.disabled=false; } };
 }
 
@@ -544,7 +545,8 @@ $("#bLiga").onclick = async () => { const url = location.origin+location.pathnam
 $("#bSalir").onclick = $("#sinSalir").onclick = async () => { await DB.salir(); location.href = location.pathname + (S.marcaURL?"?marca="+encodeURIComponent(S.marcaURL):""); };
 $("#fLogin").onsubmit = async e => { e.preventDefault(); const f=e.target, b=f.querySelector("[type=submit]"); b.disabled=true; $("#lgErr").textContent="";
   try{ const ses=await DB.entrar(f.email.value.trim(), f.pass.value); await entrarCon(ses); }catch(err){ $("#lgErr").textContent=err.message; } b.disabled=false; };
-$("#lgOlvido").onclick = async () => { const em=$("#fLogin").email.value.trim(); if(!em){ $("#lgErr").textContent="Escribe tu correo y vuelve a dar clic en «¿Olvidaste tu contraseña?»."; return; }
+$("#lgOlvido").onclick = async () => { const u=$("#fLogin").email.value.trim(); if(!u){ $("#lgErr").textContent="Escribe tu usuario y vuelve a dar clic en «¿Olvidaste tu contraseña?»."; return; }
+  const em=aCorreo(u); if(em.endsWith("@tracker.rw")){ $("#lgErr").textContent="Pide al administrador que te asigne una contraseña nueva."; return; }
   try{ await DB.olvido(em); $("#lgErr").textContent=""; toast("Te enviamos un correo para cambiar tu contraseña."); }catch(err){ $("#lgErr").textContent=err.message; } };
 $("#fNueva").onsubmit = async e => { e.preventDefault(); try{ await DB.nuevaClave(e.target.pass.value); history.replaceState(null,"",location.pathname); await entrarCon(await DB.sesion()); }catch(err){ $("#nvErr").textContent=err.message; } };
 

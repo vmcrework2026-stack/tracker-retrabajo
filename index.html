@@ -4965,6 +4965,7 @@ $$(".lg-stack,.lg-stack2").forEach(el=>el.innerHTML=`<span><i style="background:
 
 /* ================= Supabase: reemplaza al Apps Script cuando estatus-config.js tiene la conexión ================= */
 const SBC = window.RW_SUPABASE || {};
+const aCorreo = u => { u=String(u||"").trim().toLowerCase(); return u.includes("@") ? u : u+"@tracker.rw"; };
 const SB_ON = (()=>{ if(!(SBC.url && SBC.key)) return false;
   const q = new URLSearchParams(location.search).get("supabase");
   try{ if(q==="1") localStorage.setItem("trw_sb","1"); if(q==="0") localStorage.removeItem("trw_sb"); }catch(e){}
@@ -5045,7 +5046,7 @@ function sbDialogo(){
     ${dentro ? `<p style="margin:0 0 14px">Sesión iniciada como <b>${esc((sbPerfil&&sbPerfil.nombre)||sbSes.user.email)}</b> · ${esc(sbSes.user.email)}${sbPerfil&&sbPerfil.rol?` · <b>${sbPerfil.rol==="admin"?"Administrador":sbPerfil.rol==="editor"?"Edición":"Consulta"}</b>`:" · <b style='color:var(--c-pen)'>sin perfil asignado</b>"}</p>
       <div class="actions" style="justify-content:flex-start"><a class="btn light" href="estatus.html" style="text-decoration:none">Estatus de órdenes</a><button type="button" class="btn light" id="sbSalir">Cerrar sesión</button></div>`
     : `<form id="sbLogin" style="display:flex;flex-direction:column;gap:12px">
-        <div class="field"><label>Correo</label><input name="email" type="email" autocomplete="username" required></div>
+        <div class="field"><label>Usuario</label><input name="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Ej. kevin" required></div>
         <div class="field"><label>Contraseña</label><input name="pass" type="password" autocomplete="current-password" required></div>
         <p class="msg" id="sbLMsg"></p>
         <div class="actions"><button class="btn" type="submit">Entrar</button><button class="btn light" type="button" data-x>Seguir en modo demostración</button></div></form>`}
@@ -5059,8 +5060,8 @@ function sbDialogo(){
   dl.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>dl.close());
   const f = $("#sbLogin");
   if(f) f.onsubmit = async e => { e.preventDefault(); const m=$("#sbLMsg"), b=f.querySelector("[type=submit]"); b.disabled=true; m.className="msg"; m.textContent="Entrando…";
-    const {data, error} = await sb.auth.signInWithPassword({email:f.email.value.trim(), password:f.pass.value});
-    if(error){ m.className="msg err"; m.textContent = error.message==="Invalid login credentials" ? "Correo o contraseña incorrectos" : error.message; b.disabled=false; return; }
+    const {data, error} = await sb.auth.signInWithPassword({email:aCorreo(f.email.value), password:f.pass.value});
+    if(error){ m.className="msg err"; m.textContent = error.message==="Invalid login credentials" ? "Usuario o contraseña incorrectos" : error.message; b.disabled=false; return; }
     sbSes = data.session; try{ await sbLeerPerfil(); }catch(err){ m.className="msg err"; m.textContent=err.message; b.disabled=false; return; }
     if(!sbPuede()){ m.className="msg err"; m.textContent = sbPerfil && sbPerfil.rol ? "Tu usuario es de consulta: usa la página de Estatus." : "Tu usuario todavía no tiene perfil. Pide al Administrador que te lo asigne."; b.disabled=false; return; }
     dl.close(); load(); };

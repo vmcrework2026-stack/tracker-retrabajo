@@ -43,10 +43,18 @@ create table perfiles (
   creado timestamptz not null default now()
 );
 
+-- Perfiles previstos: si el usuario se crea con un correo de esta lista, recibe su perfil solo.
+-- (Los nombres reales se cargan directo en Supabase, no en este archivo público.)
+create table perfiles_previstos (email text primary key, nombre text not null, rol rw_rol not null, marcas text[] not null default '{}');
+alter table perfiles_previstos enable row level security;
+revoke all on perfiles_previstos from anon, authenticated;
 create or replace function crear_perfil() returns trigger
 language plpgsql security definer set search_path = public as $$
+declare pv perfiles_previstos;
 begin
-  insert into perfiles (id, nombre) values (new.id, coalesce(new.raw_user_meta_data->>'nombre', split_part(new.email, '@', 1)))
+  select * into pv from perfiles_previstos where email = lower(new.email);
+  insert into perfiles (id, nombre, rol, marcas)
+  values (new.id, coalesce(pv.nombre, new.raw_user_meta_data->>'nombre', split_part(new.email, '@', 1)), pv.rol, coalesce(pv.marcas, '{}'))
   on conflict (id) do nothing;
   return new;
 end $$;

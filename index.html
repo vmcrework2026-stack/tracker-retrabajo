@@ -5079,6 +5079,7 @@ async function sbLeerPerfil(){
   if(error) throw new Error(error.message);
   sbPerfil = data;
   document.body.classList.toggle("es-cliente", !!(sbPerfil && sbPerfil.activo!==false && sbPerfil.rol==="cliente"));   // clientes: solo la pestaña Estatus
+  if(sbPuede()){ try{ localStorage.removeItem("trw_vista"); }catch(e){} ROL="editor"; aplicarVista(); }   // con usuario de Administrador/Edición siempre entran con Registrar y Actualizar visibles
 }
 const sbPuede = () => !!(sbPerfil && sbPerfil.activo!==false && (sbPerfil.rol==="admin" || sbPerfil.rol==="editor"));
 const sbErr = e => new Error((e && (e.message || e.details)) || "Error de Supabase");

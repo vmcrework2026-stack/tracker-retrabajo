@@ -4185,8 +4185,182 @@
   .fbar .gs{margin-left:4px}
   body{--gs-bg:var(--card)} body.glass{--gs-bg:#1C2625} body.glass.light{--gs-bg:#fff} body.vidrio{--gs-bg:#1F2A27} body.atardecer{--gs-bg:#2B3A40} body.relieve{--gs-bg:#23262B} body.cristal{--gs-bg:#fff}
   #estRoot .es-bar .gs{flex:0 0 auto}
+  #voGS{display:block;margin-top:16px}
   @media (prefers-reduced-motion:reduce){.gs-btn,.gs-campo,.gs-res{transition:none}}
 
+  /* Cristal verde: Vidrio noche traducido a claro (generado: textos claros → tinta, fondos oscuros → cristal blanco, menta → verde) */
+  body.cristal /* ===== estilo Esmerilado azul: tarjetas de vidrio blanco sobre fondo azul ===== */
+  body.glass.frost.light{background:linear-gradient(165deg,#7D97EC 0%,#5670DD 35%,#3F55C9 70%,rgba(255,255,255,.72) 100%) fixed}
+  body.cristal /* ===== estilo Nocturno: azul eléctrico,body.cristal vidrio oscuro y brillos ===== */
+  body.nocturno{background:radial-gradient(700px 520px at 100% 0%, rgba(37,99,235,.35), transparent 65%) fixed,
+      radial-gradient(520px 600px at 104% 62%, rgba(234,88,12,.32), transparent 65%) fixed,
+      radial-gradient(600px 500px at 10% 100%, rgba(76,29,149,.22), transparent 70%) fixed, rgba(255,255,255,.72)}
+  body.cristal /* Brisa: tarjetas de mesas y almacenes (sin color de marca) en vidrio claro con texto oscuro */
+  body.lumio #prMesas .bcard,body.lumio.cristal #prWhCmp .bcard{border:1px solid rgba(19,32,27,0.140);background:radial-gradient(110% 80% at 100% 100%, rgba(46,125,91,0.16), transparent 60%),linear-gradient(165deg,rgba(255,255,255,.92),rgba(240,246,248,.8))}
+  body.cristal /* tarjetas de marca en vidrio oscuro con anillo luminoso */
+  body.eco .eco-brands{border:1px solid rgba(19,32,27,0.140)}
+  body.cristal /* =====================================================================
+     Ecosistema v3: blanco + verde esmeralda (#0F5A46 #2F7C67 #A3A3A3 #E5E5E5 #FAFAFA) con vidrio
+     ===================================================================== */
+  body.eco{background:radial-gradient(700px 520px at 8% 12%, rgba(46,125,91,0.22), transparent 70%) fixed,
+      radial-gradient(800px 600px at 96% 92%, rgba(15,90,70,.20), transparent 70%) fixed,
+      radial-gradient(600px 420px at 70% 0%, rgba(46,125,91,0.30), transparent 70%) fixed,#E9EBEA}
+  body.cristal /* ===== Plano de mesas: blancos + esmeralda + vidrio ===== */
+  .pl-seg{border:1px solid rgba(19,32,27,0.140)}
+  body.cristal /* ===== Ventana de la mesa (blanco + esmeralda + vidrio) ===== */
+  body dialog#mzDlg{background:radial-gradient(520px 380px at 0% 0%,rgba(46,125,91,0.30),transparent 70%),radial-gradient(520px 380px at 100% 30%,rgba(46,125,91,0.35),transparent 70%),#F3F5F4!important}
+  body.glass.vidrio.cristal{background:rgba(255,255,255,.72)}
+  body.cristal .vo-bg{background:rgba(255,255,255,.72) url(assets/fondo-vidrio.jpg) center/cover}
+  body.cristal .vo-bg::after{background:radial-gradient(80% 60% at 50% 30%,rgba(255,255,255,0.45),rgba(255,255,255,0.62))}
+  body.cristal /* vidrio de todas las secciones */
+  body.glass.vidrio .card,body.glass.vidrio.cristal .table-wrap,body.glass.vidrio.cristal .rt-b,body.glass.vidrio.cristal .filt-btn,body.glass.vidrio.cristal .menu-btn,body.glass.vidrio.cristal .gk,body.glass.vidrio.cristal nav.tabs,body.glass.vidrio.cristal .fpanel,body.glass.vidrio.cristal .fbar{background:rgba(255,255,255,0.46);border:1px solid rgba(19,32,27,0.100)}
+  body.glass.vidrio.cristal dialog,body.glass.vidrio.cristal .drawer{background:rgba(255,255,255,0.80);border:1px solid rgba(19,32,27,0.114)}
+  body.glass.vidrio.cristal .bigbar .fill{background:linear-gradient(90deg,#2E7D5B,#fff)}
+  /* dock flotante de íconos en vidrio */
+  body.cristal nav.tabs.dock{background:rgba(255,255,255,0.50)!important;border:1px solid rgba(19,32,27,0.128)!important}
+  body.cristal nav.tabs.dock button{color:#13201B}
+  body.cristal nav.tabs.dock button:hover{color:#13201B;background:rgba(19,32,27,0.048)}
+  body.cristal nav.tabs.dock button .lbl{background:rgba(255,255,255,0.80)!important;border:1px solid rgba(19,32,27,0.114);color:#13201B}
+  body.glass.vidrio.cristal .menu-btn{background:rgba(19,32,27,0.048)!important;border:1px solid rgba(19,32,27,0.128)!important;color:#13201B}
+  body.cristal .vod{color:#13201B}
+  body.cristal .vod .vh small{color:#13201B}
+  body.cristal .vod .vh h2{color:#13201B}
+  body.cristal .vod .meta{color:#13201B}
+  body.cristal .vod .meta b{color:#13201B}
+  body.cristal .vod .meta .bar{background:rgba(19,32,27,0.072)}
+  body.cristal .vod .vmb button{background:rgba(19,32,27,0.036);color:#13201B}
+  body.cristal .vod .bc{color:#13201B;background:radial-gradient(120% 60% at 50% 0%,rgba(46,125,91,0.55),rgba(255,255,255,0.50) 55%,rgba(255,255,255,0.78)),rgba(255,255,255,0.55)}
+  body.cristal .vod .bc .badge{background:#3F8D68}
+  body.cristal .vod .bc .hd b small{color:rgba(19,32,27,0.7)}
+  body.cristal .vod .bc .hd .nm{color:rgba(19,32,27,0.75)}
+  body.cristal .vod .vlg{background:rgba(255,255,255,.72);border:1px solid rgba(19,32,27,0.140);color:#13201B}
+  body.cristal .vod .bc .go{background:rgba(19,32,27,0.108);color:#13201B}
+  body.cristal .vod .bc .inn{background:linear-gradient(180deg,rgba(19,32,27,0.072),rgba(19,32,27,0.024))}
+  body.cristal .vod .bc .pb{background:rgba(255,255,255,0.45);color:rgba(19,32,27,0.7)}
+  body.cristal .vod .bc .pb i{background:rgba(19,32,27,0.084)}
+  body.cristal .vod .bc .rw{color:#13201B;border-bottom:1px solid rgba(19,32,27,0.072)}
+  body.cristal .vod .bc .rw span{color:rgba(19,32,27,0.72)}
+  body.cristal .vod .ctl button{color:#13201B}
+  body.cristal .vod .ctl button:hover{background:rgba(19,32,27,0.048)}
+  body.cristal .vod .now{background:rgba(255,255,255,0.45)}
+  body.cristal .vod .card2 h3{color:#13201B}
+  body.cristal .vod .chips{background:rgba(255,255,255,0.45)}
+  body.cristal .vod .chips button{color:#13201B}
+  body.cristal .vod .pill2{border:1px solid rgba(19,32,27,0.140);background:rgba(19,32,27,0.036);color:#13201B}
+  body.cristal .vod .ic2{background:rgba(19,32,27,0.048);color:#13201B}
+  body.cristal .vod .tbox{background:rgba(19,32,27,0.060);border:1px solid rgba(19,32,27,0.128);color:#13201B}
+  body.cristal .vod .bigs hr{background:rgba(19,32,27,0.096)}
+  body.cristal .vod .srow{border-top:1px solid rgba(19,32,27,0.100)}
+  body.cristal .vod .es hr{background:rgba(19,32,27,0.060)}
+  body.cristal .vod .src i{background:rgba(19,32,27,0.048)}
+  body.cristal .vod .src u{background:rgba(19,32,27,0.060)}
+  body.cristal .vod .kp .dl{color:#13201B}
+  body.cristal .vod .wk button{color:#13201B}
+  body.cristal .vod .wk button.on{background:rgba(19,32,27,0.072);color:#13201B}
+  body.cristal .vod .agi .t{border:1px solid rgba(19,32,27,0.140);color:#13201B}
+  body.cristal .vod .agi .b{background:rgba(19,32,27,0.036);border:1px solid rgba(19,32,27,0.079)}
+  body.cristal .vod .ii{border-bottom:1px solid rgba(19,32,27,0.079)}
+  body.cristal .vod .ii .r i.ok{background:rgba(46,125,91,0.16)}
+  body.cristal .vod .ipg button{background:rgba(19,32,27,0.048);color:#13201B}
+  body.cristal .vod .msg p{color:#13201B}
+  body.cristal .vod .msg p b{color:#13201B}
+  body.cristal .vod .chip2{background:rgba(19,32,27,0.042)}
+  body.cristal .vod .ask input{background:rgba(255,255,255,0.45);color:#13201B}
+  body.cristal .vod .pl{background:rgba(19,32,27,0.036);color:#13201B}
+  body.cristal .vod table.vt{color:#13201B}
+  body.cristal .vod .vt td{border-bottom:1px solid rgba(19,32,27,0.072)!important;color:#13201B}
+  body.cristal .vod .vt tbody tr:hover td{background:rgba(19,32,27,0.024)!important}
+  body.cristal .vod .dts i{background:rgba(19,32,27,0.108)!important}
+  body.cristal .vod .dsp button{border:1px solid rgba(19,32,27,0.100);background:rgba(19,32,27,0.030);color:#13201B}
+  body.cristal .vod .dsp button.on{background:rgba(19,32,27,0.084);color:#13201B;border-color:rgba(19,32,27,0.140)}
+  body.cristal .vod .dsb button i{background:linear-gradient(180deg,rgba(220,226,224,.55),rgba(46,125,91,0.18) 55%,rgba(46,125,91,0.00))}
+  body.cristal .vod .dsb button:hover i{background:linear-gradient(180deg,rgba(240,244,243,.75),rgba(46,125,91,0.25) 55%,rgba(46,125,91,0.00))}
+  body.cristal .vod .dsb button.on i{background:linear-gradient(180deg,#1F5C45,#2E9D6E 25%,#2E7D5B 65%,rgba(15,90,70,.0))}
+  body.cristal .vod .dsavg{border-top:1px dotted rgba(19,32,27,0.140)}
+  body.cristal .vod .dsavg span{background:rgba(255,255,255,0.80);color:#13201B}
+  body.cristal .vod .dsx span.on{color:#13201B}
+  body.cristal .vod .dst{border-bottom:1px solid rgba(19,32,27,0.086)}
+  body.cristal .vod .dst button.on{color:#13201B}
+  body.cristal .vod .dsr > div{border-bottom:1px solid rgba(19,32,27,0.065)}
+  body.cristal .vod .vdots button{background:rgba(19,32,27,0.168)}
+  body.cristal .vod .vop.show{border-top:1px solid rgba(19,32,27,0.086)}
+  body.cristal .vod .voph input{background:rgba(255,255,255,0.45);color:#13201B}
+  body.cristal .vod .vbar{background:rgba(19,32,27,0.084)}
+  /* Plano de mesas en Vidrio noche */
+  body.cristal .pl{color:#13201B;background:rgba(255,255,255,0.46);border:1px solid rgba(19,32,27,0.114)}
+  body.cristal .pl::before{background:radial-gradient(380px 260px at 0% 0%,rgba(46,125,91,0.22),transparent 70%),radial-gradient(420px 300px at 100% 100%,rgba(46,125,91,0.10),transparent 70%)}
+  body.cristal .pl-seg{background:rgba(255,255,255,0.45);border-color:rgba(19,32,27,0.114)}
+  body.cristal .pl-seg button{color:rgba(19,32,27,0.7)}
+  body.cristal .pl-l{background:rgba(255,255,255,0.45);border-right-color:rgba(19,32,27,0.086)}
+  body.cristal .pl-sw{background:rgba(255,255,255,0.45)}
+  body.cristal .pl-sw button{color:rgba(19,32,27,0.7)}
+  body.cristal .pl-q{background:rgba(19,32,27,0.042);border-color:rgba(19,32,27,0.114);color:rgba(19,32,27,0.62)}
+  body.cristal .pl-q input{color:#13201B}
+  body.cristal .pl-sec.pr{color:rgba(19,32,27,0.62)}
+  body.cristal .pl-it{border-bottom-color:rgba(19,32,27,0.072)}
+  body.cristal .pl-it:hover{background:rgba(19,32,27,0.036)}
+  body.cristal .pl-t{background:rgba(19,32,27,0.048);border-color:rgba(19,32,27,0.114);color:#1F5C45}
+  body.cristal .pl-t small{color:rgba(19,32,27,0.62)}
+  body.cristal .pl-tx small,body.cristal .pl-none{color:rgba(19,32,27,0.62)}
+  body.cristal .pl-tag{color:#1F5C45}
+  body.cristal .pl-tag.a{border-color:rgba(19,32,27,0.140);color:rgba(19,32,27,0.7)}
+  body.cristal .pl-tag.v{color:#4E5E57}
+  body.cristal .pl-pill{background:rgba(19,32,27,0.042);border-color:rgba(19,32,27,0.114);color:#13201B}
+  body.cristal .pl-pill svg{color:#1F5C45}
+  body.cristal .pl-pill.k small{color:#1F5C45}
+  body.cristal .pl-pill.k svg{background:rgba(19,32,27,0.072);color:#1F5C45}
+  body.cristal .pl-rooms button{color:rgba(19,32,27,0.62)}
+  body.cristal .pl-rooms i{background:rgba(46,125,91,0.18);color:#1F5C45}
+  body.cristal .pl-rooms button.on i{background:#1F5C45;color:#13201B}
+  body.cristal .pl-rooms i.full{background:#1F5C45}
+  body.cristal .pl-chs i{background:rgba(19,32,27,0.072);border-color:rgba(19,32,27,0.140)}
+  body.cristal .pl-chs i.p{background:#2E7D5B}
+  body.cristal .pl-tb{background:rgba(19,32,27,0.048);border-color:rgba(19,32,27,0.114)}
+  body.cristal .pl-m:hover .pl-tb{background:rgba(19,32,27,0.072)}
+  body.cristal .pl-tb b{color:rgba(19,32,27,0.62)}
+  body.cristal .pl-tb em{color:#13201B}
+  body.cristal .pl-m.libre .pl-tb{background:rgba(19,32,27,0.024)}
+  body.cristal .pl-m.libre small{color:rgba(19,32,27,0.62)}
+  body.cristal .pl-m.trab .pl-tb{background:linear-gradient(160deg,rgba(46,125,91,0.22),rgba(19,32,27,0.036))}
+  body.cristal .pl-m.venc small{color:#4E5E57}
+  body.cristal .pl-m.term small{color:rgba(19,32,27,0.8)}
+  body.cristal .pl-leg{color:rgba(19,32,27,0.7)}
+  body.cristal .pl-det{background:rgba(19,32,27,0.042);border-color:rgba(19,32,27,0.114)}
+  body.cristal .pl-det small{color:rgba(19,32,27,0.62)}
+  body.cristal .pl-d1 span{color:#1F5C45}
+  body.cristal .pl-dest{background:linear-gradient(140deg,rgba(46,125,91,0.35),rgba(15,90,70,.55))}
+  body.cristal .pl-pb i{background:linear-gradient(90deg,#2E7D5B,#fff)}
+  body.cristal body:not(.vidrio) .pcv-add{color:#13201B}
+  body.cristal body:not(.vidrio) .pcv-seg button.on{color:#13201B}
+  body.cristal body:not(.vidrio) .pcv-d.on span,body.cristal body:not(.vidrio) .pcv-d.on small{color:#13201B}
+  body.cristal .vod.lite .chips button.on{color:#13201B}
+  body.cristal .vod.lite .pl.on{color:#13201B}
+  body.cristal .vod.lite .agi:first-child .b{color:#13201B}
+  body.cristal .vod.lite .agi:first-child .t{color:#13201B}
+  body.cristal .vod.lite .ipg a,body.cristal .vod.lite .ipg span.off{color:#13201B}
+  body.cristal .vod.lite .vlg{background:rgba(255,255,255,.72)}
+  /* ventanas de detalle de OT y de mesa en vidrio oscuro */
+  body.cristal dialog#odDlg,body.cristal dialog#mzDlg{background:radial-gradient(600px 400px at 0% 0%,rgba(46,125,91,0.28),transparent 70%),radial-gradient(600px 400px at 100% 100%,rgba(46,125,91,0.16),transparent 70%),rgba(255,255,255,0.80)!important;color:#13201B!important;border:1px solid rgba(19,32,27,0.114)!important}
+  body.cristal #odDlg::backdrop,body.cristal #mzDlg::backdrop{background:rgba(255,255,255,0.55)}
+  body.cristal #odDlg :is(.od-c,body.cristal .od-pillbar,body.cristal .od-ic,body.cristal .od-zoom span,body.cristal .od-chip,body.cristal .od-spo,body.cristal .od-ic2,body.cristal .od-tag),body.cristal #mzDlg :is(.mzd-box,body.cristal .mzd-t:not(.on),body.cristal .mzd-ic,body.cristal .mzd-lbl,body.cristal .mzd-k2 > div:not(.hl),body.cristal .mzd-c,body.cristal .mzd-box dl div){background:rgba(19,32,27,0.042)!important;border-color:rgba(19,32,27,0.100)!important;color:#13201B!important}
+  body.cristal #odDlg :is(.od-store,body.cristal .od-bars,body.cristal .od-who,body.cristal .od-tabs button){background:rgba(19,32,27,0.036)!important;color:#13201B!important}
+  body.cristal #odDlg .od-store{color:#1F5C45!important}
+  body.cristal #odDlg :is(.od-pl,body.cristal .od-mh small,body.cristal .od-will dt,body.cristal .od-spo small,body.cristal .od-spo span,body.cristal .od-bn small,body.cristal .od-scale span,body.cristal .od-scan sup),body.cristal #mzDlg :is(.mzd-ti small,body.cristal .mzd-t:not(.on) small,body.cristal .mzd-t:not(.on) .mzd-tp em,body.cristal .mzd-bh small,body.cristal .mzd-box dt,body.cristal .mzd-leg,body.cristal .mzd-c small,body.cristal .mzd-none){color:#4E5E57!important}
+  body.cristal #odDlg .od-bb i{background:rgba(19,32,27,0.096)}
+  body.cristal #odDlg .od-bb i.on{background:#1F5C45}
+  body.cristal #odDlg .od-ms,body.cristal #mzDlg .mz-ms,body.cristal #mzDlg .mz-seat text{fill:#4E5E57}
+  body.cristal #odDlg .od-mt,body.cristal #mzDlg .mz-mt{fill:#1F5C45}
+  body.cristal #mzDlg .mz-seat:not(.on) rect{fill:rgba(19,32,27,0.62);stroke:rgba(19,32,27,0.62)}
+  body.cristal #mzDlg .mzd-bh > svg,body.cristal #odDlg .od-chip span{background:rgba(19,32,27,0.060)!important;color:#1F5C45!important}
+  body.cristal #mzDlg .mzd-c.on{background:rgba(46,125,91,0.22)!important}
+  body.cristal #mzDlg .mzd-bot{background:rgba(255,255,255,0.45)}
+  body.cristal #odDlg .od-scale{border-right-color:rgba(19,32,27,0.135)}
+  body.cristal #odDlg .od-scale i,body.cristal #odDlg .od-scale i b{color:#1F5C45}
+  body.cristal #mzDlg .mzd-t.on{border-color:rgba(19,32,27,0.140)!important}
+  body.cristal /* vidrio de todas las secciones */
+  body.glass.nest .card,body.glass.nest.cristal .table-wrap,body.glass.nest.cristal .rt-b,body.glass.nest.cristal .filt-btn,body.glass.nest.cristal .drawer,body.glass.nest.cristal dialog,body.glass.nest.cristal .calside,body.glass.nest.cristal .menu-btn,body.glass.nest.cristal .gk,body.glass.nest.cristal nav.tabs{border:1px solid rgba(19,32,27,0.140)}
+  body.glass.vidrio.cristal .ctw,body.glass.vidrio.cristal .ctb{background:rgba(255,255,255,0.46);border:1px solid rgba(19,32,27,0.100)}
+  body.glass.vidrio.cristal .ctbox,body.glass.vidrio.cristal .ctcd{background:rgba(19,32,27,0.024);border-color:rgba(19,32,27,0.093)}
   /* ================= Cristal verde: estilo claro con cristal y cintas de vidrio verde ================= */
   body.cristal{--bg:#E9EEEC;--bg2:rgba(255,255,255,.6);--card:rgba(255,255,255,.78);--card2:rgba(255,255,255,.6);--line:rgba(19,32,27,.08);--soft:rgba(46,125,91,.07);--track:rgba(19,32,27,.08);
     --ink:#13201B;--muted:#5C6B65;--head:transparent;--acc:linear-gradient(140deg,#2E7D5B,#1F5C45 55%,#0E3326);
@@ -4219,6 +4393,54 @@
   body.cristal .cr-rib{display:block;position:absolute;right:-40px;top:-30px;width:min(62vw,880px);height:auto;z-index:0;pointer-events:none;transform-origin:70% 30%;animation:crSway 12s ease-in-out infinite alternate}
   @keyframes crSway{to{transform:rotate(-4deg) translateY(8px)}}
   @media (prefers-reduced-motion:reduce){body.cristal .cr-rib{animation:none}}
+  /* Cristal verde sobre el acomodo de Vidrio noche */
+  body.cristal.vidrio{--bg:#E9EEEC;--bg2:rgba(255,255,255,.6);--card:rgba(255,255,255,.78);--card2:rgba(255,255,255,.6);--line:rgba(19,32,27,.08);--soft:rgba(46,125,91,.07);--track:rgba(19,32,27,.08);
+    --ink:#13201B;--muted:#4E5E57;--head:transparent;color:#13201B;
+    background:radial-gradient(900px 520px at 85% -5%,rgba(160,200,180,.5),transparent 60%),linear-gradient(180deg,#DDE7E2 0,#EEF2F0 420px,#F3F5F4 100%) fixed!important}
+  body.cristal .vod svg [stroke*="255,255,255"]{stroke:rgba(19,32,27,.28)}
+  body.cristal .vod svg [fill*="255,255,255"]{fill:rgba(19,32,27,.62)}
+  body.cristal .vod svg [fill="#fff"],body.cristal .vod svg [fill="#FFF"],body.cristal .vod svg [fill="white"]{fill:#1F5C45}
+  body.cristal .vod svg [stroke="#fff"],body.cristal .vod svg [stroke="#FFF"],body.cristal .vod svg [stroke="white"]{stroke:#1F5C45}
+  body.cristal .vod [style*="color:#D5DCDA"],body.cristal .vod [style*="color:#fff"]:not(.pay *):not(.pill):not([class*="pill"]){color:#13201B!important}
+  body.cristal .vod img[src*="marcas/"]{filter:brightness(0) opacity(.78)}
+  body.cristal.vidrio{overflow-x:clip}
+  body.cristal.vidrio .menu-btn,body.cristal.vidrio header .icon-btn,body.cristal.vidrio #btnBell{background:rgba(255,255,255,.75)!important;color:#13201B!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 6px 16px rgba(20,40,32,.1)!important}
+  body.cristal #estRoot .es-st{background:rgba(255,255,255,.78)!important;color:#13201B!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 10px 30px rgba(20,40,32,.08)!important}
+  body.cristal #estRoot .es-st.on{outline:2px solid #2E7D5B}
+  body.cristal.vidrio .pcv *,body.cristal.vidrio .pl-cal *{text-shadow:none}
+  /* Acentos de Cristal verde: verde, vino y negro (como los bloques de la línea de tiempo) */
+  body.cristal{--cr-g:linear-gradient(110deg,#3F8D68,#0E3326);--cr-w:linear-gradient(110deg,#B5475A,#3A1520);--cr-k:linear-gradient(110deg,#3A3F3D,#0F1211)}
+  body.cristal .gk:nth-child(4n+1),body.cristal .kpi:nth-child(4n+1){background:var(--cr-g)!important}
+  body.cristal .gk:nth-child(4n+2),body.cristal .kpi:nth-child(4n+2){background:var(--cr-w)!important}
+  body.cristal .gk:nth-child(4n+3),body.cristal .kpi:nth-child(4n+3){background:var(--cr-k)!important}
+  body.cristal .gk:nth-child(4n),body.cristal .kpi:nth-child(4n){background:linear-gradient(110deg,#5FA683,#1F5C45)!important}
+  body.cristal #estRoot .es-st[data-esp="en_proceso"]{background:var(--cr-g)!important;color:#fff!important}
+  body.cristal #estRoot .es-st[data-esp="pendiente_calidad"]{background:var(--cr-k)!important;color:#fff!important}
+  body.cristal #estRoot .es-st[data-esp="material_surtido"]{background:var(--cr-w)!important;color:#fff!important}
+  body.cristal #estRoot .es-st[data-esp="en_proceso"] .ic,body.cristal #estRoot .es-st[data-esp="pendiente_calidad"] .ic,body.cristal #estRoot .es-st[data-esp="material_surtido"] .ic{background:rgba(255,255,255,.18);color:#fff}
+  body.cristal #estRoot .es-st[data-esp="en_proceso"] .n,body.cristal #estRoot .es-st[data-esp="pendiente_calidad"] .n,body.cristal #estRoot .es-st[data-esp="material_surtido"] .n,body.cristal #estRoot .es-st[data-esp] .ft{color:inherit;opacity:.85}
+  body.cristal .es-ch.ven,body.cristal .es-ch.inc{background:var(--cr-w);color:#fff}
+  body.cristal .es-ch.com{background:var(--cr-g);color:#fff}
+  body.cristal .es-ch.par{background:var(--cr-k);color:#fff}
+  body.cristal .fab{background:var(--cr-k)!important}
+  body.cristal .menu-btn .dot,body.cristal .av-n,body.cristal .bell .n,body.cristal #btnBell .n{background:#B5475A!important}
+  body.cristal .gs-res{background:var(--cr-g)}
+  body.cristal .vod .pay{background:var(--cr-w)!important;box-shadow:0 18px 40px rgba(58,21,32,.3)}
+  body.cristal .vmb button:last-child,body.cristal .seg button.on{background:var(--cr-k)!important;color:#fff!important}
+  body.cristal .vod .chips button.on{background:var(--cr-g)!important;color:#fff!important}
+  body.cristal.vidrio .logo-img{content:url(assets/logo-vmc.png);height:44px!important}
+  body.cristal .vo-bg,body.cristal .rk-bg,body.cristal .bl-bg{display:none!important}
+  body.cristal .vod{--gl:rgba(255,255,255,.78);--ln:rgba(19,32,27,.08);--mut:#4E5E57;--dim:#6B7A74;--hi:#1F5C45;--bad:#C0473A;color:var(--ink)}
+  body.cristal .card,body.cristal .rt-b,body.cristal .fpanel,body.cristal .ctbox,body.cristal .ctcd,body.cristal .ctb,body.cristal .vod .g,body.cristal .ctcalc,body.cristal .table-wrap,body.cristal .pcv,body.cristal .pl{
+    background:rgba(255,255,255,.76)!important;-webkit-backdrop-filter:blur(22px) saturate(1.3)!important;backdrop-filter:blur(22px) saturate(1.3)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 10px 30px rgba(20,40,32,.08)!important}
+  body.cristal .card .card,body.cristal .card .table-wrap,body.cristal .vod .g .g{background:rgba(243,246,244,.92)!important;box-shadow:none!important}
+  body.cristal .vod .pay{color:#fff;background:linear-gradient(150deg,#2E7D5B,#1F5C45 55%,#0E3326)!important;box-shadow:0 18px 40px rgba(14,51,38,.25)}
+  body.cristal .vod .pay *{color:inherit}
+  body.cristal nav.tabs.dock{background:rgba(255,255,255,.62)!important;-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 14px 34px rgba(20,40,32,.12)!important}
+  body.cristal nav.tabs.dock button{color:#3D4C46}
+  body.cristal nav.tabs.dock button.active,body.cristal nav.tabs button.active{background:linear-gradient(150deg,#2E7D5B,#0E3326)!important;color:#fff!important;box-shadow:0 10px 22px rgba(14,51,38,.3)!important}
+  body.cristal .pl{--pe1:#2E7D5B;--pe2:#1F5C45}
+  body.cristal header{background:transparent;border:0;box-shadow:none;margin:0;-webkit-backdrop-filter:none;backdrop-filter:none}
   /* Logo VMC actualizado: se respeta el azul de la marca en todos los estilos (sin recolorear) */
   .logo-img,.dr-logo{filter:drop-shadow(0 4px 12px rgba(0,0,0,.28))!important}
   .logo-img{height:52px!important}
@@ -4236,10 +4458,10 @@
   body.eco .lm-forum{background:linear-gradient(170deg,rgba(255,255,255,.75),rgba(255,228,196,.55))!important}
   body.atardecer /* ===== Ventana de la mesa (blanco + esmeralda + vidrio) ===== */
   body dialog#mzDlg{background:radial-gradient(520px 380px at 0% 0%,rgba(232,116,59,.30),transparent 70%),radial-gradient(520px 380px at 100% 30%,rgba(42,161,152,.35),transparent 70%),#F3F5F4!important;box-shadow:0 40px 100px rgba(16,40,44,.35)!important}
-  body.atardecer body.glass.vidrio{background:#1A2427}
+  body.glass.vidrio.atardecer{background:#1A2427}
   body.atardecer .vo-bg{background:#1A2427 url(assets/fondo-vidrio.jpg) center/cover}
   body.atardecer .vo-bg::after{background:radial-gradient(80% 60% at 50% 30%,rgba(14,20,22,.15),rgba(14,20,22,.62))}
-  body.atardecer body.glass.vidrio .bigbar .fill{background:linear-gradient(90deg,#2AA198,#fff)}
+  body.glass.vidrio.atardecer .bigbar .fill{background:linear-gradient(90deg,#2AA198,#fff)}
   body.atardecer nav.tabs.dock button.active{box-shadow:0 0 18px rgba(245,162,102,.25)}
   body.atardecer .vod{--hi:#F5A266}
   body.atardecer .vod .bc{background:radial-gradient(120% 60% at 50% 0%,rgba(42,161,152,.55),rgba(28,42,46,.5) 55%,rgba(14,22,24,.78)),rgba(16,24,26,.55);box-shadow:inset 0 0 0 1.5px rgba(245,180,130,.42),inset 0 2px 18px rgba(255,200,160,.22),0 30px 60px rgba(0,0,0,.4),0 0 40px rgba(42,161,152,.12)}
@@ -4270,7 +4492,7 @@
   body.atardecer .pl-d1 span{color:#F5A266}
   body.atardecer .pl-dest{background:linear-gradient(140deg,rgba(42,161,152,.35),rgba(21,106,100,.55));border:1px solid rgba(245,162,102,.3)}
   body.atardecer .pl-pb i{background:linear-gradient(90deg,#2AA198,#fff)}
-  body.atardecer body.eco .vod.lite{--c-ret:#1E8C80;--shadow:0 14px 34px rgba(20,60,62,.10)}
+  body.eco.atardecer .vod.lite{--c-ret:#1E8C80;--shadow:0 14px 34px rgba(20,60,62,.10)}
   /* ventanas de detalle de OT y de mesa en vidrio oscuro */
   body.atardecer dialog#odDlg,body.atardecer dialog#mzDlg{background:radial-gradient(600px 400px at 0% 0%,rgba(232,116,59,.28),transparent 70%),radial-gradient(600px 400px at 100% 100%,rgba(42,161,152,.16),transparent 70%),rgba(20,24,23,.9)!important}
   body.atardecer #odDlg::backdrop,body.atardecer #mzDlg::backdrop{background:rgba(8,12,14,.55)}
@@ -4293,10 +4515,10 @@
   body.eco .lm-forum{background:linear-gradient(170deg,rgba(255,255,255,.75),rgba(236,230,255,.55))!important}
   body.relieve /* ===== Ventana de la mesa (blanco + esmeralda + vidrio) ===== */
   body dialog#mzDlg{background:radial-gradient(520px 380px at 0% 0%,rgba(194,58,116,.30),transparent 70%),radial-gradient(520px 380px at 100% 30%,rgba(139,108,255,.35),transparent 70%),#F3F5F4!important;box-shadow:0 40px 100px rgba(30,24,56,.35)!important}
-  body.relieve body.glass.vidrio{background:#15171B}
+  body.glass.vidrio.relieve{background:#15171B}
   body.relieve .vo-bg{background:#15171B url(assets/fondo-vidrio.jpg) center/cover}
   body.relieve .vo-bg::after{background:radial-gradient(80% 60% at 50% 30%,rgba(12,12,16,.15),rgba(12,12,16,.62))}
-  body.relieve body.glass.vidrio .bigbar .fill{background:linear-gradient(90deg,#8B6CFF,#fff)}
+  body.glass.vidrio.relieve .bigbar .fill{background:linear-gradient(90deg,#8B6CFF,#fff)}
   body.relieve nav.tabs.dock button.active{box-shadow:0 0 18px rgba(255,158,192,.25)}
   body.relieve .vod{--hi:#FF9EC0}
   body.relieve .vod .bc{background:radial-gradient(120% 60% at 50% 0%,rgba(109,80,232,.55),rgba(28,24,44,.5) 55%,rgba(12,12,18,.78)),rgba(14,14,20,.55);box-shadow:inset 0 0 0 1.5px rgba(255,170,200,.42),inset 0 2px 18px rgba(255,190,214,.22),0 30px 60px rgba(0,0,0,.4),0 0 40px rgba(139,108,255,.12)}
@@ -4327,7 +4549,7 @@
   body.relieve .pl-d1 span{color:#FF9EC0}
   body.relieve .pl-dest{background:linear-gradient(140deg,rgba(139,108,255,.35),rgba(90,63,214,.55));border:1px solid rgba(255,158,192,.3)}
   body.relieve .pl-pb i{background:linear-gradient(90deg,#8B6CFF,#fff)}
-  body.relieve body.eco .vod.lite{--c-ret:#6D50E8;--shadow:0 14px 34px rgba(40,30,80,.10)}
+  body.eco.relieve .vod.lite{--c-ret:#6D50E8;--shadow:0 14px 34px rgba(40,30,80,.10)}
   /* ventanas de detalle de OT y de mesa en vidrio oscuro */
   body.relieve dialog#odDlg,body.relieve dialog#mzDlg{background:radial-gradient(600px 400px at 0% 0%,rgba(194,58,116,.28),transparent 70%),radial-gradient(600px 400px at 100% 100%,rgba(139,108,255,.16),transparent 70%),rgba(20,24,23,.9)!important}
   body.relieve #odDlg::backdrop,body.relieve #mzDlg::backdrop{background:rgba(8,8,12,.55)}
@@ -6947,6 +7169,7 @@ function renderDash(){
   $("#helloTxt").textContent = (h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches") + ", bienvenido";
   $("#helloCap").textContent = new Date().toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"}) + " · resumen del avance de retrabajo";
   $("#dSummary").textContent = `${fmtN(rows.length)} de ${fmtN(state.ordenes.length)} órdenes con los filtros`;
+  if(typeof gsD!=="undefined" && gsD){ gsD.valor(F.q); gsD.conteo(rows.length, rows.length===1?"orden":"órdenes", F.sel.marca||F.sel.estatusCalc||"Todas"); }
 
   // Tarjetas con degradado + tendencia de los últimos 15 días
   const sp = trendRows(rows, "", F.hasta, "dia", 15).rows;
@@ -7059,7 +7282,7 @@ function renderVO(rows){
   if(!modo) return;
   { const pd=$("#p-dash"); if(modo==="full"){ if(pd.firstElementChild!==el) pd.prepend(el); } else if(pd.lastElementChild!==el) pd.appendChild(el); }
   if(!$("#voG")){
-    el.innerHTML = `<div class="vh"><div><small>Dashboard · Rework</small><h2 id="voTtl">Hola, equipo Rework</h2></div>
+    el.innerHTML = `<div class="vh"><div><small>Dashboard · Rework</small><h2 id="voTtl">Hola, equipo Rework</h2><span class="gs-host" id="voGS"></span></div>
         <div class="meta g"><div>Marca: <b id="voMar">Todas</b></div><div>Órdenes: <b id="voOrd">0</b> · abiertas <b id="voAb">0</b> · vencidas <b id="voVe">0</b></div>
           <div class="rel"><span>Avance global</span><b id="voAv">0%</b></div><div class="bar"><i id="voBar"></i></div>
           <div class="vmb"><button type="button" data-vof="1">Filtros</button><button type="button" data-vocfg="1">Opciones</button></div></div></div>
@@ -7101,6 +7324,8 @@ function renderVO(rows){
   if(sig!==VO.sig){ VO.sig=sig; $("#voDeck").innerHTML=MB.length?MB.map((b,i)=>`<div class="dk" data-i="${i}">${voCard(b)}</div>`).join(""):`<div class="foot2" style="text-align:center;padding:60px 0">Sin órdenes con los filtros.</div>`; voLay(0,true); } else voLay();
   voDots(); voOp();
   const c=voSum(A,"c"), p=c?voSum(A,"r")/c*100:0, mk=F.sel.marca||"Todas";
+  if(!gsVO && $("#voGS")) gsVO = gsCrear($("#voGS"), {placeholder:"Buscar modelo, factura, UPC, cliente…", cambiar:v=>{ const q=$("#fBuscar"); q.value=v; q.dispatchEvent(new Event("input")); }});
+  if(gsVO){ gsVO.valor(F.q); gsVO.conteo(A.length, A.length===1?"orden":"órdenes", mk); }
   $("#voTtl").textContent=mk==="Todas"?"Hola, equipo Rework":mk; $("#voMar").textContent=mk; $("#voOrd").textContent=fmtN(A.length);
   $("#voAb").textContent=fmtN(A.filter(o=>o.ab).length); $("#voVe").textContent=fmtN(A.filter(o=>o.ven).length); $("#voAv").textContent=p.toFixed(1)+"%";
   requestAnimationFrame(()=>{ const b=$("#voBar"); if(b) b.style.width=p+"%"; });
@@ -9647,8 +9872,12 @@ function gsCrear(host, op){
   if(op.valor){ inp.value=op.valor; abrir(true,false); }
   return api;
 }
+// Dashboard: escribe en el buscador de los filtros del dashboard
+var gsD = (()=>{ const h=document.createElement("span"); h.className="gs-host"; $("#btnFiltros").after(h);
+  return gsCrear(h, {placeholder:"Buscar modelo, factura, UPC, cliente…", cambiar:v=>{ const q=$("#fBuscar"); q.value=v; q.dispatchEvent(new Event("input")); }}); })();
+var gsVO = null;
 // Consulta: la barra escribe en el buscador de los filtros, así el filtrado sigue igual
-const gsC4 = (()=>{ const h=document.createElement("span"); h.className="gs-host"; $("#c4BtnFiltros").after(h);
+var gsC4 = (()=>{ const h=document.createElement("span"); h.className="gs-host"; $("#c4BtnFiltros").after(h);
   return gsCrear(h, {placeholder:"Buscar UPC, factura, cliente, color…", cambiar:v=>{ const q=$("#c4Q"); q.value=v; q.dispatchEvent(new Event("input")); }}); })();
 /* ================= todo ================= */
 function renderAll(){
@@ -9827,7 +10056,7 @@ function drTemaSum(){ const st=$("#styleSeg button.on"), pal=$("#palList .pal.on
 const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su propia paleta rojo-naranja; funciona en modo claro y oscuro"}, aurora:{pal:"blanco", theme:"dark", nota:"Cristal blanco usa solo blancos y modo oscuro"}, frost:{pal:"frost", theme:"light", nota:"Esmerilado azul usa su propia paleta azul y modo claro"},
   vcrema:{pal:"vcrema", theme:"dark", nota:"Vision crema usa vidrio humo con acento crema"}, vnaranja:{pal:"vnaranja", theme:"dark", nota:"Vision naranja usa vidrio oscuro con acento naranja"}, vazul:{pal:"vazul", theme:"dark", nota:"Vision azul usa vidrio gris con acento azul"},
   grafito:{pal:"grafito", theme:"dark", nota:"Grafito usa carbón mate con acento rojo-naranja"},
-  cristal:{pal:"verde", theme:"light", nota:"Cristal verde: claro, con tarjetas de cristal, cintas de vidrio verde y los mismos efectos de Relieve noche"},
+  cristal:{pal:"verde", theme:"light", nota:"Cristal verde: el acomodo de Vidrio noche en claro, con tarjetas de cristal, cintas de vidrio verde y los mismos efectos de Relieve noche"},
   atardecer:{pal:"atardecer-rw", theme:"dark", nota:"Atardecer: el acomodo de Vidrio noche en pizarra con verde azulado y naranja, paisaje de montañas en la gráfica de avance y los mismos efectos de Relieve noche"},
   relieve:{pal:"relieve", theme:"dark", nota:"Relieve noche: el acomodo de Vidrio noche con relieve carbón y acentos violeta y rosa; transiciones con desenfoque, tarjetas que se abren en su detalle y lupa en el menú"},
   celeste:{pal:"celeste", theme:"dark", nota:"Celeste usa gris carbón con acento azul cielo"},
@@ -9845,12 +10074,12 @@ const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su pro
   nocturno:{pal:"nocturno", theme:"dark", nota:"Nocturno: azul eléctrico con brillos y tarjetas de marca con su logotipo difuminado"},
   "glow-azur":{pal:"glow-azur", theme:"dark", nota:"Halo Azur: halo azul oscuro y azul claro"}, "glow-brasa":{pal:"glow-brasa", theme:"dark", nota:"Halo Brasa: halo rojo y naranja"},
   mono:{pal:"mono", theme:"dark", nota:"Mono usa sus colores principal y secundario (puedes cambiarlos abajo)"} };
-const VISION = ["vcrema","vnaranja","vazul","nest","vidrio","roca","balance","relieve","atardecer"];
+const VISION = ["vcrema","vnaranja","vazul","nest","vidrio","roca","balance","relieve","atardecer","cristal"];
 const GLOW = ["glow-ocaso","glow-obsidiana","glow-azur","glow-brasa"];
 function setEstilo(st){
   st = ["glass","aurora","frost","neo","grafito","relieve","atardecer","cristal","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...VISION,...GLOW].includes(st) ? st : "std";
   const prevFijo = ["aurora","frost","neo","grafito","relieve","atardecer","cristal","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...VISION,...GLOW].some(c=>document.body.classList.contains(c));
-  document.body.classList.toggle("glass", !["std","neo","grafito","cristal","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...GLOW].includes(st));
+  document.body.classList.toggle("glass", !["std","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...GLOW].includes(st));
   const esE = st==="eco"||ECO_VAR.includes(st); document.body.classList.toggle("eco", esE); ECO_VAR.forEach(v=>document.body.classList.toggle(v, st===v)); ecoMontar(esE);
   document.body.classList.toggle("nothing", st==="nothing"||st==="nothingl");
   document.body.classList.toggle("nl", st==="nothingl");
@@ -9870,9 +10099,9 @@ function setEstilo(st){
   document.body.classList.toggle("frost", st==="frost");
   document.body.classList.toggle("vision", VISION.includes(st));
   VISION.forEach(v=>document.body.classList.toggle(v, st===v));
-  if(st==="roca"||st==="balance"||st==="relieve"||st==="atardecer") document.body.classList.add("vidrio");
+  if(st==="roca"||st==="balance"||st==="relieve"||st==="atardecer"||st==="cristal") document.body.classList.add("vidrio");
   document.body.classList.toggle("rl-fx", st==="relieve"||st==="atardecer"||st==="cristal");   // Vidrio roca usa todo el acomodo de Vidrio noche
-  { const esV = st==="vidrio"||st==="roca"||st==="balance"||st==="relieve"||st==="atardecer", was=document.body.dataset.vo==="1"; document.body.dataset.vo=esV?"1":""; if(esV){ voMontar(true); if(!was && typeof renderDash==="function" && state.ordenes) renderDash(); } else { if(was) voMontar(false); if(typeof renderDash==="function" && state.ordenes) setTimeout(renderDash,0); } if(was!==esV && typeof renderProdInd==="function"){ try{ renderProdInd(); }catch(_){} } }
+  { const esV = st==="vidrio"||st==="roca"||st==="balance"||st==="relieve"||st==="atardecer"||st==="cristal", was=document.body.dataset.vo==="1"; document.body.dataset.vo=esV?"1":""; if(esV){ voMontar(true); if(!was && typeof renderDash==="function" && state.ordenes) renderDash(); } else { if(was) voMontar(false); if(typeof renderDash==="function" && state.ordenes) setTimeout(renderDash,0); } if(was!==esV && typeof renderProdInd==="function"){ try{ renderProdInd(); }catch(_){} } }
   { const was=document.body.dataset.nest==="1"; document.body.dataset.nest=st==="nest"?"1":""; if(st==="nest"){ nestMontar(true); if(!was && typeof renderDash==="function" && state.ordenes) renderDash(); } else if(was) nestMontar(false); }
   $$("#styleSeg button").forEach(b=>b.classList.toggle("on", b.dataset.st===st));
   // Estilos con colores propios: la paleta y el modo elegidos se guardan para cuando se regrese.

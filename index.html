@@ -4169,6 +4169,10 @@
   @keyframes tabInL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
   @keyframes tabCard{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){ body.roca .panel.active.rk-in,body.balance .panel.active.rk-in,body.roca .panel.active.rk-in .card,body.balance .panel.active.rk-in .card{animation:none!important} }
+  /* Logo VMC actualizado: se respeta el azul de la marca en todos los estilos (sin recolorear) */
+  .logo-img,.dr-logo{filter:drop-shadow(0 4px 12px rgba(0,0,0,.28))!important}
+  .logo-img{height:52px!important}
+  body.vidrio .logo-img{height:46px!important}
   /* Colores de Vidrio noche traducidos a cada variante (generado: verde menta → paleta del estilo) */
   body.atardecer /* tarjetas de marca en vidrio oscuro con anillo luminoso */
   body.eco .eco-brands{background:radial-gradient(60% 80% at 100% 110%,rgba(186,178,232,.75),transparent 70%),radial-gradient(50% 70% at 0% 100%,rgba(255,228,196,.7),transparent 70%),linear-gradient(180deg,#EDEDF2,#E2E1EC)}
@@ -5144,7 +5148,7 @@ const PALETAS = {
     "#2F3E46":"#26272B","#354F52":"#303236","#0F1619":"#1C1D20","#E7EDE5":"#F2F2F3","#9FB0AA":"#8E9096","#D3DDD0":"#D8D9DC","#BCC6CD":"#B4B6BB" });
   PALETAS.relieve  = acc("#8B6CFF","#FF6FA1","#ECE6FF","#C9CED6","#8A919C","#FF5C7A",{"#8FC3B1":"#8B6CFF","#A6D9C7":"#FF6FA1","#CFE6DD":"#ECE6FF","#B8F5D6":"#FF9EC0","#F3E6B8":"#E6DEFF",
     "rgba(143,195,177":"rgba(139,108,255","rgba(184,245,214":"rgba(255,158,192","rgba(207,230,221":"rgba(236,230,255","rgba(84,170,146":"rgba(109,80,232","rgba(20,46,40":"rgba(28,24,44","rgba(47,124,103":"rgba(194,58,116","#8FE7BC":"#C9B8FF","#A6EFC4":"#FFB3CF","#2F7C67":"#6D50E8","#0F5A46":"#5A3FD6","#2F9C77":"#6D50E8","#C9E7DB":"#ECE6FF","#E9FFF4":"#F6F2FF","#0F2A24":"#1C1A2A","#3D5650":"#45405A","#0B1312":"#15171B","#14231F":"#1B1D24","#54AA92":"#8B6CFF","#6FDCB9":"#C9B8FF","rgba(170,255,226":"rgba(255,190,214","rgba(110,220,185":"rgba(139,108,255","rgba(160,240,212":"rgba(255,170,200","rgba(180,250,224":"rgba(255,200,220","rgba(143,231,188":"rgba(201,184,255","rgba(166,239,196":"rgba(255,179,207","rgba(15,90,70":"rgba(90,63,214","rgba(15,60,48":"rgba(40,30,80","rgba(10,40,32":"rgba(30,24,56","rgba(205,232,214":"rgba(236,230,255","rgba(8,14,13":"rgba(12,12,16","rgba(8,16,15":"rgba(12,12,18","rgba(10,18,17":"rgba(14,14,20","rgba(5,10,9":"rgba(8,8,12","rgba(20,35,31":"rgba(26,26,36"});
-  PALETAS.atardecer = acc("#2AA198","#F5A266","#FFE4C4","#C2CFD2","#7F9297","#FF8A73",{"#8FC3B1":"#2AA198","#A6D9C7":"#F5A266","#CFE6DD":"#FFE4C4","#B8F5D6":"#F5A266","#F3E6B8":"#F2CF7A",
+  PALETAS["atardecer-rw"] = acc("#2AA198","#F5A266","#FFE4C4","#C2CFD2","#7F9297","#FF8A73",{"#8FC3B1":"#2AA198","#A6D9C7":"#F5A266","#CFE6DD":"#FFE4C4","#B8F5D6":"#F5A266","#F3E6B8":"#F2CF7A",
     "rgba(143,195,177":"rgba(42,161,152","rgba(184,245,214":"rgba(245,162,102","rgba(207,230,221":"rgba(255,228,196","rgba(84,170,146":"rgba(30,140,128","rgba(20,46,40":"rgba(20,34,38","rgba(47,124,103":"rgba(232,116,59","#8FE7BC":"#5FD0C3","#A6EFC4":"#F5B98A","#2F7C67":"#1E8C80","#0F5A46":"#156A64","#2F9C77":"#1E8C80","#C9E7DB":"#FFE4C4","#E9FFF4":"#FFF3E6","#0F2A24":"#1C2A2E","#3D5650":"#3D5258","#0B1312":"#1A2427","#14231F":"#1F2C31","#54AA92":"#2AA198","#6FDCB9":"#5FD0C3","rgba(170,255,226":"rgba(255,200,160","rgba(110,220,185":"rgba(42,161,152","rgba(160,240,212":"rgba(245,180,130","rgba(180,250,224":"rgba(255,210,170","rgba(143,231,188":"rgba(95,208,195","rgba(166,239,196":"rgba(245,185,138","rgba(15,90,70":"rgba(21,106,100","rgba(15,60,48":"rgba(20,60,62","rgba(10,40,32":"rgba(16,40,44","rgba(205,232,214":"rgba(255,228,196","rgba(8,14,13":"rgba(14,20,22","rgba(8,16,15":"rgba(14,22,24","rgba(10,18,17":"rgba(16,24,26","rgba(5,10,9":"rgba(8,12,14","rgba(20,35,31":"rgba(26,38,42"});
 })();
 let PALETA = "verde", PAL_RE = null;
@@ -9729,7 +9733,7 @@ function drTemaSum(){ const st=$("#styleSeg button.on"), pal=$("#palList .pal.on
 const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su propia paleta rojo-naranja; funciona en modo claro y oscuro"}, aurora:{pal:"blanco", theme:"dark", nota:"Cristal blanco usa solo blancos y modo oscuro"}, frost:{pal:"frost", theme:"light", nota:"Esmerilado azul usa su propia paleta azul y modo claro"},
   vcrema:{pal:"vcrema", theme:"dark", nota:"Vision crema usa vidrio humo con acento crema"}, vnaranja:{pal:"vnaranja", theme:"dark", nota:"Vision naranja usa vidrio oscuro con acento naranja"}, vazul:{pal:"vazul", theme:"dark", nota:"Vision azul usa vidrio gris con acento azul"},
   grafito:{pal:"grafito", theme:"dark", nota:"Grafito usa carbón mate con acento rojo-naranja"},
-  atardecer:{pal:"atardecer", theme:"dark", nota:"Atardecer: el acomodo de Vidrio noche en pizarra con verde azulado y naranja, paisaje de montañas en la gráfica de avance y los mismos efectos de Relieve noche"},
+  atardecer:{pal:"atardecer-rw", theme:"dark", nota:"Atardecer: el acomodo de Vidrio noche en pizarra con verde azulado y naranja, paisaje de montañas en la gráfica de avance y los mismos efectos de Relieve noche"},
   relieve:{pal:"relieve", theme:"dark", nota:"Relieve noche: el acomodo de Vidrio noche con relieve carbón y acentos violeta y rosa; transiciones con desenfoque, tarjetas que se abren en su detalle y lupa en el menú"},
   celeste:{pal:"celeste", theme:"dark", nota:"Celeste usa gris carbón con acento azul cielo"},
   "glow-ocaso":{pal:"glow-ocaso", theme:"dark", nota:"Halo Ocaso: tarjetas con halo bronce y pizarra"}, "glow-obsidiana":{pal:"glow-obsidiana", theme:"dark", nota:"Halo Obsidiana: halo azul pizarra y alabastro"},

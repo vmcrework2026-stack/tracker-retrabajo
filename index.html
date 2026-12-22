@@ -4194,17 +4194,46 @@
   body.relieve .pl-t,body.relieve .pl-pill svg,body.relieve .pl-pill.k small,body.relieve .pl-d1 span{color:#FF9EC0}
   body.relieve .pl-m.sel .pl-tb{box-shadow:0 0 0 2px #C9B8FF,0 0 30px rgba(139,108,255,.3)}
   body.relieve .panel.active,body.relieve .panel.active .card,body.relieve .panel.active .gk,body.relieve .panel.active .calside,body.relieve .panel.active .table-wrap,body.relieve .panel.active .vod .g{animation:none}
+  /* ================= Atardecer: acomodo de Vidrio noche en pizarra, verde azulado y naranja ================= */
+  body.atardecer{font-family:Sora,"Segoe UI",system-ui,sans-serif!important;--acc:linear-gradient(135deg,#F5A266,#E8743B);
+    background:radial-gradient(900px 600px at 100% 0%,rgba(42,161,152,.22),transparent 60%),radial-gradient(800px 600px at 0% 100%,rgba(232,116,59,.16),transparent 60%),linear-gradient(160deg,#24333A,#1A2427) fixed!important}
+  body.atardecer button,body.atardecer input,body.atardecer select,body.atardecer textarea,body.atardecer .vod{font-family:inherit}
+  body.atardecer .vo-bg,body.atardecer .rk-bg,body.atardecer .bl-bg{display:none!important}
+  body.atardecer .vod{--gl:#2B3A40;--ln:rgba(255,255,255,.07);--mut:#A9BABE;--dim:#7F9297;--hi:#F5A266;--bad:#FF8A73}
+  body.atardecer .card,body.atardecer .rt-b,body.atardecer .fpanel,body.atardecer .ctbox,body.atardecer .ctcd,body.atardecer .ctb,body.atardecer .vod .g,body.atardecer .ctcalc,body.atardecer .kpi,body.atardecer .gk{
+    background:linear-gradient(160deg,#33434A,#28363C)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid rgba(255,255,255,.06)!important;
+    border-radius:18px;box-shadow:0 18px 40px rgba(6,12,14,.45),inset 0 1px 0 rgba(255,255,255,.06)!important}
+  body.atardecer .vod .g.tr{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 300' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232B3A40' stop-opacity='0'/%3E%3Cstop offset='.55' stop-color='%23C9744A' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23F2A86E' stop-opacity='.8'/%3E%3C/linearGradient%3E%3CradialGradient id='g' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='0' stop-color='%23FFE9C9' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23FFD39A' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='900' height='300' fill='url%28%23s%29'/%3E%3Ccircle cx='640' cy='200' r='110' fill='url%28%23g%29'/%3E%3Ccircle cx='640' cy='200' r='26' fill='%23FFF0D8' opacity='.85'/%3E%3Cpath d='M0 215 L90 160 L150 190 L240 115 L330 180 L420 135 L520 190 L600 145 L700 200 L790 135 L900 180 V300 H0Z' fill='%239A5240' opacity='.75'/%3E%3Cpath d='M0 250 L120 200 L210 236 L300 192 L410 246 L520 205 L640 250 L760 210 L900 240 V300 H0Z' fill='%234A2F31' opacity='.9'/%3E%3Cpath d='M0 285 L140 250 L260 278 L380 248 L500 282 L640 255 L780 282 L900 262 V300 H0Z' fill='%231F2C31'/%3E%3C/svg%3E") 0 16%/100% 50% no-repeat,linear-gradient(180deg,#2E3F45,#33434A 45%,#28363C)!important}
+  body.atardecer .table-wrap,body.atardecer .pcv,body.atardecer .pl,body.atardecer dialog,body.atardecer .drawer{
+    background:linear-gradient(160deg,#2E3D43,#212D32)!important;-webkit-backdrop-filter:blur(24px)!important;backdrop-filter:blur(24px)!important;
+    border:1px solid rgba(255,255,255,.07)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 64px rgba(0,0,0,.5)!important}
+  body.atardecer .card .card,body.atardecer .card .table-wrap,body.atardecer .seg,body.atardecer .f input,body.atardecer .f select,body.atardecer .field input,body.atardecer .field select,body.atardecer .field textarea{
+    background:rgba(12,20,22,.35)!important;border-color:rgba(255,255,255,.06)!important;box-shadow:none!important}
+  body.atardecer nav.tabs.dock{background:linear-gradient(160deg,rgba(51,67,74,.82),rgba(40,54,60,.82))!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:0 18px 40px rgba(6,12,14,.45)!important}
+  body.atardecer nav.tabs.dock button{color:#A9BABE}
+  body.atardecer nav.tabs.dock button.active,body.atardecer nav.tabs button.active{color:#fff!important;background:linear-gradient(135deg,#1E8C80,#156A64)!important;box-shadow:0 10px 24px rgba(21,106,100,.4)!important}
+  body.atardecer .btn:not(.light):not(.ghost),body.atardecer .fab,body.atardecer .menu-btn .dot{background:linear-gradient(135deg,#F5A266,#E8743B)!important;color:#241712!important;border-color:rgba(255,200,160,.4)!important;box-shadow:0 10px 24px rgba(232,116,59,.35)!important}
+  body.atardecer .seg button.on{background:linear-gradient(135deg,#1E8C80,#156A64)!important;color:#fff!important}
+  body.atardecer .vod .pay{color:#241712;background:linear-gradient(160deg,#F5A266,#E8743B)!important;box-shadow:0 18px 40px rgba(232,116,59,.35)}
+  body.atardecer .vod .pay small,body.atardecer .vod .pay span{color:rgba(36,23,18,.75)}
+  body.atardecer .pl{--pe1:#2AA198;--pe2:#F5A266}
+  body.atardecer .pl-t,body.atardecer .pl-pill svg,body.atardecer .pl-pill.k small,body.atardecer .pl-d1 span{color:#F5A266}
+  body.atardecer .pl-m.sel .pl-tb{box-shadow:0 0 0 2px #2AA198,0 0 30px rgba(42,161,152,.35)}
+  body.atardecer #estRoot .es-mk button.on{background:linear-gradient(135deg,#1E8C80,#156A64)!important;border-color:transparent!important}
+  body.atardecer .es-stp .ok .d{background:#1E8C80;border-color:#2AA198}body.atardecer .es-stp .cur .d{border-color:#F5A266;color:#F5A266;box-shadow:0 0 14px rgba(245,162,102,.45)}
+  body.atardecer .es-stp .fl,body.atardecer #estRoot .es-av .tr i{background:linear-gradient(90deg,#2AA198,#F5A266)}
+  body.atardecer .panel.active,body.atardecer .panel.active .card,body.atardecer .panel.active .gk,body.atardecer .panel.active .calside,body.atardecer .panel.active .table-wrap,body.atardecer .panel.active .vod .g{animation:none}
   /* Relieve noche: vidrio y efectos (crossfade + desenfoque entre pestañas, elemento compartido, lupa en el menú) */
-  body.relieve header{view-transition-name:rl-head}
-  body.relieve nav.tabs{view-transition-name:rl-rail}
-  body.relieve nav.tabs button{transition:transform .16s ease-out,background .2s,color .2s}
-  body.relieve nav.tabs button.active{background:#F1F2F4!important;color:#17191D!important;border-color:transparent!important;box-shadow:0 10px 24px rgba(0,0,0,.45)!important}
-  body.relieve nav.tabs.dock button .lbl{background:rgba(30,33,38,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-  body.relieve .kpi,body.relieve .bcard,body.relieve .gk,body.relieve #estRoot .es-st,body.relieve #estRoot .es-ot{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-  body.relieve .kpi:hover,body.relieve .bcard:hover,body.relieve .gk:hover,body.relieve #estRoot .es-st:hover{transform:scale(1.03)}
-  body.relieve #estRoot .es-ot:hover{transform:scale(1.01)}
-  body.relieve dialog::backdrop,body.relieve .drawer-bg{background:rgba(10,11,13,.45);-webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%)}
-  html:not([data-rlvt]) body.relieve dialog[open]{animation:rlPop .45s cubic-bezier(.2,.8,.2,1)}
+  body.rl-fx header{view-transition-name:rl-head}
+  body.rl-fx nav.tabs{view-transition-name:rl-rail}
+  body.rl-fx nav.tabs button{transition:transform .16s ease-out,background .2s,color .2s}
+  body.rl-fx nav.tabs button.active{background:#F1F2F4!important;color:#17191D!important;border-color:transparent!important;box-shadow:0 10px 24px rgba(0,0,0,.45)!important}
+  body.rl-fx nav.tabs.dock button .lbl{background:rgba(30,33,38,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  body.rl-fx .kpi,body.rl-fx .bcard,body.rl-fx .gk,body.rl-fx #estRoot .es-st,body.rl-fx #estRoot .es-ot{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+  body.rl-fx .kpi:hover,body.rl-fx .bcard:hover,body.rl-fx .gk:hover,body.rl-fx #estRoot .es-st:hover{transform:scale(1.03)}
+  body.rl-fx #estRoot .es-ot:hover{transform:scale(1.01)}
+  body.rl-fx dialog::backdrop,body.rl-fx .drawer-bg{background:rgba(10,11,13,.45);-webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%)}
+  html:not([data-rlvt]) body.rl-fx dialog[open]{animation:rlPop .45s cubic-bezier(.2,.8,.2,1)}
   @keyframes rlPop{from{opacity:0;transform:translateY(14px) scale(.98);filter:blur(6px)}}
   html[data-rlvt="tab"]::view-transition-old(root){animation:rlOut .26s ease both}
   html[data-rlvt="tab"]::view-transition-new(root){animation:rlIn .44s cubic-bezier(.2,.8,.2,1) both}
@@ -4212,7 +4241,7 @@
   ::view-transition-group(rl-ot){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
   @keyframes rlOut{to{opacity:0;filter:blur(12px);transform:scale(.985)}}
   @keyframes rlIn{from{opacity:0;filter:blur(12px);transform:scale(1.015)}}
-  @media (prefers-reduced-motion:reduce){body.relieve .kpi:hover,body.relieve .bcard:hover,body.relieve .gk:hover,body.relieve #estRoot .es-st:hover,body.relieve #estRoot .es-ot:hover{transform:none}html body.relieve dialog[open]{animation:none}}
+  @media (prefers-reduced-motion:reduce){body.rl-fx .kpi:hover,body.rl-fx .bcard:hover,body.rl-fx .gk:hover,body.rl-fx #estRoot .es-st:hover,body.rl-fx #estRoot .es-ot:hover{transform:none}html body.rl-fx dialog[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -4259,7 +4288,7 @@
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
     </label>
     <div class="dr-lbl" style="margin-top:6px">Estilo de interfaz</div>
-    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button><button type="button" data-st="relieve">Relieve noche</button><button type="button" data-st="celeste">Celeste</button><button type="button" data-st="glow-ocaso">Halo Ocaso</button><button type="button" data-st="glow-obsidiana">Halo Obsidiana</button><button type="button" data-st="glow-azur">Halo Azur</button><button type="button" data-st="glow-brasa">Halo Brasa</button><button type="button" data-st="nocturno">Nocturno</button><button type="button" data-st="lumio">Brisa</button><button type="button" data-st="nothing">Nothing</button><button type="button" data-st="nothingl">Nothing claro</button><button type="button" data-st="eco">Ecosistema</button><button type="button" data-st="ecoarena">Arena</button><button type="button" data-st="ecotorre">Torre</button><button type="button" data-st="nest">Nido lima</button><button type="button" data-st="vidrio">Vidrio noche</button><button type="button" data-st="roca">Vidrio roca</button><button type="button" data-st="balance">Vidrio balance</button></span>
+    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button><button type="button" data-st="relieve">Relieve noche</button><button type="button" data-st="atardecer">Atardecer</button><button type="button" data-st="celeste">Celeste</button><button type="button" data-st="glow-ocaso">Halo Ocaso</button><button type="button" data-st="glow-obsidiana">Halo Obsidiana</button><button type="button" data-st="glow-azur">Halo Azur</button><button type="button" data-st="glow-brasa">Halo Brasa</button><button type="button" data-st="nocturno">Nocturno</button><button type="button" data-st="lumio">Brisa</button><button type="button" data-st="nothing">Nothing</button><button type="button" data-st="nothingl">Nothing claro</button><button type="button" data-st="eco">Ecosistema</button><button type="button" data-st="ecoarena">Arena</button><button type="button" data-st="ecotorre">Torre</button><button type="button" data-st="nest">Nido lima</button><button type="button" data-st="vidrio">Vidrio noche</button><button type="button" data-st="roca">Vidrio roca</button><button type="button" data-st="balance">Vidrio balance</button></span>
     <div class="mono-colors" id="monoColors"><label>Color principal <input type="color" id="monoA"></label><label>Color secundario <input type="color" id="monoS"></label><button type="button" class="btn light sm" id="monoReset">Restablecer</button></div>
     <div class="cap sty-note" id="styleNote"></div>
     <details class="logo-up" id="logoUp"><summary>Logotipos de marcas (tarjetas por marca)</summary>
@@ -5000,6 +5029,8 @@ const PALETAS = {
     "#2F3E46":"#26272B","#354F52":"#303236","#0F1619":"#1C1D20","#E7EDE5":"#F2F2F3","#9FB0AA":"#8E9096","#D3DDD0":"#D8D9DC","#BCC6CD":"#B4B6BB" });
   PALETAS.relieve  = acc("#8B6CFF","#FF6FA1","#ECE6FF","#C9CED6","#8A919C","#FF5C7A",{"#8FC3B1":"#8B6CFF","#A6D9C7":"#FF6FA1","#CFE6DD":"#ECE6FF","#B8F5D6":"#FF9EC0","#F3E6B8":"#E6DEFF",
     "rgba(143,195,177":"rgba(139,108,255","rgba(184,245,214":"rgba(255,158,192","rgba(207,230,221":"rgba(236,230,255","rgba(84,170,146":"rgba(109,80,232","rgba(20,46,40":"rgba(28,24,44","rgba(47,124,103":"rgba(194,58,116"});
+  PALETAS.atardecer = acc("#2AA198","#F5A266","#FFE4C4","#C2CFD2","#7F9297","#FF8A73",{"#8FC3B1":"#2AA198","#A6D9C7":"#F5A266","#CFE6DD":"#FFE4C4","#B8F5D6":"#F5A266","#F3E6B8":"#F2CF7A",
+    "rgba(143,195,177":"rgba(42,161,152","rgba(184,245,214":"rgba(245,162,102","rgba(207,230,221":"rgba(255,228,196","rgba(84,170,146":"rgba(30,140,128","rgba(20,46,40":"rgba(20,34,38","rgba(47,124,103":"rgba(232,116,59"});
 })();
 let PALETA = "verde", PAL_RE = null;
 function palMap(str){
@@ -7274,7 +7305,7 @@ const passesNoDate = o => { const d=F.desde,h=F.hasta; F.desde=""; F.hasta=""; c
 function shiftMonth(ym, n){ const [y,m]=ym.split("-").map(Number); const d=new Date(y,m-1+n,1); return `${d.getFullYear()}-${pad(d.getMonth()+1)}`; }
 /* ===== panel de análisis bajo el calendario (sigue el mes o el día elegido) ===== */
 let analTab = "marca";
-const ANAL_FIJO = /\b(lumio|nothing|nocturno|glow|neo|vision|frost|aurora|grafito|relieve|mono|celeste)\b/;
+const ANAL_FIJO = /\b(lumio|nothing|nocturno|glow|neo|vision|frost|aurora|grafito|relieve|atardecer|mono|celeste)\b/;
 function renderAnal(pool){
   const el=$("#calAnal"), el2=$("#calAnal2"); if(!el) return;
   // El panel toma la tarjeta y los dos colores principales del estilo y la paleta elegidos.
@@ -9428,13 +9459,13 @@ function irTab(b){
   $("#prReporte").classList.toggle("hide", b.dataset.tab!=="prod");
 }
 /* Relieve noche: efectos con View Transitions (si el navegador no las tiene o está "reducir movimiento", cambia sin animar). */
-const rlOn = () => document.body.classList.contains("relieve") && !!document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rlOn = () => document.body.classList.contains("rl-fx") && !!document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches;
 function rlVT(kind, fn){ if(!rlOn()){ fn(); return null; }
   document.documentElement.dataset.rlvt = kind;
   const t = document.startViewTransition(fn); t.finished.finally(()=>{ delete document.documentElement.dataset.rlvt; }); return t; }
 $$("nav.tabs button").forEach(b=>b.onclick=()=>{ if(b.classList.contains("active")) return irTab(b); rlVT("tab", ()=>irTab(b)); });
 (()=>{ const nav=$("nav.tabs"); if(!nav) return;   // lupa: los íconos crecen al acercar el cursor
-  nav.addEventListener("mousemove", e=>{ if(!document.body.classList.contains("relieve") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  nav.addEventListener("mousemove", e=>{ if(!document.body.classList.contains("rl-fx") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     nav.querySelectorAll("button").forEach(x=>{ if(!x.offsetParent) return; const r=x.getBoundingClientRect(), d=Math.hypot(e.clientX-(r.left+r.width/2), e.clientY-(r.top+r.height/2)), k=1+.42*Math.max(0,1-d/120);
       x.style.transform = k>1.002 ? `scale(${k.toFixed(3)})` : ""; }); });
   nav.addEventListener("mouseleave", ()=>nav.querySelectorAll("button").forEach(x=>x.style.transform=""));
@@ -9573,11 +9604,12 @@ $("#btnRefresh").onclick=load;
 
 
 function drTemaSum(){ const st=$("#styleSeg button.on"), pal=$("#palList .pal.on b"); const el=$("#drTemaSum"); if(!el) return;
-  const fijo = ["aurora","frost","neo","vision","grafito","relieve","mono","celeste","glow","nocturno","lumio","nothing","eco"].some(c=>document.body.classList.contains(c));
+  const fijo = ["aurora","frost","neo","vision","grafito","relieve","atardecer","mono","celeste","glow","nocturno","lumio","nothing","eco"].some(c=>document.body.classList.contains(c));
   el.textContent = `${document.body.classList.contains("light")?"Claro":"Oscuro"} · ${st?st.textContent:""}${fijo?"":" · "+(pal?pal.textContent.replace(" ✓",""):"")}`; }
 const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su propia paleta rojo-naranja; funciona en modo claro y oscuro"}, aurora:{pal:"blanco", theme:"dark", nota:"Cristal blanco usa solo blancos y modo oscuro"}, frost:{pal:"frost", theme:"light", nota:"Esmerilado azul usa su propia paleta azul y modo claro"},
   vcrema:{pal:"vcrema", theme:"dark", nota:"Vision crema usa vidrio humo con acento crema"}, vnaranja:{pal:"vnaranja", theme:"dark", nota:"Vision naranja usa vidrio oscuro con acento naranja"}, vazul:{pal:"vazul", theme:"dark", nota:"Vision azul usa vidrio gris con acento azul"},
   grafito:{pal:"grafito", theme:"dark", nota:"Grafito usa carbón mate con acento rojo-naranja"},
+  atardecer:{pal:"atardecer", theme:"dark", nota:"Atardecer: el acomodo de Vidrio noche en pizarra con verde azulado y naranja, paisaje de montañas en la gráfica de avance y los mismos efectos de Relieve noche"},
   relieve:{pal:"relieve", theme:"dark", nota:"Relieve noche: el acomodo de Vidrio noche con relieve carbón y acentos violeta y rosa; transiciones con desenfoque, tarjetas que se abren en su detalle y lupa en el menú"},
   celeste:{pal:"celeste", theme:"dark", nota:"Celeste usa gris carbón con acento azul cielo"},
   "glow-ocaso":{pal:"glow-ocaso", theme:"dark", nota:"Halo Ocaso: tarjetas con halo bronce y pizarra"}, "glow-obsidiana":{pal:"glow-obsidiana", theme:"dark", nota:"Halo Obsidiana: halo azul pizarra y alabastro"},
@@ -9594,11 +9626,11 @@ const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su pro
   nocturno:{pal:"nocturno", theme:"dark", nota:"Nocturno: azul eléctrico con brillos y tarjetas de marca con su logotipo difuminado"},
   "glow-azur":{pal:"glow-azur", theme:"dark", nota:"Halo Azur: halo azul oscuro y azul claro"}, "glow-brasa":{pal:"glow-brasa", theme:"dark", nota:"Halo Brasa: halo rojo y naranja"},
   mono:{pal:"mono", theme:"dark", nota:"Mono usa sus colores principal y secundario (puedes cambiarlos abajo)"} };
-const VISION = ["vcrema","vnaranja","vazul","nest","vidrio","roca","balance","relieve"];
+const VISION = ["vcrema","vnaranja","vazul","nest","vidrio","roca","balance","relieve","atardecer"];
 const GLOW = ["glow-ocaso","glow-obsidiana","glow-azur","glow-brasa"];
 function setEstilo(st){
-  st = ["glass","aurora","frost","neo","grafito","relieve","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...VISION,...GLOW].includes(st) ? st : "std";
-  const prevFijo = ["aurora","frost","neo","grafito","relieve","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...VISION,...GLOW].some(c=>document.body.classList.contains(c));
+  st = ["glass","aurora","frost","neo","grafito","relieve","atardecer","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...VISION,...GLOW].includes(st) ? st : "std";
+  const prevFijo = ["aurora","frost","neo","grafito","relieve","atardecer","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...VISION,...GLOW].some(c=>document.body.classList.contains(c));
   document.body.classList.toggle("glass", !["std","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...GLOW].includes(st));
   const esE = st==="eco"||ECO_VAR.includes(st); document.body.classList.toggle("eco", esE); ECO_VAR.forEach(v=>document.body.classList.toggle(v, st===v)); ecoMontar(esE);
   document.body.classList.toggle("nothing", st==="nothing"||st==="nothingl");
@@ -9612,13 +9644,15 @@ function setEstilo(st){
   document.body.classList.toggle("mono", st==="mono");
   document.body.classList.toggle("grafito", st==="grafito");
   document.body.classList.toggle("relieve", st==="relieve");
+  document.body.classList.toggle("atardecer", st==="atardecer");
   document.body.classList.toggle("neo", st==="neo");
   document.body.classList.toggle("aurora", st==="aurora");
   document.body.classList.toggle("frost", st==="frost");
   document.body.classList.toggle("vision", VISION.includes(st));
   VISION.forEach(v=>document.body.classList.toggle(v, st===v));
-  if(st==="roca"||st==="balance"||st==="relieve") document.body.classList.add("vidrio");   // Vidrio roca usa todo el acomodo de Vidrio noche
-  { const esV = st==="vidrio"||st==="roca"||st==="balance"||st==="relieve", was=document.body.dataset.vo==="1"; document.body.dataset.vo=esV?"1":""; if(esV){ voMontar(true); if(!was && typeof renderDash==="function" && state.ordenes) renderDash(); } else { if(was) voMontar(false); if(typeof renderDash==="function" && state.ordenes) setTimeout(renderDash,0); } if(was!==esV && typeof renderProdInd==="function"){ try{ renderProdInd(); }catch(_){} } }
+  if(st==="roca"||st==="balance"||st==="relieve"||st==="atardecer") document.body.classList.add("vidrio");
+  document.body.classList.toggle("rl-fx", st==="relieve"||st==="atardecer");   // Vidrio roca usa todo el acomodo de Vidrio noche
+  { const esV = st==="vidrio"||st==="roca"||st==="balance"||st==="relieve"||st==="atardecer", was=document.body.dataset.vo==="1"; document.body.dataset.vo=esV?"1":""; if(esV){ voMontar(true); if(!was && typeof renderDash==="function" && state.ordenes) renderDash(); } else { if(was) voMontar(false); if(typeof renderDash==="function" && state.ordenes) setTimeout(renderDash,0); } if(was!==esV && typeof renderProdInd==="function"){ try{ renderProdInd(); }catch(_){} } }
   { const was=document.body.dataset.nest==="1"; document.body.dataset.nest=st==="nest"?"1":""; if(st==="nest"){ nestMontar(true); if(!was && typeof renderDash==="function" && state.ordenes) renderDash(); } else if(was) nestMontar(false); }
   $$("#styleSeg button").forEach(b=>b.classList.toggle("on", b.dataset.st===st));
   // Estilos con colores propios: la paleta y el modo elegidos se guardan para cuando se regrese.
@@ -9626,7 +9660,7 @@ function setEstilo(st){
   const savedTheme = (()=>{ try{ return localStorage.getItem("trw_theme")||"dark"; }catch(e){ return "dark"; } })();
   const fijo = ESTILOS_FIJOS[st];
   if(fijo){ setPaleta(fijo.pal, false); setTheme(fijo.theme || savedTheme, false); }
-  else if(prevFijo || ["blanco","frost","neo","grafito","relieve","mono","celeste","nocturno","lumio","nothing","nothingl",...VISION,...GLOW,"nothingD","nothingL","eco",...ECO_VAR].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
+  else if(prevFijo || ["blanco","frost","neo","grafito","relieve","atardecer","mono","celeste","nocturno","lumio","nothing","nothingl",...VISION,...GLOW,"nothingD","nothingL","eco",...ECO_VAR].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
   $("#palList").classList.toggle("locked", !!fijo);
   $("#themeSw").disabled = !!(fijo && fijo.theme);
   drTemaSum();
@@ -9639,6 +9673,7 @@ function setEstilo(st){
 const FUENTES = {
   grafito: ["Montserrat:wght@300;400;500;600;700"],
   relieve: ["Outfit:wght@300;400;500;600;700","JetBrains Mono:wght@400"],
+  atardecer: ["Sora:wght@300;400;500;600;700","JetBrains Mono:wght@400"],
   mono: ["JetBrains+Mono:wght@300;400;500;600"],
   celeste: ["Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400"],
   nocturno: ["Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400"],

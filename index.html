@@ -4169,6 +4169,56 @@
   @keyframes tabInL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
   @keyframes tabCard{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){ body.roca .panel.active.rk-in,body.balance .panel.active.rk-in,body.roca .panel.active.rk-in .card,body.balance .panel.active.rk-in .card{animation:none!important} }
+  /* Barra de búsqueda "gooey" (como el portal de cliente de e-commerce), con los colores del estilo activo */
+  .gs{position:relative;display:inline-flex;vertical-align:middle;filter:drop-shadow(0 6px 14px rgba(0,0,0,.16)) drop-shadow(0 0 1px rgba(0,0,0,.35))}
+  .gs-defs{position:absolute;width:0;height:0}.gs-goo{display:flex;align-items:center}
+  .gs-btn{width:44px;height:44px;border-radius:999px;border:0;padding:0;background:var(--gs-bg);color:var(--ink);display:grid;place-items:center;flex:none;cursor:pointer;transition:border-radius .35s}
+  .gs-btn:focus-visible{outline:2px solid var(--p2);outline-offset:3px}
+  .gs-campo{display:flex;align-items:center;height:44px;width:0;overflow:hidden;background:var(--gs-bg);color:var(--ink);transition:width .45s cubic-bezier(.6,-.2,.3,1.3)}
+  .gs-campo input,.gs-campo input:focus{flex:1;min-width:0;height:100%;border:0!important;background:transparent!important;box-shadow:none!important;outline:none!important;color:var(--ink)!important;font-size:14.5px;padding:0 6px;border-radius:0}
+  .gs-campo input::placeholder{color:var(--muted)}
+  .gs-x{border:0;background:none;color:var(--muted);padding:6px 12px;display:grid;place-items:center;cursor:pointer}.gs-x:hover{color:var(--ink)}
+  .gs-res{display:flex;align-items:center;gap:12px;height:44px;padding:0 18px;border-radius:999px;background:linear-gradient(135deg,var(--p3),var(--p2));color:rgba(255,255,255,.78);font-size:14.5px;white-space:nowrap;margin-left:10px;transition:margin .45s cubic-bezier(.6,-.2,.3,1.3),border-radius .45s}
+  .gs-res b,.gs-et{color:#fff;font-weight:600}.gs-res i{width:1px;height:20px;background:rgba(255,255,255,.3)}
+  .gs.abierto .gs-btn{border-radius:999px 0 0 999px}.gs.abierto .gs-campo{width:min(260px,42vw)}.gs.abierto .gs-res{margin-left:0;border-radius:0 999px 999px 0;padding-left:14px}
+  body.rl-fx .gs-res,body.cristal .gs-res{background:var(--acc)}
+  .fbar .gs{margin-left:4px}
+  body{--gs-bg:var(--card)} body.glass{--gs-bg:#1C2625} body.glass.light{--gs-bg:#fff} body.vidrio{--gs-bg:#1F2A27} body.atardecer{--gs-bg:#2B3A40} body.relieve{--gs-bg:#23262B} body.cristal{--gs-bg:#fff}
+  #estRoot .es-bar .gs{flex:0 0 auto}
+  @media (prefers-reduced-motion:reduce){.gs-btn,.gs-campo,.gs-res{transition:none}}
+
+  /* ================= Cristal verde: estilo claro con cristal y cintas de vidrio verde ================= */
+  body.cristal{--bg:#E9EEEC;--bg2:rgba(255,255,255,.6);--card:rgba(255,255,255,.78);--card2:rgba(255,255,255,.6);--line:rgba(19,32,27,.08);--soft:rgba(46,125,91,.07);--track:rgba(19,32,27,.08);
+    --ink:#13201B;--muted:#5C6B65;--head:transparent;--acc:linear-gradient(140deg,#2E7D5B,#1F5C45 55%,#0E3326);
+    font-family:Outfit,"Segoe UI",system-ui,sans-serif;background:radial-gradient(900px 520px at 85% -5%,rgba(160,200,180,.45),transparent 60%),linear-gradient(180deg,#DDE7E2 0,#EEF2F0 420px,#F3F5F4 100%) fixed;color:var(--ink)}
+  body.cristal button,body.cristal input,body.cristal select,body.cristal textarea{font-family:inherit}
+  body.cristal header{position:relative;z-index:2;color:var(--ink);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.9);border-radius:20px;margin:14px 14px 0;box-shadow:0 10px 30px rgba(20,40,32,.07)}
+  body.cristal header .sub,body.cristal header small{color:var(--muted)!important}
+  body.cristal main,body.cristal .wrap{position:relative;z-index:1}
+  body.cristal .card,body.cristal .table-wrap,body.cristal .fpanel{background:rgba(255,255,255,.76)!important;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.95)!important;border-radius:18px;box-shadow:0 10px 30px rgba(20,40,32,.07)!important}
+  body.cristal .kpi,body.cristal .gk{background:linear-gradient(150deg,#2E7D5B,#1F5C45 55%,#0E3326)!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 14px 30px rgba(14,51,38,.22)!important}
+  body.cristal .kpi:nth-child(2n),body.cristal .gk:nth-child(2n){background:linear-gradient(150deg,#3F8D68,#1F5C45)!important}
+  .gs-campo input::-webkit-search-cancel-button{display:none}
+  body.cristal .card .card{background:rgba(243,246,244,.9)!important;box-shadow:none!important}
+  body.cristal .kpi .val,body.cristal .kpi b{font-weight:300}
+  body.cristal h1,body.cristal .hello h2,body.cristal .greet h2{font-weight:300;letter-spacing:-.5px}
+  body.cristal nav.tabs{background:rgba(255,255,255,.6)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 10px 30px rgba(20,40,32,.08)}
+  body.cristal nav.tabs button{color:#3D4C46}
+  body.cristal nav.tabs button.active{background:#fff!important;color:var(--ink)!important;box-shadow:0 6px 16px rgba(20,40,32,.12)!important;border-color:transparent!important}
+  body.cristal .btn:not(.light):not(.ghost),body.cristal .fab{background:var(--acc)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 24px rgba(14,51,38,.25)!important}
+  body.cristal .btn.light{background:rgba(255,255,255,.7)!important;border:1px solid rgba(19,32,27,.1)!important;color:var(--ink)!important}
+  body.cristal .seg{background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.9)!important}
+  body.cristal .seg button.on{background:#fff!important;color:var(--ink)!important;box-shadow:0 4px 12px rgba(20,40,32,.12)!important}
+  body.cristal .f input,body.cristal .f select,body.cristal .field input,body.cristal .field select,body.cristal .field textarea{background:rgba(255,255,255,.85)!important;border:1px solid rgba(19,32,27,.1)!important;border-radius:12px}
+  body.cristal dialog,body.cristal .drawer{background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);border:1px solid rgba(255,255,255,.95)!important;color:var(--ink)}
+  body.cristal dialog .dh{background:var(--acc)!important;color:#fff!important}
+  body.cristal .menu-btn{background:rgba(255,255,255,.7)!important;color:var(--ink)!important;border:1px solid rgba(255,255,255,.95)!important}
+  body.cristal #estRoot .es-mk button.on{background:var(--acc)!important;border-color:transparent!important}
+  body.cristal .es-stp .ok .d{background:#1F5C45;border-color:#1F5C45}body.cristal .es-stp .fl{background:linear-gradient(90deg,#2E7D5B,#4ADE9A)}
+  .cr-rib{display:none}
+  body.cristal .cr-rib{display:block;position:absolute;right:-40px;top:-30px;width:min(62vw,880px);height:auto;z-index:0;pointer-events:none;transform-origin:70% 30%;animation:crSway 12s ease-in-out infinite alternate}
+  @keyframes crSway{to{transform:rotate(-4deg) translateY(8px)}}
+  @media (prefers-reduced-motion:reduce){body.cristal .cr-rib{animation:none}}
   /* Logo VMC actualizado: se respeta el azul de la marca en todos los estilos (sin recolorear) */
   .logo-img,.dr-logo{filter:drop-shadow(0 4px 12px rgba(0,0,0,.28))!important}
   .logo-img{height:52px!important}
@@ -4367,6 +4417,18 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="lmHatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="#2C7189"/><rect width="2.6" height="7" fill="#0B3A4A"/></pattern></defs></svg>
 <div class="vo-bg" aria-hidden="true"></div><div class="rk-bg" aria-hidden="true"><i class="rk-sky"></i><i class="rk-far"></i><i class="rk-near"></i></div><div class="bl-bg" aria-hidden="true"><i class="bl-sh"></i><i class="bl-warm"></i><i class="bl-sil"></i></div>
 <div class="nest-room" aria-hidden="true"><i></i><u></u><b></b></div>
+<svg class="cr-rib" viewBox="0 0 760 460" aria-hidden="true"><defs>
+<linearGradient id="crA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE6DA"/><stop offset=".35" stop-color="#3F8D68"/><stop offset=".7" stop-color="#0E3B2B"/><stop offset="1" stop-color="#5FA683"/></linearGradient>
+<linearGradient id="crB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E3B2B"/><stop offset=".45" stop-color="#2D7553"/><stop offset=".8" stop-color="#A9D3BE"/><stop offset="1" stop-color="#E4F1EA"/></linearGradient>
+<linearGradient id="crF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+<mask id="crM"><rect width="760" height="460" fill="url(#crF)"/></mask>
+<filter id="crS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#0E3B2B" flood-opacity=".28"/></filter></defs>
+<g mask="url(#crM)"><g filter="url(#crS)">
+<path d="M150 -60 C 250 70, 330 200, 300 520" fill="none" stroke="url(#crA)" stroke-width="118" opacity=".92"/>
+<path d="M118 -40 C 212 80, 285 200, 254 520" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/>
+<path d="M430 -80 C 560 40, 800 40, 760 250 C 735 380, 610 420, 560 540" fill="none" stroke="url(#crB)" stroke-width="128" opacity=".95"/>
+<path d="M398 -60 C 520 50, 750 60, 712 245 C 690 360, 585 400, 530 540" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4"/>
+</g></g></svg>
 <header>
   <div class="brand">
     <a href="#" class="logo-link" id="logoHome" title="Ir al inicio" aria-label="Ir al inicio"><img class="logo-img" src="assets/logo-vmc.png" alt="VMC Project Management"></a>
@@ -4407,7 +4469,7 @@
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
     </label>
     <div class="dr-lbl" style="margin-top:6px">Estilo de interfaz</div>
-    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button><button type="button" data-st="relieve">Relieve noche</button><button type="button" data-st="atardecer">Atardecer</button><button type="button" data-st="celeste">Celeste</button><button type="button" data-st="glow-ocaso">Halo Ocaso</button><button type="button" data-st="glow-obsidiana">Halo Obsidiana</button><button type="button" data-st="glow-azur">Halo Azur</button><button type="button" data-st="glow-brasa">Halo Brasa</button><button type="button" data-st="nocturno">Nocturno</button><button type="button" data-st="lumio">Brisa</button><button type="button" data-st="nothing">Nothing</button><button type="button" data-st="nothingl">Nothing claro</button><button type="button" data-st="eco">Ecosistema</button><button type="button" data-st="ecoarena">Arena</button><button type="button" data-st="ecotorre">Torre</button><button type="button" data-st="nest">Nido lima</button><button type="button" data-st="vidrio">Vidrio noche</button><button type="button" data-st="roca">Vidrio roca</button><button type="button" data-st="balance">Vidrio balance</button></span>
+    <span class="seg sty-seg" id="styleSeg"><button type="button" data-st="std" class="on">Estándar</button><button type="button" data-st="glass">Liquid Glass</button><button type="button" data-st="aurora">Cristal blanco</button><button type="button" data-st="frost">Esmerilado azul</button><button type="button" data-st="neo">Neumórfico</button><button type="button" data-st="vcrema">Vision crema</button><button type="button" data-st="vnaranja">Vision naranja</button><button type="button" data-st="vazul">Vision azul</button><button type="button" data-st="mono">Mono</button><button type="button" data-st="grafito">Grafito</button><button type="button" data-st="relieve">Relieve noche</button><button type="button" data-st="atardecer">Atardecer</button><button type="button" data-st="cristal">Cristal verde</button><button type="button" data-st="celeste">Celeste</button><button type="button" data-st="glow-ocaso">Halo Ocaso</button><button type="button" data-st="glow-obsidiana">Halo Obsidiana</button><button type="button" data-st="glow-azur">Halo Azur</button><button type="button" data-st="glow-brasa">Halo Brasa</button><button type="button" data-st="nocturno">Nocturno</button><button type="button" data-st="lumio">Brisa</button><button type="button" data-st="nothing">Nothing</button><button type="button" data-st="nothingl">Nothing claro</button><button type="button" data-st="eco">Ecosistema</button><button type="button" data-st="ecoarena">Arena</button><button type="button" data-st="ecotorre">Torre</button><button type="button" data-st="nest">Nido lima</button><button type="button" data-st="vidrio">Vidrio noche</button><button type="button" data-st="roca">Vidrio roca</button><button type="button" data-st="balance">Vidrio balance</button></span>
     <div class="mono-colors" id="monoColors"><label>Color principal <input type="color" id="monoA"></label><label>Color secundario <input type="color" id="monoS"></label><button type="button" class="btn light sm" id="monoReset">Restablecer</button></div>
     <div class="cap sty-note" id="styleNote"></div>
     <details class="logo-up" id="logoUp"><summary>Logotipos de marcas (tarjetas por marca)</summary>
@@ -7424,7 +7486,7 @@ const passesNoDate = o => { const d=F.desde,h=F.hasta; F.desde=""; F.hasta=""; c
 function shiftMonth(ym, n){ const [y,m]=ym.split("-").map(Number); const d=new Date(y,m-1+n,1); return `${d.getFullYear()}-${pad(d.getMonth()+1)}`; }
 /* ===== panel de análisis bajo el calendario (sigue el mes o el día elegido) ===== */
 let analTab = "marca";
-const ANAL_FIJO = /\b(lumio|nothing|nocturno|glow|neo|vision|frost|aurora|grafito|relieve|atardecer|mono|celeste)\b/;
+const ANAL_FIJO = /\b(lumio|nothing|nocturno|glow|neo|vision|frost|aurora|grafito|relieve|atardecer|cristal|mono|celeste)\b/;
 function renderAnal(pool){
   const el=$("#calAnal"), el2=$("#calAnal2"); if(!el) return;
   // El panel toma la tarjeta y los dos colores principales del estilo y la paleta elegidos.
@@ -7707,6 +7769,7 @@ function renderC4(){
   $("#c4Count").textContent = c4c.length; $("#c4Count").classList.toggle("on", c4c.length>0);
   $("#c4BtnFiltros").classList.toggle("active", c4c.length>0);
   const c4q = $("#c4Quick button.on");
+  if(typeof gsC4!=="undefined"){ gsC4.valor(G.q); gsC4.conteo(rows.length, rows.length===1?"orden":"órdenes", G.marca||G.est||((G.desde||G.hasta)?"Periodo":"Todas")); }
   $("#c4Sum").textContent = (G.desde||G.hasta) ? (c4q && c4q.dataset.q!=="todo" ? c4q.textContent : `${G.desde?fmtD(G.desde):"inicio"} – ${G.hasta?fmtD(G.hasta):"hoy"}`) : "Todo el periodo";
   $("#c4Empty").style.display = rows.length ? "none" : "block";
   $("#c4Body").style.display = rows.length ? "" : "none";
@@ -9422,11 +9485,14 @@ async function renderEst(){
         ${esEdita()?`<button class="btn sm" data-esnueva>+ Nueva OT</button>`:""}</div></div>
     <div class="es-mk">${["",...marcas].map(m=>`<button type="button" class="${ES.marca===m?"on":""}" data-esm="${esc(m)}">${m?esLogo(nom(m)):'<span class="es-lo"><i>★</i></span>'}<span><b>${esc(m?nom(m):"Todas")}</b><small>${fmtN(ab(m))} abiertas</small></span></button>`).join("")}</div>
     <div class="es-pipe">${ES_PASOS.map((p,i)=>`<button type="button" class="kpi es-st${ES.paso===p.k?" on":""}" data-esp="${p.k}"><span class="n">${i+1}</span><span class="ic">${esSvg(p.ic,15)}</span><div class="val">${fmtN(base.filter(o=>o.paso===p.k).length)}</div><div class="ft">${esc(p.l)}</div></button>`).join("")}</div>
-    <div class="es-bar"><div class="f"><input id="esQ" placeholder="Buscar tienda, modelo, factura, folio…" value="${esc(ES.q)}"></div>
+    <div class="es-bar"><span class="gs-host" id="esGS"></span>
       <div class="seg">${[["abiertas","Abiertas"],["entregadas","Entregadas"],["canceladas","Canceladas"],["todas","Todas"]].map(([k,t])=>`<button type="button" data-esv="${k}" class="${ES.vista===k?"on":""}">${t}<em>${fmtN(cnt(k))}</em></button>`).join("")}</div></div>
     <div class="es-list">${fs.length ? fs.slice(0,ES.limite).map(esTarjeta).join("") + (fs.length>ES.limite?`<button class="btn light es-more" data-esmas>Ver más (${fmtN(fs.length-ES.limite)} restantes)</button>`:"")
       : `<div class="card es-empty">No hay órdenes${ES.vista==="abiertas"?" abiertas":""}${ES.paso?` en «${esc(esPasoTxt(ES.paso))}»`:""}${ES.q?" que coincidan con la búsqueda":""}.</div>`}</div>`;
-  const qi=$("#esQ"); qi.oninput = () => { ES.q=qi.value; ES.limite=60; clearTimeout(qi._t); qi._t=setTimeout(()=>{ renderEst().then(()=>{ const n=$("#esQ"); n.focus(); n.setSelectionRange(n.value.length,n.value.length); }); },250); };
+  const yaActivo = ES.gs && ES.gs.activo && ES.gs.activo();
+  ES.gs = gsCrear($("#esGS"), {placeholder:"Buscar tienda, modelo, factura, folio…", valor:ES.q, cambiar:v=>{ ES.q=v; ES.limite=60; clearTimeout(ES.qT); ES.qT=setTimeout(()=>{ ES.enfocar = ES.gs && ES.gs.activo(); renderEst(); },250); }});
+  ES.gs.conteo(fs.length, fs.length===1?"orden":"órdenes", {abiertas:"Abiertas",entregadas:"Entregadas",canceladas:"Canceladas",todas:"Todas"}[ES.vista]+(ES.marca?" · "+nom(ES.marca):""));
+  if(yaActivo || ES.enfocar){ ES.enfocar=false; ES.gs.enfocar(); }
 }
 function esStepper(o){
   const can=o.paso==="cancelada", i=can?-1:ES_IDX[o.paso], fe={}; (ES.ev[o.id]||[]).forEach(e=>{ fe[e.paso]=e.creado; });
@@ -9556,6 +9622,34 @@ $("#avPanel").addEventListener("click", async e=>{ e.stopPropagation();
   const b=e.target.closest("[data-av]"); if(!b) return; const a=AV.lista.find(x=>String(x.id)===b.dataset.av); $("#avPanel").hidden=true;
   avMarcar([a.id]); esIr(); if(a.orden_id){ if(!ES.cargado) await esCargar(); esAbrirOT(a.orden_id); } });
 document.addEventListener("click", ()=>{ const p=$("#avPanel"); if(p && !p.hidden) p.hidden=true; });
+/* ================= Búsqueda "gooey" (misma barra del portal de cliente de e-commerce) ================= */
+let GS_N = 0;
+function gsCrear(host, op){
+  const id = "gsgoo"+(++GS_N), L = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>';
+  host.innerHTML = `<div class="gs" role="search"><svg class="gs-defs" aria-hidden="true" focusable="false"><filter id="${id}"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" result="goo"/><feComposite in="SourceGraphic" in2="goo" operator="atop"/></filter></svg>
+    <div class="gs-goo" style="filter:url(#${id})"><button type="button" class="gs-btn" aria-label="Abrir búsqueda" aria-expanded="false">${L}</button>
+    <div class="gs-campo"><input type="search" placeholder="${esc(op.placeholder||"Buscar…")}" aria-label="${esc(op.placeholder||"Buscar")}" tabindex="-1" autocomplete="off"><button type="button" class="gs-x" aria-label="Borrar búsqueda" tabindex="-1"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="gs-res" aria-live="polite"><span><b>0</b> <span class="gs-u">órdenes</span></span><i></i><span class="gs-et"></span></div></div></div>`;
+  const g=host.querySelector(".gs"), btn=g.querySelector(".gs-btn"), inp=g.querySelector("input"), x=g.querySelector(".gs-x");
+  const abrir = (si, foco) => { g.classList.toggle("abierto", si); btn.setAttribute("aria-expanded", si); btn.setAttribute("aria-label", si?"Buscar":"Abrir búsqueda");
+    inp.tabIndex = x.tabIndex = si ? 0 : -1; if(si && foco) setTimeout(()=>inp.focus(),120); };
+  btn.onclick = () => { if(!g.classList.contains("abierto")) abrir(true,true); else if(inp.value) inp.focus(); else abrir(false); };
+  inp.oninput = () => op.cambiar(inp.value);
+  inp.onkeydown = e => { if(e.key==="Escape"){ inp.value=""; op.cambiar(""); abrir(false); } };
+  inp.onblur = () => setTimeout(()=>{ if(!inp.value && !g.contains(document.activeElement)) abrir(false); },150);
+  x.onclick = () => { inp.value=""; op.cambiar(""); abrir(false); };
+  const api = {
+    valor: v => { if(document.activeElement!==inp) inp.value = v||""; if(v) abrir(true,false); },
+    conteo: (n, unidad, etiqueta) => { g.querySelector(".gs-res b").textContent = fmtN(n); g.querySelector(".gs-u").textContent = unidad || (n===1?"orden":"órdenes");
+      const et=g.querySelector(".gs-et"), i=g.querySelector(".gs-res i"); et.textContent = etiqueta||""; i.style.display = etiqueta ? "" : "none"; },
+    enfocar: () => { abrir(true,false); inp.focus(); const n=inp.value.length; try{ inp.setSelectionRange(n,n); }catch(e){} },
+    activo: () => document.activeElement===inp };
+  if(op.valor){ inp.value=op.valor; abrir(true,false); }
+  return api;
+}
+// Consulta: la barra escribe en el buscador de los filtros, así el filtrado sigue igual
+const gsC4 = (()=>{ const h=document.createElement("span"); h.className="gs-host"; $("#c4BtnFiltros").after(h);
+  return gsCrear(h, {placeholder:"Buscar UPC, factura, cliente, color…", cambiar:v=>{ const q=$("#c4Q"); q.value=v; q.dispatchEvent(new Event("input")); }}); })();
 /* ================= todo ================= */
 function renderAll(){
   fillFormLists(); renderDash(); renderC4(); renderRecent(); renderOrdenes();
@@ -9728,11 +9822,12 @@ $("#btnRefresh").onclick=load;
 
 
 function drTemaSum(){ const st=$("#styleSeg button.on"), pal=$("#palList .pal.on b"); const el=$("#drTemaSum"); if(!el) return;
-  const fijo = ["aurora","frost","neo","vision","grafito","relieve","atardecer","mono","celeste","glow","nocturno","lumio","nothing","eco"].some(c=>document.body.classList.contains(c));
+  const fijo = ["aurora","frost","neo","vision","grafito","relieve","atardecer","cristal","mono","celeste","glow","nocturno","lumio","nothing","eco"].some(c=>document.body.classList.contains(c));
   el.textContent = `${document.body.classList.contains("light")?"Claro":"Oscuro"} · ${st?st.textContent:""}${fijo?"":" · "+(pal?pal.textContent.replace(" ✓",""):"")}`; }
 const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su propia paleta rojo-naranja; funciona en modo claro y oscuro"}, aurora:{pal:"blanco", theme:"dark", nota:"Cristal blanco usa solo blancos y modo oscuro"}, frost:{pal:"frost", theme:"light", nota:"Esmerilado azul usa su propia paleta azul y modo claro"},
   vcrema:{pal:"vcrema", theme:"dark", nota:"Vision crema usa vidrio humo con acento crema"}, vnaranja:{pal:"vnaranja", theme:"dark", nota:"Vision naranja usa vidrio oscuro con acento naranja"}, vazul:{pal:"vazul", theme:"dark", nota:"Vision azul usa vidrio gris con acento azul"},
   grafito:{pal:"grafito", theme:"dark", nota:"Grafito usa carbón mate con acento rojo-naranja"},
+  cristal:{pal:"verde", theme:"light", nota:"Cristal verde: claro, con tarjetas de cristal, cintas de vidrio verde y los mismos efectos de Relieve noche"},
   atardecer:{pal:"atardecer-rw", theme:"dark", nota:"Atardecer: el acomodo de Vidrio noche en pizarra con verde azulado y naranja, paisaje de montañas en la gráfica de avance y los mismos efectos de Relieve noche"},
   relieve:{pal:"relieve", theme:"dark", nota:"Relieve noche: el acomodo de Vidrio noche con relieve carbón y acentos violeta y rosa; transiciones con desenfoque, tarjetas que se abren en su detalle y lupa en el menú"},
   celeste:{pal:"celeste", theme:"dark", nota:"Celeste usa gris carbón con acento azul cielo"},
@@ -9753,9 +9848,9 @@ const ESTILOS_FIJOS = { neo:{pal:"neo", theme:null, nota:"Neumórfico usa su pro
 const VISION = ["vcrema","vnaranja","vazul","nest","vidrio","roca","balance","relieve","atardecer"];
 const GLOW = ["glow-ocaso","glow-obsidiana","glow-azur","glow-brasa"];
 function setEstilo(st){
-  st = ["glass","aurora","frost","neo","grafito","relieve","atardecer","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...VISION,...GLOW].includes(st) ? st : "std";
-  const prevFijo = ["aurora","frost","neo","grafito","relieve","atardecer","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...VISION,...GLOW].some(c=>document.body.classList.contains(c));
-  document.body.classList.toggle("glass", !["std","neo","grafito","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...GLOW].includes(st));
+  st = ["glass","aurora","frost","neo","grafito","relieve","atardecer","cristal","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...VISION,...GLOW].includes(st) ? st : "std";
+  const prevFijo = ["aurora","frost","neo","grafito","relieve","atardecer","cristal","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...VISION,...GLOW].some(c=>document.body.classList.contains(c));
+  document.body.classList.toggle("glass", !["std","neo","grafito","cristal","mono","celeste","nocturno","lumio","nothing","nothingl","eco",...ECO_VAR,...GLOW].includes(st));
   const esE = st==="eco"||ECO_VAR.includes(st); document.body.classList.toggle("eco", esE); ECO_VAR.forEach(v=>document.body.classList.toggle(v, st===v)); ecoMontar(esE);
   document.body.classList.toggle("nothing", st==="nothing"||st==="nothingl");
   document.body.classList.toggle("nl", st==="nothingl");
@@ -9767,6 +9862,7 @@ function setEstilo(st){
   GLOW.forEach(g=>document.body.classList.toggle(g, st===g));
   document.body.classList.toggle("mono", st==="mono");
   document.body.classList.toggle("grafito", st==="grafito");
+  document.body.classList.toggle("cristal", st==="cristal");
   document.body.classList.toggle("relieve", st==="relieve");
   document.body.classList.toggle("atardecer", st==="atardecer");
   document.body.classList.toggle("neo", st==="neo");
@@ -9775,7 +9871,7 @@ function setEstilo(st){
   document.body.classList.toggle("vision", VISION.includes(st));
   VISION.forEach(v=>document.body.classList.toggle(v, st===v));
   if(st==="roca"||st==="balance"||st==="relieve"||st==="atardecer") document.body.classList.add("vidrio");
-  document.body.classList.toggle("rl-fx", st==="relieve"||st==="atardecer");   // Vidrio roca usa todo el acomodo de Vidrio noche
+  document.body.classList.toggle("rl-fx", st==="relieve"||st==="atardecer"||st==="cristal");   // Vidrio roca usa todo el acomodo de Vidrio noche
   { const esV = st==="vidrio"||st==="roca"||st==="balance"||st==="relieve"||st==="atardecer", was=document.body.dataset.vo==="1"; document.body.dataset.vo=esV?"1":""; if(esV){ voMontar(true); if(!was && typeof renderDash==="function" && state.ordenes) renderDash(); } else { if(was) voMontar(false); if(typeof renderDash==="function" && state.ordenes) setTimeout(renderDash,0); } if(was!==esV && typeof renderProdInd==="function"){ try{ renderProdInd(); }catch(_){} } }
   { const was=document.body.dataset.nest==="1"; document.body.dataset.nest=st==="nest"?"1":""; if(st==="nest"){ nestMontar(true); if(!was && typeof renderDash==="function" && state.ordenes) renderDash(); } else if(was) nestMontar(false); }
   $$("#styleSeg button").forEach(b=>b.classList.toggle("on", b.dataset.st===st));
@@ -9784,7 +9880,7 @@ function setEstilo(st){
   const savedTheme = (()=>{ try{ return localStorage.getItem("trw_theme")||"dark"; }catch(e){ return "dark"; } })();
   const fijo = ESTILOS_FIJOS[st];
   if(fijo){ setPaleta(fijo.pal, false); setTheme(fijo.theme || savedTheme, false); }
-  else if(prevFijo || ["blanco","frost","neo","grafito","relieve","atardecer","mono","celeste","nocturno","lumio","nothing","nothingl",...VISION,...GLOW,"nothingD","nothingL","eco",...ECO_VAR].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
+  else if(prevFijo || ["blanco","frost","neo","grafito","relieve","atardecer","cristal","mono","celeste","nocturno","lumio","nothing","nothingl",...VISION,...GLOW,"nothingD","nothingL","eco",...ECO_VAR].includes(PALETA)){ setPaleta(savedPal); setTheme(savedTheme); }
   $("#palList").classList.toggle("locked", !!fijo);
   $("#themeSw").disabled = !!(fijo && fijo.theme);
   drTemaSum();
@@ -9798,6 +9894,7 @@ const FUENTES = {
   grafito: ["Montserrat:wght@300;400;500;600;700"],
   relieve: ["Outfit:wght@300;400;500;600;700","JetBrains Mono:wght@400"],
   atardecer: ["Sora:wght@300;400;500;600;700","JetBrains Mono:wght@400"],
+  cristal: ["Outfit:wght@300;400;500;600"],
   mono: ["JetBrains+Mono:wght@300;400;500;600"],
   celeste: ["Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400"],
   nocturno: ["Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400"],

@@ -4491,6 +4491,13 @@
   html body.cristal nav.tabs button:not(.active){color:rgba(255,255,255,.88)!important}
   html body.cristal nav.tabs button:not(.active):hover{background:rgba(255,255,255,.10)!important}
   html body.cristal nav.tabs button.active{background:linear-gradient(110deg,#3F8D68,#0E3326)!important;color:#fff!important}
+  /* Cristal verde: tarjeta Estatus de órdenes con número grande delgado y línea de luz */
+  body.cristal .vod .es .lbm[style]{text-align:center;letter-spacing:.14em}
+  body.cristal .vod .es #voEsBig{text-align:center;font-weight:200!important;font-size:72px!important;letter-spacing:-.03em;line-height:1.05;text-shadow:0 2px 30px rgba(127,209,168,.25)!important}
+  body.cristal .vod .es #voEsDl{text-align:center}
+  html body.cristal.vidrio.glass .vod .es .cr-ar{color:#7FD1A8!important;font-weight:700}
+  html body.cristal.vidrio.glass .vod .es .cr-ar.dn{color:#F2A08F!important}
+  body.cristal .vod .es .fig{margin:6px -24px 0}
   /* Acentos de Cristal verde: verde, vino y negro (como los bloques de la línea de tiempo) */
   body.cristal{--cr-g:linear-gradient(110deg,#3F8D68,#0E3326);--cr-w:linear-gradient(110deg,#B5475A,#3A1520);--cr-k:linear-gradient(110deg,#3A3F3D,#0F1211)}
   body.cristal .gk:nth-child(4n+1),body.cristal .kpi:nth-child(4n+1){background:var(--cr-g)!important}
@@ -7507,6 +7514,23 @@ function voTrend(A){ const fig=$("#voTrF"); if(!fig) return; const W=fig.clientW
   $("#voTS").innerHTML=`<div class="ac"><span>Avance del periodo</span><b>${c?(r/c*100).toFixed(1):0} <small>%</small></b></div><div><span>Últimos 30 días</span><b>${avp(30).toFixed(1)} <small>%</small></b></div><div><span>Últimos 3 meses</span><b>${avp(90).toFixed(1)} <small>%</small></b></div><div><span>Ritmo</span><b>${fmtN(Math.round(r/act/step))} <small>pzs/día</small></b></div>`; }
 const VODOT={0:"111101101101111",1:"010110010010111",2:"111001111100111",3:"111001111001111",4:"101101111001001",5:"111100111001111",6:"111100111101111",7:"111001001001001",8:"111101111101111",9:"111101111001111"};
 const voMatrix=(str,x0,y0,s)=>{ let o="",x=x0; for(const ch of str){ const p=VODOT[ch]; if(p){ for(let k=0;k<15;k++) if(p[k]==="1") o+=`<circle cx="${x+(k%3)*s}" cy="${y0+Math.floor(k/3)*s}" r="${s*.32}" fill="#fff"/>`; x+=s*4; } else x+=s*2; } return o; };
+// Cristal verde: avance como línea de luz verde con esfera (en vez de matriz de puntos y cono)
+function voEstCr(svg,pts,p,dp,W,an){ const H=170, mn=Math.max(0,Math.min(...pts)-2), X=i=>8+i/7*(W*.70-8), Y=v=>H-26-Math.max(0,v-mn)/(100.5-mn)*(H-60);
+  let d=`M-4,${Y(pts[0])+18} C${X(0)*.5},${Y(pts[0])+18} ${X(0)*.5},${Y(pts[0])} ${X(0)},${Y(pts[0])}`;
+  for(let i=1;i<8;i++){ const m=(X(i-1)+X(i))/2; d+=` C${m},${Y(pts[i-1])} ${m},${Y(pts[i])} ${X(i)},${Y(pts[i])}`; }
+  const ex=X(7), ey=Y(pts[7]), ty=Y(100), mx=(ex+W)/2, f=`M${ex},${ey} C${mx},${ey} ${mx},${ty} ${W+6},${ty-10}`;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.style.height=H+"px"; svg.style.overflow="visible";
+  svg.innerHTML=`<defs><linearGradient id="crLn" x1="0" x2="1"><stop offset="0" stop-color="#1E6B4C" stop-opacity=".35"/><stop offset=".55" stop-color="#4FBF8E"/><stop offset="1" stop-color="#CFFBE6"/></linearGradient>
+      <filter id="crGl" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+      <radialGradient id="crSp" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#F4FFFA"/><stop offset=".55" stop-color="#BFEBD7"/><stop offset="1" stop-color="#6FB394"/></radialGradient></defs>
+    <path d="${f}" fill="none" stroke="#CFFBE6" stroke-opacity=".28" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
+    <text x="${W-30}" y="${ty-18}" font-size="10.5" fill="rgba(255,255,255,.45)" text-anchor="end">meta 100</text>
+    <path d="${d}" fill="none" stroke="url(#crLn)" stroke-width="9" stroke-linecap="round" filter="url(#crGl)" opacity=".85"/>
+    <path d="${d}" fill="none" stroke="url(#crLn)" stroke-width="3.6" stroke-linecap="round" ${an?`pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.4s" begin=".4s" fill="freeze"/></path>`:"/>"}
+    <circle cx="${ex}" cy="${ey}" r="20" fill="#8FF0C2" opacity=".35" filter="url(#crGl)"/>
+    <circle cx="${ex}" cy="${ey}" r="10.5" fill="url(#crSp)" stroke="rgba(255,255,255,.7)" stroke-width="1"/>
+    <text x="${ex}" y="${ey+34}" font-size="11.5" fill="rgba(255,255,255,.7)" text-anchor="middle">hoy · ${p.toFixed(1)}%</text>`;
+  const dl=$("#voEsDl"); dl.innerHTML=`<span class="cr-ar ${dp<0?"dn":""}">${dp<0?"↘":"↗"}</span> ${dp>=0?"+":""}${dp.toFixed(1)} pts vs semana pasada`; }
 function voEst(A,A0){ const T=todayISO(), c=voSum(A,"c"), r=voSum(A,"r"), p=c?r/c*100:0; voCount($("#voEsBig"),p,1,"%");
   const w0=addD(T,-6), B=A.filter(o=>o.fe&&o.fe<w0), pb=voSum(B,"c")?voSum(B,"r")/voSum(B,"c")*100:p, dp=p-pb;
   $("#voEsDl").textContent=`${dp>=0?"+":""}${dp.toFixed(1)} pts vs semana pasada`; $("#voEsDl").style.color=dp<0?"var(--bad)":"";
@@ -7521,6 +7545,7 @@ function voEst(A,A0){ const T=todayISO(), c=voSum(A,"c"), r=voSum(A,"r"), p=c?r/
     <path d="${d}" fill="none" stroke="#fff" stroke-width="1.6" ${an?`pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.5s" begin=".6s" fill="freeze"/></path>`:"/>"}
     <polygon points="${ex},${ey} ${W-6},${ey-48} ${W-6},${ey+48}" fill="url(#voCone)"/><circle cx="${ex}" cy="${ey}" r="16" fill="url(#voKn)"/><circle cx="${ex}" cy="${ey}" r="3.5" fill="#111" stroke="#fff" stroke-width="2"/>
     ${voMatrix(String(Math.floor(p)),ex+30,ey-20,9.5)}<text x="${ex+30}" y="${ey+44}" font-size="11.5" fill="rgba(255,255,255,.7)">avance %</text>`;
+  if(document.body.classList.contains("cristal")) voEstCr(svg,pts,p,dp,W,an);
   const S=[["Terminado","#FFFFFF","check"],["En proceso","#8FC3B1","playS"],["Pendiente","#F3E6B8","clock"],["En pausa","#A3ACA9","pauseS"],["Cancelado","#F2A08F","x"]], tot=voSum(A0,"c")||1, sel=F.sel.estatusCalc;
   $("#voEsL").innerHTML=S.map(([s,col,ic])=>{ const os=A0.filter(o=>o.st===s), v=voSum(os,"c"); return `<div class="${sel===s?"on":""}" data-voest="${s}" title="${fmtN(os.length)} órdenes · clic para filtrar"><i style="color:${col}">${VIC[ic]}</i><span>${s}</span><em>${fmtN(v)}</em><u><b style="background:${col}" data-w="${v?Math.max(v/tot*100,1):0}"></b></u></div>`; }).join("");
   requestAnimationFrame(()=>requestAnimationFrame(()=>$$("#voEsL u b").forEach(b=>b.style.width=b.dataset.w+"%")));

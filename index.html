@@ -4500,6 +4500,17 @@
   body.cristal.vidrio .vod.lite .pl.on{color:#13201B}
   body.glass.nest.cristal.vidrio{background:rgba(255,255,255,.78)}
   body.glass.nest.cristal.vidrio dialog{background:rgba(255,255,255,0.82)}
+  /* Cristal verde: fondo de olas verdes fijo; la interfaz se desliza encima con un ligero parallax */
+  .cr-bg{display:none}
+  body.cristal .cr-bg{display:block;position:fixed;inset:-4% 0 -4% 0;z-index:-1;pointer-events:none;background:#46737A url(assets/fondo-cristal.jpg) center 70%/cover no-repeat;transform:translate3d(0,var(--cr-y,0px),0) scale(1.04);will-change:transform}
+  @media (max-width:900px){body.cristal .cr-bg{background-image:url(assets/fondo-cristal-m.jpg)}}
+  body.cristal.vidrio{background:#46737A!important}
+  body.cristal .cr-rib{display:none!important}
+  body.cristal .card,body.cristal .rt-b,body.cristal .vod .g,body.cristal .table-wrap,body.cristal .pcv,body.cristal .pl{background:rgba(255,255,255,.7)!important}
+  /* textos que van directo sobre el fondo (fuera de tarjetas): en blanco */
+  body.cristal .vod .vh h2,body.cristal .vod .vh small,body.cristal .panel>.c4-top h2,body.cristal .panel>.c4-top .cap,body.cristal #estRoot .es-head h2,body.cristal #estRoot .es-head .cap,body.cristal #estRoot .es-live,
+  body.cristal .pr-top h2,body.cristal .pr-top .cap,body.cristal .panel>h2,body.cristal .panel>.cap,body.cristal .panel>.sec-h h2,body.cristal .panel>.sec-h .cap,body.cristal .panel>div>h2,body.cristal .panel>div>div>h2,body.cristal .panel>div>div>.cap{color:#fff!important;text-shadow:0 2px 12px rgba(10,40,40,.35)}
+  @media (prefers-reduced-motion:reduce){body.cristal .cr-bg{transform:scale(1.04)}}
   /* Acentos de Cristal verde: verde, vino y negro (como los bloques de la línea de tiempo) */
   body.cristal{--cr-g:linear-gradient(110deg,#3F8D68,#0E3326);--cr-w:linear-gradient(110deg,#B5475A,#3A1520);--cr-k:linear-gradient(110deg,#3A3F3D,#0F1211)}
   body.cristal .gk:nth-child(4n+1),body.cristal .kpi:nth-child(4n+1){background:var(--cr-g)!important}
@@ -4756,6 +4767,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="lmHatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="#2C7189"/><rect width="2.6" height="7" fill="#0B3A4A"/></pattern></defs></svg>
 <div class="vo-bg" aria-hidden="true"></div><div class="rk-bg" aria-hidden="true"><i class="rk-sky"></i><i class="rk-far"></i><i class="rk-near"></i></div><div class="bl-bg" aria-hidden="true"><i class="bl-sh"></i><i class="bl-warm"></i><i class="bl-sil"></i></div>
 <div class="nest-room" aria-hidden="true"><i></i><u></u><b></b></div>
+<div class="cr-bg" aria-hidden="true"></div>
 <svg class="cr-rib" viewBox="0 0 760 460" aria-hidden="true"><defs>
 <linearGradient id="crA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE6DA"/><stop offset=".35" stop-color="#3F8D68"/><stop offset=".7" stop-color="#0E3B2B"/><stop offset="1" stop-color="#5FA683"/></linearGradient>
 <linearGradient id="crB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E3B2B"/><stop offset=".45" stop-color="#2D7553"/><stop offset=".8" stop-color="#A9D3BE"/><stop offset="1" stop-color="#E4F1EA"/></linearGradient>
@@ -9999,6 +10011,9 @@ var gsVO = null;
 // Consulta: la barra escribe en el buscador de los filtros, así el filtrado sigue igual
 var gsC4 = (()=>{ const h=document.createElement("span"); h.className="gs-host"; $("#c4BtnFiltros").after(h);
   return gsCrear(h, {placeholder:"Buscar UPC, factura, cliente, color…", cambiar:v=>{ const q=$("#c4Q"); q.value=v; q.dispatchEvent(new Event("input")); }}); })();
+// Cristal verde: parallax suave del fondo al desplazarse
+(()=>{ let raf=0; addEventListener("scroll", ()=>{ if(raf || !document.body.classList.contains("cristal") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  raf=requestAnimationFrame(()=>{ raf=0; document.body.style.setProperty("--cr-y", (-Math.min(scrollY,4000)*0.04).toFixed(1)+"px"); }); }, {passive:true}); })();
 /* ================= todo ================= */
 function renderAll(){
   fillFormLists(); renderDash(); renderC4(); renderRecent(); renderOrdenes();

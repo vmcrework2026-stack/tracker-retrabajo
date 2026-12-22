@@ -4511,9 +4511,29 @@
   body.cristal .vod .vh h2,body.cristal .vod .vh small,body.cristal .panel>.c4-top h2,body.cristal .panel>.c4-top .cap,body.cristal #estRoot .es-head h2,body.cristal #estRoot .es-head .cap,body.cristal #estRoot .es-live,
   body.cristal .pr-top h2,body.cristal .pr-top .cap,body.cristal .panel>h2,body.cristal .panel>.cap,body.cristal .panel>.sec-h h2,body.cristal .panel>.sec-h .cap,body.cristal .panel>div>h2,body.cristal .panel>div>div>h2,body.cristal .panel>div>div>.cap{color:#fff!important;text-shadow:0 2px 12px rgba(10,40,40,.35)}
   @media (prefers-reduced-motion:reduce){body.cristal .cr-bg{transform:scale(1.04)}}
-  /* Cristal verde · Frosted: vidrio esmerilado (translúcido, desenfoque fuerte, grano fino y borde de luz) */
-  html body.cristal.vidrio.glass .card,html body.cristal.vidrio.glass .g.card2,html body.cristal.vidrio.glass .meta.g,html body.cristal.vidrio.glass .pcv,html body.cristal.vidrio.glass .table-wrap,html body.cristal.vidrio.glass .ctbox,html body.cristal.vidrio.glass .ctcd,html body.cristal.vidrio.glass .ctw,html body.cristal.vidrio.glass .bc,html body.cristal.vidrio.glass .rt-b,html body.cristal.vidrio.glass .vod .g{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(135deg,rgba(255,255,255,.80) 0%,rgba(236,242,239,.62) 55%,rgba(226,234,231,.56) 100%)!important;background-size:160px 160px,100% 100%!important;-webkit-backdrop-filter:blur(36px) saturate(1.7) brightness(1.08)!important;backdrop-filter:blur(36px) saturate(1.7) brightness(1.08)!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18),0 18px 44px -18px rgba(0,0,0,.55)!important}
-  html body.cristal.vidrio.glass .es-st,html body.cristal.vidrio.glass .gk,html body.cristal.vidrio.glass .kpi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--fr-bg,none);background-size:160px 160px,100% 100%;-webkit-backdrop-filter:blur(36px) saturate(1.7)!important;backdrop-filter:blur(36px) saturate(1.7)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 44px -18px rgba(0,0,0,.55)!important}
+  /* Cristal verde · Clear: vidrio transparente tintado de gris, sin desenfoque (el fondo se ve nítido), texto en blanco */
+  html body.cristal.vidrio.glass .card,html body.cristal.vidrio.glass .g.card2,html body.cristal.vidrio.glass .meta.g,html body.cristal.vidrio.glass .pcv,html body.cristal.vidrio.glass .table-wrap,html body.cristal.vidrio.glass .ctbox,html body.cristal.vidrio.glass .ctcd,html body.cristal.vidrio.glass .ctw,html body.cristal.vidrio.glass .bc,html body.cristal.vidrio.glass .rt-b,html body.cristal.vidrio.glass .vod .g,html body.cristal.vidrio.glass #estRoot .es-st:not([data-esp=material_surtido]):not([data-esp=en_proceso]):not([data-esp=pendiente_calidad]){background:linear-gradient(135deg,rgba(200,208,210,.16),rgba(150,158,160,.08))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid rgba(255,255,255,.32)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 1px 0 0 rgba(255,255,255,.12),0 14px 34px -18px rgba(0,0,0,.5)!important;color:#fff!important}
+  html body.cristal.vidrio.glass .card *,html body.cristal.vidrio.glass .g.card2 *,html body.cristal.vidrio.glass .meta.g *,html body.cristal.vidrio.glass .pcv *,html body.cristal.vidrio.glass .table-wrap *,html body.cristal.vidrio.glass .ctbox *,html body.cristal.vidrio.glass .ctcd *,html body.cristal.vidrio.glass .ctw *,html body.cristal.vidrio.glass .bc *,html body.cristal.vidrio.glass .rt-b *,html body.cristal.vidrio.glass .vod .g *,html body.cristal.vidrio.glass #estRoot .es-st:not([data-esp=material_surtido]):not([data-esp=en_proceso]):not([data-esp=pendiente_calidad]) *{color:rgba(255,255,255,.92)!important;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+  html body.cristal.vidrio.glass .card svg text,html body.cristal.vidrio.glass .g.card2 svg text,html body.cristal.vidrio.glass .vod .g svg text{fill:rgba(255,255,255,.85)!important}
+  html body.cristal.vidrio.glass .card select,html body.cristal.vidrio.glass .card input,html body.cristal.vidrio.glass .card textarea,html body.cristal.vidrio.glass .card button:not(.on):not(.fab):not(.active),html body.cristal.vidrio.glass .g.card2 button:not(.on),html body.cristal.vidrio.glass .seg button:not(.on),html body.cristal.vidrio.glass .card .chip,html body.cristal.vidrio.glass .card .pill,html body.cristal.vidrio.glass .card .tag{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.25)!important;color:#fff!important}
+  html body.cristal.vidrio.glass .card select option{color:#111!important;background:#fff!important}
+  html body.cristal.vidrio.glass .seg button.on,html body.cristal.vidrio.glass .card button.on{background:linear-gradient(110deg,#3F8D68,#0E3326)!important;color:#fff!important;border-color:transparent!important}
+  /* Cristal verde: crossfade limpio entre pestañas y al cambiar de orden/marca; elemento compartido botón→ventana; lupa en marcas */
+  html[data-rlcr][data-rlvt="tab"]::view-transition-old(root){animation:crOut .3s ease both}
+  html[data-rlcr][data-rlvt="tab"]::view-transition-new(root){animation:crIn .42s cubic-bezier(.2,.8,.2,1) both}
+  html[data-rlvt="swap"]::view-transition-old(root){animation:crOut .22s ease both}
+  html[data-rlvt="swap"]::view-transition-new(root){animation:crIn .34s ease both}
+  html[data-rlvt="dlg"]::view-transition-old(root),html[data-rlvt="dlg"]::view-transition-new(root){animation:none}
+  ::view-transition-group(rl-dlg){animation-duration:.48s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  ::view-transition-old(rl-dlg),::view-transition-new(rl-dlg){height:100%;object-fit:cover}
+  @keyframes crOut{to{opacity:0}}
+  @keyframes crIn{from{opacity:0;transform:translateY(6px)}}
+  body.cristal #estRoot .es-mk{padding:8px 6px 14px}
+  body.cristal #estRoot .es-mk button{transition:transform .14s ease-out;transform-origin:50% 60%}
+  body.cristal #estRoot .es-mk button:not(.on):hover{background:rgba(255,255,255,.92)!important;color:#17201D!important}
+  body.cristal .card,body.cristal .g.card2{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+  body.cristal .card:hover,body.cristal .g.card2:hover{transform:translateY(-3px)}
+  @media (prefers-reduced-motion:reduce){body.cristal .card:hover,body.cristal .g.card2:hover{transform:none}}
   /* Acentos de Cristal verde: verde, vino y negro (como los bloques de la línea de tiempo) */
   body.cristal{--cr-g:linear-gradient(110deg,#3F8D68,#0E3326);--cr-w:linear-gradient(110deg,#B5475A,#3A1520);--cr-k:linear-gradient(110deg,#3A3F3D,#0F1211)}
   body.cristal .gk:nth-child(4n+1),body.cristal .kpi:nth-child(4n+1){background:var(--cr-g)!important}
@@ -9945,7 +9965,7 @@ async function esUsuarios(){
     catch(err){ $("#esUsErr").textContent=err.message; b.disabled=false; } };
 }
 $("#estRoot").addEventListener("click", async e=>{ const t=e.target; let b;
-  if((b=t.closest("[data-esm]"))){ ES.marca=b.dataset.esm; ES.paso=""; ES.limite=60; return renderEst(); }
+  if((b=t.closest("[data-esm]"))){ const m=b.dataset.esm; rlVT("swap", ()=>{ ES.marca=m; ES.paso=""; ES.limite=60; renderEst(); }); return; }
   if((b=t.closest("[data-esp]"))){ ES.paso = ES.paso===b.dataset.esp ? "" : b.dataset.esp; if(ES.paso==="entregada") ES.vista="entregadas"; else if(ES.paso && ES.vista!=="todas") ES.vista="abiertas"; ES.limite=60; return renderEst(); }
   if((b=t.closest("[data-esv]"))){ ES.vista=b.dataset.esv; if(ES.vista!=="todas" && ES.paso && ((ES.vista==="entregadas")!==(ES.paso==="entregada"))) ES.paso=""; ES.limite=60; return renderEst(); }
   if(t.closest("[data-esmas]")){ ES.limite+=60; return renderEst(); }
@@ -10015,6 +10035,25 @@ var gsVO = null;
 // Consulta: la barra escribe en el buscador de los filtros, así el filtrado sigue igual
 var gsC4 = (()=>{ const h=document.createElement("span"); h.className="gs-host"; $("#c4BtnFiltros").after(h);
   return gsCrear(h, {placeholder:"Buscar UPC, factura, cliente, color…", cambiar:v=>{ const q=$("#c4Q"); q.value=v; q.dispatchEvent(new Event("input")); }}); })();
+// Elemento compartido (estilos con efectos): el botón que abre una ventana se estira hasta volverse esa ventana, y regresa al cerrar.
+(()=>{ let src=null, tsrc=0;
+  document.addEventListener("pointerdown", e=>{ const el=e.target.closest("button,.fab,[data-mzf],[data-esid],.kpi,.bcard,tr"); if(el && !el.closest("dialog")){ src=el; tsrc=performance.now(); } }, true);
+  const show=HTMLDialogElement.prototype.showModal, close=HTMLDialogElement.prototype.close;
+  HTMLDialogElement.prototype.showModal=function(){ const el=src;
+    if(this.id==="esDOT" || !el || !el.isConnected || performance.now()-tsrc>900 || document.documentElement.dataset.rlvt || !rlOn()) return show.call(this);
+    src=null; const d=this; el.style.viewTransitionName="rl-dlg";
+    const t=rlVT("dlg", ()=>{ el.style.viewTransitionName=""; show.call(d); d.style.viewTransitionName="rl-dlg"; d._vtSrc=el; });
+    if(t) t.finished.finally(()=>{ d.style.viewTransitionName=""; }); };
+  HTMLDialogElement.prototype.close=function(v){ const d=this, el=d._vtSrc; d._vtSrc=null;
+    if(!el || !el.isConnected || !d.open || document.documentElement.dataset.rlvt || !rlOn()) return close.call(d,v);
+    d.style.viewTransitionName="rl-dlg";
+    const t=rlVT("dlg", ()=>{ d.style.viewTransitionName=""; close.call(d,v); el.style.viewTransitionName="rl-dlg"; });
+    if(t) t.finished.finally(()=>{ el.style.viewTransitionName=""; }); };
+})();
+// Lupa en la fila de marcas de Estatus (como el dock): crecen al acercar el cursor
+document.addEventListener("mousemove", e=>{ const row=e.target.closest && e.target.closest("#estRoot .es-mk"); const rows=document.querySelectorAll("#estRoot .es-mk");
+  rows.forEach(r=>{ const on = r===row && document.body.classList.contains("rl-fx") && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    r.querySelectorAll("button").forEach(x=>{ if(!on){ x.style.transform=""; return; } const q=x.getBoundingClientRect(), d=Math.abs(e.clientX-(q.left+q.width/2)), k=1+.16*Math.max(0,1-d/170); x.style.transform=k>1.002?`scale(${k.toFixed(3)})`:""; }); }); }, {passive:true});
 // Cristal verde: parallax suave del fondo al desplazarse
 (()=>{ let raf=0; addEventListener("scroll", ()=>{ if(raf || !document.body.classList.contains("cristal") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   raf=requestAnimationFrame(()=>{ raf=0; document.body.style.setProperty("--cr-y", (-Math.min(scrollY,4000)*0.04).toFixed(1)+"px"); }); }, {passive:true}); })();
@@ -10047,8 +10086,8 @@ function irTab(b){
 /* Relieve noche: efectos con View Transitions (si el navegador no las tiene o está "reducir movimiento", cambia sin animar). */
 const rlOn = () => document.body.classList.contains("rl-fx") && !!document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches;
 function rlVT(kind, fn){ if(!rlOn()){ fn(); return null; }
-  document.documentElement.dataset.rlvt = kind;
-  const t = document.startViewTransition(fn); t.finished.finally(()=>{ delete document.documentElement.dataset.rlvt; }); return t; }
+  const de=document.documentElement; de.dataset.rlvt = kind; if(document.body.classList.contains("cristal")) de.dataset.rlcr="1"; else delete de.dataset.rlcr;
+  const t = document.startViewTransition(fn); t.finished.finally(()=>{ delete de.dataset.rlvt; }); return t; }
 $$("nav.tabs button").forEach(b=>b.onclick=()=>{ if(b.classList.contains("active")) return irTab(b); rlVT("tab", ()=>irTab(b)); });
 (()=>{ const nav=$("nav.tabs"); if(!nav) return;   // lupa: los íconos crecen al acercar el cursor
   nav.addEventListener("mousemove", e=>{ if(!document.body.classList.contains("rl-fx") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -10099,9 +10138,9 @@ let c4qT; $("#c4Q").addEventListener("input", e=>{ clearTimeout(c4qT); c4qT=setT
 $$("#c4Quick button").forEach(b=>b.onclick=()=>{ $$("#c4Quick button").forEach(x=>x.classList.toggle("on",x===b)); [G.desde,G.hasta]=quickRange(b.dataset.q); c4Sel=null; renderC4(); });
 $("#c4Limpiar").onclick=()=>{ G={desde:"",hasta:"",marca:"",tipo:"",modelo:"",est:"",q:""}; c4Sel=null; $$("#c4Quick button").forEach(x=>x.classList.toggle("on",x.dataset.q==="todo")); renderC4(); };
 $("#c4Sheet").onclick=()=>{ applySheetC4(false); renderC4(); };
-$("#c4Orden").onchange=e=>{ c4Sel=e.target.value; renderC4(); };
+$("#c4Orden").onchange=e=>{ rlVT("swap", ()=>{ c4Sel=e.target.value; renderC4(); }); };
 $("#c4Lock").onchange=e=>{ setC4Lock(e.target.checked); renderC4(); };
-const c4Step = n => { const opts=[...$("#c4Orden").options]; const i=opts.findIndex(op=>op.value===String(c4Sel)); const j=i+n; if(j>=0&&j<opts.length){ c4Sel=opts[j].value; renderC4(); } };
+const c4Step = n => { const opts=[...$("#c4Orden").options]; const i=opts.findIndex(op=>op.value===String(c4Sel)); const j=i+n; if(j>=0&&j<opts.length){ rlVT("swap", ()=>{ c4Sel=opts[j].value; renderC4(); }); } };
 $("#c4Prev").onclick=()=>c4Step(-1); $("#c4Next").onclick=()=>c4Step(1);
 $("#c4Eq").onclick=e=>{ const r=e.target.closest(".eq-row"); if(r){ hideTip(); c4Sel=r.dataset.fila; setC4Lock(true); renderC4(); } };
 $("#c4Tl").onclick=e=>{ const r=e.target.closest(".tl-item"); if(r){ hideTip(); c4Sel=r.dataset.fila; setC4Lock(true); renderC4(); } };
@@ -10344,7 +10383,12 @@ $("#palList").onclick=e=>{ const b=e.target.closest(".pal"); if(!b || $("#palLis
 $("#themeSw").addEventListener("change", e=>{ setTheme(e.target.checked ? "light" : "dark"); renderAll(); renderProd(); drTemaSum(); });
 $("#vistaSw").onchange=e=>{ try{ localStorage.setItem("trw_vista", e.target.checked?"1":"0"); }catch(_){} aplicarVista(); renderDash(); renderC4(); };
 (()=>{ const q=new URLSearchParams(location.search).get("vista"); if(q!==null){ try{ localStorage.setItem("trw_vista", q==="0"?"0":"1"); }catch(e){} } aplicarVista(); })();
-$("#fab").onclick=()=>{ $$("nav.tabs button").find(b=>b.dataset.tab==="reg").click(); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>$("#formOrden").marca.focus(),300); };
+$("#fab").onclick=()=>{ const reg=$$("nav.tabs button").find(b=>b.dataset.tab==="reg"), fab=$("#fab"), fo=$("#formOrden");
+  if(rlOn() && !document.documentElement.dataset.rlvt){   // elemento compartido: el botón + se estira hasta volverse el formulario
+    fab.style.viewTransitionName="rl-dlg"; window.scrollTo({top:0});
+    const t=rlVT("dlg", ()=>{ fab.style.viewTransitionName=""; irTab(reg); fo.style.viewTransitionName="rl-dlg"; });
+    if(t) t.finished.finally(()=>{ fo.style.viewTransitionName=""; fo.marca.focus(); }); return; }
+  reg.click(); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>fo.marca.focus(),300); };
 function setCal(open){ document.body.classList.toggle("cal-closed", !open); $("#btnCal").classList.toggle("on", open); store.set("trw_cal", open?"1":"0"); if(open && !$("#p-dash").classList.contains("active")) $$("nav.tabs button")[0].click(); renderDash(); }
 $("#btnCal").onclick=()=>setCal(document.body.classList.contains("cal-closed"));
 $("#calClose").onclick=()=>setCal(false);
